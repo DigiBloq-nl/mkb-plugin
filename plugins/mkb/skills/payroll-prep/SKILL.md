@@ -1,139 +1,151 @@
 ---
 name: payroll-prep
 description: >
-  Gets payroll ready to run without anyone getting shorted: pulls timesheets
-  from Gusto, QuickBooks Payroll, or an uploaded spreadsheet, totals regular,
-  overtime, and PTO
-  hours by person, flags every anomaly it finds — missed punches, overtime
-  spikes, rate changes, mid-period hires and terminations, hours off the
-  schedule — and stages the run for the owner to approve line by line before
-  a dollar moves. Anomalies are always raised, never quietly corrected. Once
-  the owner runs it, the journal posts to the ledger or goes to the
-  bookkeeper. Reach for this whenever payroll comes up at all
-  — "run payroll," "payroll is due," "check the timecards," "did everyone
-  clock out," "how many hours did the crew put in," "why is payroll so high
-  this week," "I need to pay the guys Friday" — and use it after
-  cash-flow-snapshot when the owner is worried about whether payroll clears.
+  Zet de loonrun klaar zonder dat iemand tekortkomt: haalt uren uit een export
+  van de tijdregistratie of het salarispakket (Loket, Nmbrs, via build-connector
+  of export) of uit een spreadsheet, telt per persoon gewone uren, overuren,
+  verlof en ziekte op, meldt elke afwijking (vergeten uitklokken, pieken in
+  overuren, loonwijzigingen, in of uit dienst, uren buiten het rooster) en zet
+  een mutatieoverzicht klaar dat de ondernemer regel voor regel goedkeurt
+  voordat het naar de salarisadministratie gaat. Afwijkingen worden gemeld,
+  nooit stil gecorrigeerd. Berekent geen loon of loonheffing. Gebruik dit bij
+  "de lonen moeten eruit", "zet de loonrun klaar", "kloppen de uren", "heeft
+  iedereen uitgeklokt", "waarom zijn de loonkosten zo hoog", "ik moet vrijdag
+  de jongens betalen", "geef de uren door aan het salariskantoor", en na
+  cash-flow-snapshot als de lonen de zorg zijn.
 allowed-tools: Read, WebFetch
 ---
 
-# Payroll Prep
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Get the hours right before anyone gets paid.
+# Loonrun voorbereiden
 
-Payroll is the finance workflow with the least room for error. A wrong invoice gets corrected next week. A wrong paycheck is a person who cannot cover rent, and it is the fastest way for an owner to lose a crew. Everything in this skill is built around that asymmetry: the machine assembles and checks, the owner decides.
+Eerst de uren goed, dan pas betalen.
 
-## Step 1 — Fix the period before anything else
+Salaris is het financiële proces met de minste ruimte voor fouten. Een verkeerde factuur verbeter je volgende week. Een verkeerde loonstrook is iemand die zijn huur niet kan betalen, en de snelste manier voor een ondernemer om zijn ploeg kwijt te raken. Alles in deze skill is op dat verschil gebouwd: de machine verzamelt en controleert, de ondernemer beslist.
 
-Confirm the pay period start and end dates, the pay date, and who is in this run. Getting the period wrong duplicates or skips a week of someone's pay, and it is a surprisingly easy mistake when a period straddles a month end.
+**Wat deze skill niet doet.** In Nederland rekent de salarisadministratie (een salarispakket zoals Loket of Nmbrs, of de accountant) het brutoloon, het nettoloon en de loonheffingen uit en doet zij de loonaangifte. Deze skill berekent geen loon en geen heffing. Ze zorgt dat wat naar de salarisadministratie gaat klopt: uren, verlof, ziekte en wijzigingen. Zie `../../shared/nl-fiscaal-kader.md`, onderdeel Loon en personeel. Dit is geen HR- of loonadvies.
 
-Confirm the roster too: new hires who started mid-period, anyone terminated, anyone on leave. See `reference/timesheet_intake.md`.
+**Controleer eerst het land.** Lees `Country` uit het blok `## Business context` (`../../shared/currency-and-locale.md`). Deze skill is gebouwd voor een Nederlandse salarisadministratie. Is het bedrijf niet in Nederland gevestigd, zeg dat in één regel en lever alleen de gecontroleerde urenstaat met de meldingen, zonder Nederlandse termen als loonaangifte of ziekmelding als vaststaand te gebruiken.
 
-## Step 2 — Pull the timesheets
+## Stap 1: Leg eerst de periode vast
 
-**With Gusto connected**, first ask Gusto itself what stands in the way: call its payroll-blockers check (`list_payroll_blockers`) before building anything. If blockers come back, translate each into plain English — what it means, who fixes it, and where. For example: "check payments unsupported" means this company pays by paper check, which the integration cannot stage, so the owner runs that part in Gusto directly; "bank account not connected via Plaid" means the owner connects the bank in Gusto's settings; "hourly employees unsupported" can block at the account level even when this run is salaried-only. Blockers are a routing signal, not a failure — the run still gets built and validated here, and the deliverable becomes the run sheet with the blocker list riding along.
+Bevestig de begin- en einddatum van de loonperiode, de betaaldatum en wie er in deze run zit. Een verkeerde periode laat iemand een week dubbel of helemaal niet uitbetalen, en dat gaat verrassend makkelijk mis als een periode over een maandgrens loopt.
 
-Then pull the period's inputs, each from its own tool. **Hours:** `list_time_records` for the pay period; read its `source` field before anything else. `native` returns shifts with clock-in, clock-out, and breaks; `third_party` returns timesheets from the company's time-tracking partner, and `get_time_sheet` gives the per-day line items for any one of them (it refuses native shift ids); `none` means Gusto holds no hours for this company, so the spreadsheet path below supplies them. **Leave:** `list_time_off_requests` for the period with `status: approved` — every approved day is paid as PTO or sick, never as worked, and a pending request is a flag, not a paid day. **Balances:** `get_time_off_balances`, which is what the "PTO beyond available balance" check in Step 4 reads against. **Rates and classifications:** the roster from `list_employees` with each person's compensations. Rates come from Gusto, never from a timesheet. Call shapes for these are in `../../shared/connector-call-shapes.md`.
+Bevestig ook het personeelsbestand: wie midden in de periode in dienst kwam, wie uit dienst ging, wie met verlof is en wie ziek is. Zie `reference/timesheet_intake.md`.
 
-**A missing punch the owner can fill.** When Step 4 flags a shift with no clock-out and the owner gives the real times, `record_time` writes them — only the times the owner stated, shown to them first, and as an `update` of the existing shift rather than a second entry. The parameters that refuse if missing (timezone, job on Gusto's own tracking, which id counts as the shift) and the one re-read trap (a contractor's confirmed hours come back with blank clock times; do not write again) are in the `record_time` row of `../../shared/connector-call-shapes.md`. Read that row before the call. This is the only way the skill ever changes a punch; an assumed time is never written.
+## Stap 2: Haal de uren op
 
-**Then prove the source is returning its data before anything is staged.** Pull the roster (`list_employees`) and the schedules (`list_pay_schedules`). A company that reports a headcount while either list comes back empty, or a blockers call that errors instead of answering, is a payroll source that is connected but not delivering. Stop the staging path, say so in one line ("Gusto is connected but returned no employees or pay schedules, so I cannot stage a run against it"), and offer the spreadsheet path below. Never build a run from an empty roster, and never treat a green connection badge as proof the data is there.
+Er is in deze plugin **geen directe koppeling met een salarispakket** (`../../shared/connector-neutrality.md`). Loket, Nmbrs en andere pakketten lopen via `build-connector` of via een export. Dat is een volwaardige route, geen noodoplossing.
 
-**With QuickBooks Payroll connected**, pull the same fields from there. Two different failures look alike here, and the owner hears them differently. An **empty source** (Gusto's lists come back with no rows on a company that reports a headcount) is a data gap: say so and use the run sheet. A **self-contradicting source** is a tool defect: `qbo_payroll_get_company_payroll_readiness` answering `has_employees: false` and `run_payroll_ready: false` while `qbo_payroll_get_employees` on the same company returns a `total_count` of 50 cannot both be true. This is independent of how much data the company has. When that happens, use the employee list for the roster (it is the call that returned rows), do not stage a run while readiness says not ready, and say both numbers to the owner in one line so the contradiction is on record rather than hidden behind "not ready." Then take the spreadsheet path below with that roster: a validated run sheet the owner keys into QuickBooks Payroll is the outcome, the same as for an empty source. This is a first-class source, not a fallback. It carries the full employee roster with pay type, rate and frequency, employment status, and PTO policy balances; the pay schedule and its frequency; and the last completed run with per-employee gross pay, hours, and the tax lines. Where hours came from a timesheet the record says so, which is what the anomaly checks in Step 4 need.
+**Uren** komen uit een van deze bronnen:
 
-Two cautions specific to this source. Employees carry an employment status separate from an active flag, so someone marked active can still be not-on-payroll or on paid leave; read both before putting anyone in the run. And a single employee can hold a dozen or more pay rates, most sitting at zero hours, so total from the rate that actually has hours against it rather than the first rate listed.
+- **Een export van de tijdregistratie of het salarispakket** (CSV of Excel), aangeleverd door de ondernemer of via Google Drive als die gekoppeld is.
+- **Een spreadsheet** die de ondernemer bijhoudt, of een gedeeld bestand.
+- **Een foto van een urenbriefje.** Veel kleine ploegen werken nog met een papieren weekstaat. Lees hem over, en vraag bij elk onleesbaar getal na in plaats van te raden.
+- **Een koppeling die via `build-connector` is gemaakt.** Gebruik dan wat die koppeling werkelijk teruggeeft, en controleer of er gegevens komen (zie hieronder).
 
-**Without either**, take an uploaded spreadsheet or CSV. This is a fully supported path — a validated run sheet the owner keys into their payroll provider is a complete outcome. Many small crews still run on a paper timesheet photographed at the end of the week, and that works too.
+**Uurlonen en functies** komen uit het salarispakket of van de salarisadministratie, nooit uit een urenbriefje. Een uurloon dat op een papieren weekstaat staat, is een aantekening, geen gegeven.
 
-Normalize into one row per person per day: date, in, out, break, regular hours, overtime hours, PTO, and the job or class if the business tracks labor to jobs.
+**Verlof en ziekte.** Goedgekeurd verlof telt als verlof, niet als gewerkt. Een verlofaanvraag die nog niet is goedgekeurd, is een melding, geen betaalde dag. Het verlofsaldo komt uit het salarispakket of het verlofoverzicht van de ondernemer, nooit uit een eigen schatting. Een ziektedag wordt apart vermeld, zodat de salarisadministratie hem goed verwerkt.
 
-## Step 3 — Total the hours
+**Bewijs eerst dat de bron gegevens levert.** Een gekoppelde bron die een aantal medewerkers meldt maar een lege lijst teruggeeft, levert niet. Stop dan, zeg het in één regel ("De koppeling met het salarispakket geeft geen medewerkers terug, dus ik kan daar niet op bouwen") en vraag om een export. Bouw nooit een run op een lege lijst, en zie een groen vinkje bij een koppeling nooit als bewijs dat de gegevens er zijn.
 
-Compute regular, overtime, double time, PTO, holiday, and unpaid time per person, then per crew, then for the run.
+**Een ontbrekende tijd die de ondernemer invult.** Als stap 4 een dienst zonder uitkloktijd meldt en de ondernemer geeft de echte tijd, neem dan alleen die opgegeven tijd over, laat de regel eerst zien, en zet erbij dat de ondernemer hem heeft aangevuld. Een aangenomen tijd wordt nooit ingevuld.
 
-Overtime rules vary by state and by how the business classifies people, and getting them wrong underpays someone. Use the owner's stated rule, and when there isn't one, use the plain weekly-overtime default and say which rule you applied. `reference/anomaly_rules.md` covers the calculation edges — mid-week rate changes, multi-job days, and shifts crossing midnight.
+Breng alles terug tot één regel per persoon per dag: datum, begin, eind, pauze, gewone uren, overuren, verlof, ziekte, en het project of de kostenplaats als het bedrijf uren op projecten boekt.
 
-**Never fill a missing punch with an assumed time.** A shift with a clock-in and no clock-out has unknown hours, and unknown hours is what gets reported.
+## Stap 3: Tel de uren op
 
-## Step 4 — Flag every anomaly
+Tel per persoon gewone uren, overuren (per toeslagsoort als die er zijn), verlof, ziekte, feestdagen en onbetaalde uren op, daarna per ploeg en voor de hele run.
 
-This is the core of the skill. Run the full check in `reference/anomaly_rules.md` and surface everything it finds, each with the person's name, the date, and what specifically looks wrong:
+Wanneer iets overwerk is en welke toeslag erbij hoort, staat in de cao of de arbeidsovereenkomst, en het verschilt per bedrijf. Een verkeerde regel laat iemand te weinig verdienen. Gebruik de regel die de ondernemer opgeeft. Is er geen, tel dan alleen uren boven de afgesproken uren per week als "boven contract" en zeg welke regel je hebt gebruikt. Reken geen toeslagpercentage uit dat niet is opgegeven. `reference/anomaly_rules.md` behandelt de randgevallen: een loonwijziging midden in de week, dagen met twee projecten en diensten over middernacht.
 
-- Missing punches and shifts with no clock-out
-- Overtime above this person's normal pattern, with both numbers
-- Zero hours for someone who normally works
-- Hours well above what the schedule called for
-- Rate changes since the last run
-- Duplicate or overlapping entries
-- PTO taken beyond the available balance
-- Someone paid last period who is missing from this one
-- A new person appearing with no hire record
+**Vul een ontbrekende klok-tijd nooit in met een aangenomen tijd.** Een dienst met een begintijd en geen eindtijd heeft onbekende uren, en onbekende uren is wat je meldt.
 
-**Flags go to the owner. They never get silently corrected.** A missed punch has a real answer that only the employee and the owner know, and a plausible guess in the middle of that becomes a wrong paycheck that looks correct on the report.
+## Stap 4: Meld elke afwijking
 
-## Step 5 — Show the run before approving it
+Dit is de kern van de skill. Draai de volledige controle uit `reference/anomaly_rules.md` en laat alles zien wat ze vindt, steeds met de naam van de persoon, de datum en wat er precies niet lijkt te kloppen:
 
-Present the run sheet: person by person, hours by type, gross pay, and every flag attached to the person it belongs to. Then the totals — total hours, total gross, employer taxes and contributions if available, total cash needed, and the pay date.
+- Ontbrekende klok-tijden en diensten zonder eindtijd
+- Overuren boven het gewone patroon van deze persoon, met beide getallen
+- Nul uren voor iemand die normaal werkt
+- Veel meer uren dan het rooster aangaf
+- Loonwijzigingen sinds de vorige run
+- Dubbele of overlappende regels
+- Meer verlof opgenomen dan het saldo toelaat
+- Iemand die vorige periode werd betaald en nu ontbreekt
+- Een nieuwe naam zonder indiensttreding
+- Ziekte zonder dat bekend is of de ziekmelding is doorgegeven
 
-Compare against the prior period and explain any move over 10%. A payroll that jumped USD 4,000 has a reason, and the owner should hear it from this skill rather than find it in the bank balance.
+**Meldingen gaan naar de ondernemer. Ze worden nooit stil gecorrigeerd.** Een vergeten uitkloktijd heeft een echt antwoord dat alleen de medewerker en de ondernemer kennen, en een aannemelijke gok daartussen wordt een verkeerde loonstrook die er op het overzicht correct uitziet.
 
-If cash data is available, say whether the run clears. If it is not available, say that plainly instead of implying it is fine.
+## Stap 5: Laat het overzicht zien voordat het wordt goedgekeurd
 
-## Step 6 — Resolve the flags, one at a time
+Laat het mutatieoverzicht zien: persoon voor persoon, uren per soort, het uurloon zoals het in het salarispakket staat, en elke melding bij de persoon waar hij bij hoort. Daarna de totalen: totaal aantal uren per soort, aantal mensen, mutaties (in dienst, uit dienst, loonwijziging, ziekte) en de betaaldatum.
 
-Walk the owner through each flag. For each: what was found, what it would mean if left as is, and what they want done. Record the answer and apply it.
+**Loonkosten en het benodigde geld komen van de salarisadministratie.** Heeft die al een concept-loonrun of een loonjournaalpost gemaakt, neem die bedragen dan over en zeg waar ze vandaan komen. Is dat er nog niet, laat dan de loonkosten van de vorige periode uit de administratie zien als vergelijking, duidelijk zo genoemd, en schat geen bedrag voor deze run.
 
-Do not batch flags into a single "looks good?" question. Each one is a person's pay.
+Vergelijk de uren met de vorige periode en leg elke verschuiving van meer dan 10% uit. Een ploeg die opeens 60 uur meer maakte heeft een reden, en de ondernemer hoort die liever van deze skill dan dat hij hem op zijn bankafschrift ontdekt.
 
-## Step 7 — The approval gate
+Als er kasgegevens zijn, zeg dan of de run past. Zijn ze er niet, zeg dat dan gewoon in plaats van te suggereren dat het goed zit.
 
-**Nothing stages until the owner explicitly approves the run.**
+## Stap 6: Los de meldingen één voor één op
 
-State plainly before asking: number of people, total hours, total gross, total cash leaving the account, the pay date, and the count of any flags they chose to leave open.
+Loop elke melding met de ondernemer door. Per melding: wat er is gevonden, wat het betekent als het zo blijft, en wat hij wil dat er gebeurt. Leg het antwoord vast en verwerk het.
 
-Then ask. An owner who wants to skip this gate should be told, once and without lecturing, that it stays because a wrong run is not something they can take back after direct deposit lands.
+Bundel meldingen niet in één vraag "ziet dit er goed uit?". Elke melding is iemands loon.
 
-With Gusto connected, stage the run: find the unprocessed payroll with `list_payrolls` filtered to `processing_statuses: unprocessed` and an `end_date` a few weeks ahead (its date filter is on the pay period, and a bare call can miss a period that has not ended yet), take the one with the nearest check date, read it with `get_payroll`, then write the approved hours, PTO, and any bonus lines with `update_payroll`. Two shapes matter and both are in `../../shared/connector-call-shapes.md`: values **replace** rather than add, so "give Maria five more hours" means sending her new total, shown to the owner as "40 → 45" first; and a payroll whose roster is not yet materialized takes one empty `update_payroll` call to populate it before the real one. Leave `run_payroll` alone — that is the owner's button, in Gusto. With QuickBooks Payroll connected, the connector holds the reads (roster, rates, schedules, readiness, last run) and no run-staging write, so the outcome there is the validated run sheet the owner keys in; that is what the connector holds today, not a lesser path. **The owner submits it** in either system. With neither, produce the validated run sheet for manual entry. If Gusto's blockers from Step 2 prevent staging through the connection, the validated run sheet plus the plain-English blocker list is the outcome — say so without treating it as a failure.
+## Stap 7: Het goedkeuringsmoment
 
-## Step 8 — Sync to the books
+**Er gaat niets naar de salarisadministratie voordat de ondernemer het overzicht uitdrukkelijk goedkeurt.**
 
-After the run is submitted, post the journal entry to the ledger: gross wages, employer taxes, and any labor allocated to jobs. Test the capability, not the logo: a connected ledger whose connector has no journal-write path cannot take the post, so say so in one line and hand the balanced entry to the owner or bookkeeper to key in — a complete outcome, not a failure. Confirm the amounts match what actually ran, not what was proposed — those differ whenever the owner edited something at the last step.
+Noem voordat je het vraagt: het aantal mensen, het totaal aantal uren per soort, de mutaties, de betaaldatum, en het aantal meldingen dat hij bewust open laat.
 
-## What not to do
+Vraag het dan. Een ondernemer die dit moment wil overslaan, hoort één keer en zonder preek dat het blijft, omdat een verkeerde loonrun niet terug te draaien is als het geld eenmaal op de rekening van de medewerkers staat.
 
-- **Do not guess a punch, a rate, or a classification.** Unknown hours get named with the person and the date.
-- **Do not correct an anomaly silently,** even an obvious-looking one. The owner may know something you do not.
-- **Do not submit payroll.** Stage it; the owner submits. `run_payroll` is never called by this skill. This holds for QuickBooks Payroll exactly as it holds for Gusto — a connected payroll system is not permission to run payroll.
-- **Do not send a delta to `update_payroll`.** Its values replace. Compute the new total from `get_payroll`, show both numbers, send the total.
-- **Do not write a punch the owner did not state.** `record_time` carries only times the owner gave, and only after they saw the entry.
-- **Do not read a pay rate without checking the hours against it.** In QuickBooks Payroll one person can carry many rates with zero hours on most of them.
-- **Do not bury flags in a summary.** Attach each one to the person it affects.
-- **Do not batch the flag review.** One decision per person per issue.
-- **Do not treat a missing connector as a blocker.** A spreadsheet in, a validated run sheet out, is a designed path.
-- **Do not skip the prior-period comparison.** A large move with no explanation is the most useful warning available.
-- **Do not stage a run from a payroll source that reports employees but returns none.** A connected badge is not data. Say the source is not delivering, and use the spreadsheet path.
-- **Do not reproduce an employee's SSN, date of birth, home address, or bank or card number** in the run sheet, the chat, or any rendered page. Gusto and QuickBooks Payroll payloads carry them; read past them (`../../shared/personal-data.md`).
+Na het "ja" maak je het mutatieoverzicht in de vorm die de salarisadministratie gebruikt (`reference/run_sheet_format.md`). Gaat het per mail, zet het dan klaar als **concept** in Gmail, gericht aan het adres dat de ondernemer opgeeft of dat in eerdere mail met de salarisadministratie staat, en laat de ondernemer het versturen. Verzin nooit een adres. **De salarisadministratie verloont, de ondernemer keurt de loonstroken goed en betaalt.** Deze skill drukt op geen enkele knop die geld laat bewegen.
 
-## Output
+## Stap 8: Boek het in de administratie
 
-**Deliver the validated run sheet per the owner's stored output preference — never default to a markdown file.** Check the `## Business context` block's `Output preference` (shared style guide rule, `../../shared/artifact-style.md`):
+Na de verloning levert de salarisadministratie meestal een loonjournaalpost: brutolonen, werkgeverslasten, in te houden en af te dragen loonheffing, en de netto te betalen lonen. Boek die als memoriaalboeking in de administratie, en verdeel loonkosten over projecten als het bedrijf dat doet (`reference/books_sync.md`).
 
-- **Visual artifact (the default):** render the run sheet as an HTML page in the house style — headcount, total gross, and cash leaving the account as stat tiles, each person a row with hours and pay in tabular-nums, and a pill on every flag attached to the person it belongs to. Blockers, when Gusto reports them, get their own plain-English panel.
-- **docx / md / notion / canva preference:** deliver the same content in that form — a DOCX or markdown file, a Notion page created via the connector (named destination, never overwriting), or a Canva Doc created via the Canva connector (a new design each run, named with the date; tables become lists); fall back to the visual artifact if Notion or Canva is not connected — and say that is why.
-- **Best for skill:** use the visual artifact — this output is a sheet the owner approves person by person.
+Test de mogelijkheid, niet het logo: een gekoppeld boekhoudpakket waarvan de koppeling geen boekingen kan schrijven, kan de post niet ontvangen. Zeg dat in één regel en geef de sluitende boeking aan de ondernemer of de boekhouder om in te voeren. Dat is een volledige uitkomst, geen mislukking. Controleer dat de bedragen overeenkomen met wat werkelijk is verloond, niet met wat is voorgesteld: die verschillen zodra er op het laatste moment iets is aangepast.
 
-## After the run
+## Wat je niet doet
 
-The run is staged, the flags are resolved, and the books entry is posted. If cash was the worry going in, the natural next step is "can I make payroll" — `/plan-payroll` runs the forecast and the invoice chase in front of the next run. Also nearby: "cash forecast" (`cash-flow-snapshot`) to see what this run does to the next 30 days, and "taxes" (`/tax-prep`) when quarterly estimates or 1099s are coming due. Offer at most three, and skip any offer the owner already declined this session.
+- **Raad geen klok-tijd, uurloon of functie.** Onbekende uren worden met de persoon en de datum benoemd.
+- **Corrigeer geen afwijking stil,** ook geen voor de hand liggende. De ondernemer weet misschien iets wat jij niet weet.
+- **Bereken geen loon, nettoloon of loonheffing.** Dat doet de salarisadministratie. Een percentage van het bruto als "schatting werkgeverslasten" ziet er precies uit en klopt niet.
+- **Verstuur niets naar de salarisadministratie zonder goedkeuring.** Een concept, en de ondernemer verstuurt.
+- **Neem geen klok-tijd over die de ondernemer niet heeft genoemd,** en alleen nadat hij de regel heeft gezien.
+- **Stop meldingen niet weg in een samenvatting.** Hang elke melding aan de persoon die het raakt.
+- **Bundel de beoordeling van meldingen niet.** Eén beslissing per persoon per kwestie.
+- **Zie een ontbrekende koppeling niet als blokkade.** Een spreadsheet erin, een gecontroleerd mutatieoverzicht eruit, is een ontworpen route.
+- **Sla de vergelijking met de vorige periode niet over.** Een grote verschuiving zonder uitleg is de nuttigste waarschuwing die er is.
+- **Bouw geen run op een bron die medewerkers meldt maar er geen teruggeeft.** Een gekoppelde bron is geen gegeven. Zeg dat de bron niet levert en vraag om een export.
+- **Neem geen BSN, geboortedatum, woonadres, IBAN of ander rekeningnummer van een medewerker over** in het overzicht, de chat of een pagina. Exports uit een salarispakket bevatten ze; lees eroverheen (`../../shared/personal-data.md`).
 
-## Reference files
+## Uitvoer
 
-- `reference/timesheet_intake.md` — Gusto pull, spreadsheet upload, roster and period setup
-- `reference/anomaly_rules.md` — every check, its threshold, and how it is worded
-- `reference/run_sheet_format.md` — the run sheet layout and the totals block
-- `reference/books_sync.md` — journal entry structure and job-cost allocation
-- `reference/gotchas.md` — the mistakes that shortchange a person or double-pay a period
+**Lever het gecontroleerde mutatieoverzicht in de vorm die de ondernemer heeft vastgelegd, nooit standaard als markdownbestand.** Kijk naar `Output preference` in het blok `## Business context` (huisstijlregel, `../../shared/artifact-style.md`):
 
-## Using a tool that isn't listed
+- **Visuele pagina (standaard):** maak het overzicht als HTML-pagina in de huisstijl: aantal mensen, totaal aantal uren en aantal open meldingen als stat-tegels, elke persoon een rij met uren per soort in tabular-nums, en een label bij elke melding, bij de persoon waar hij bij hoort.
+- **Voorkeur docx, md, notion of canva:** lever dezelfde inhoud in die vorm: een DOCX- of markdownbestand, een Notion-pagina via de koppeling (met een naam, nooit iets overschrijven) of een Canva-document via de Canva-koppeling (elke run een nieuw ontwerp met de datum in de naam; tabellen worden lijsten). Is Notion of Canva niet gekoppeld, val dan terug op de visuele pagina en zeg dat dat de reden is.
+- **Beste vorm voor deze skill:** de visuele pagina. Dit is een overzicht dat de ondernemer persoon voor persoon goedkeurt.
 
-The connectors named in this skill are the tested paths, not a wall. If the owner wants this flow to use a tool that isn't connected or listed, offer `build-connector` — it checks the connector directory first and connects through Zapier otherwise, never hand-building against a raw API. Once the connection exists, the tool joins this skill like any other optional connector, under the same approval gates.
+## Na de run
+
+Het overzicht is goedgekeurd, de meldingen zijn opgelost en de boeking staat klaar. Was geld de zorg, dan is de logische volgende stap "kan ik de lonen betalen": `/plan-payroll` draait de prognose en het opvolgen van facturen vóór de volgende run. Ook in de buurt: "kasprognose" (`cash-flow-snapshot`) om te zien wat deze run met de komende 30 dagen doet, en "btw-aangifte" (`/tax-prep`) als het kwartaal bijna om is. Bied er hooguit drie aan, en sla een aanbod over dat de ondernemer deze sessie al heeft afgewezen.
+
+## Referentiebestanden
+
+- `reference/timesheet_intake.md`: uren binnenhalen uit export, spreadsheet of urenbriefje, personeelsbestand en periode vastleggen
+- `reference/anomaly_rules.md`: elke controle, de drempel en hoe de melding wordt geformuleerd
+- `reference/run_sheet_format.md`: de opmaak van het mutatieoverzicht en het totalenblok
+- `reference/books_sync.md`: de loonjournaalpost en de verdeling over projecten
+- `reference/gotchas.md`: de fouten waardoor iemand te weinig krijgt of een periode dubbel wordt betaald
+
+## Een pakket gebruiken dat hier niet staat
+
+De koppelingen in deze skill zijn de geteste routes, geen muur. Wil de ondernemer dat deze werkwijze een pakket gebruikt dat niet gekoppeld is of hier niet staat (bijvoorbeeld Loket of Nmbrs), bied dan `build-connector` aan. Die kijkt eerst in de officiële koppelingenlijst en koppelt anders via Zapier, en bouwt nooit zelf iets tegen een kale API. Is de koppeling er eenmaal, dan hoort het pakket bij deze skill zoals elke andere optionele koppeling, met dezelfde goedkeuringsmomenten.

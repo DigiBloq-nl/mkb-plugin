@@ -1,104 +1,111 @@
-# Good / Bad Patterns
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Common failure modes and how to avoid them.
+# Goede en foute patronen
+
+Veelvoorkomende fouten en hoe je ze voorkomt.
 
 ---
 
-## Calculations
+## Rekenen
 
-**BAD:** Apply 22% to gross revenue.
+**FOUT:** een belastingbedrag uitrekenen omdat de ondernemer erom vraagt.
 ```
-Gross revenue: USD 120,000
-Tax estimate: USD 120,000 × 22% = USD 26,400  ← wildly wrong
+Winst: € 75.000
+Inkomstenbelasting (geschat): € 22.000   ← verzonnen tarief, geen aftrekken, geen situatie
 ```
 
-**GOOD:** Apply bracket rate to net profit AFTER SE tax deduction.
+**GOED:** laten zien wat de administratie zegt en wat de accountant nodig heeft.
 ```
-Gross revenue: USD 120,000
-Expenses:      USD 45,000
-Net profit:    USD 75,000
-SE tax:        USD 75,000 × 92.35% × 15.3% = USD 10,628
-Deductible ½: USD 5,314
-Adjusted net:  USD 75,000 − USD 5,314 = USD 69,686
-Fed. tax est.: USD 69,686 × 22% = USD 15,331
-Total:         USD 10,628 + USD 15,331 = USD 25,959
+Winst volgens de administratie: € 75.000 (boekjaar 2026, afgesloten t/m 31-12)
+Voorlopige aanslag IB 2026 betaald: € 9.600 (bron: bankafschriften)
+Urenregistratie: aanwezig tot en met oktober, november en december ontbreken
+Wat je accountant hiermee uitrekent, is de aanslag.
 ```
 
 ---
 
-## Assumptions
+## Aannames
 
-**BAD:** State a dollar figure without any context.
-> "Your Q2 estimated payment is USD 6,500."
+**FOUT:** een overzicht zonder basis.
+> "Je winst over 2026 is € 75.000."
 
-**GOOD:** State the figure with the assumptions table.
-> "Based on 22% federal bracket, sole proprietor structure, and no prior-year
-> safe harbor data: **Q2 payment ≈ USD 6,500**. State taxes not included.
-> QBI deduction not applied. Review with your accountant."
-
----
-
-## 1099 threshold
-
-**BAD:** Only flag vendors with a QuickBooks "1099 eligible" tag.
-Many QuickBooks users never set this flag. Silently missing contractors is worse
-than over-flagging.
-
-**GOOD:** Pull ALL vendors with ≥ USD 600 in payments, then note which ones are
-1099-eligible per QuickBooks and which are flagged by category heuristics.
-Let the accountant make the final call.
+**GOED:** het getal met de basis en de open posten.
+> "Volgens de administratie, afgesloten tot en met 31 december, is de winst over 2026
+> € 75.000. Nog open: de afschrijving van de nieuwe bus en de voorraadtelling. Rechtsvorm
+> eenmanszaak volgens je bedrijfsgegevens. Laat je accountant de rest bepalen."
 
 ---
 
-## Payee deduplication
+## Rechtsvorm
 
-**BAD:** Auto-merge "Bob Smith" and "Robert Smith Design LLC" because they sound similar.
-These could be different people or the same person's sole-prop vs. LLC.
+**FOUT:** de rechtsvorm afleiden uit de naam ("Van Dijk Installatie" klinkt als een
+eenmanszaak) of uit het boekhoudpakket.
 
-**GOOD:** Flag likely duplicates for human review.
-> "These look like they may be the same person — confirm before filing:
-> Bob Smith (USD 1,200) | Robert Smith Design (USD 800) — combined would be USD 2,000"
-
----
-
-## PayPal / Stripe 1099-K overlap
-
-**BAD:** Instruct the user to file 1099-NECs for all contractors paid via PayPal.
-
-**GOOD:** Flag the overlap and defer to the accountant.
-> "Contractors paid via PayPal or Stripe may already receive a 1099-K from those
-> platforms. Your accountant should confirm whether you also need to issue a
-> 1099-NEC — double-reporting is an issue some accountants handle differently."
+**GOED:** lezen uit de bedrijfscontext of de gegevens van de administratie, en anders vragen.
+De rechtsvorm bepaalt de hele vragenlijst; een verkeerde aanname maakt het pakket
+onbruikbaar.
 
 ---
 
-## Corporation exemption
+## Relaties samenvoegen
 
-**BAD:** Automatically exclude "Smith Consulting Inc." from the 1099 list because it
-has "Inc." in the name.
+**FOUT:** "J. de Boer" en "De Boer Ontwerp" automatisch samenvoegen omdat ze op elkaar lijken.
+Het kunnen twee verschillende mensen zijn, of dezelfde persoon met een eenmanszaak en een bv.
 
-**GOOD:** Flag it for the accountant with a note.
-> "Smith Consulting Inc. — USD 4,500. Corporations are generally exempt from 1099-NEC
-> requirements, but confirm with your accountant (S-corps and some professional corps
-> are exceptions)."
-
----
-
-## Tax advice boundary
-
-**BAD:** "You should use a SEP-IRA to reduce your tax bill."
-
-**GOOD:** "Your accountant may recommend a SEP-IRA or Solo 401(k) contribution to
-reduce taxable income — these can significantly change the estimate above."
-
-The skill surfaces options; the accountant advises.
+**GOED:** als mogelijke dubbele melden.
+> "Deze lijken misschien op dezelfde relatie. Bevestig voordat het naar de accountant gaat:
+> J. de Boer (€ 1.200) | De Boer Ontwerp (€ 800), samen € 2.000"
 
 ---
 
-## S-corp owners
+## Btw over het jaar
 
-**BAD:** Apply SE tax to an S-corp owner's full income.
+**FOUT:** aannemen dat de btw klopt omdat alle aangiften zijn ingediend.
 
-**GOOD:** Note that SE tax applies only to W-2 wages for S-corp shareholders, not to
-K-1 distributions — and ask the user to confirm their business structure before
-running calculations. If unsure, default to sole prop math and note the assumption.
+**GOED:** het saldo van de btw-rekeningen naast de som van de aangiften leggen, en een verschil
+noemen met bedrag.
+> "De aangiften over 2026 tellen op tot € 41.200 te betalen. De btw-rekeningen in de
+> administratie geven € 41.950. Het verschil van € 750 zit in boekingen na de aangifte van het
+> derde kwartaal. Je accountant beoordeelt of dat een correctie vraagt."
+
+---
+
+## Privé en zakelijk
+
+**FOUT:** privé-uitgaven via de zakelijke rekening als kosten laten staan, of ze zelf naar privé
+omboeken.
+
+**GOED:** ze als lijst melden, met datum, omschrijving en bedrag, en de ondernemer per regel
+laten zeggen of het zakelijk of privé is. Omboeken alleen na zijn "ja".
+
+---
+
+## De grens van advies
+
+**FOUT:** "Je moet nog dit jaar een bus kopen, dan betaal je minder belasting."
+
+**GOED:** "Je accountant kan met je bespreken welke regelingen voor ondernemers bij jouw
+situatie passen, bijvoorbeeld rond investeringen. Die kunnen het eindbedrag flink
+veranderen."
+
+De skill laat zien wat er is; de accountant adviseert.
+
+---
+
+## Dga van een bv
+
+**FOUT:** het saldo van de rekening-courant met de dga laten staan zonder het te noemen, of zelf
+beoordelen of het gebruikelijk loon hoog genoeg is.
+
+**GOED:** het saldo en de mutaties tonen, en zeggen of er een loon voor de dga in de
+salarisadministratie staat. De beoordeling is aan de accountant.
+
+---
+
+## Gegevens die niet in de uitvoer horen
+
+**FOUT:** een export uit de bank met volledige rekeningnummers van privépersonen in het overzicht
+van betalingen aan derden zetten.
+
+**GOED:** naam, totaal en de zakelijke nummers (KvK, btw) van de relatie. Rekeningnummers worden
+ingekort tot de laatste vier tekens of weggelaten (`../../../shared/personal-data.md`).

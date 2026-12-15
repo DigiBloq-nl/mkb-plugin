@@ -1,153 +1,155 @@
-# Gotchas
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-The mistakes that shortchange a person or double-pay a period. Payroll errors are not accounting errors — they land in someone's bank account on Friday.
+# Valkuilen
 
----
-
-## Gotcha: filling in a missing clock-out
-
-**Why it matters:** This is the single most damaging thing this skill could do. A filled-in punch produces a paycheck that looks completely normal, so nobody checks it. If the guess is low, someone worked for free. If it is high, the owner overpaid and will never know.
-
-### Bad
-
-```
-Marcus, Thursday: 6:40 AM – 3:10 PM (estimated out, matches his usual)
-8.0 regular hours
-```
-
-### Good
-
-```
-Marcus, Thursday 3/12: clocked in 6:40 AM, no clock-out.
-Hours unknown — his gross below excludes that shift entirely.
-What did he actually work?
-```
+De fouten waardoor iemand te weinig krijgt of een periode dubbel wordt betaald. Fouten in de lonen zijn geen boekhoudfouten: ze komen vrijdag op iemands bankrekening terecht.
 
 ---
 
-## Gotcha: breaks deducted twice, or not at all
+## Valkuil: een ontbrekende uitkloktijd invullen
 
-**Why it matters:** Half an hour a day across five people for two weeks is 25 hours. On an uploaded sheet you cannot tell by looking whether lunch is already netted out.
+**Waarom het ertoe doet:** dit is het schadelijkste wat deze skill kan doen. Een ingevulde tijd levert een loonstrook op die er volkomen normaal uitziet, dus niemand controleert hem. Is de gok te laag, dan heeft iemand gratis gewerkt. Is hij te hoog, dan heeft de ondernemer te veel betaald en komt hij er nooit achter.
 
-### Bad
-
-Assume the uploaded sheet's hours are gross and subtract 30 minutes a day.
-
-### Good
-
-Ask once: "Does this sheet already take out lunch, or should I?" Then apply it consistently and say which way you went in the run sheet.
-
----
-
-## Gotcha: estimating employer taxes
-
-**Why it matters:** The owner uses the total to decide whether payroll clears. A percentage-of-gross estimate looks precise and can be off by hundreds, which is exactly the margin that matters when cash is tight.
-
-### Bad
+### Fout
 
 ```
-Employer taxes (est. 8.25%)   USD 812.00
-Total cash                  USD 10,652.00
+Mark, donderdag: 06:40 tot 15:10 (uitkloktijd geschat, zoals gebruikelijk)
+8,0 gewone uren
 ```
 
-### Good
+### Goed
 
 ```
-Employer taxes   not available — no payroll provider connected
-Gross wages      USD 9,840.00
-You will need gross plus your usual employer share in the account by the 20th.
+Mark, donderdag 12-03: ingeklokt 06:40, niet uitgeklokt.
+Uren onbekend. Die dienst staat hieronder niet in zijn uren.
+Hoe lang heeft hij werkelijk gewerkt?
 ```
 
 ---
 
-## Gotcha: silently accepting a rate change
+## Valkuil: pauzes twee keer afgetrokken, of helemaal niet
 
-**Why it matters:** A rate that moved is either a raise the owner gave or a data error. Both are common. Running on it without asking pays the wrong amount either way, and pay corrections are miserable to unwind.
+**Waarom het ertoe doet:** een half uur per dag bij vijf mensen over een maand is meer dan 50 uur. Op een geüploade lijst zie je niet of de lunch er al af is.
 
-### Bad
+### Fout
 
-Read USD 32.00 from the record, use it, mention nothing.
+Aannemen dat de uren op de lijst bruto zijn en elke dag 30 minuten aftrekken.
 
-### Good
+### Goed
+
+Vraag één keer: "Is de pauze op deze lijst al van de uren af, of moet ik dat doen?" Pas het daarna consequent toe en zet in het overzicht welke kant je op ging.
+
+---
+
+## Valkuil: werkgeverslasten of loonheffing schatten
+
+**Waarom het ertoe doet:** de ondernemer gebruikt het totaal om te beslissen of de lonen betaald kunnen worden. Een schatting als percentage van het bruto ziet er precies uit en kan honderden euro's ernaast zitten, en dat is net de marge die telt als het krap is. Bovendien is het loonberekening, en dat doet de salarisadministratie.
+
+### Fout
 
 ```
-Luis reads USD 32.00 this period, USD 29.50 last. That is USD 100 a week.
-Raise, or a bad entry?
+Werkgeverslasten (geschat 25%)   € 2.460,00
+Totaal nodig                     € 12.300,00
+```
+
+### Goed
+
+```
+Loonkosten deze run   nog niet bekend, de salarisadministratie verloont nog
+Vorige periode        € 10.652,00 totaal (uit de administratie, ter vergelijking)
+Vraag de salarisadministratie om de loonjournaalpost voordat je de betaling plant.
 ```
 
 ---
 
-## Gotcha: batching the flag review
+## Valkuil: een loonwijziging stil overnemen
 
-**Why it matters:** "Three flags, all look minor, proceed?" gets a yes. Each flag asked separately gets a real answer, because the owner is thinking about one person at a time.
+**Waarom het ertoe doet:** een gewijzigd uurloon is een loonsverhoging die de ondernemer heeft gegeven, of een invoerfout. Beide komen vaak voor. Er ongevraagd mee verder gaan betaalt in beide gevallen het verkeerde bedrag, en loon corrigeren is ellendig.
 
-### Bad
+### Fout
 
-```
-3 anomalies found. Review and confirm to proceed.
-```
+€ 32,00 uit het overzicht lezen, gebruiken, en niets zeggen.
 
-### Good
-
-Three separate questions, each naming the person, the day, and the dollars, answered one at a time and recorded.
-
----
-
-## Gotcha: submitting the payroll
-
-**Why it matters:** Once direct deposit is submitted it is very hard to reverse, and the reversal itself is visible to the employee. The gap between staging and submitting is the last place an error can be caught for free.
-
-### Bad
-
-Stage the run and submit it in Gusto because the owner said yes to the run sheet.
-
-### Good
-
-Stage it, tell the owner it is ready in Gusto, and let them press submit. Say why: it is the last free chance to catch something.
-
-Same rule in QuickBooks Payroll. Having write access to a payroll system is not permission to run payroll, and the reversal there is no easier.
-
----
-
-## Gotcha: the period that straddles month end
-
-**Why it matters:** A period ending the 31st with a pay date on the 4th sits in two months. Guess wrong and either the month's labor cost is understated or the cash lands in the wrong period.
-
-### Bad
-
-Post the whole entry to the period end date because that is when the work happened.
-
-### Good
-
-Ask once whether they accrue. Post cash to the pay date. If they accrue, split the wages; if they do not, do not invent accrual entries for books that have never had them.
-
----
-
-## Gotcha: paying someone who is not on the roster
-
-**Why it matters:** A name appearing on a timesheet with no hire record is either a new person nobody set up or an error. Paying first and sorting it out later creates a tax and classification problem.
-
-### Bad
-
-New name on the sheet, hours look normal, include them.
-
-### Good
+### Goed
 
 ```
-"D. Amara" appears on the sheet with 22 hours. No hire record.
-New apprentice, or a name I should be matching to someone?
+Luuk staat deze periode op € 32,00, vorige periode op € 29,50. Bij 40 uur is dat € 100 per week.
+Loonsverhoging, of een verkeerde invoer?
 ```
 
 ---
 
-## Gotcha: allocating labor with an invented burden rate
+## Valkuil: de meldingen in één keer laten goedkeuren
 
-**Why it matters:** Every job margin in the business inherits that number. A guessed 22% loading makes them all wrong in the same direction, which is the hardest kind of error to notice.
+**Waarom het ertoe doet:** "Drie meldingen, allemaal klein, doorgaan?" krijgt een ja. Elke melding apart gevraagd krijgt een echt antwoord, omdat de ondernemer dan aan één persoon tegelijk denkt.
 
-### Bad
+### Fout
 
-Apply a standard burden multiplier so job costs look complete.
+```
+3 afwijkingen gevonden. Controleer en bevestig om door te gaan.
+```
 
-### Good
+### Goed
 
-Allocate raw wages, label them as raw, and ask the owner for their burden rate once. Then remember it.
+Drie aparte vragen, elk met de persoon, de dag en de omvang, één voor één beantwoord en vastgelegd.
+
+---
+
+## Valkuil: het overzicht zelf naar de salarisadministratie sturen
+
+**Waarom het ertoe doet:** wat bij de salarisadministratie binnenkomt, wordt verloond. Daarna is een correctie een correctieloonstrook, die de medewerker ziet. De stap tussen klaarzetten en versturen is de laatste plek waar een fout gratis te vangen is.
+
+### Fout
+
+Het overzicht naar de salarisadministratie mailen omdat de ondernemer "ja" zei tegen de uren.
+
+### Goed
+
+Zet de mail klaar als concept, zeg de ondernemer dat hij klaarstaat, en laat hem versturen. Zeg waarom: het is de laatste gratis kans om iets te zien.
+
+Dezelfde regel geldt voor elk pakket dat later via `build-connector` wordt gekoppeld. Schrijfrechten in een salarispakket zijn geen toestemming om een loonrun te starten.
+
+---
+
+## Valkuil: een periode over de maandgrens
+
+**Waarom het ertoe doet:** een periode die op de 31e eindigt met betaling op de 4e ligt in twee maanden. Verkeerd gekozen en de loonkosten van de maand zijn te laag, of de betaling valt in de verkeerde periode.
+
+### Fout
+
+De hele boeking op de einddatum van de periode zetten omdat het werk toen is gedaan.
+
+### Goed
+
+Vraag één keer of de ondernemer lonen toerekent aan de maand. Zet de betaling op de betaaldatum. Rekent hij toe, splits dan de loonkosten; doet hij dat niet, verzin dan geen overlopende posten in een administratie die ze nooit had.
+
+---
+
+## Valkuil: iemand betalen die niet in het personeelsbestand staat
+
+**Waarom het ertoe doet:** een naam op een urenstaat zonder indiensttreding is een nieuwe medewerker die niemand heeft aangemeld, of een fout. Eerst betalen en later uitzoeken geeft problemen met de loonaangifte en met de vraag of iemand in loondienst of zzp'er is.
+
+### Fout
+
+Nieuwe naam op de lijst, uren zien er normaal uit, meenemen.
+
+### Goed
+
+```
+"D. Amrani" staat op de lijst met 22 uur. Er is geen indiensttreding bekend.
+Nieuwe leerling, of een naam die bij iemand anders hoort?
+```
+
+---
+
+## Valkuil: uren op projecten verdelen met een verzonnen opslag
+
+**Waarom het ertoe doet:** elke projectmarge in het bedrijf neemt dat getal over. Een geschatte opslag van 22% maakt ze allemaal fout in dezelfde richting, en dat is de lastigste soort fout om te zien.
+
+### Fout
+
+Een standaardopslag toepassen zodat de projectkosten compleet lijken.
+
+### Goed
+
+Verdeel het kale brutoloon, zeg dat erbij, en vraag de ondernemer één keer naar zijn integrale kostprijs per uur. Onthoud die daarna.

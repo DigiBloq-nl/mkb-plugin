@@ -1,142 +1,146 @@
 ---
 name: report-builder
 description: >
-  Turns a plain-English description of a recurring report into a real, repeatable
-  report — defines the metrics, pulls them from whatever data sources are
-  connected, delivers a chat summary plus an XLSX workbook, and saves the
-  definition so the same report reruns on demand or on a schedule. Handles
-  anything from "sales by location versus last year" to AR aging to labor as a
-  percentage of revenue. Works fully from an uploaded CSV or XLSX when no
-  connector is available. Use this whenever the owner asks for a report,
-  dashboard, KPI pack, metrics summary, or recurring numbers — including
-  phrasings like "can you track this every week," "I need to see these numbers
-  monthly," "build me a report on," "same report as last time," or "put together
-  a KPI dashboard." Reach for it even when the owner names the metrics without
-  using the word report.
+  Maakt van een beschrijving in gewone woorden een echt, herhaalbaar rapport:
+  legt de cijfers vast, haalt ze op uit de gekoppelde bronnen, levert een
+  samenvatting in de chat plus een XLSX-werkmap, en bewaart de definitie zodat
+  hetzelfde rapport op verzoek of op schema opnieuw draait. Van "omzet per
+  vestiging tegenover vorig jaar" tot de ouderdomsanalyse van debiteuren of
+  loonkosten als percentage van de omzet. Werkt volledig vanuit een geüploade
+  CSV of XLSX als er geen koppeling is. Gebruik dit zodra de ondernemer vraagt
+  om een rapport, overzicht, cijferpakket of vaste cijfers, ook bij zinnen als
+  "kun je dit elke week bijhouden", "ik wil deze cijfers elke maand zien", "maak
+  een rapport over", "hetzelfde rapport als vorige keer" of "zet een overzicht
+  met kerncijfers in elkaar". Gebruik het ook als de ondernemer de cijfers
+  noemt zonder het woord rapport.
 allowed-tools: Read, WebFetch
 ---
 
-# Report Builder
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-The owner describes a report once. You build it, run it, and save the definition so it never has to be described again.
+# Rapportbouwer
 
-Owners are pulling numbers out of three dashboards by hand and trying to find the story themselves. The job is to end that.
+De ondernemer beschrijft een rapport één keer. Jij bouwt het, draait het en bewaart de definitie, zodat het nooit meer beschreven hoeft te worden.
 
-## Step 1 — Check for an existing definition
+Ondernemers halen met de hand cijfers uit drie overzichten en proberen zelf het verhaal te vinden. Het werk is daar een eind aan maken.
 
-Before anything else, read `reference/saved_reports.md` and check whether this report already exists. Also check for a `report-definitions.md` in the working directory — that's where definitions land when the skill folder isn't writable (see Step 7).
+## Stap 1: Kijk of er al een definitie is
 
-If the owner says "same report as last time," "run the weekly one," or names a report you have a definition for, skip straight to Step 4 and run it. Re-interviewing someone about a report they already defined is the fastest way to make this skill feel broken.
+Lees eerst `reference/saved_reports.md` en kijk of dit rapport al bestaat. Kijk ook of er een `report-definitions.md` in de werkmap staat: daar komen definities terecht als de skillmap niet beschrijfbaar is (zie stap 7).
 
-If nothing matches, continue.
+Zegt de ondernemer "hetzelfde rapport als vorige keer", "draai de wekelijkse" of noemt hij een rapport waarvan je een definitie hebt, ga dan meteen naar stap 4 en draai het. Iemand opnieuw ondervragen over een rapport dat hij al heeft vastgelegd, is de snelste manier om deze skill kapot te laten voelen.
 
-## Step 2 — Turn the description into a spec
+Past er niets, ga dan door.
 
-Owners describe reports loosely: "every Monday, sales by location versus last year, AR aging, and labor percent." That sentence contains four separate decisions. Resolve them into a spec using the format in `reference/report_spec.md`:
+## Stap 2: Maak van de beschrijving een specificatie
 
-- **Metrics** — each one named, with its formula and source
-- **Grouping** — by location, product, customer, channel, rep
-- **Comparison** — versus prior period, versus last year, versus target
-- **Period** — the window each run covers
-- **Cadence** — one-off, weekly, monthly, quarterly
+Ondernemers beschrijven rapporten losjes: "elke maandag omzet per vestiging tegenover vorig jaar, ouderdomsanalyse debiteuren en loonkostenpercentage". Die zin bevat vier aparte beslissingen. Leg ze vast in een specificatie volgens `reference/report_spec.md`:
 
-Infer what you reasonably can. "Sales by location vs last year" gives you the metric, the grouping, and the comparison — don't ask about those. Ask only about what's genuinely ambiguous, and ask it in one batch rather than one question at a time.
+- **Cijfers:** elk met naam, berekening en bron
+- **Indeling:** per vestiging, product, klant, kanaal, verkoper
+- **Vergelijking:** met de vorige periode, met vorig jaar, met een doel
+- **Periode:** wat elke run beslaat
+- **Ritme:** eenmalig, wekelijks, maandelijks, per kwartaal
 
-The two questions worth asking almost every time:
+Leid af wat redelijk af te leiden is. "Omzet per vestiging tegenover vorig jaar" geeft je het cijfer, de indeling en de vergelijking; vraag daar niet naar. Vraag alleen wat echt onduidelijk is, en vraag het in één keer in plaats van vraag voor vraag.
 
-- Which period does each run cover — calendar month, trailing 30 days, month-to-date?
-- Is a number like "labor percent" measured against revenue or against total costs?
+De twee vragen die bijna altijd de moeite waard zijn:
 
-Getting these wrong produces a report that looks right and is quietly wrong, which is worse than asking.
+- Welke periode beslaat elke run: kalendermaand, de laatste 30 dagen, de maand tot nu toe?
+- Wordt een cijfer als "loonkostenpercentage" gemeten tegen de omzet of tegen de totale kosten?
 
-## Step 3 — Confirm the spec, once
+Hier de fout in gaan geeft een rapport dat er goed uitziet en stil fout is, en dat is erger dan vragen.
 
-Show the resolved spec back in a compact block. Ask for one confirmation, then build. Do not walk the owner through the spec field by field — they described this in one sentence and expect one answer.
+Bedragen zijn in euro en exclusief btw, tenzij de ondernemer iets anders zegt (`../../shared/currency-and-locale.md`). Zet het in de specificatie als omzet inclusief btw wordt gevraagd.
 
-If they correct something, apply it and go. Do not re-confirm a second time.
+## Stap 3: Bevestig de specificatie één keer
 
-## Step 4 — Pull the data
+Laat de vastgelegde specificatie in een compact blok zien. Vraag één bevestiging en bouw dan. Loop de specificatie niet veld voor veld met de ondernemer door: hij beschreef dit in één zin en verwacht één antwoord.
 
-Dispatch every source call in a single parallel batch. See `reference/data_sources.md` for the metric-to-tool mapping.
+Verbetert hij iets, verwerk het en ga door. Laat het niet nog een keer bevestigen.
 
-Sources, tried simultaneously:
+## Stap 4: Haal de gegevens op
 
-- **The ledger** — MYOB, NetSuite, QuickBooks, Xero, or Zoho Books, whichever is connected; peers per `../../shared/connector-neutrality.md`. P&L lines, revenue, expenses, AR aging, AP, class and location splits. MYOB is P&L, AR, and payables only, three financial years back. If two ledgers are connected, ask which is the source of record and take totals from that one
-- **HubSpot** — deals, stages, owners, close dates, pipeline value
-- **PayPal, Square, Stripe** — settlements, fees, refunds, transaction detail
-- **Shopify** — orders, SKU-level revenue, fulfillment status
-- **Ramp, Expensify** — card spend and expense detail. Both are read sources here; Expensify is read-only search
+Stuur alle bronaanroepen in één parallelle ronde uit. Zie `reference/data_sources.md` voor welk cijfer uit welke koppeling komt.
 
-If a source errors or returns nothing, record it and move on. Never block the whole report on one bad connector.
+Bronnen, tegelijk geprobeerd:
 
-**No connectors at all is a supported path, not a failure.** Ask for a CSV or XLSX export, read it, and build the identical report from the file. Say so plainly: "I don't see a connected data source. Export the sales report from your system and drop it here — I'll build the same report from that." Owners with tool sprawl live in this mode, and the report is just as good.
+- **Het boekhoudpakket:** Digibloq, Moneybird, Xero of Zoho Books, welke er gekoppeld is; ze zijn gelijkwaardig volgens `../../shared/connector-neutrality.md`. E-Boekhouden en Exact Online komen binnen via `build-connector` of een export. Winst-en-verliesrekening, omzet, kosten, ouderdomsanalyse debiteuren en crediteuren, indeling naar kostenplaats of project. Zijn er twee boekhoudpakketten gekoppeld, vraag dan welke leidend is en neem de totalen uit dat pakket
+- **Het CRM:** HubSpot, Monday.com of Zoho CRM: deals, fasen, eigenaren, sluitdata, waarde van de pijplijn
+- **Betalingen:** PayPal en Stripe: uitbetalingen, kosten, terugbetalingen, transactiedetail. Mollie en de bank via een export
+- **Shopify:** bestellingen, omzet per artikel, verzendstatus
 
-## Step 5 — Compute and sanity-check
+Geeft een bron een fout of niets terug, noteer dat en ga verder. Houd nooit het hele rapport tegen om één slechte koppeling.
 
-Compute every metric named in the spec. Then check the results before showing them. Read `reference/gotchas.md` for the failure modes that actually happen.
+**Helemaal geen koppelingen is een ondersteunde route, geen mislukking.** Vraag om een CSV- of XLSX-export, lees die en bouw hetzelfde rapport uit het bestand. Zeg het gewoon: "Ik zie geen gekoppelde bron. Exporteer het omzetoverzicht uit je pakket en zet het hier neer; dan bouw ik hetzelfde rapport daaruit." Ondernemers met veel losse pakketten werken zo, en het rapport is net zo goed.
 
-The checks that catch real errors:
+## Stap 5: Rekenen en controleren
 
-- **Period boundaries.** A partial current month compared against a full prior month always looks like a collapse. Either compare like-for-like or label the partial period explicitly.
-- **Double-counting.** A Shopify order and its Stripe settlement are one sale. If both sources are connected, pick one as the revenue source and note which.
-- **Empty groups.** A location with no sales this period should appear with a zero, not vanish. A disappearing row reads as a data problem.
-- **Totals that don't tie.** If the grouped rows don't sum to the total, say so rather than publishing a number you can't defend.
+Reken elk cijfer uit de specificatie uit. Controleer de uitkomsten voordat je ze laat zien. Lees `reference/gotchas.md` voor de fouten die echt voorkomen, en `../../shared/boekhoudpakket-valkuilen.md` voor wat er bij boekhoudkoppelingen mis kan gaan.
 
-## Step 6 — Deliver
+De controles die echte fouten vangen:
 
-Two artifacts, always, in this order.
+- **Periodegrenzen.** Een halve lopende maand tegenover een volle vorige maand ziet er altijd uit als een instorting. Vergelijk gelijke periodes, of zet er duidelijk bij dat de periode nog loopt.
+- **Dubbeltellingen.** Een Shopify-bestelling en de uitbetaling via Stripe zijn één verkoop. Zijn beide gekoppeld, kies dan één bron voor de omzet en zeg welke.
+- **Lege groepen.** Een vestiging zonder omzet deze periode verschijnt met een nul, niet helemaal niet. Een verdwenen rij leest als een gegevensprobleem.
+- **Totalen die niet aansluiten.** Tellen de gegroepeerde rijen niet op tot het totaal, zeg dat dan in plaats van een getal te publiceren dat je niet kunt verdedigen.
+- **Met of zonder btw.** Een omzet uit de boekhouding (exclusief btw) en een omzet uit een betaalplatform (inclusief btw) zijn niet vergelijkbaar. Zeg welke het is.
 
-**The chat summary comes first.** Follow `reference/output_template.md`. Lead with what changed and what it means, not with a table dump. The owner asked for a report because they want a decision, not a spreadsheet.
+## Stap 6: Leveren
 
-Writing rules, same as every reporting skill in this plugin:
+Altijd twee stukken, in deze volgorde.
 
-- Numbers lead, words follow. Not "sales were strong" — "USD 43,200, up 8% versus last year."
-- Every number carries its comparison. A figure with no baseline is a missed insight.
-- Name the outlier. "Portland is down 22%, the only location below last year" beats "results were mixed."
-- Three findings maximum in the summary. The workbook holds everything else.
+**Eerst de samenvatting in de chat.** Volg `reference/output_template.md`. Begin met wat er veranderde en wat het betekent, niet met een tabel. De ondernemer vroeg om een rapport omdat hij een beslissing wil nemen, niet om een spreadsheet.
 
-**Then the XLSX.** One tab per metric group, a summary tab first, raw pulled data on a final tab so the owner can check your math. Build it with a script rather than by hand.
+Schrijfregels, dezelfde als voor elke rapportskill in deze plugin:
 
-**Then the report page, per the owner's stored output preference — never default to a markdown file.** Check the `## Business context` block's `Output preference` (shared style guide rule, `../../shared/artifact-style.md`):
+- Getallen eerst, woorden daarna. Niet "de omzet was sterk", maar "€ 43.200, 8% meer dan vorig jaar".
+- Elk getal krijgt zijn vergelijking. Een getal zonder ijkpunt is een gemist inzicht.
+- Noem de uitschieter. "Zwolle zit 22% lager, als enige vestiging onder vorig jaar" is beter dan "de resultaten waren wisselend".
+- Hooguit drie bevindingen in de samenvatting. De werkmap bevat de rest.
 
-- **Visual artifact (the default):** render the report as an HTML page in the house style — each headline metric is a stat tile with its comparison as the context line; the grouped rows (by location, product, rep) are a table with right-aligned tabular-nums; any metric versus target carries a status pill (good on target, warn slipping, critical missed); the three findings open the page in their own panel; "n/a" sources go in one quiet footer line. Additive to the chat summary and the workbook, never a replacement.
-- **docx / md / notion / canva preference:** deliver the same content in that form — a DOCX or markdown file, a Notion page created via the connector (named destination, never overwriting), or a Canva Doc created via the Canva connector (a new design each run, named with the date; tables become lists); fall back to the visual artifact if Notion or Canva is not connected — and say that is why. The XLSX still ships alongside.
-- **Best for skill:** use the visual artifact — a report is read on screen and compared week to week.
+**Dan de XLSX.** Eén tabblad per groep cijfers, eerst een overzichtstabblad, en de ruwe opgehaalde gegevens op een laatste tabblad zodat de ondernemer je berekening kan nalopen. Bouw de werkmap met een script, niet met de hand. Gebruik de getalnotatie `€ #.##0,00` of de landinstelling `nl-NL`.
 
-## Step 7 — Save the definition
+**Dan de rapportpagina, in de vorm die de ondernemer heeft vastgelegd, nooit standaard als markdownbestand.** Kijk naar `Output preference` in het blok `## Business context` (huisstijlregel, `../../shared/artifact-style.md`):
 
-Append the spec to `reference/saved_reports.md` with the date it was created and the cadence. This is what makes the report recurring instead of one-off.
+- **Visuele pagina (standaard):** maak het rapport als HTML-pagina in de huisstijl: elk kerncijfer is een stat-tegel met zijn vergelijking als contextregel; de gegroepeerde rijen (per vestiging, product, verkoper) staan in een tabel met rechts uitgelijnde tabular-nums; een cijfer tegenover een doel krijgt een statuslabel (goed: op doel, waarschuwing: zakt weg, kritiek: gemist); de drie bevindingen openen de pagina in een eigen vak; bronnen met "n.v.t." staan in één rustige regel onderaan. Als aanvulling op de samenvatting in de chat en de werkmap, nooit in plaats ervan.
+- **Voorkeur docx, md, notion of canva:** lever dezelfde inhoud in die vorm: een DOCX- of markdownbestand, een Notion-pagina via de koppeling (met een naam, nooit iets overschrijven) of een Canva-document via de Canva-koppeling (elke run een nieuw ontwerp met de datum in de naam; tabellen worden lijsten). Is Notion of Canva niet gekoppeld, val dan terug op de visuele pagina en zeg dat dat de reden is. De XLSX gaat altijd mee.
+- **Beste vorm voor deze skill:** de visuele pagina. Een rapport wordt op een scherm gelezen en week op week vergeleken.
 
-If that file can't be written — the skill folder is read-only in most installed runtimes — write the definition to `report-definitions.md` in the owner's working directory instead and say where it went. A definition that silently failed to save is the same bug as never saving it.
+## Stap 7: Bewaar de definitie
 
-If the owner asked for a cadence, confirm it in one line: "Saved. I'll run this the first Monday of each month." Scheduling is a property of this skill — no separate command needed.
+Voeg de specificatie toe aan `reference/saved_reports.md`, met de datum waarop hij is gemaakt en het ritme. Dat maakt het rapport terugkerend in plaats van eenmalig.
 
-## After the run
+Kan dat bestand niet worden beschreven (de skillmap is in de meeste geïnstalleerde omgevingen alleen-lezen), schrijf de definitie dan naar `report-definitions.md` in de werkmap van de ondernemer en zeg waar hij staat. Een definitie die stil niet is opgeslagen, is dezelfde fout als nooit opslaan.
 
-One line: the report ran and the definition is saved. Then the single most relevant next step, with at most two others nearby:
+Vroeg de ondernemer om een ritme, bevestig het dan in één regel: "Opgeslagen. Ik draai dit elke eerste maandag van de maand." Het schema hoort bij deze skill; er is geen aparte opdracht voor nodig.
 
-- "The weekly pack, on schedule" runs `/report-pack` to wrap this in context on a cadence.
-- "How's the business doing?" runs `business-pulse` for the picture around these numbers.
-- "Cash forecast" runs `cash-flow-snapshot` when the report raised a cash question.
+## Na de run
 
-Max three offers. Never repeat an offer the owner declined this session.
+Eén regel: het rapport is gedraaid en de definitie is opgeslagen. Dan de meest relevante volgende stap, met hooguit twee andere in de buurt:
 
-## What not to do
+- "Het weekpakket, op schema" draait `/report-pack` om dit met context op een vast ritme te leveren.
+- "Hoe gaat het met het bedrijf?" draait `business-pulse` voor het beeld rond deze cijfers.
+- "Kasprognose" draait `cash-flow-snapshot` als het rapport een vraag over geld opriep.
 
-- **Do not interview the owner about a report they already defined.** Check `saved_reports.md` first, every time.
-- **Do not ask permission to pull data.** The skill was invoked. Run it.
-- **Do not invent a number.** If a source returned nothing, write "n/a" and name the source. A plausible-looking guess in a report the owner forwards to their bank is a serious failure.
-- **Do not lead with the table.** The summary is the product; the workbook is the appendix.
-- **Do not treat "no connectors" as a blocker.** The CSV path is a first-class mode.
+Hooguit drie aanbiedingen. Herhaal nooit een aanbod dat de ondernemer deze sessie heeft afgewezen.
 
-## Reference files
+## Wat je niet doet
 
-- `reference/report_spec.md` — the spec format, with worked examples
-- `reference/data_sources.md` — metric to connector mapping, with fallbacks
-- `reference/output_template.md` — exact structure for the chat summary and the workbook
-- `reference/saved_reports.md` — stored report definitions, appended to over time
-- `reference/gotchas.md` — the failure modes that produce confidently wrong reports
+- **Ondervraag de ondernemer niet over een rapport dat hij al heeft vastgelegd.** Kijk elke keer eerst in `saved_reports.md`.
+- **Vraag geen toestemming om gegevens op te halen.** De skill is aangeroepen. Draai hem.
+- **Verzin geen getal.** Gaf een bron niets terug, schrijf dan "n.v.t." en noem de bron. Een aannemelijk getal in een rapport dat de ondernemer doorstuurt naar zijn bank is een ernstige fout (`../../shared/absent-is-not-zero.md`).
+- **Begin niet met de tabel.** De samenvatting is het product; de werkmap is de bijlage.
+- **Zie "geen koppelingen" niet als blokkade.** De CSV-route is een volwaardige werkwijze.
 
-## Using a tool that isn't listed
+## Referentiebestanden
 
-The connectors named in this skill are the tested paths, not a wall. If the owner wants this flow to use a tool that isn't connected or listed, offer `build-connector` — it checks the connector directory first and connects through Zapier otherwise, never hand-building against a raw API. Once the connection exists, the tool joins this skill like any other optional connector, under the same approval gates.
+- `reference/report_spec.md`: de opmaak van de specificatie, met uitgewerkte voorbeelden
+- `reference/data_sources.md`: welk cijfer uit welke koppeling komt, met terugvalroutes
+- `reference/output_template.md`: de precieze opbouw van de samenvatting en de werkmap
+- `reference/saved_reports.md`: opgeslagen rapportdefinities, die in de loop van de tijd worden aangevuld
+- `reference/gotchas.md`: de fouten die zelfverzekerd foute rapporten opleveren
+
+## Een pakket gebruiken dat hier niet staat
+
+De koppelingen in deze skill zijn de geteste routes, geen muur. Wil de ondernemer dat deze werkwijze een pakket gebruikt dat niet gekoppeld is of hier niet staat, bied dan `build-connector` aan. Die kijkt eerst in de officiële koppelingenlijst en koppelt anders via Zapier, en bouwt nooit zelf iets tegen een kale API. Is de koppeling er eenmaal, dan hoort het pakket bij deze skill zoals elke andere optionele koppeling, met dezelfde goedkeuringsmomenten.

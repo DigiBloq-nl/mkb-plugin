@@ -1,170 +1,140 @@
 > Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-# Data Sources
+# Gegevensbronnen
 
-Metric-to-connector mapping. Pull everything in one parallel batch; never serially.
+Welk cijfer uit welke koppeling komt. Haal alles in één parallelle ronde op, nooit na elkaar.
 
 ---
 
-## The ledger — the spine of most reports
+## Het boekhoudpakket: de ruggengraat van de meeste rapporten
 
-Most SMB reports resolve to the accounting ledger. Whichever is connected — MYOB, NetSuite, QuickBooks, Xero, or Zoho Books — is the source; they are peers (`../../../shared/connector-neutrality.md`). The metric families below are written against QuickBooks report names; the NetSuite, Xero, MYOB, and Zoho Books sections say where each family comes from there. Amounts carry the business's currency code (`../../../shared/currency-and-locale.md`).
+De meeste mkb-rapporten komen neer op de administratie. Welk pakket er ook gekoppeld is (Digibloq, Moneybird, Xero of Zoho Books), dat is de bron; ze zijn gelijkwaardig (`../../../shared/connector-neutrality.md`). E-Boekhouden en Exact Online komen binnen via `build-connector` of een export. Bedragen zijn in de valuta van het bedrijf, meestal euro (`../../../shared/currency-and-locale.md`).
 
-### QuickBooks
+### Cijferfamilies, voor elk pakket
 
-| Metric family | Where it comes from |
+| Cijferfamilie | Waar het vandaan komt |
 |---|---|
-| Revenue, expenses, net income | Profit and Loss report — from the rows or `monthlyBreakdown`, never the summary's `totalExpenses` / `grossProfit` / `grossProfitMargin`, which report 0 / 100% against real rows (Trap 2) |
-| Revenue by location or class | P&L with class or location split |
-| AR aging | AR aging summary, always constrained — see below |
-| AP aging | AP aging **detail** (`qbo_accounting_get_ap_aging_detail`), constrained by `vendor_name` or `due_before`; bucket the rows yourself. Never the AP aging summary: it nets vendor credits into the buckets and reports negative overdue totals (a defect in that tool, `../../../shared/boekhoudpakket-valkuilen.md` Trap 6) |
-| Cash position | Balance sheet |
-| Sales by customer | Sales by customer summary, rollup rows filtered — see below |
-| Sales by product | Sales by product summary |
-| Payroll expense | P&L payroll lines |
+| Omzet, kosten, resultaat | Winst-en-verliesrekening, uit de regels of de maanduitsplitsing, nooit uit een samenvattingsveld zonder de regels na te tellen (`../../../shared/boekhoudpakket-valkuilen.md`) |
+| Omzet per vestiging, kostenplaats of project | Winst-en-verliesrekening met die uitsplitsing, als het pakket die bijhoudt |
+| Ouderdomsanalyse debiteuren | Openstaande verkoopfacturen, altijd beperkt opgevraagd (zie hieronder) |
+| Ouderdomsanalyse crediteuren | Openstaande inkoopfacturen op detailniveau, beperkt per leverancier of vervaldatum; deel ze zelf in termijnen in. Vertrouw een samenvatting niet als die creditnota's verrekent tot negatieve achterstanden |
+| Geldpositie | Balans of banksaldi |
+| Omzet per klant | Verkoopfacturen per klant, met totaalregels eruit gefilterd (zie hieronder) |
+| Omzet per artikel | Verkoopfacturen per artikel, of de webwinkel |
+| Loonkosten | Loonkostenrekeningen in de winst-en-verliesrekening |
+| Btw | Btw-rekeningen of een btw-overzicht per tijdvak, als het pakket dat geeft |
 
-**Fallback:** if QuickBooks returns empty, a sync-in-progress state, or an auth error, mark the affected metrics "n/a — QuickBooks unavailable" and continue with other sources. Do not retry in a loop and do not ask the owner to reconnect mid-report.
+**Terugval:** geeft het pakket niets terug, meldt het dat er wordt gesynchroniseerd, of komt er een fout over toegang, zet de betreffende cijfers dan op "n.v.t., <pakket> niet beschikbaar" en ga door met de andere bronnen. Probeer niet in een lus opnieuw en vraag de ondernemer niet midden in het rapport om opnieuw te koppelen.
 
-### Aging reports must be constrained, every time
+### Ouderdomsanalyses altijd beperkt opvragen
 
-An unconstrained aging call fails on any real book. On a mid-size ledger the AR aging summary returns well over a hundred thousand characters, overflows the tool output limit, and comes back as nothing usable. This is not an edge case; it is the normal result for a business with a few hundred customers.
+Een onbeperkte opvraging van openstaande posten gaat mis bij elke echte administratie. Bij een middelgrote administratie is het antwoord te groot voor de uitvoer van de tool en komt het als iets onbruikbaars terug. Dat is geen randgeval; het is wat er gebeurt bij een bedrijf met een paar honderd klanten.
 
-Always pass narrowing arguments. The three that matter:
+Geef altijd beperkingen mee. De drie die ertoe doen:
 
-- a top-N cap, so only the biggest balances come back
-- a minimum days-overdue threshold, which drops the current bucket entirely
-- a minimum dollar threshold, which drops the long tail of small balances
+- een maximum aantal regels, zodat alleen de grootste saldi terugkomen
+- een minimum aantal dagen over de vervaldatum, zodat wat nog niet vervallen is wegvalt
+- een minimumbedrag, zodat de lange staart van kleine saldi wegvalt
 
-For a report, "the twenty largest balances at least one day overdue" is the useful shape and it always fits. If the owner genuinely needs every line, pull the detail report per customer rather than asking for the whole book at once.
+Voor een rapport is "de twintig grootste saldi die minstens één dag over de vervaldatum zijn" de bruikbare vorm, en die past altijd. Heeft de ondernemer echt elke regel nodig, vraag dan per klant op in plaats van de hele administratie in één keer.
 
-The same rule applies to AP aging, which comes from the detail report: narrow it by vendor or due date. It is the smaller report of the two, but it grows the same way.
+Dezelfde regel geldt voor crediteuren: beperk per leverancier of vervaldatum.
 
-### Sales by customer double-counts parent customers
+En pas valkuil 1 uit `../../../shared/boekhoudpakket-valkuilen.md` toe: een samenvatting bij een beperkte opvraging kan alleen over de teruggekomen regels gaan. Haal het totaal uit een onbeperkte telling of uit de balans, niet uit de samenvatting van een top 20.
 
-The sales-by-customer summary returns two rows for any customer with sub-customers or jobs underneath it: a summary row for the parent, and a separate total row for the same parent. They carry the same figure. The report's own top-customer list contains both.
+### Omzet per klant kan hoofdklanten dubbel tellen
 
-Read naively, this puts a customer in your rankings twice — once under its own name and once as "Total for" that name — and overstates every concentration figure you compute from it.
+Sommige pakketten geven bij een klant met onderliggende projecten of vestigingen twee regels terug: een regel voor de hoofdklant en een aparte totaalregel voor dezelfde hoofdklant, met hetzelfde bedrag.
 
-Drop rows whose metadata type marks them as a total before you rank, sum, or compute concentration. Keep the parent summary row; it is the real one. Concentration built on unfiltered rows is wrong every time, not occasionally.
+Naïef gelezen staat zo'n klant twee keer in je ranglijst, en is elk concentratiecijfer te hoog.
 
----
+Haal regels die als totaal zijn gemarkeerd weg voordat je rangschikt, optelt of concentratie berekent. Controleer daarna dat de som van de klanten gelijk is aan de totale omzet.
 
-## HubSpot — pipeline and customers
+### Per pakket
 
-| Metric family | Where it comes from |
-|---|---|
-| Deal counts by stage | CRM deals search |
-| Win rate, cycle time | Deals with close dates and outcomes |
-| Weighted pipeline | Deal value times stage probability |
-| New contacts, lead sources | Contacts with create date and source property |
-| Deal owner performance | Deals grouped by owner |
-
-**Watch out:** CRM deal values are forecasts. When a report mixes CRM and accounting data, revenue always comes from the books. Say which source each number came from.
-
----
-
-## Payment processors
-
-| Source | What it's good for |
-|---|---|
-| PayPal | Settlements, fees, disputes, transaction detail |
-| Stripe | Settlements, fees, refunds, subscription revenue |
-| Square | In-person sales, per-location splits, tips |
-
-**Double-count risk.** A Shopify order settled through Stripe appears in both. Pick one system as the revenue source per report, state the choice in the summary, and use the other only for fees and timing.
-
----
-
-## Shopify
-
-Orders, SKU-level revenue, variant performance, fulfillment status, refunds. Best source for anything grouped by product.
-
-COGS usually is not in Shopify. Margin metrics need QuickBooks or an uploaded cost file.
-
----
-
-## NetSuite
-
-Common at the larger end of the segment. Same metric families as the QuickBooks section via `ns_runReport` and `ns_runCustomSuiteQL`, plus item-level COGS and inventory valuation.
-
----
-
-## Xero
-
-Same metric families as the QuickBooks section, from `get_profit_and_loss` (revenue, expenses, net income, by period), `get_aged_receivables` (AR aging, same aging-constraint rules), and `get_bills` (AP). The organisation record supplies the base currency and financial year, so period references resolve against the business's year end.
-
----
-
-## Ramp and Expensify
-
-Card spend, expense categories, receipts, reimbursements. Useful for expense-side reports and for catching spend that has not yet hit the books.
-
-**Ramp** also carries real business and treasury account balances with history, plus vendor bill detail and natural-language spend analytics. Its write actions — approve or reject a bill, mark a bill ready to sync — belong to `ap-processor`, never to a report. Read only, here.
-
-**Expensify is read-only search.** Expense reports, individual expenses, invoices, trips, category-grouped totals, and approval-state statuses. Receipt substantiation is a first-class filter: "expenses over USD 75 with no receipt attached" is a real query and a genuinely useful report.
-
-**Reimbursements appear in both.** Ramp and Expensify overlap here. Pick one as the reimbursement source per report, say which, and use the other for detail it uniquely holds — the same rule the processors follow.
-
----
-
-## MYOB
-
-The ledger for MYOB shops. **Read-only.** Same P&L and receivables shape as QuickBooks, with three hard limits worth stating in the report rather than discovering mid-run.
-
-| Metric family | Where it comes from |
-|---|---|
-| Revenue, expenses, net profit | P&L, with monthly or quarterly breakdown and prior-year comparison |
-| AR aging by customer | Outstanding customer balances, with at-risk flags |
-| AP | Outstanding payables |
-| Sales totals | Sales invoice totals |
-| Payment terms | Standard payment terms |
-
-- **No bank or cash balances.** MYOB gives the AR and AP legs, never cash on hand. A cash-position metric sourced from MYOB is not available — say so rather than substituting AR.
-- **No customer contact detail.** Names and balances only.
-- **Three financial years.** Reporting covers the current and prior two financial years. A four-year comparison is not available; say so instead of returning a short series that looks complete.
-- Any period reference — "last quarter", "FYTD" — means the *business financial year* unless the owner says calendar. Resolve the financial-year dates once and reuse them across the run.
+- **Digibloq:** gebruik wat de toollijst van de gekoppelde server biedt. Veldnamen staan in de toolbeschrijving; neem ze daaruit over en raad ze niet.
+- **Moneybird:** gebruik wat de toollijst van de gekoppelde server biedt. Er zijn voor Moneybird nog geen valkuilen in aanroepvorm vastgesteld (`../../../shared/connector-call-shapes.md`); controleer totalen dus extra door de regels na te tellen.
+- **Xero:** dezelfde cijferfamilies, uit `get_profit_and_loss` (omzet, kosten, resultaat per periode), `get_aged_receivables` (ouderdomsanalyse debiteuren, met dezelfde beperkingsregels) en `get_bills` (crediteuren). De gegevens van de organisatie geven de basisvaluta en het boekjaar, zodat periodes kloppen met het boekjaar van het bedrijf.
+- **Zoho Books:** zie het eigen deel hieronder.
+- **E-Boekhouden, Exact Online:** via `build-connector` of een export (winst-en-verliesrekening, openstaande posten, grootboekmutaties als CSV of Excel). Daarna gelden dezelfde controles.
 
 ---
 
 ## Zoho Books
 
-The ledger for Zoho shops. Document-level reads, no report endpoints — the
-metric families are assembled from lists, and the report says so.
+Leest op documentniveau, zonder rapportendpoints: de cijferfamilies worden uit lijsten
+samengesteld, en het rapport zegt dat.
 
-| Metric family | Where it comes from |
+| Cijferfamilie | Waar het vandaan komt |
 |---|---|
-| Revenue (invoiced) | `list_invoices` by date range with `response_option=3` for the summed total; by customer via `customer_id`, by item via `item_id` |
-| Expenses | `list_expenses` by date range, grouped on `account_name` or `vendor_name` |
-| AR aging | `list_invoices` with `status=overdue`, bucketed on `due_date`; `list_contacts` with `filter_by=Invoice.OverDue` for per-customer `outstanding_receivable_amount` |
-| AP (open commitments) | `list_purchase_orders` open, plus `list_expenses` with `status=unbilled` |
-| Cash position | `list_bank_accounts` — `current_balance` per active account |
-| Sales by customer / product | `list_invoices` grouped by `customer_name` or by line `item_name`; `list_sales_orders` for orders not yet invoiced |
-| Payroll expense | Not available — no P&L. Take it from the payroll connector (`month-end-prep` Step 5a) or an export |
+| Omzet (gefactureerd) | `list_invoices` per periode met `response_option=3` voor het opgetelde totaal; per klant via `customer_id`, per artikel via `item_id` |
+| Kosten | `list_expenses` per periode, gegroepeerd op `account_name` of `vendor_name` |
+| Ouderdomsanalyse debiteuren | `list_invoices` met `status=overdue`, ingedeeld op `due_date`; `list_contacts` met `filter_by=Invoice.OverDue` voor `outstanding_receivable_amount` per klant |
+| Crediteuren (open verplichtingen) | Open `list_purchase_orders`, plus `list_expenses` met `status=unbilled` |
+| Geldpositie | `list_bank_accounts`: `current_balance` per actieve rekening |
+| Omzet per klant of artikel | `list_invoices` gegroepeerd op `customer_name` of op regel `item_name`; `list_sales_orders` voor orders die nog niet zijn gefactureerd |
+| Loonkosten | Niet beschikbaar: geen winst-en-verliesrekening. Neem het uit de loonjournaalpost van de salarisadministratie of uit een export |
 
-- **No P&L, cash-flow, or aging report endpoints.** "Net income" is invoiced revenue minus recorded expenses, labelled as such; a true P&L comes from the Reports export.
-- **No bill object and no vendor payments.** AP is purchase orders and expenses only.
-- **No bank-transaction feed.** Balances only, with an `uncategorized_transactions` count per account.
-- The organisation record (`get_organization`) supplies `country_code`, `currency_code`, and `fiscal_year_start_month`, so period references resolve against the business's year end.
-
----
-
-## The uploaded-file path
-
-**This is a first-class mode, not a degraded one.** A large share of owners have tool sprawl and no clean connector.
-
-When no connector covers a metric:
-
-1. Say plainly what you need: "Export your sales report for the period and drop it here."
-2. Accept CSV or XLSX. Read the header row and map columns to the spec's metrics.
-3. If a needed column is absent, name it specifically — "there's no cost column, so I can't compute margin" — rather than silently dropping the metric.
-4. Record the file's column mapping in the saved spec so the next run can reuse it.
-
-A report built from a file is a real report. Deliver the same chat summary and the same workbook.
+- **Geen endpoints voor winst-en-verliesrekening, kasstroom of ouderdomsanalyse.** "Resultaat" is gefactureerde omzet min geboekte kosten, en heet zo; een echte winst-en-verliesrekening komt uit de rapportexport.
+- **Geen inkoopfacturen als object en geen betalingen aan leveranciers.** Crediteuren zijn alleen inkooporders en kosten.
+- **Geen bankmutaties.** Alleen saldi, met per rekening het aantal `uncategorized_transactions`.
+- De organisatiegegevens (`get_organization`) geven `country_code`, `currency_code` en `fiscal_year_start_month`, zodat periodes kloppen met het boekjaar van het bedrijf.
 
 ---
 
-## Parallel-pull rule
+## Het CRM: pijplijn en klanten
 
-Every source call goes out in one batch. Reports commonly touch four or five systems, and serial pulls turn a thirty-second skill into a two-minute wait that owners will not sit through twice.
+HubSpot, Monday.com of Zoho CRM, welke er gekoppeld is.
 
-Record failures internally. Surface them in the report appendix, never mid-stream.
+| Cijferfamilie | Waar het vandaan komt |
+|---|---|
+| Aantal deals per fase | Deals zoeken in het CRM |
+| Slagingspercentage, doorlooptijd | Deals met sluitdatum en uitkomst |
+| Gewogen pijplijn | Dealwaarde maal de kans van de fase |
+| Nieuwe contacten, herkomst van leads | Contacten met aanmaakdatum en bron |
+| Prestaties per eigenaar | Deals per eigenaar |
+
+**Let op:** dealwaarden in een CRM zijn verwachtingen. Combineert een rapport CRM- en boekhoudgegevens, dan komt de omzet altijd uit de administratie. Zeg bij elk getal uit welke bron het komt.
+
+---
+
+## Betalingen
+
+| Bron | Waar het goed voor is |
+|---|---|
+| PayPal | Uitbetalingen, kosten, geschillen, transactiedetail |
+| Stripe | Uitbetalingen, kosten, terugbetalingen, abonnementsomzet |
+| Mollie, de eigen bank | Via een export (CSV van transacties of bankmutaties), of via `build-connector` |
+
+**Risico op dubbeltelling.** Een Shopify-bestelling die via Stripe is betaald, staat in beide. Kies per rapport één systeem als bron voor de omzet, zeg die keuze in de samenvatting, en gebruik het andere alleen voor kosten en timing. Let ook op btw: betaalplatforms tonen bedragen inclusief btw, de administratie exclusief.
+
+---
+
+## Shopify
+
+Bestellingen, omzet per artikel, prestaties per variant, verzendstatus, terugbetalingen. De beste bron voor alles wat per product wordt ingedeeld.
+
+Inkoopwaarde staat meestal niet in Shopify. Margecijfers hebben het boekhoudpakket of een geüpload kostenbestand nodig.
+
+---
+
+## De route met een geüpload bestand
+
+**Dit is een volwaardige werkwijze, geen noodoplossing.** Veel ondernemers hebben veel losse pakketten en geen nette koppeling.
+
+Als geen koppeling een cijfer dekt:
+
+1. Zeg gewoon wat je nodig hebt: "Exporteer je omzetoverzicht over de periode en zet het hier neer."
+2. Accepteer CSV of XLSX. Lees de kopregel en koppel de kolommen aan de cijfers uit de specificatie. Let op Nederlandse getalnotatie (komma voor decimalen, punt voor duizendtallen) en lees bedragen niet verkeerd in.
+3. Ontbreekt een benodigde kolom, noem hem dan precies ("er is geen kolom met inkoopwaarde, dus ik kan de marge niet berekenen") in plaats van het cijfer stil weg te laten.
+4. Leg de kolomkoppeling van het bestand vast in de opgeslagen specificatie, zodat de volgende run hem kan hergebruiken.
+
+Een rapport uit een bestand is een echt rapport. Lever dezelfde samenvatting en dezelfde werkmap.
+
+---
+
+## Regel voor parallel ophalen
+
+Elke bronaanroep gaat in één ronde de deur uit. Rapporten raken vaak vier of vijf systemen, en na elkaar ophalen maakt van een skill van dertig seconden een wachttijd van twee minuten waar ondernemers niet twee keer voor gaan zitten.
+
+Noteer fouten intern. Laat ze zien in de bijlage van het rapport, nooit midden in de uitvoer.

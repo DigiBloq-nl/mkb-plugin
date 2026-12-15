@@ -1,50 +1,52 @@
-# Saved Reports
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Report definitions the owner has already built. **Read this file before asking any questions** — re-interviewing someone about a report they defined last month is the fastest way to make this skill feel broken.
+# Opgeslagen rapporten
 
-Append a new entry after each Step 7. Never overwrite an entry; if a report changes, add a revision line beneath it with the date.
+Rapportdefinities die de ondernemer al heeft gemaakt. **Lees dit bestand voordat je ook maar iets vraagt.** Iemand opnieuw ondervragen over een rapport dat hij vorige maand al heeft vastgelegd, is de snelste manier om deze skill kapot te laten voelen.
 
-**When this file can't be written to, save the definition next to the owner's work instead.** In an installed runtime the skill folder is often read-only, so appending here fails. Don't drop the definition and don't pretend it saved. Write it to `report-definitions.md` in the working directory, and tell the owner exactly where it went and what to do with it:
+Voeg na elke stap 7 een nieuwe definitie toe. Overschrijf nooit een bestaande; verandert een rapport, zet er dan een regel met de datum onder.
 
-> "Saved the definition to report-definitions.md in this folder. Keep that file with your reports — drop it back in the chat next time and I'll rerun this without asking you anything."
+**Kan dit bestand niet worden beschreven, bewaar de definitie dan naast het werk van de ondernemer.** In een geïnstalleerde omgeving is de skillmap vaak alleen-lezen, en dan mislukt toevoegen hier. Laat de definitie niet vallen en doe niet alsof hij is opgeslagen. Schrijf hem naar `report-definitions.md` in de werkmap, en zeg de ondernemer precies waar hij staat en wat hij ermee moet:
 
-On the next run, check both places: this file first, then `report-definitions.md` in the working directory, then anything the owner attached.
+> "Ik heb de definitie opgeslagen in report-definitions.md in deze map. Bewaar dat bestand bij je rapporten. Zet het de volgende keer weer in de chat, dan draai ik dit opnieuw zonder je iets te vragen."
+
+Kijk bij de volgende run op beide plekken: eerst dit bestand, dan `report-definitions.md` in de werkmap, dan wat de ondernemer heeft bijgevoegd.
 
 ---
 
-## How to match a request to a saved report
+## Een verzoek koppelen aan een opgeslagen rapport
 
-Owners rarely use the report's exact name. Match on intent:
+Ondernemers gebruiken zelden de precieze naam van het rapport. Koppel op bedoeling:
 
-| Owner says | Match to |
+| De ondernemer zegt | Koppel aan |
 |---|---|
-| "run the weekly one" | The only report with weekly cadence, or ask which if several |
-| "same as last time" | Most recently run report |
-| "the Monday numbers" | Report whose cadence is Monday |
-| "my sales report" | Report whose primary metric is sales |
+| "draai de wekelijkse" | Het enige rapport met een wekelijks ritme, of vraag welke als het er meer zijn |
+| "hetzelfde als vorige keer" | Het rapport dat het laatst is gedraaid |
+| "de cijfers van maandag" | Het rapport met ritme op maandag |
+| "mijn omzetrapport" | Het rapport waarvan omzet het hoofdcijfer is |
 
-If two or more reports plausibly match, list them by name and ask which — one short question, not a re-interview.
+Passen er twee of meer, noem ze dan bij naam en vraag welke: één korte vraag, geen nieuw interview.
 
-If nothing matches, treat it as a new report and go to Step 2.
-
----
-
-## Entry format
-
-```
-### <Report name>
-Created:   <YYYY-MM-DD>
-Last run:  <YYYY-MM-DD>
-Cadence:   <one-off | weekly | monthly | quarterly>
-
-<the full spec, in the format from report_spec.md>
-
-Revisions:
-  <YYYY-MM-DD> — <what changed and why>
-```
+Past er niets, behandel het dan als een nieuw rapport en ga naar stap 2.
 
 ---
 
-## Reports
+## Opmaak van een definitie
 
-*No saved reports yet. The first one gets appended here after its first run.*
+```
+### <Naam van het rapport>
+Gemaakt:        <JJJJ-MM-DD>
+Laatst gedraaid: <JJJJ-MM-DD>
+Ritme:          <eenmalig | wekelijks | maandelijks | per kwartaal>
+
+<de volledige specificatie, in de opmaak uit report_spec.md>
+
+Wijzigingen:
+  <JJJJ-MM-DD>: <wat er veranderde en waarom>
+```
+
+---
+
+## Rapporten
+
+*Nog geen opgeslagen rapporten. Het eerste wordt hier na zijn eerste run toegevoegd.*

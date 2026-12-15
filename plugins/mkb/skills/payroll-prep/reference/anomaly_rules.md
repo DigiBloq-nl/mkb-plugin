@@ -1,99 +1,102 @@
-# Anomaly Rules
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Every check, when it fires, and the words to use. All of them raise a flag to the owner. **None of them fix anything.**
+# Regels voor afwijkingen
 
----
-
-## Why flags never auto-correct
-
-A missed clock-out has exactly one right answer, and it lives with the employee and the owner. A system that fills in 5:00 PM because that is the usual time produces a paycheck that looks completely normal and is wrong. Nobody catches it, because the report shows a clean 8-hour day.
-
-Flagging costs the owner ten seconds. Guessing costs someone their correct pay and costs the owner the crew's trust in the whole system.
+Elke controle, wanneer ze afgaat en welke woorden je gebruikt. Ze leveren allemaal een melding aan de ondernemer op. **Geen van alle verandert iets.**
 
 ---
 
-## The checks
+## Waarom meldingen nooit automatisch corrigeren
 
-### Missing or broken punches
+Een vergeten uitkloktijd heeft precies één goed antwoord, en dat ligt bij de medewerker en de ondernemer. Een systeem dat 17:00 invult omdat dat de gebruikelijke tijd is, levert een loonstrook op die er volkomen normaal uitziet en niet klopt. Niemand ziet het, want het overzicht toont een nette dag van 8 uur.
 
-- **Clock-in, no clock-out.** Hours unknown for that shift. Fires always.
-- **Clock-out, no clock-in.** Same treatment.
-- **Zero-length shift.** In and out within a few minutes. Usually a double-tap; still asked.
-- **Overlapping shifts for one person.** Two entries covering the same clock time. Never merged.
-
-> Marcus, Thursday 3/12: clocked in 6:40 AM, never clocked out. Hours unknown. What did he work?
-
-### Hours anomalies
-
-- **Overtime above this person's own pattern** — fires above 125% of their trailing 4-period average OT, or any OT for someone who normally has none.
-- **Total hours above the schedule** by more than 10%, when a schedule exists.
-- **Zero hours for someone who normally works.** Often a missing timesheet, sometimes a quiet termination.
-- **Over 16 hours in a day.** Almost always a punch error, occasionally real.
-- **Any single shift over 12 hours — fires on the first run, with nothing on file.**
-  Every other hours check needs a baseline, a schedule, or a stated policy to compare
-  against, so on a first run they all sit silent and a 19-hour shift sails straight
-  through into a paycheck. This one needs none of that. Twelve hours is long enough
-  to be worth a sentence even when it turns out to be real, and it is the rule that
-  catches the missed clock-out that every other rule cannot see yet.
-
-  > Marcus shows a 19-hour shift Tuesday, 5:10 AM to 12:20 AM. This is your first
-  > run so I have nothing to compare it against — real long day, or a punch he
-  > forgot to close?
-- **Seven consecutive days worked** — matters for both fatigue and, in some states, premium pay.
-
-> Dee logged 14.5 OT hours. Her four-period average is 2. That is 12.5 hours above normal, about USD 560 extra. Real, or a punch problem?
-
-### Pay setup anomalies
-
-- **Rate changed since last run.** Fires on any change, up or down, with both rates and the effective date.
-- **Classification changed** — hourly to salary, or employee to contractor.
-- **New person with no hire record.**
-- **Person on the last run missing from this one.**
-- **PTO taken beyond the available balance.** The balance is the payroll source's figure (Gusto `get_time_off_balances`; QuickBooks Payroll policy balances), never an estimate from accrual rules.
-- **Salaried person with logged hours** that suggest an unpaid partial week.
-
-> Luis's rate reads USD 32.00 this period, USD 29.50 last period. If that raise is real I'll use it. If not, it is USD 100 a week I would rather ask about.
-
-### Cross-checks
-
-- **Gross pay moved more than 10% from the prior period** at the run level, with the driver named.
-- **Labor hours that do not reconcile to job hours**, when the business tracks labor to jobs.
-- **A job with labor charged but no active work order.**
+Een melding kost de ondernemer tien seconden. Gokken kost iemand zijn juiste loon en kost de ondernemer het vertrouwen van zijn ploeg in het hele systeem.
 
 ---
 
-## How a flag is worded
+## De controles
 
-Four parts, always:
+### Ontbrekende of kapotte klok-tijden
 
-1. **Who** — the person's name
-2. **When** — the specific date or shift
-3. **What** — both numbers where two numbers exist
-4. **What it costs** — the dollar impact, when it can be computed honestly
+- **Ingeklokt, niet uitgeklokt.** Uren onbekend voor die dienst. Gaat altijd af.
+- **Uitgeklokt, niet ingeklokt.** Zelfde behandeling.
+- **Dienst van nul minuten.** In en uit binnen een paar minuten. Meestal dubbel getikt; toch vragen.
+- **Overlappende diensten voor één persoon.** Twee regels over dezelfde tijd. Nooit samenvoegen.
 
-A flag without a name and a date is noise. A flag without a dollar figure is hard to prioritize. A flag with an invented dollar figure is worse than no flag at all — if the hours are unknown, the cost is unknown, and that is what to say.
+> Mark, donderdag 12-03: ingeklokt 06:40, nooit uitgeklokt. Uren onbekend. Hoe lang heeft hij gewerkt?
+
+### Afwijkingen in uren
+
+- **Overuren boven het eigen patroon van deze persoon:** gaat af boven 125% van het gemiddelde over de laatste vier periodes, of bij overuren voor iemand die normaal geen overuren heeft.
+- **Totaal aantal uren boven het rooster** met meer dan 10%, als er een rooster is.
+- **Nul uren voor iemand die normaal werkt.** Vaak een ontbrekend urenbriefje, soms een stil vertrek.
+- **Meer dan 16 uur op een dag.** Bijna altijd een kloktijdfout, heel soms echt.
+- **Een dienst van meer dan 12 uur: gaat al af bij de eerste run, zonder iets om mee te vergelijken.**
+  Alle andere urencontroles hebben een gemiddelde, een rooster of een afgesproken regel
+  nodig, dus bij een eerste run zwijgen ze en glipt een dienst van 19 uur zo een loonstrook
+  in. Deze heeft dat allemaal niet nodig. Twaalf uur is lang genoeg om er een zin aan te
+  wijden, ook als het echt blijkt, en het is de regel die de vergeten uitkloktijd vangt
+  die de andere regels nog niet kunnen zien.
+
+  > Mark heeft dinsdag een dienst van 19 uur, van 05:10 tot 00:20. Dit is je eerste
+  > run, dus ik heb niets om mee te vergelijken. Echt een lange dag, of is hij vergeten
+  > uit te klokken?
+- **Zeven dagen achter elkaar gewerkt.** Van belang voor vermoeidheid en voor de rusttijdregels uit de Arbeidstijdenwet en de cao. Noem geen precieze grens; laat die controleren.
+
+> Dewi heeft 14,5 overuren geschreven. Haar gemiddelde over vier periodes is 2. Dat is 12,5 uur boven normaal. Klopt dat, of is er iets misgegaan met de kloktijden?
+
+### Afwijkingen in de loongegevens
+
+- **Uurloon gewijzigd sinds de vorige run.** Gaat af bij elke wijziging, omhoog of omlaag, met beide bedragen en de ingangsdatum.
+- **Soort dienstverband gewijzigd:** van uurloner naar vast salaris, of van medewerker naar zzp'er. Een zzp'er hoort niet in de loonrun; meld het en laat de ondernemer met de accountant beslissen.
+- **Nieuwe persoon zonder indiensttreding.**
+- **Iemand uit de vorige run ontbreekt in deze.**
+- **Meer verlof opgenomen dan het saldo.** Het saldo is het getal uit het salarispakket of het verlofoverzicht, nooit een eigen schatting op basis van opbouwregels.
+- **Iemand met een vast salaris en geschreven uren** die wijzen op een onbetaalde gedeeltelijke week.
+- **Ziekte gemeld in de uren.** Vraag of de ziekmelding is doorgegeven waar dat moet (bijvoorbeeld bij de arbodienst of de verzuimverzekeraar) en geef de ziektedagen apart door aan de salarisadministratie.
+
+> Luuk staat deze periode op € 32,00 per uur, vorige periode op € 29,50. Is dat een loonsverhoging, dan neem ik hem over. Zo niet, dan gaat het bij 40 uur om € 100 per week, en dat vraag ik liever na.
+
+### Kruiscontroles
+
+- **Het totaal aantal uren verschuift meer dan 10% ten opzichte van de vorige periode,** met de oorzaak erbij.
+- **Uren die niet aansluiten op de projecturen,** als het bedrijf uren op projecten boekt.
+- **Een project met geboekte uren maar zonder lopende opdracht.**
 
 ---
 
-## Presenting flags
+## Hoe een melding wordt geformuleerd
 
-Group by person, not by flag type. The owner thinks in people: "what is going on with Marcus," not "show me all the missed punches."
+Altijd vier delen:
 
-Order people by the size of the open question — unknown hours first, then large dollar variances, then everything else.
+1. **Wie:** de naam van de persoon
+2. **Wanneer:** de datum of de dienst
+3. **Wat:** beide getallen als er twee zijn
+4. **Om hoeveel het gaat:** in uren, en in euro alleen als dat eerlijk uit de bron volgt (bijvoorbeeld een verschil in uurloon maal de uren)
 
-Ask about each one separately and record the answer. Batching them into one confirmation defeats the purpose, because the owner will skim.
+Een melding zonder naam en datum is ruis. Een melding zonder omvang is lastig te wegen. Een melding met een verzonnen bedrag is erger dan geen melding: als de uren onbekend zijn, is ook het bedrag onbekend, en dat zeg je.
 
 ---
 
-## Overtime calculation edges
+## Meldingen presenteren
 
-| Situation | Handling |
+Groepeer per persoon, niet per soort melding. De ondernemer denkt in mensen: "wat is er met Mark", niet "laat alle vergeten uitkloktijden zien".
+
+Zet mensen op volgorde van de grootte van de open vraag: eerst onbekende uren, dan grote verschillen, dan de rest.
+
+Vraag elke melding apart en leg het antwoord vast. Ze bundelen in één bevestiging maakt het doel kapot, want de ondernemer gaat dan scannen.
+
+---
+
+## Randgevallen bij overwerk
+
+| Situatie | Aanpak |
 |---|---|
-| Rate change mid-week | OT premium uses the weighted average rate for the week unless the owner specifies otherwise |
-| Two rates in one week (shop vs field) | Same — weighted average, and say which rates went in |
-| Daily OT states | The owner's rule wins. If they have not stated one, apply weekly OT and say so explicitly |
-| Shift crossing midnight | Hours belong to the start day unless the owner's policy differs |
-| PTO in an OT week | PTO usually does not count toward OT hours. State the assumption |
-| Holiday premium | Only if the owner has a stated policy. Never assumed |
+| Uurloon wijzigt midden in de week | Geef beide uurlonen met de ingangsdatum door; de salarisadministratie rekent. Zeg welke uren onder welk uurloon vallen |
+| Twee soorten werk in één week (werkplaats en buiten) | Uren per soort apart doorgeven, met het bijbehorende uurloon |
+| Overwerk per dag of per week | De regel uit de cao of de arbeidsovereenkomst gaat voor. Is er geen opgegeven, meld dan alleen uren boven de contracturen per week en zeg dat |
+| Dienst over middernacht | Uren horen bij de begindag, tenzij de regeling van de ondernemer anders zegt |
+| Verlof in een week met overwerk | Of verlof meetelt voor overwerk, hangt af van de cao. Zeg welke aanname je doet |
+| Toeslag op feestdagen of onregelmatige uren | Alleen als de cao of de ondernemer een regel heeft opgegeven. Nooit aangenomen |
 
-**Whenever a rule is assumed rather than stated, say which one was applied.** An owner who sees "applied weekly overtime, no daily rule on file" can correct it in five seconds. An owner who sees only a total cannot.
+**Steeds als een regel wordt aangenomen in plaats van opgegeven, zeg welke.** Een ondernemer die ziet "overwerk per week aangenomen, geen dagregel bekend" verbetert dat in vijf seconden. Een ondernemer die alleen een totaal ziet, kan dat niet.

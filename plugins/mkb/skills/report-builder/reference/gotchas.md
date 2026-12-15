@@ -1,155 +1,177 @@
-# Gotchas
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Failure modes that produce a report that looks right and is quietly wrong. Those are the dangerous ones — owners forward these reports to banks, boards, and accountants.
+# Valkuilen
 
----
-
-## Gotcha: partial period compared against a full one
-
-**Why it matters:** On July 27, month-to-date sales versus last full month looks like a 20% collapse. It isn't. Owners have made staffing decisions off this mistake.
-
-### Bad
-
-```
-Sales — USD 21,400, down 19% vs. June
-```
-
-June was a full month. July is three days short. The comparison is meaningless and the owner reads it as a crisis.
-
-### Good
-
-```
-Sales — USD 21,400 month-to-date through Jul 27
-        (June through the 27th: USD 19,800, up 8%)
-```
-
-Same data, honest comparison, opposite conclusion.
+Fouten die een rapport opleveren dat er goed uitziet en stil fout is. Dat zijn de gevaarlijke: ondernemers sturen deze rapporten door naar banken, aandeelhouders en accountants.
 
 ---
 
-## Gotcha: the same sale counted twice
+## Valkuil: een halve periode vergeleken met een hele
 
-**Why it matters:** A Shopify order settled through Stripe and recorded in QuickBooks exists in three systems. Summing across connected sources inflates revenue, sometimes by double.
+**Waarom het ertoe doet:** op 27 juli lijkt de omzet van de maand tot nu toe tegenover de hele vorige maand een daling van 20%. Dat is het niet. Ondernemers hebben op deze fout personeelsbeslissingen genomen.
 
-### Bad
-
-```
-Pull revenue from QuickBooks + Shopify + Stripe, sum all three.
-Report shows USD 129,000. Actual revenue was USD 43,000.
-```
-
-### Good
+### Fout
 
 ```
-Pick one system as the revenue source. Say which:
-
-Revenue — USD 43,000 (source: QuickBooks; Shopify and Stripe used for
-          fulfillment and fee detail only)
+Omzet: € 21.400, 19% lager dan juni
 ```
 
-Rule of thumb: the books are the revenue source when connected. Processors supply fees and timing. Storefronts supply product-level splits.
+Juni was een hele maand. Juli mist nog vier dagen. De vergelijking zegt niets en de ondernemer leest het als een crisis.
+
+### Goed
+
+```
+Omzet: € 21.400 in juli tot en met de 27e
+       (juni tot en met de 27e: € 19.800, dus 8% hoger)
+```
+
+Zelfde gegevens, eerlijke vergelijking, tegenovergestelde conclusie.
 
 ---
 
-## Gotcha: a group disappears instead of showing zero
+## Valkuil: dezelfde verkoop twee keer geteld
 
-**Why it matters:** If Portland sold nothing this week and the row vanishes, the owner assumes the data is broken and goes looking. A zero is information; a missing row is noise.
+**Waarom het ertoe doet:** een Shopify-bestelling die via Stripe is betaald en in de administratie is geboekt, bestaat in drie systemen. Optellen over de gekoppelde bronnen blaast de omzet op, soms tot het dubbele of meer.
 
-### Bad
-
-```
-Sales by location:
-  Salem      USD 18,200
-  Eugene     USD 19,000
-```
-
-Portland existed last week. Where did it go?
-
-### Good
+### Fout
 
 ```
-Sales by location:
-  Salem      USD 18,200
-  Eugene     USD 19,000
-  Portland   USD 0        (no sales recorded this period)
+Omzet uit administratie + Shopify + Stripe, alle drie opgeteld.
+Rapport toont € 129.000. De werkelijke omzet was € 43.000.
+```
+
+### Goed
+
+```
+Kies één systeem als bron voor de omzet. Zeg welke:
+
+Omzet: € 43.000 exclusief btw (bron: administratie; Shopify en Stripe alleen
+       gebruikt voor levering en kosten)
+```
+
+Vuistregel: de administratie is de bron voor de omzet als die gekoppeld is. Betaalplatforms leveren kosten en timing. Webwinkels leveren de uitsplitsing per product.
+
+---
+
+## Valkuil: bedragen met en zonder btw door elkaar
+
+**Waarom het ertoe doet:** de administratie boekt omzet exclusief btw, een betaalplatform of kassa toont wat de klant betaalde, inclusief btw. Wie die naast elkaar zet, ziet bij 21% btw een verschil dat niet bestaat.
+
+### Fout
+
+```
+Omzet volgens administratie € 43.000, volgens Stripe € 52.030.
+Er ontbreekt € 9.030 in de boekhouding.
+```
+
+### Goed
+
+```
+Omzet € 43.000 exclusief btw (administratie). Stripe toont bedragen inclusief btw;
+dat verklaart het verschil grotendeels. Het restant controleer ik per transactie.
 ```
 
 ---
 
-## Gotcha: grouped rows don't tie to the total
+## Valkuil: een groep verdwijnt in plaats van nul te tonen
 
-**Why it matters:** An owner who adds your columns and gets a different number stops trusting every report you produce after that.
+**Waarom het ertoe doet:** verkocht Zwolle deze week niets en verdwijnt de rij, dan denkt de ondernemer dat de gegevens kapot zijn en gaat hij zoeken. Een nul is informatie; een ontbrekende rij is ruis.
 
-### Bad
-
-Publish the total and the breakdown without checking they agree.
-
-### Good
-
-Check the sum before delivering. If they genuinely don't tie, say why:
+### Fout
 
 ```
-Sales by location sums to USD 41,900. Total sales is USD 43,200.
-The USD 1,300 gap is unallocated invoices with no location set.
+Omzet per vestiging:
+  Deventer   € 18.200
+  Apeldoorn  € 19.000
 ```
 
-Naming the gap builds more trust than hiding it.
+Zwolle bestond vorige week nog. Waar is die gebleven?
+
+### Goed
+
+```
+Omzet per vestiging:
+  Deventer   € 18.200
+  Apeldoorn  € 19.000
+  Zwolle     € 0        (geen omzet geboekt deze periode)
+```
 
 ---
 
-## Gotcha: re-interviewing about a saved report
+## Valkuil: gegroepeerde rijen sluiten niet aan op het totaal
 
-**Why it matters:** The whole promise of this skill is "describe it once." Asking the same five questions every month breaks that promise and the owner stops using it.
+**Waarom het ertoe doet:** een ondernemer die je kolommen optelt en een ander getal krijgt, vertrouwt daarna geen enkel rapport meer.
 
-### Bad
+### Fout
+
+Het totaal en de uitsplitsing publiceren zonder te controleren of ze overeenkomen.
+
+### Goed
+
+Controleer de som voordat je levert. Sluiten ze echt niet aan, zeg dan waarom:
 
 ```
-Owner: "Run the Monday report."
-Claude: "Sure — which metrics would you like, and what period should it cover?"
+Omzet per vestiging telt op tot € 41.900. De totale omzet is € 43.200.
+Het verschil van € 1.300 zijn facturen zonder vestiging.
 ```
 
-### Good
-
-```
-Owner: "Run the Monday report."
-Claude: [reads saved_reports.md, finds it, runs it]
-        "Monday operating pack — week of Jul 20..."
-```
-
-Always read `saved_reports.md` first.
+Het verschil benoemen wekt meer vertrouwen dan het verstoppen.
 
 ---
 
-## Gotcha: a plausible number filled in for a missing one
+## Valkuil: opnieuw ondervragen over een opgeslagen rapport
 
-**Why it matters:** This is the most serious failure in the skill. A report is a document owners act on and forward. An invented figure that looks reasonable can survive several hands before anyone catches it.
+**Waarom het ertoe doet:** de hele belofte van deze skill is "één keer beschrijven". Elke maand dezelfde vijf vragen stellen breekt die belofte, en de ondernemer stopt ermee.
 
-### Bad
-
-```
-Labor — approximately 30% of revenue
-```
-
-Where did that come from? Nowhere. Payroll accounts didn't return.
-
-### Good
+### Fout
 
 ```
-Labor — n/a (QuickBooks payroll accounts unavailable this run)
+Ondernemer: "Draai het maandagrapport."
+Claude: "Goed, welke cijfers wil je, en over welke periode?"
 ```
 
-Never estimate, never round toward a guess, never carry last period's figure forward silently.
+### Goed
+
+```
+Ondernemer: "Draai het maandagrapport."
+Claude: [leest saved_reports.md, vindt het, draait het]
+        "Maandagpakket, week 30..."
+```
+
+Lees altijd eerst `saved_reports.md`.
 
 ---
 
-## Gotcha: leading with the table
+## Valkuil: een aannemelijk getal ingevuld voor een ontbrekend
 
-**Why it matters:** Owners asked for a report because they want a decision. A wall of numbers hands the analysis back to them, which is the job they were trying to hand off.
+**Waarom het ertoe doet:** dit is de ernstigste fout in deze skill. Een rapport is een document waarop ondernemers handelen en dat ze doorsturen. Een verzonnen getal dat redelijk lijkt, kan door meerdere handen gaan voordat iemand het ziet.
 
-### Bad
+### Fout
 
-Open with a 40-row table, then a summary underneath it.
+```
+Loonkosten: ongeveer 30% van de omzet
+```
 
-### Good
+Waar komt dat vandaan? Nergens. De loonkostenrekeningen kwamen niet terug.
 
-Open with the one sentence that matters, three headline metrics, three findings. Everything else goes in the workbook.
+### Goed
+
+```
+Loonkosten: n.v.t. (loonkostenrekeningen deze run niet beschikbaar uit de administratie)
+```
+
+Nooit schatten, nooit afronden naar een gok, nooit stil het getal van de vorige periode doortrekken (`../../../shared/absent-is-not-zero.md`).
+
+---
+
+## Valkuil: beginnen met de tabel
+
+**Waarom het ertoe doet:** ondernemers vroegen om een rapport omdat ze een beslissing willen nemen. Een muur van getallen geeft de analyse terug aan hen, en dat was nu juist het werk dat ze wilden uitbesteden.
+
+### Fout
+
+Open met een tabel van 40 rijen, met een samenvatting eronder.
+
+### Goed
+
+Open met de ene zin die ertoe doet, drie kerncijfers en drie bevindingen. De rest gaat in de werkmap.

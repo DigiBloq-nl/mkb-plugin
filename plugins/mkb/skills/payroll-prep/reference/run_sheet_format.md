@@ -1,90 +1,92 @@
-# Run Sheet Format
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-What the owner looks at before saying yes.
+# Opmaak van het mutatieoverzicht
 
----
-
-## Design principle
-
-The owner is checking two things, in this order: does anyone's line look wrong, and can the business afford the total. Everything on the sheet serves one of those. Anything else is clutter that makes the skim less careful.
+Wat de ondernemer ziet voordat hij "ja" zegt, en wat daarna naar de salarisadministratie gaat.
 
 ---
 
-## Per-person block
+## Ontwerpprincipe
 
-One block per person. Flags attached to the person, not collected in a separate section at the bottom where they get skipped.
+De ondernemer controleert twee dingen, in deze volgorde: ziet iemands regel er verkeerd uit, en kan het bedrijf het totaal betalen. Alles op het overzicht dient een van die twee. De rest is rommel die het scannen slordiger maakt.
+
+---
+
+## Blok per persoon
+
+Eén blok per persoon. Meldingen staan bij de persoon, niet verzameld onderaan waar ze worden overgeslagen.
 
 ```
-Marcus Reyes
-  Regular      32.0 h @ USD 34.00      USD 1,088.00
-  Overtime      0.0 h
-  PTO           8.0 h               $  272.00
-  Gross                             USD 1,360.00
-  FLAG  Thursday 3/12 — clocked in 6:40 AM, no clock-out. Hours unknown.
-        Gross above excludes that shift.
+Mark de Wit
+  Gewone uren      32,0 u   uurloon € 34,00 (uit salarispakket)
+  Overuren          0,0 u
+  Verlof            8,0 u
+  Ziekte            0,0 u
+  MELDING  donderdag 12-03: ingeklokt 06:40, niet uitgeklokt. Uren onbekend.
+           De uren hierboven bevatten die dienst niet.
 ```
 
-**When a shift has unknown hours, say what the gross excludes.** Otherwise the number reads as final and the owner approves an incomplete check.
+**Als een dienst onbekende uren heeft, zeg dan wat er in het totaal ontbreekt.** Anders leest het getal als definitief en keurt de ondernemer een onvolledige regel goed.
+
+Deze skill zet geen bruto- of nettoloon per persoon op het overzicht. Dat rekent de salarisadministratie uit.
 
 ---
 
-## Totals block
+## Totalenblok
 
 ```
-Pay period      Mar 2 – Mar 15
-Pay date        Mar 20
+Loonperiode     01-03 t/m 31-03
+Betaaldatum     25-03
 
-People                    5
-Regular hours         182.0
-Overtime hours         32.0
-PTO hours              16.0
+Mensen                    5
+Gewone uren           742,0
+Overuren               32,0
+Verlof                 16,0
+Ziekte                  8,0
 
-Gross wages       $ 9,840.00
-Employer taxes    $   812.00
-Total cash        USD 10,652.00
-
-Prior period      $ 8,960.00   (+9.8%)
-Open flags                 2
+Mutaties          1 in dienst (Dewi, 11-03), 1 loonwijziging (Luuk)
+Vorige periode    uren 701,0 (+5,8%); loonkosten € 10.652 (uit de administratie)
+Open meldingen             2
 ```
 
-Employer taxes appear only when the payroll provider supplies them. **Never estimate the tax figure.** If no payroll provider is connected, the line reads "not available — no payroll provider connected" and the total is labeled gross wages only. Gusto and QuickBooks Payroll both supply the figure; name whichever one it came from. An owner planning cash around an estimated tax number is being misled by a number that looks precise.
+Loonkosten van deze run staan er alleen op als de salarisadministratie ze al heeft geleverd (concept-loonrun of loonjournaalpost). Noem dan de bron. **Schat nooit loonkosten of loonheffing.** Een ondernemer die zijn geld plant rond een geschat getal wordt misleid door een getal dat precies lijkt.
 
 ---
 
-## The variance line
+## De verschilregel
 
-Any move over 10% from the prior period gets one sentence naming the driver.
+Elke verschuiving van meer dan 10% ten opzichte van de vorige periode krijgt één zin met de oorzaak.
 
-> Up USD 880 from last period. Dee's first full week accounts for USD 640 of it; the rest is Marcus's overtime on the Maple St callback.
+> 41 uur meer dan vorige periode. De eerste volle weken van Dewi zijn goed voor 32 uur; de rest zijn de overuren van Mark op het storingswerk aan de Lindelaan.
 
-If the driver cannot be identified from the data, say that instead of offering a theory.
-
----
-
-## Cash line
-
-With cash data available:
-
-> Account balance is USD 31,400. This run takes USD 10,652 on the 20th. The Ferguson payment run of USD 22,140 is also queued for the 18th, which would leave USD 8,608 — tight but clear.
-
-Without it:
-
-> I do not have a current balance. This run needs USD 10,652 in the account by the 20th.
+Is de oorzaak niet uit de gegevens te halen, zeg dat dan in plaats van een theorie te geven.
 
 ---
 
-## The approval question
+## De geldregel
 
-Last thing on the sheet, stated as a total and a date:
+Met kasgegevens en bekende loonkosten:
 
-> 5 people, 230 hours, USD 10,652 out on March 20, with 2 flags still open. Stage it?
+> Op de rekening staat € 31.400. Volgens de salarisadministratie gaat er op de 25e € 10.652 af aan lonen en later de afdracht. Op de 18e staat ook een betaling van € 22.140 aan een leverancier klaar; dan blijft er € 8.608 over. Krap, maar het past.
 
-Two flags still open means the owner chose to leave them. Say the count anyway — it is their last chance to change their mind before the sheet becomes a paycheck.
+Zonder:
+
+> Ik heb geen actueel saldo, en de loonkosten van deze run zijn nog niet bekend. Vorige periode was het € 10.652.
 
 ---
 
-## Output formats
+## De goedkeuringsvraag
 
-- **Chat summary** — the totals block, the variance line, the cash line, flag count
-- **XLSX run sheet** — one row per person per pay type, plus a detail tab with every punch, so the owner or their bookkeeper can audit any line
-- **Manual-entry sheet** when no payroll connector is present — the same data laid out in the order the owner's provider asks for it, so keying it in is transcription rather than translation
+Het laatste op het overzicht, als totaal en datum:
+
+> 5 mensen, 798 uur, 1 nieuwe medewerker, 1 loonwijziging, betaaldatum 25 maart, met 2 meldingen nog open. Mag dit naar de salarisadministratie?
+
+Twee meldingen nog open betekent dat de ondernemer ervoor koos ze te laten staan. Noem het aantal toch: het is zijn laatste kans om van gedachten te veranderen voordat het overzicht een loonstrook wordt.
+
+---
+
+## Uitvoervormen
+
+- **Samenvatting in de chat:** het totalenblok, de verschilregel, de geldregel, het aantal meldingen
+- **XLSX-mutatieoverzicht:** één rij per persoon per soort uren, plus een tabblad met elke kloktijd, zodat de ondernemer of de salarisadministratie elke regel kan nalopen
+- **Overzicht in de vorm van de salarisadministratie:** dezelfde gegevens in de volgorde en indeling die de salarisadministratie vraagt (bijvoorbeeld hun eigen urenformulier of importbestand), zodat invoeren overtypen is en geen vertalen. Vraag de ondernemer één keer naar dat formaat en onthoud het

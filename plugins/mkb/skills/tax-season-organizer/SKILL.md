@@ -1,210 +1,231 @@
 ---
 name: tax-season-organizer
 description: >
-  Prepares tax-season materials for the owner's accountant, not tax advice.
-  US federal tax; a non-US business gets its closed-books packet instead. Two
-  modes: (1) quarterly estimated tax from YTD net income in the ledger (MYOB,
-  NetSuite, QuickBooks, Xero, or Zoho Books); (2) year-end 1099 prep, scanning
-  the ledger, PayPal, and Stripe for contractors paid over USD 600 into a
-  1099-NEC list with missing W-9 flags.
-
-  Any tax request routes first to /tax-prep, which confirms the books are
-  closed and reconciled before running this skill. Use this skill directly
-  only when the owner says the period's books are already closed: "books are
-  closed, now do the 1099s," "run the quarterly estimate off the closed
-  numbers," or "just the contractor W-9 list."
+  Maakt de jaarafsluiting en de voorbereiding van de aangifte
+  inkomstenbelasting (eenmanszaak, vof) of vennootschapsbelasting (bv) klaar
+  voor de accountant, zonder fiscaal advies en zonder belastingberekening.
+  Haalt jaarcijfers uit het boekhoudpakket (Digibloq, Moneybird, Xero of Zoho
+  Books, of e-Boekhouden en Exact Online via build-connector of export), loopt
+  de afsluitposten na, verzamelt wat de accountant nodig heeft (uren,
+  investeringen, voorlopige aanslagen, rekening-courant dga) en maakt een
+  overzicht van betalingen aan zzp'ers en derden. Elke belastingvraag gaat
+  eerst naar /tax-prep, dat controleert of de boeken dicht zijn. Gebruik deze
+  skill alleen direct als de ondernemer zegt dat de boeken over het jaar al
+  dicht zijn: "de boeken zijn dicht, maak de jaarafsluiting", "zet alles klaar
+  voor de aangifte inkomstenbelasting", "wat heeft de accountant nodig voor de
+  VPB" of "alleen het overzicht van de zzp'ers die ik heb betaald".
 allowed-tools: Read, WebFetch
 ---
 
-# Tax Season Organizer
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-> **Framing:** This skill produces prep material for a CPA, not tax advice. Say so early
-> and state every assumption explicitly so the accountant can adjust.
+# Jaarafsluiting en voorbereiding IB of VPB
 
-## Quick start
+> **Kader:** deze skill maakt voorbereidend materiaal voor de accountant, geen fiscaal
+> advies. Zeg dat vroeg, en zet elke aanname neer zodat de accountant kan bijsturen. De
+> regels en markeringen komen uit `../../shared/nl-fiscaal-kader.md`.
 
-Determine which mode the user needs, pull the relevant data, calculate or compile,
-and deliver a structured document the accountant can work from directly.
+## Snel overzicht
+
+Bepaal de rechtsvorm, haal de jaarcijfers op, loop de afsluitposten na, verzamel wat de
+accountant nodig heeft, en lever een gestructureerd stuk waar de accountant direct mee
+verder kan.
 
 ```
-User: "what do I owe for estimated taxes this quarter?"
-→ Pull YTD P&L from QuickBooks
-→ Calculate estimated federal income tax + SE tax
-→ Subtract payments already made this year
-→ Show Q-specific amount due with due date and assumptions stated
-→ Output: "Estimated Q2 payment due June 16: USD X — see full breakdown below"
+Ondernemer: "maak alles klaar voor de aangifte inkomstenbelasting"
+→ Rechtsvorm uit de bedrijfscontext: eenmanszaak
+→ Winst-en-verliesrekening en balans over het boekjaar uit de administratie
+→ Afsluitposten nalopen: afschrijvingen, voorraad, overlopende posten, privé, btw over het jaar
+→ Gegevens voor de IB verzamelen: urenregistratie, investeringen, voorlopige aanslagen
+→ Uitvoer: "Jaaroverzicht 2026 voor de accountant: 4 open vragen, 2 ontbrekende stukken"
 
-User: "I need to send out 1099s"
-→ Pull all contractor/vendor payments from QuickBooks + PayPal + Stripe
-→ Identify contractors paid ≥ USD 600 YTD
-→ Flag records missing W-9 / EIN
-→ Output: 1099-NEC candidate list + missing W-9 action list
+Ondernemer: "wat heeft de accountant nodig voor de VPB van de bv"
+→ Rechtsvorm: bv
+→ Jaarcijfers, afsluitposten
+→ Extra: rekening-courant met de dga, gebruikelijk loon in de salarisadministratie, dividendbesluiten, voorlopige aanslag VPB
+→ Uitvoer: jaarafsluitingspakket bv met vragenlijst
 ```
 
-## Step 0 — Check the country first
+**Deze skill rekent geen belasting uit.** Geen IB, geen VPB, geen voorlopige aanslag, geen
+aftrekpost. Ze telt op wat in de administratie staat en laat zien wat ontbreekt.
 
-Both paths below are **US federal tax**: self-employment tax, the federal bracket table, 1099-NEC and W-9. Before choosing a mode, read `Country` from the `## Business context` block (rule: `../../shared/currency-and-locale.md`). If it is absent, ask.
+## Stap 0: Controleer eerst het land
 
-- **US** → continue to Determine mode.
-- **Anything else** → say so in one line and stop the US math: *"The quarterly-estimate and 1099 paths here are built for US federal tax. Your books are in the UK, so I'll get your closed-books packet ready for your accountant instead of a US estimate."* Then offer `/close-month` for the periods in scope. Do not run a US calculation on a non-US business, and do not relabel one as a generic estimate.
+Beide paden zijn gebouwd voor de Nederlandse aangifte. Lees `Country` uit het blok
+`## Business context` (regel: `../../shared/currency-and-locale.md`). Ontbreekt het, vraag het.
 
-Every amount in the output is in the business's currency code; the USD 600 line is US law and is named as such.
+- **NL:** ga door naar Rechtsvorm bepalen.
+- **Iets anders:** zeg het in één regel en stop de Nederlandse route: *"De jaarafsluiting hier
+  is gebouwd voor de Nederlandse IB en VPB. Je administratie staat in België, dus ik maak een
+  afgesloten jaarpakket voor je boekhouder in plaats van een Nederlandse voorbereiding."* Bied
+  daarna `/close-month` aan voor de maanden die nog open staan. Zet geen Nederlandse begrippen
+  op een buitenlands bedrijf.
 
-## Determine mode
+Elk bedrag in de uitvoer staat in de valuta van het bedrijf, in Nederlandse notatie.
 
-Read the user's message and context to decide which path applies:
+## Rechtsvorm bepalen
 
-- **Quarterly estimate** — keywords: estimated payment, quarterly taxes, how much to set aside, safe harbor, Q1/Q2/Q3/Q4
-- **Year-end 1099 prep** — keywords: 1099, 1099-NEC, year-end, contractors, W-9, send 1099s, file 1099s
-- **Combined** — some users will ask "year-end summary" and need both. Run quarterly last; run 1099 prep first since it drives the most action items.
+Lees de rechtsvorm uit de bedrijfscontext of de gegevens van de administratie:
 
-If the intent is ambiguous, ask: "Are you looking at your estimated tax payment for this quarter, or are you preparing 1099s for your contractors — or both?"
+- **Eenmanszaak of vof:** pad 1, voorbereiding inkomstenbelasting.
+- **Bv:** pad 2, voorbereiding vennootschapsbelasting.
+- **Iets anders** (stichting, vereniging, cv, een holding met werkmaatschappijen): maak alleen
+  de gedeelde jaarafsluiting en zet de rechtsvorm als eerste vraag voor de accountant.
+
+Staat het nergens, vraag het: "Is je bedrijf een eenmanszaak, een vof of een bv?" Neem het
+nooit aan; de hele vragenlijst hangt ervan af.
+
+Vraagt de ondernemer alleen om het overzicht van betalingen aan derden, ga dan direct naar
+onderdeel C.
 
 ---
 
-## Path 1: Quarterly estimated tax
+## A. Gedeelde jaarafsluiting (beide paden)
 
-### 1. Pull YTD financials
+### 1. Jaarcijfers ophalen
 
-Use the connected ledger (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books — peers, per `../../shared/connector-neutrality.md`) to pull a Profit & Loss report from January 1 of the current year through the last day of the most recently completed quarter. Capture:
-- **Gross revenue** (total income)
-- **Total expenses** (operating expenses, COGS, etc.)
-- **Net ordinary income** = revenue − expenses
-
-If no ledger is connected, ask the user to upload a P&L as CSV or paste the key numbers. For field names and query approach per ledger, see [reference/connector-queries.md](reference/connector-queries.md).
-
-### 2. Ask about prior estimated payments
-
-Before calculating, ask: "How much have you already paid in estimated taxes so far this year?" If the user doesn't know, note that you'll calculate total liability — they can subtract payments themselves or check with their accountant.
-
-### 3. Calculate estimated liability
-
-See [reference/calculation-assumptions.md](reference/calculation-assumptions.md) for the full math and the assumptions table you must include in output.
-
-**First, annualize.** The math runs on projected full-year net profit, not YTD:
-`annualized net = YTD net ÷ months elapsed × 12`. Show both, labeled. Seasonal
-business: ask rather than straight-lining.
-
-Short version, all six steps running on **annualized** net profit:
-1. **SE tax** = annualized net profit × 0.9235 × 0.153 (then halve it — the deductible half offsets income)
-2. **Adjusted net** = annualized net profit − (SE tax / 2)
-3. **Federal income tax** = apply the bracket rate appropriate to the user's business type and estimated annual income (default to 22% unless the user tells you their bracket; note this assumption explicitly)
-4. **Total annual liability** = federal income tax + SE tax
-5. **Quarterly payment** = (total annual liability − payments made) ÷ quarters still ahead
-6. **Safe harbor check** — note whether the user should verify against prior-year tax (100% of prior year, or 110% if AGI > USD 150k)
-
-**If a due date has already passed unpaid**, name it and show the catch-up on its own
-line, separate from the next payment. Penalty and interest go to the accountant — flag
-that they apply, never estimate them. With no quarters left, it is due with the return.
-
-### 4. State assumptions and deliver output
-
-The full section-by-section document structure is in
-[reference/output-formats.md](reference/output-formats.md).
-
-Two things that are not negotiable: the **tax year appears in the header**, and the
-**Assumptions section lists every assumption** — bracket rate, business structure, state
-taxes excluded, deductible SE half, and the deductions not applied. The accountant adjusts
-from those levers, so leaving one out costs them a rebuild.
-
----
-
-## Path 2: Year-end 1099 prep
-
-### 1. Pull contractor payments from all sources
-
-Query each connected source for **all payments made to individuals or businesses for services** in the tax year. Do not include payments for goods, refunds, or internal transfers.
-
-**The ledger — try the live connector first, fall back to a CSV export.** QuickBooks
-may return only category-level totals with no payee breakdown, in which case you need the
-user to export a Transaction List by Vendor. Xero supplies bills and payments by contact,
-and a 1099 report summary for US organisations. The detection logic, the exact wording to
-ask with, and the column mapping per ledger are in
+Haal uit het gekoppelde boekhoudpakket (gelijkwaardig, `../../shared/connector-neutrality.md`)
+de winst-en-verliesrekening over het boekjaar en de balans per einde boekjaar. Lees het boekjaar
+uit de administratie; het is niet altijd het kalenderjaar. Hoe je dat per pakket doet, staat in
 [reference/connector-queries.md](reference/connector-queries.md).
 
-**PayPal:** Pull all "Goods & Services" payments sent. Note: PayPal issues its own 1099-K to contractors above the threshold — flag these separately in output so the accountant can determine whether a 1099-NEC is also needed.
+Is er geen koppeling, vraag dan om een export van de winst-en-verliesrekening, de balans en de
+grootboekmutaties over het jaar (CSV of Excel).
 
-**Stripe:** Pull all transfers/payouts made to external parties. Same 1099-K caveat as PayPal applies.
+### 2. Afsluitposten nalopen
 
-**Square:** holds no payments to external parties through the connector (payouts go to the owner's own bank; contractor pay is in Square Payroll, which it does not reach). Name it as a source with nothing to contribute rather than dropping it silently; the 1099-K note applies to the business's own receipts. Detail in [reference/connector-queries.md](reference/connector-queries.md).
+Loop de lijst in [reference/calculation-assumptions.md](reference/calculation-assumptions.md)
+na. Per post: wat de administratie zegt, of het er is, en wat er ontbreekt. De belangrijkste:
 
-**Desktop/CSV:** If the user uploads a CSV directly (without going through QuickBooks export), map columns: payee name, amount, date, payment method, EIN/SSN status.
+- **Aansluitingen:** bank, kas, debiteuren en crediteuren op het einde van het jaar.
+- **Btw over het jaar:** het saldo van de btw-rekeningen tegenover de som van de ingediende
+  aangiften over de tijdvakken van het jaar. Een verschil kan een correctie vragen; laat dat
+  beoordelen.
+- **Vaste activa en afschrijvingen:** is de afschrijving over het jaar geboekt, en zijn er
+  investeringen of verkopen van bedrijfsmiddelen die nog niet op de activastaat staan?
+- **Voorraad en onderhanden werk:** is er een telling of waardering per einde jaar?
+- **Overlopende posten:** vooruitbetaalde kosten, nog te betalen kosten, nog te factureren omzet.
+- **Privé:** onttrekkingen en stortingen (eenmanszaak, vof) of de rekening-courant met de dga
+  (bv), en privégebruik van zakelijke middelen zoals de auto.
+- **Debiteuren die waarschijnlijk niet betalen:** noem ze; of er een voorziening komt, beslist
+  de accountant.
 
-### 2. Aggregate by payee
-
-Combine across sources and sum payments by individual or business entity. Deduplicate by name (watch for "John Smith" vs "John A. Smith" — flag likely duplicates for human review rather than auto-merging).
-
-### 3. Apply the USD 600 threshold
-
-- **Flag for 1099-NEC:** any payee paid ≥ USD 600 for services (contractors, freelancers, consultants)
-- **Flag for 1099-MISC:** any payee paid ≥ USD 600 for rent, attorney fees, prizes/awards
-- **Near-threshold alert:** flag payees paid USD 400–USD 599 — close to the threshold, accountant may want to verify
-
-Corporations (Inc., Corp., LLC taxed as C or S corp) generally do not need a 1099-NEC — note this but flag for accountant confirmation.
-
-### 4. Check W-9 status
-
-For each flagged payee, note whether a W-9 / EIN is on file in the ledger. Mark as:
-- ✅ W-9 on file (EIN/SSN recorded in the ledger's vendor or contact record)
-- ⚠️ Missing — W-9 not on file; must collect before filing
-- ❓ Unknown — cannot determine from available data
-
-### 5. Deliver the 1099 prep package
-
-The full section-by-section structure is in
-[reference/output-formats.md](reference/output-formats.md).
-
-The parts that carry the most weight: the **missing-W-9 action list**, because those block
-filing and the deadline is January 31, and the **payment processor note**, because a
-contractor paid only through PayPal or Stripe may already be getting a 1099-K and the
-accountant has to decide whether a 1099-NEC is also needed.
+**Gate:** geen voor het maken van het overzicht. Er wordt niets geboekt zonder dat de ondernemer
+het per boeking goedkeurt; voorstellen voor afsluitboekingen staan als concept in het pakket.
 
 ---
 
-## Guardrails
+## B1. Pad 1: voorbereiding inkomstenbelasting (eenmanszaak, vof)
 
-- **Name the tax year in every output.** The brackets, wage base, and due dates in
-  [reference/calculation-assumptions.md](reference/calculation-assumptions.md) are
-  **2025 figures**. Preparing a different year: say so loudly before showing any number,
-  then cite current figures from IRS.gov or ask the owner. **Never invent a bracket,
-  a wage base, or a due date.**
-- **Not tax advice.** Open every deliverable with this: "Prepared for review by your accountant — not tax advice." Include it in the document header, not just in chat.
-- **State every assumption.** If you assumed a 22% bracket, say so. If you excluded state taxes, say so. The accountant will adjust; give them the levers.
-- **Don't merge payees automatically.** Flag likely duplicates for human review.
-- **Don't file anything.** The output is prep material. Filing is out of scope.
-- **Corporation exemption is a judgment call.** Note it; don't auto-exclude.
-- **Never reproduce a contractor's SSN or a full bank or card number** in the packet, the chat, or a rendered page. A business EIN on a 1099 is the one designed exception (`../../shared/personal-data.md`).
+Verzamel wat de accountant voor de aangifte nodig heeft, zonder iets uit te rekenen:
 
-## More sources
+1. **Winst volgens de administratie** over het boekjaar, met de aannames uit A.
+2. **Urenregistratie.** Ondernemersaftrekken hangen onder meer af van het urencriterium
+   (`../../shared/nl-fiscaal-kader.md`, met `[te controleren]`). Vraag of de ondernemer een
+   urenregistratie heeft en lever die mee. Reken niet uit of het criterium wordt gehaald als
+   de registratie onvolledig is; zeg wat ontbreekt.
+3. **Investeringen in het jaar:** omschrijving, datum, bedrag exclusief btw, uit de
+   administratie. Welke regelingen daarbij horen, beoordeelt de accountant.
+4. **Voorlopige aanslagen:** welke de ondernemer heeft ontvangen en betaald, uit de bank of
+   uit de brieven van de Belastingdienst die hij aanlevert. Nooit zelf een bedrag invullen.
+5. **Vof:** de winstverdeling volgens de vof-overeenkomst. Vraag de overeenkomst of de
+   afspraak; verzin geen verdeling.
+6. **Privé:** onttrekkingen en stortingen over het jaar, en privégebruik van de auto of andere
+   zakelijke middelen als dat speelt.
 
-- **Gusto** — payroll actually run: wages, withholdings, and contractor payments. This deepens both modes — quarterly estimates stop guessing at payroll figures, and 1099 prep can reconcile contractor payments against what Gusto already filed. When Gusto shows a 1099 was already issued for a payee, flag it rather than double-preparing.
-- **Xero** — P&L for the quarterly path; bills and payments by contact for the payee list; and, for a US organisation, a 1099 report summary that is the expected output of Path 2 in one read. Queries in `reference/connector-queries.md`.
-- **Ramp, Expensify** — card spend and expense detail for the deduction side of the quarterly estimate, and vendor payment detail that helps confirm the 1099 list is complete. Expensify's receipt filter finds the expenses that will not survive substantiation, which is the flag an accountant most wants before filing.
-- **MYOB** — P&L only, for MYOB shops. Read-only, three financial years of history, **and no contractor or vendor payee detail** — so it feeds the quarterly estimate and plays no part in 1099 prep.
+## B2. Pad 2: voorbereiding vennootschapsbelasting (bv)
 
-Same tax math, same accountant packet. More sources, fewer assumptions to state.
+1. **Resultaat volgens de administratie** over het boekjaar, met de aannames uit A.
+2. **Rekening-courant met de dga:** beginsaldo, mutaties en eindsaldo. Een groot of oplopend
+   saldo is een vraag voor de accountant.
+3. **Gebruikelijk loon:** staat er voor de dga een loon in de salarisadministratie over het
+   jaar? Reken niet uit of het hoog genoeg is; zet het als vraag.
+4. **Dividend:** uitkeringen in het jaar, met de datum van het besluit als de ondernemer dat
+   heeft. Daarbij horen eigen aangifteverplichtingen; laat dat de accountant beoordelen.
+5. **Voorlopige aanslag VPB:** ontvangen en betaald, uit bank of brieven, nooit zelf ingevuld.
+6. **Groepsstructuur:** is de bv onderdeel van een holding of heeft ze deelnemingen? Vraag het,
+   neem het niet aan.
+7. **Jaarrekening:** een bv moet een jaarrekening bij de KvK deponeren; de termijn en de vorm
+   zijn `[te controleren]` met de accountant.
 
-## Output
+---
 
-**Deliver the estimate or 1099 package per the owner's stored output preference — never default to a markdown file.** Check the `## Business context` block's `Output preference` (shared style guide rule, `../../shared/artifact-style.md`):
+## C. Overzicht betalingen aan zzp'ers en andere derden
 
-- **Visual artifact (the default):** render the summary as an HTML page in the house style — the estimate or 1099 count as the lead stat tile, the assumptions table, missing W-9s as rows with a pill each, and the deadline up top. Open with the not-tax-advice line. The accountant documents themselves keep the structure in `reference/output-formats.md`.
-- **docx / md / notion / canva preference:** deliver the same content in that form — a DOCX or markdown file, a Notion page created via the connector (named destination, never overwriting), or a Canva Doc created via the Canva connector (a new design each run, named with the date; tables become lists); fall back to the visual artifact if Notion or Canva is not connected — and say that is why.
-- **Best for skill:** use the visual artifact — this output is a status page over accountant-bound documents.
+Voor beide paden nuttig: de accountant kijkt ernaar voor de aangifte, voor de vraag of een
+opdrachtrelatie geen dienstverband is, en voor een eventuele opgaaf van betalingen aan derden
+als de Belastingdienst daarom heeft gevraagd `[te controleren]`.
 
-## After the packet
+1. **Betalingen ophalen** uit elke gekoppelde bron: betalingen voor diensten aan personen en
+   bedrijven over het boekjaar. Geen goederen, terugbetalingen of overboekingen tussen eigen
+   rekeningen. Bronnen: het boekhoudpakket, PayPal (verstuurde zakelijke betalingen), Stripe
+   (overboekingen naar externe rekeningen), of een export. Details in
+   [reference/connector-queries.md](reference/connector-queries.md).
+2. **Optellen per relatie.** Voeg samen over de bronnen, en voeg namen nooit automatisch samen:
+   "J. de Boer" en "De Boer Ontwerp" gaan als mogelijke dubbele naar een mens.
+3. **Gegevens per relatie:** KvK-nummer en btw-identificatienummer aanwezig of niet, uit de
+   relatiegegevens in het pakket. Markeer:
+   - aanwezig (beide nummers in de relatiegegevens)
+   - ontbreekt (een of beide nummers niet gevonden: opvragen)
+   - onbekend (niet uit de beschikbare gegevens te halen)
+4. **Geen drempel verzinnen.** Toon alle relaties met hun totaal, gesorteerd van hoog naar
+   laag. Een grens voor wat telt, komt van de accountant.
 
-The estimate or the 1099 package is in the accountant's hands, assumptions stated. The natural next step is "close the month" — `/close-month` keeps the next estimate running on reconciled numbers instead of the raw register. Also nearby: "cash forecast" (`cash-flow-snapshot`) to confirm the payment clears on its due date, and "who owes me money" (`invoice-chase`) if collections need to cover it. Offer at most three, and skip any offer the owner already declined this session.
+---
 
-## Reference files
+## Grenzen
 
-- [reference/calculation-assumptions.md](reference/calculation-assumptions.md) — full tax math, 2025 bracket table, SE tax walkthrough, YTD-vs-annualized, missed quarters
-- [reference/output-formats.md](reference/output-formats.md) — document structure for both the quarterly summary and the 1099 package
-- [reference/connector-queries.md](reference/connector-queries.md) — how to pull data from each ledger (MYOB, NetSuite, QuickBooks, Xero, Zoho Books), PayPal, Square, and Stripe, including the vendor-level fallback
-- [reference/gotchas.md](reference/gotchas.md) — Good / Bad patterns for common failure modes
-- [reference/examples/quarterly-estimate.md](reference/examples/quarterly-estimate.md) — worked quarterly estimate example
-- [reference/examples/year-end-1099.md](reference/examples/year-end-1099.md) — worked year-end 1099 prep example
+- **Noem het boekjaar in elke uitvoer.**
+- **Geen fiscaal advies.** Open elk stuk met: "Voorbereid ter controle door je accountant. Dit
+  is geen fiscaal advies." In de kop van het document, niet alleen in de chat.
+- **Geen belastingberekening.** Geen IB, VPB, voorlopige aanslag, aftrekpost of heffingskorting.
+  Een bedrag dat uit de administratie komt, heet "volgens de administratie".
+- **Geen getallen buiten het kader.** Een grens, percentage of termijn die niet in
+  `../../shared/nl-fiscaal-kader.md` of in een stuk van de ondernemer staat, noem je niet; staat
+  hij er met `[te controleren]`, neem die markering over.
+- **Zet elke aanname neer.** Rechtsvorm, boekjaar, open posten, privégebruik: de accountant stuurt
+  bij met die knoppen.
+- **Voeg relaties niet automatisch samen.** Meld mogelijke dubbelen.
+- **Dien niets in en boek niets zonder goedkeuring.** De uitvoer is voorbereiding.
+- **Neem geen BSN, volledig rekeningnummer of creditcardnummer over** in het pakket, de chat of
+  een pagina (`../../shared/personal-data.md`). KvK- en btw-nummers van zakelijke relaties mogen
+  in het overzicht voor de accountant.
 
-## Using a tool that isn't listed
+## Meer bronnen
 
-The connectors named in this skill are the tested paths, not a wall. If the owner wants this flow to use a tool that isn't connected or listed, offer `build-connector` — it checks the connector directory first and connects through Zapier otherwise, never hand-building against a raw API. Once the connection exists, the tool joins this skill like any other optional connector, under the same approval gates.
+- **De salarisadministratie** (Loket, Nmbrs of de accountant, via een export of `build-connector`):
+  de loonjournaalposten over het jaar, het gebruikelijk loon van de dga, en het jaaroverzicht van
+  de loonaangiften. Daarmee sluiten de loonkosten in de administratie aan op wat is aangegeven.
+- **Xero en Zoho Books:** zie [reference/connector-queries.md](reference/connector-queries.md).
+- **PayPal en Stripe:** voor de betalingen aan derden en om de omzet uit betaalplatforms aan te
+  sluiten op de administratie.
+
+Zelfde aanpak, zelfde pakket voor de accountant. Meer bronnen, minder aannames.
+
+## Uitvoer
+
+**Lever het pakket in de vorm die de ondernemer heeft vastgelegd, nooit standaard als markdownbestand.** Kijk naar `Output preference` in het blok `## Business context` (huisstijlregel, `../../shared/artifact-style.md`):
+
+- **Visuele pagina (standaard):** maak de samenvatting als HTML-pagina in de huisstijl: het resultaat volgens de administratie en het aantal open vragen als stat-tegels, de afsluitposten als rijen met een statuslabel (rond, ontbreekt, te beoordelen), de ontbrekende stukken met een label per regel, en het boekjaar bovenaan. Open met de regel "geen fiscaal advies". De stukken voor de accountant houden de opbouw uit `reference/output-formats.md`.
+- **Voorkeur docx, md, notion of canva:** lever dezelfde inhoud in die vorm: een DOCX- of markdownbestand, een Notion-pagina via de koppeling (met een naam, nooit iets overschrijven) of een Canva-document via de Canva-koppeling (elke run een nieuw ontwerp met de datum in de naam; tabellen worden lijsten). Is Notion of Canva niet gekoppeld, val dan terug op de visuele pagina en zeg dat dat de reden is.
+- **Beste vorm voor deze skill:** de visuele pagina. Dit is een statuspagina boven stukken die naar de accountant gaan.
+
+Gaat het pakket per mail naar de accountant, zet het dan als concept klaar aan het adres dat de
+ondernemer opgeeft of dat in eerdere mail staat. Verzin geen adres; de ondernemer verstuurt.
+
+## Na het pakket
+
+Het jaarpakket ligt klaar voor de accountant, met de aannames erbij. De logische volgende stap is "sluit de maand af": `/close-month` houdt het nieuwe jaar op aangesloten cijfers in plaats van losse bankmutaties. Ook in de buurt: "kasprognose" (`cash-flow-snapshot`) om te zien of een te verwachten aanslag past, en "wie moet mij nog betalen" (`invoice-chase`) als er geld binnen moet komen. Bied er hooguit drie aan, en sla een aanbod over dat de ondernemer deze sessie al heeft afgewezen.
+
+## Referentiebestanden
+
+- [reference/calculation-assumptions.md](reference/calculation-assumptions.md): afsluitposten, uitgangspunten en wat de skill bewust niet doet
+- [reference/output-formats.md](reference/output-formats.md): opbouw van het jaaroverzicht IB, het jaarafsluitingspakket bv en het overzicht betalingen aan derden
+- [reference/connector-queries.md](reference/connector-queries.md): gegevens ophalen per boekhoudpakket (Digibloq, Moneybird, Xero, Zoho Books, en e-Boekhouden en Exact Online via export), PayPal en Stripe
+- [reference/gotchas.md](reference/gotchas.md): goede en foute patronen bij veelvoorkomende fouten
+- [reference/examples/jaaroverzicht-eenmanszaak.md](reference/examples/jaaroverzicht-eenmanszaak.md): uitgewerkt voorbeeld voor een eenmanszaak
+- [reference/examples/jaarafsluiting-bv.md](reference/examples/jaarafsluiting-bv.md): uitgewerkt voorbeeld voor een bv
+
+## Een pakket gebruiken dat hier niet staat
+
+De koppelingen in deze skill zijn de geteste routes, geen muur. Wil de ondernemer dat deze werkwijze een pakket gebruikt dat niet gekoppeld is of hier niet staat, bied dan `build-connector` aan. Die kijkt eerst in de officiële koppelingenlijst en koppelt anders via Zapier, en bouwt nooit zelf iets tegen een kale API. Is de koppeling er eenmaal, dan hoort het pakket bij deze skill zoals elke andere optionele koppeling, met dezelfde goedkeuringsmomenten.

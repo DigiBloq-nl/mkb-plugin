@@ -1,118 +1,109 @@
-# Timesheet Intake
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Setting the period, the roster, and getting hours in from wherever they live.
+# Uren binnenhalen
 
----
-
-## Period setup
-
-Confirm all four before pulling anything:
-
-- **Period start and end** — inclusive dates
-- **Pay date** — when money actually lands
-- **Pay frequency** — weekly, biweekly, semimonthly, monthly
-- **Who is in this run** — hourly crew, salaried staff, or both
-
-Biweekly and semimonthly get mixed up constantly. Biweekly is every two weeks, 26 runs a year. Semimonthly is the 15th and the last day, 24 runs. If the owner says "twice a month" and the last period ran the 1st through the 14th, ask rather than assume.
-
-**Period boundaries matter most at month end.** A week that straddles the 31st has hours in two months for job costing but one paycheck. Keep the pay period whole and let the books sync handle the split.
+De periode en het personeelsbestand vastleggen, en de uren binnenhalen waar ze ook staan.
 
 ---
 
-## Roster
+## Periode vastleggen
 
-Pull the active employee list and compare it to the last run.
+Bevestig alle vier voordat je iets ophaalt:
 
-| Change | What to do |
+- **Begin en einde van de periode:** beide data inbegrepen
+- **Betaaldatum:** wanneer het geld werkelijk op de rekening staat
+- **Verloningsperiode:** per maand, per vier weken of per week
+- **Wie er in deze run zit:** uurloners, medewerkers met een vast salaris, of beide
+
+Per maand en per vier weken worden vaak door elkaar gehaald. Per maand is 12 runs per jaar, per vier weken 13. Zegt de ondernemer "elke maand" en liep de vorige periode van de 2e tot en met de 29e, vraag het dan na in plaats van het aan te nemen.
+
+**Periodegrenzen tellen het zwaarst aan het eind van de maand.** Een week over de 31e heeft uren in twee maanden voor de projectadministratie, maar valt in één verloning. Houd de loonperiode heel en laat de boeking de splitsing doen.
+
+---
+
+## Personeelsbestand
+
+Haal de lijst met actieve medewerkers op (uit het salarispakket of van de ondernemer) en vergelijk hem met de vorige run.
+
+| Wijziging | Wat je doet |
 |---|---|
-| New hire mid-period | Confirm the start date and that hours before it are excluded |
-| Termination | Confirm the final date, unused PTO payout if owed, and whether a final check has different timing under state rules |
-| On leave | Confirm paid or unpaid, and whether PTO is being drawn |
-| Someone paid last period, absent now | Flag it. This is either a termination nobody recorded or a missing timesheet |
-| Someone new with no hire record | Flag it. Never pay a person who is not on the roster |
+| In dienst midden in de periode | Bevestig de begindatum en dat uren daarvoor niet meetellen; geef de indiensttreding door aan de salarisadministratie |
+| Uit dienst | Bevestig de laatste werkdag en het openstaande verlofsaldo; de eindafrekening (uitbetaling van verlof, vakantiegeld) rekent de salarisadministratie |
+| Met verlof | Bevestig betaald of onbetaald, en of er verlofuren worden opgenomen |
+| Ziek | Bevestig de eerste ziektedag en of de ziekmelding is doorgegeven waar dat moet; geef de ziektedagen apart door |
+| Vorige periode betaald, nu afwezig | Meld het. Dit is een vertrek dat niemand heeft vastgelegd, of een ontbrekende urenstaat |
+| Nieuw, zonder indiensttreding | Meld het. Betaal nooit iemand die niet in het personeelsbestand staat |
 
 ---
 
-## Source: Gusto
+## Bron: het salarispakket (Loket, Nmbrs of een ander)
 
-Before pulling anything, call `list_payroll_blockers` and translate any blockers to plain English per Step 2 of the SKILL.md — they decide whether the run stages in Gusto or ships as a run sheet.
+Er is geen directe koppeling in deze plugin. Het salarispakket komt binnen via een export die de ondernemer aanlevert, of via een koppeling die met `build-connector` is gemaakt.
 
-Then pull `list_employees` and `list_pay_schedules`. Either empty on a company that reports a headcount, or a blockers call that errors, means the source is not delivering — stop the Gusto path and say so; the run sheet path is the outcome.
+Wat je eruit nodig hebt:
 
-Pull, tool by tool:
+| Gegeven | Waarvoor |
+|---|---|
+| Personeelsbestand met dienstverband en status | Wie er in deze run zit |
+| Uurloon of salaris per persoon, met ingangsdatum | De controle op loonwijzigingen; nooit van een urenstaat |
+| Verlofsaldo per persoon | De controle op verlof boven het saldo |
+| De vorige verloning (uren per persoon, totale loonkosten) | De vergelijking met de vorige periode |
+| Het invoerformaat dat de salarisadministratie gebruikt | Het mutatieoverzicht in de goede vorm aanleveren |
 
-| Input | Tool | Read it like this |
-|---|---|---|
-| Hours | `list_time_records` (period start and end) | Check `source` first. `native`: shifts with clock-in, clock-out, breaks. `third_party`: timesheets; `get_time_sheet` on a timesheet's top-level id for per-day lines. `none`: no hours here, use the spreadsheet path. |
-| Leave taken | `list_time_off_requests` (period, `status: approved`) | Each approved day is paid as PTO or sick, not as worked. Pending is a flag. Notes are withheld by the tool; do not ask for them. |
-| Balances | `get_time_off_balances` | Available, accrued, used, pending per policy. Policy names need the time-off-policies scope; without it match on policy uuid. Feeds the over-balance check. |
-| Roster, rates, classifications | `list_employees` and its compensations | Employment status and the active flag are separate fields (below). |
-| Prior run | `list_payrolls`, `get_payroll` | The last processed run's per-person totals, for the comparison. |
+Drie dingen om goed te doen:
 
-A missing punch the owner fills in is written with `record_time`, per Step 2 of the SKILL.md — owner-stated times only, shown first. The required parameters and the id and re-read traps are in the `record_time` row of `../../../shared/connector-call-shapes.md`; this file does not repeat them.
+- **Status en "actief" zijn niet hetzelfde.** Iemand die als actief staat, kan met onbetaald verlof zijn of uit dienst gaan. Lees beide voordat je iemand meeneemt.
+- **Eén medewerker kan meerdere looncomponenten hebben** (gewone uren, toeslaguren, vaste toelagen). Neem de component waar uren tegenover staan, niet de eerste in de lijst.
+- **Een export kan in delen komen.** Lees alle pagina's of tabbladen voordat je optelt; een half personeelsbestand laat stil iemand weg.
 
-Rates come from Gusto, never from the timesheet. A rate written on a paper timesheet is a note, not a record.
-
----
-
-## Source: QuickBooks Payroll
-
-Equal footing with Gusto, not a lesser path. Pull the employee roster, pay type and rate with its frequency, employment status, PTO policy balances, the pay schedule and frequency, and the last completed run for the prior-period comparison. The run detail carries per-employee gross pay, hours, and the source of those hours, so a timesheet-sourced entry is distinguishable from a manual one.
-
-Rates come from the payroll record here too, never from the timesheet.
-
-Three things to get right on this source:
-
-- **Employment status and the active flag are separate fields.** Someone flagged active can still be not-on-payroll or on paid leave. Read both before including anyone.
-- **One employee can carry many pay rates.** Most sit at zero hours. Total from the rate with hours against it, not the first one returned.
-- **The employee roster pages.** Read every page before totaling; a partial roster silently shorts whoever fell off the end.
+Bevat een export een BSN, geboortedatum, woonadres of IBAN, lees eroverheen en neem het nergens over (`../../../shared/personal-data.md`).
 
 ---
 
-## Source: spreadsheet upload
+## Bron: spreadsheet, tijdregistratie-export of urenbriefje
 
-The fallback path, and a common one. Small crews run on paper, a shared sheet, or a photo of a whiteboard.
+De meest voorkomende route. Kleine ploegen werken met papier, een gedeelde lijst of een foto van een whiteboard.
 
-Accept any reasonable layout and map it. Expected columns, however they are named:
+Accepteer elke redelijke opmaak en koppel de kolommen. Verwachte kolommen, hoe ze ook heten:
 
-- Employee name or ID
-- Date
-- Time in, time out
-- Break minutes, or a flag that breaks are already deducted
-- Hours, if the sheet is already totaled
-- Job, class, or cost code, if tracked
-- Pay type: regular, PTO, holiday, unpaid
+- Naam of personeelsnummer
+- Datum
+- Begintijd, eindtijd
+- Pauze in minuten, of een vermelding dat de pauze al is afgetrokken
+- Uren, als de lijst al is opgeteld
+- Project, kostenplaats of werkbon, als dat wordt bijgehouden
+- Soort uren: gewoon, overwerk, verlof, ziekte, feestdag, onbetaald
 
-**Ask which convention the sheet uses for breaks.** A sheet that already nets out lunch, processed as though it doesn't, shortchanges everyone by half an hour a day. This one question prevents the most common upload error there is.
+**Vraag hoe de lijst met pauzes omgaat.** Een lijst waarop de lunch al is afgetrokken en die wordt verwerkt alsof dat niet zo is, kort iedereen een half uur per dag. Deze ene vraag voorkomt de meest voorkomende fout bij uploads.
 
-When the sheet is already totaled, still recompute from the punches when punches exist. When only totals exist, use them and say so — the anomaly checks that depend on punch times will not run, and the owner should know which safety nets are off.
+Is de lijst al opgeteld, reken dan toch opnieuw uit de kloktijden als die er zijn. Zijn er alleen totalen, gebruik die dan en zeg dat: de controles die kloktijden nodig hebben draaien dan niet, en de ondernemer moet weten welke vangnetten uit staan.
 
 ---
 
-## Normalizing
+## Gelijktrekken
 
-Produce one row per person per day:
+Maak één regel per persoon per dag:
 
 ```
-person | date | in | out | break_min | regular | ot | pto | holiday | job
+persoon | datum | begin | eind | pauze_min | gewoon | overwerk | verlof | ziekte | feestdag | project
 ```
 
-Rules that keep this honest:
+Regels die het eerlijk houden:
 
-- A shift crossing midnight belongs to the day it started, unless the owner's policy says otherwise
-- Overlapping entries for one person are never merged automatically — they are flagged
-- A row with an in and no out gets hours recorded as unknown, not estimated
-- Rounding follows the owner's stated policy; with no policy, do not round at all
+- Een dienst over middernacht hoort bij de dag waarop hij begon, tenzij de regeling van de ondernemer anders zegt
+- Overlappende regels voor één persoon worden nooit automatisch samengevoegd: ze worden gemeld
+- Een regel met een begintijd en geen eindtijd krijgt onbekende uren, geen geschatte
+- Afronden volgt de regel van de ondernemer; zonder regel rond je helemaal niet af
 
 ---
 
-## Worked example
+## Uitgewerkt voorbeeld
 
-Okonkwo Mechanical, week ending 3/15, five on the crew.
+Installatiebedrijf Van Dijk (fictief), maart, vijf man in de ploeg.
 
-- Gusto not connected. Ray uploaded a shared sheet with in and out times, breaks not deducted.
-- Confirmed: breaks are 30 minutes unpaid, taken daily, not punched.
-- Roster matched last period except one new apprentice, Dee, started Wednesday.
-- One row for Marcus on 3/12 has a 6:40 AM in and no out.
+- Geen salarispakket gekoppeld. Ruud uploadde een gedeelde lijst met begin- en eindtijden, pauzes niet afgetrokken.
+- Bevestigd: pauze is 30 minuten onbetaald, dagelijks, niet geklokt.
+- Personeelsbestand gelijk aan vorige periode, op één nieuwe leerling na: Dewi, begonnen op woensdag 11-03.
+- Eén regel van Mark op 12-03 heeft een begintijd van 06:40 en geen eindtijd.
 
-Reported: 5 people, 214 hours readable, 1 shift with no clock-out (Marcus, Thursday), 1 new hire to confirm hours for (Dee, started 3/12).
+Gemeld: 5 mensen, 790 uur leesbaar, 1 dienst zonder eindtijd (Mark, donderdag), 1 nieuwe medewerker van wie de uren en de indiensttreding moeten worden bevestigd (Dewi, begonnen 11-03).

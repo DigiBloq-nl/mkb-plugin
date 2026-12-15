@@ -1,83 +1,85 @@
 ---
 name: report-pack
-description: Delivers the owner's custom recurring report pack on a set cadence — runs the saved report definition from report-builder, wraps it in a business-pulse snapshot so the numbers have context, and hands over one chat summary plus the workbook. Defined once, then delivered on schedule without being asked again. Runs on any single connected data source, or entirely from an uploaded CSV or XLSX. Use it when the owner asks for their report pack, their weekly or monthly numbers, "send me the usual report," "run my report pack," "set this up to come every Monday," or "I want these numbers on a schedule."
+description: Levert het vaste rapportpakket van de ondernemer op een vast ritme. Draait de opgeslagen rapportdefinitie uit report-builder, zet er een business-pulse-momentopname omheen zodat de cijfers context hebben, en levert één samenvatting in de chat plus de werkmap. Eén keer vastgelegd, daarna op schema geleverd zonder dat erom gevraagd hoeft te worden. Werkt met elke afzonderlijke gekoppelde bron, of helemaal vanuit een geüploade CSV of XLSX. Gebruik het als de ondernemer vraagt om zijn rapportpakket of zijn cijfers van de week of de maand, of zegt "stuur me het gebruikelijke rapport", "draai mijn rapportpakket", "zet dit elke maandag klaar" of "ik wil deze cijfers vast op een schema".
 allowed-tools: Read, WebFetch
 ---
 
-# Report Pack
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Chain two skills so the owner's recurring numbers arrive on their own, with enough context to act on: `report-builder` for the pack itself, `business-pulse` for the surrounding picture.
+# Rapportpakket
 
-Owners already have the report they want in their head. What they do not have is it showing up on Monday without them chasing it. That is the whole job here.
+Koppel twee skills zodat de vaste cijfers van de ondernemer vanzelf binnenkomen, met genoeg context om erop te handelen: `report-builder` voor het pakket zelf, `business-pulse` voor het beeld eromheen.
 
-## Step 1 — The report pack (report-builder)
+Ondernemers hebben het rapport dat ze willen al in hun hoofd. Wat ze niet hebben, is dat het er maandag gewoon ligt zonder dat ze erachteraan moeten. Dat is hier het hele werk.
 
-Invoke `report-builder`. It owns the spec, the data pull, the math, and the workbook — do not rebuild any of that here.
+## Stap 1: Het rapportpakket (report-builder)
 
-- **Goes in:** the owner's description of the pack, or the name of a saved one.
-- **Comes out:** a chat summary, an XLSX workbook, and a saved definition.
+Roep `report-builder` aan. Die is eigenaar van de specificatie, het ophalen van de gegevens, de berekeningen en de werkmap; bouw daar hier niets van na.
 
-`report-builder` checks its saved definitions first. If the pack already exists, it reruns without re-interviewing the owner. If it does not, it builds the spec and confirms it once.
+- **Gaat erin:** de beschrijving van het pakket door de ondernemer, of de naam van een opgeslagen pakket.
+- **Komt eruit:** een samenvatting in de chat, een XLSX-werkmap en een opgeslagen definitie.
 
-**Gate — spec confirmation.** A brand-new pack gets one confirmation from the owner before it runs. A pack that already has a saved definition does not. Re-asking someone to describe a report they defined last month is the fastest way to make this command feel broken.
+`report-builder` kijkt eerst in zijn opgeslagen definities. Bestaat het pakket al, dan draait het opnieuw zonder de ondernemer opnieuw te ondervragen. Bestaat het niet, dan stelt het de specificatie op en laat het die één keer bevestigen.
 
-## Step 2 — The context snapshot (business-pulse)
+**Goedkeuringsmoment: de specificatie bevestigen.** Een nieuw pakket krijgt één bevestiging van de ondernemer voordat het draait. Een pakket met een opgeslagen definitie niet. Iemand vragen een rapport te beschrijven dat hij vorige maand al heeft vastgelegd, is de snelste manier om deze opdracht kapot te laten voelen.
 
-After the pack runs, invoke `business-pulse` for the same period.
+## Stap 2: De momentopname voor context (business-pulse)
 
-- **Goes in:** the period the pack covered.
-- **Comes out:** cash, sales trend, pipeline, watch list, and the one thing needing attention.
+Roep na het pakket `business-pulse` aan voor dezelfde periode.
 
-The pulse is context, not a second report. It answers the question the pack always raises: the numbers moved, but is the business fine?
+- **Gaat erin:** de periode die het pakket besloeg.
+- **Komt eruit:** geld, omzettrend, pijplijn, aandachtspunten en het ene ding dat aandacht nodig heeft.
 
-**No gate here.** Both steps are read-only. Nothing is sent, posted, or written to a ledger, so there is nothing for the owner to approve between them.
+De momentopname is context, geen tweede rapport. Ze beantwoordt de vraag die het pakket altijd oproept: de cijfers zijn veranderd, maar gaat het goed met het bedrijf?
 
-## Step 3 — Deliver as one thing
+**Hier geen goedkeuringsmoment.** Beide stappen lezen alleen. Er wordt niets verstuurd, gepubliceerd of geboekt, dus er is tussendoor niets voor de ondernemer om goed te keuren.
 
-One message, in this order: the pack summary, then the pulse in two or three lines, then the workbook.
+## Stap 3: Lever het als één geheel
 
-Ray Okonkwo at Okonkwo Mechanical gets his Monday pack — revenue by crew versus last year, AR aging, labor as a percent of revenue — and under it: cash at USD 61,400, two invoices past 60 days, one van still down. He reads both in ninety seconds and knows what Monday is.
+Eén bericht, in deze volgorde: de samenvatting van het pakket, dan de momentopname in twee of drie regels, dan de werkmap.
 
-Never send two separate deliverables. A pack and a pulse arriving apart is two things to read; together it is one briefing.
+Ruud van Dijk van Installatiebedrijf Van Dijk (fictief) krijgt zijn maandagpakket: omzet per ploeg tegenover vorig jaar, ouderdomsanalyse debiteuren, loonkosten als percentage van de omzet. Daaronder: € 61.400 op de bank, twee facturen ouder dan 60 dagen, één bus staat nog stil. Hij leest beide in anderhalve minuut en weet wat zijn maandag is.
 
-Render that briefing as one HTML artifact using the house artifact style (`../../shared/artifact-style.md`) — additive to the chat summary and workbook, never a replacement. The pack's headline metrics are stat tiles with their comparisons as context lines; the grouped report rows are a table with tabular-nums; the pulse context sits in its own panel below, its watch-list items carrying status pills (warn or critical); down sources named in one quiet footer line.
+Lever nooit twee losse stukken. Een pakket en een momentopname die apart binnenkomen zijn twee dingen om te lezen; samen zijn ze één briefing.
 
-## Step 4 — Set the cadence, once
+Maak van die briefing één HTML-pagina in de huisstijl (`../../shared/artifact-style.md`), als aanvulling op de samenvatting in de chat en de werkmap, nooit in plaats ervan. De kerncijfers van het pakket zijn stat-tegels met hun vergelijking als contextregel; de gegroepeerde rijen staan in een tabel met tabular-nums; de context van de momentopname staat in een eigen vak eronder, met statuslabels (waarschuwing of kritiek) bij de aandachtspunten; bronnen die niet bereikbaar waren staan in één rustige regel onderaan.
 
-**Offer the schedule one time, after a run the owner found useful.** Not before — a cadence offered on a pack nobody has seen yet is a subscription pitch.
+## Stap 4: Leg het ritme één keer vast
 
-Ask it plainly: "Want this every Monday morning?" On a yes, save the cadence with the report definition in `report-builder` and confirm in one line: "Saved. This runs every Monday morning."
+**Bied het schema één keer aan, na een run waar de ondernemer iets aan had.** Niet eerder: een ritme aanbieden voor een pakket dat nog niemand heeft gezien, is een abonnement verkopen.
 
-Then honor it. Every scheduled run repeats Steps 1 through 3 with no questions, no re-confirmation, and no cadence offer. A scheduled report that asks the owner anything has stopped being scheduled.
+Vraag het gewoon: "Wil je dit elke maandagochtend?" Bij een ja sla je het ritme op bij de rapportdefinitie in `report-builder` en bevestig je in één regel: "Opgeslagen. Dit draait elke maandagochtend."
 
-On a no, or on silence, drop it and never ask again.
+Houd je daar dan aan. Elke geplande run herhaalt stap 1 tot en met 3 zonder vragen, zonder opnieuw te bevestigen en zonder het ritme opnieuw aan te bieden. Een gepland rapport dat de ondernemer iets vraagt, is geen gepland rapport meer.
 
-On an interactive run only — never a scheduled one — close with one line on what was delivered, then the single most relevant next step and at most two others nearby:
+Bij een nee, of bij geen antwoord, laat je het los en vraag je het nooit meer.
 
-- If the pack raised a cash question: "cash forecast" runs `cash-flow-snapshot`.
-- If the pulse flagged overdue AR: "who owes me money" runs `invoice-chase`.
-- To change what the pack tracks: "build me a report" runs `report-builder`.
+Alleen bij een run waar de ondernemer bij is, nooit bij een geplande, sluit je af met één regel over wat er is geleverd, dan de meest relevante volgende stap en hooguit twee andere in de buurt:
 
-Max three offers. Never repeat an offer the owner declined this session.
+- Riep het pakket een vraag over geld op: "kasprognose" draait `cash-flow-snapshot`.
+- Meldde de momentopname achterstallige debiteuren: "wie moet mij nog betalen" draait `invoice-chase`.
+- Om te veranderen wat het pakket volgt: "maak een rapport" draait `report-builder`.
 
-## Step 5 — Handle a thin run without stopping it
+Hooguit drie aanbiedingen. Herhaal nooit een aanbod dat de ondernemer deze sessie heeft afgewezen.
 
-A scheduled run happens whether or not every connector is healthy. If a source is down, `report-builder` marks that metric "n/a" and names the source; the pack still ships.
+## Stap 5: Een dunne run afmaken zonder te stoppen
 
-**Never skip a scheduled delivery because data was incomplete.** A pack with one gap and a note is useful. A silent Monday reads as the plugin being broken, and the owner stops expecting it.
+Een geplande run gebeurt ook als niet elke koppeling gezond is. Valt een bron uit, dan zet `report-builder` dat cijfer op "n.v.t." en noemt het de bron; het pakket gaat toch de deur uit.
 
-If the owner has no connectors at all, the CSV path is the pack. Ask once for the export, run the identical report from the file, and keep the cadence.
+**Sla een geplande levering nooit over omdat de gegevens onvolledig waren.** Een pakket met één gat en een toelichting is nuttig. Een stille maandag leest alsof de plugin kapot is, en de ondernemer verwacht het daarna niet meer.
 
-## What not to do
+Heeft de ondernemer helemaal geen koppelingen, dan is de CSV-route het pakket. Vraag één keer om de export, draai hetzelfde rapport uit het bestand en houd het ritme aan.
 
-- **Do not re-interview the owner about a saved pack.** Check the saved definition first, every run.
-- **Do not rebuild the report logic here.** `report-builder` owns the spec, the math, and the workbook.
-- **Do not recompute the pulse numbers.** `business-pulse` owns them, so there is one set of figures.
-- **Do not offer the cadence twice.** Once, after a useful run, then never again.
-- **Do not ask anything on a scheduled run.** Scheduled means it arrives without the owner in the loop.
-- **Do not skip a run because a connector failed.** Ship it with the gap named.
-- **Do not deliver the pack and the pulse as two messages.** One briefing, one read.
+## Wat je niet doet
 
-## Using a tool that isn't listed
+- **Ondervraag de ondernemer niet opnieuw over een opgeslagen pakket.** Kijk elke run eerst naar de opgeslagen definitie.
+- **Bouw de rapportlogica hier niet na.** `report-builder` is eigenaar van de specificatie, de berekeningen en de werkmap.
+- **Reken de cijfers van de momentopname niet opnieuw uit.** `business-pulse` is er eigenaar van, zodat er één set cijfers is.
+- **Bied het ritme niet twee keer aan.** Eén keer, na een nuttige run, daarna nooit meer.
+- **Vraag niets bij een geplande run.** Gepland betekent dat het binnenkomt zonder dat de ondernemer erbij hoeft te zijn.
+- **Sla geen run over omdat een koppeling faalde.** Lever hem met het gat benoemd.
+- **Lever het pakket en de momentopname niet als twee berichten.** Eén briefing, één keer lezen.
 
-The connectors named in this skill are the tested paths, not a wall. If the owner wants this flow to use a tool that isn't connected or listed, offer `build-connector` — it checks the connector directory first and connects through Zapier otherwise, never hand-building against a raw API. Once the connection exists, the tool joins this skill like any other optional connector, under the same approval gates.
+## Een pakket gebruiken dat hier niet staat
+
+De koppelingen in deze skill zijn de geteste routes, geen muur. Wil de ondernemer dat deze werkwijze een pakket gebruikt dat niet gekoppeld is of hier niet staat, bied dan `build-connector` aan. Die kijkt eerst in de officiële koppelingenlijst en koppelt anders via Zapier, en bouwt nooit zelf iets tegen een kale API. Is de koppeling er eenmaal, dan hoort het pakket bij deze skill zoals elke andere optionele koppeling, met dezelfde goedkeuringsmomenten.

@@ -1,88 +1,103 @@
 ---
 name: plan-payroll
-description: Runs the payroll-confidence chain end to end — forecasts cash across the payroll window with cash-flow-snapshot, ranks and drafts overdue-invoice reminders with invoice-chase to close any gap, then assembles timesheets, flags every anomaly, and stages the run with payroll-prep. On Gusto the run is staged for the owner to submit; on QuickBooks Payroll, or with no payroll system, the last step is a validated run sheet the owner keys in. This chain never presses the payroll button. Builds on the ledger (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books), with Gmail or M365, PayPal, Square, Stripe, and either Gusto or QuickBooks Payroll adding detail, and falls back to CSV and timesheet uploads. Use it whenever payroll is the worry, including "can I make payroll," "payroll is due Friday," "plan payroll," "will I have enough to pay the crew," or "I need to run payroll but money is tight." Accepts optional horizon and payroll-date arguments.
+description: >
+  Doorloopt de keten rond de lonen: kasprognose tot en met de betaaldatum met
+  cash-flow-snapshot, herinneringen voor openstaande facturen met invoice-chase
+  om een tekort te dichten, en het mutatieoverzicht voor de
+  salarisadministratie met payroll-prep (uren, afwijkingen, mutaties). De
+  salarisadministratie verloont; deze keten berekent geen loon en drukt nooit
+  op de betaalknop. Bouwt op het boekhoudpakket (Digibloq, Moneybird, Xero of
+  Zoho Books, of e-Boekhouden en Exact Online via build-connector of export),
+  met Gmail, PayPal en Stripe voor detail, en valt terug op CSV-exports en
+  urenlijsten. Gebruik dit bij "kan ik de lonen betalen", "vrijdag moeten de
+  lonen eruit", "plan de lonen", "heb ik genoeg om de ploeg te betalen" of "de
+  lonen moeten eruit maar het geld is krap". Neemt optioneel een horizon en
+  een betaaldatum mee.
 allowed-tools: Read, WebFetch
 ---
 
-# Plan Payroll
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Three skills in order: know payroll is covered, close the gap if it is not, then run it.
+# Lonen plannen
 
-Owners do not ask two separate questions here. "Can I make payroll" and "run payroll" are one worry, and splitting them across two sessions is how a run gets keyed in at 11pm without anyone checking the bank balance first.
+Drie skills op volgorde: weten dat de lonen gedekt zijn, het gat dichten als dat niet zo is, en dan de loonrun klaarzetten.
 
-Parse arguments:
+Ondernemers stellen hier geen twee losse vragen. "Kan ik de lonen betalen" en "zet de lonen klaar" zijn één zorg, en ze over twee sessies verdelen is hoe een loonrun om 23:00 wordt doorgegeven zonder dat iemand eerst naar het banksaldo heeft gekeken.
 
-- `--horizon` (default `30`) — forecast window in days: 30, 60, or 90
-- `--payroll-date` (optional) — the date payroll runs; defaults to the next scheduled pay date
+Argumenten lezen:
 
-## Step 1 — Is payroll covered? (cash-flow-snapshot)
+- `--horizon` (standaard `30`): prognoseperiode in dagen: 30, 60 of 90
+- `--payroll-date` (optioneel): de betaaldatum van de lonen; standaard de eerstvolgende vaste betaaldatum
 
-Invoke `cash-flow-snapshot`. It owns the forecast math, the confidence bands, and the CSV fallback — do not rebuild any of it here.
+## Stap 1: Zijn de lonen gedekt? (cash-flow-snapshot)
 
-- **Goes in:** the horizon and the payroll date.
-- **Comes out:** a 30/60/90-day forecast, named risk flags, a chat summary, and an XLSX.
+Roep `cash-flow-snapshot` aan. Die is eigenaar van de prognose, de onzekerheidsmarges en de CSV-route; bouw daar hier niets van na.
 
-Say the verdict in one line before anything else: covered, tight, or short by a named dollar amount on a named date.
+- **Gaat erin:** de horizon en de betaaldatum.
+- **Komt eruit:** een prognose over 30, 60 of 90 dagen, benoemde risico's, een samenvatting in de chat en een XLSX.
 
-**Gate — where the chain goes next.** If payroll is comfortably covered, ask whether to skip the collection step and go straight to the run. If there is a gap, present it and wait for an explicit "see what we can collect" before Step 2.
+Zeg het oordeel eerst, in één regel: gedekt, krap, of een tekort van een genoemd bedrag op een genoemde datum.
 
-## Step 2 — Close the gap (invoice-chase)
+**Goedkeuringsmoment: waar de keten heen gaat.** Zijn de lonen ruim gedekt, vraag dan of de stap met de facturen kan worden overgeslagen en je direct naar de loonrun gaat. Is er een tekort, laat het zien en wacht op een uitdrukkelijk "kijk wat we kunnen innen" voordat je aan stap 2 begint.
 
-Invoke `invoice-chase`. It owns the ranking, the tone matching, and the send path per invoice type.
+## Stap 2: Het gat dichten (invoice-chase)
 
-- **Goes in:** the gap amount and the date it lands, from Step 1.
-- **Comes out:** ranked overdue invoices with a drafted reminder each, PayPal-issued invoices queued as PayPal sends and the rest as mail drafts.
+Roep `invoice-chase` aan. Die is eigenaar van de rangorde, de toon en de manier van versturen per soort factuur.
 
-Tie the ranking back to Step 1: show what gets collected inside the horizon and whether that actually closes the payroll gap. A reminder that pays in 45 days does nothing for a Friday run — say so.
+- **Gaat erin:** het tekort en de datum waarop het valt, uit stap 1.
+- **Komt eruit:** openstaande facturen op volgorde, met per factuur een herinnering in concept: via PayPal verstuurde facturen klaargezet als PayPal-herinnering, de rest als concept-mail.
 
-**Gate — nothing sends without approval.** Drafts only until the owner says send, per reminder or as a batch they name.
+Koppel de rangorde terug aan stap 1: laat zien wat er binnen de horizon binnenkomt en of dat het gat werkelijk dicht. Een herinnering die over 45 dagen betaald wordt, doet niets voor lonen van vrijdag; zeg dat. Bij consumenten geldt eerst de 14-dagenbrief voordat er incassokosten mogen worden gerekend (`../../shared/nl-fiscaal-kader.md`). Een herinnering aan een consument is dus nog geen geld op korte termijn.
 
-## Step 3 — Stage the run (payroll-prep)
+**Goedkeuringsmoment: niets gaat de deur uit zonder goedkeuring.** Alleen concepten, tot de ondernemer zegt "versturen", per herinnering of voor een groep die hij aanwijst.
 
-Invoke `payroll-prep`. It owns the period setup, the hour totals, the anomaly checks, and the books sync.
+## Stap 3: De loonrun klaarzetten (payroll-prep)
 
-- **Goes in:** the pay period, the roster, and the cash verdict from Step 1.
-- **Comes out:** a run sheet person by person, every anomaly flagged against the person it belongs to, totals, and the cash needed on the pay date.
+Roep `payroll-prep` aan. Die is eigenaar van de periode, de urentotalen, de controle op afwijkingen en het boeken in de administratie.
 
-Carry Step 1 forward instead of recomputing it. When `payroll-prep` reports whether the run clears, it uses the forecast this chain already produced, plus anything Step 2 is expected to collect.
+- **Gaat erin:** de loonperiode, het personeelsbestand en het kasoordeel uit stap 1.
+- **Komt eruit:** een mutatieoverzicht persoon voor persoon, elke afwijking gemeld bij de persoon waar hij bij hoort, totalen, en de loonkosten als de salarisadministratie die al heeft geleverd.
 
-**Gate — the flags, one at a time.** `payroll-prep` walks each anomaly separately. Do not collapse them into a single "looks good?" — each one is a person's pay.
+Neem stap 1 mee in plaats van opnieuw te rekenen. Als `payroll-prep` meldt of de run past, gebruikt het de prognose die deze keten al heeft gemaakt, plus wat stap 2 naar verwachting binnenhaalt.
 
-**Gate — the run itself.** With Gusto connected, the run is staged in Gusto (`payroll-prep` writes the approved inputs with `update_payroll`; `run_payroll` is never called). With QuickBooks Payroll connected, the connector holds the reads and no run-staging write, so the outcome is the validated run sheet the owner keys in — what the connector holds today, not a lesser path. Staging holds only when the source actually returned a roster and a schedule: payroll-prep stops the staging path when a connected source reports employees but delivers none, and the chain then ends on the run sheet, stated plainly. **The owner submits it.** With neither, the deliverable is a validated run sheet for manual entry, and that is a complete outcome, not a degraded one. This includes when Gusto reports blockers — the run sheet inherits the blocker list from `payroll-prep`.
+**Goedkeuringsmoment: de meldingen, één voor één.** `payroll-prep` loopt elke afwijking apart door. Voeg ze niet samen tot één "ziet dit er goed uit?": elke melding is iemands loon.
 
-## Step 4 — Close the loop
+**Goedkeuringsmoment: het overzicht zelf.** Er is in deze plugin geen directe koppeling met een salarispakket; Loket, Nmbrs en andere lopen via `build-connector` of een export. De uitkomst is een gecontroleerd mutatieoverzicht in de vorm die de salarisadministratie gebruikt, met een concept-mail als het per mail gaat. Dat is een volledige uitkomst, geen mindere. Bouw niets op een bron die medewerkers meldt maar er geen teruggeeft: `payroll-prep` stopt dan en vraagt om een export, en de keten eindigt op het overzicht, gewoon gezegd. **De salarisadministratie verloont, de ondernemer keurt goed en betaalt.**
 
-One recap, in this order: the cash verdict, what was sent and to whom, the projected position if the reminders convert, and the staged run — headcount, total hours, total gross, cash leaving the account, pay date, and any flags left open.
+## Stap 4: De cirkel rond
 
-Ray Okonkwo sees it in four lines: cash short USD 4,200 on the 15th, three reminders sent covering USD 6,800, two likely inside the window, run staged for 9 people at USD 18,340 with one missing punch still open on Marcus.
+Eén samenvatting, in deze volgorde: het kasoordeel, wat er is verstuurd en aan wie, de verwachte positie als de herinneringen worden betaald, en het klaargezette mutatieoverzicht: aantal mensen, totaal aantal uren, mutaties, loonkosten als de salarisadministratie ze heeft geleverd, betaaldatum, en eventuele meldingen die open bleven.
 
-## Output
+Ruud van Dijk (fictief) ziet het in vier regels: op de 25e € 4.200 tekort, drie herinneringen verstuurd voor samen € 6.800, waarvan er naar verwachting twee binnen de periode worden betaald, mutatieoverzicht voor 9 mensen klaar voor de salarisadministratie, met nog één ontbrekende uitkloktijd bij Mark.
 
-**Deliver the Step 4 recap per the owner's stored output preference — never default to a markdown file.** Check the `## Business context` block's `Output preference` (shared style guide rule, `../../shared/artifact-style.md`):
+## Uitvoer
 
-- **Visual artifact (the default):** render the recap as an HTML page in the house style — the cash verdict as the lead stat tile, the reminders sent and their projected collections in tabular-nums, and the staged run's totals with a pill on any flag left open. Projected cash is labeled projected.
-- **docx / md / notion / canva preference:** deliver the same content in that form — a DOCX or markdown file, a Notion page created via the connector (named destination, never overwriting), or a Canva Doc created via the Canva connector (a new design each run, named with the date; tables become lists); fall back to the visual artifact if Notion or Canva is not connected — and say that is why.
-- **Best for skill:** use the visual artifact — this output is one screen that answers "can I make payroll".
+**Lever de samenvatting van stap 4 in de vorm die de ondernemer heeft vastgelegd, nooit standaard als markdownbestand.** Kijk naar `Output preference` in het blok `## Business context` (huisstijlregel, `../../shared/artifact-style.md`):
 
-## Connector failures
+- **Visuele pagina (standaard):** maak de samenvatting als HTML-pagina in de huisstijl: het kasoordeel als eerste stat-tegel, de verstuurde herinneringen en hun verwachte opbrengst in tabular-nums, en de totalen van het mutatieoverzicht met een label bij elke melding die open bleef. Verwacht geld heet verwacht.
+- **Voorkeur docx, md, notion of canva:** lever dezelfde inhoud in die vorm: een DOCX- of markdownbestand, een Notion-pagina via de koppeling (met een naam, nooit iets overschrijven) of een Canva-document via de Canva-koppeling (elke run een nieuw ontwerp met de datum in de naam; tabellen worden lijsten). Is Notion of Canva niet gekoppeld, val dan terug op de visuele pagina en zeg dat dat de reden is.
+- **Beste vorm voor deze skill:** de visuele pagina. Dit is één scherm dat antwoord geeft op "kan ik de lonen betalen".
 
-If no ledger is reachable (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books — whichever the owner uses), stop and say so by category — the forecast is the foundation of the chain. If a payment connector or the mail connector (Gmail or M365) fails, name it and continue with the rest. If the payroll system fails, fall to the run sheet path rather than aborting; the owner still gets a payroll they can run. When the run cannot be staged or synced into the books — blockers, missing write access — say so in the Step 4 recap and deliver the run sheet plus the journal-entry summary for the bookkeeper to key in; `payroll-prep`'s blocker check decides which path applies.
+## Als een koppeling het niet doet
 
-## What not to do
+Is er geen boekhoudpakket bereikbaar (Digibloq, Moneybird, Xero of Zoho Books, of een ander via een koppeling of export), stop dan en zeg dat per categorie: de prognose is de basis van de keten. Valt een betaalkoppeling of de mailkoppeling uit, noem hem en ga door met de rest. Levert de salarisbron niets, ga dan over op de exportroute in plaats van af te breken; de ondernemer krijgt nog steeds een mutatieoverzicht dat hij kan doorgeven. Kan de loonjournaalpost niet via de koppeling worden geboekt, zeg dat in de samenvatting van stap 4 en lever de sluitende boeking voor de boekhouder om in te voeren.
 
-- **Do not submit payroll.** The chain stages; the owner submits. This holds even when the owner asks it to go ahead.
-- **Do not send a reminder without approval.** Drafts until told otherwise.
-- **Do not skip Step 1 because the owner asked to "just run payroll."** The cash check is thirty seconds and it is the reason this chain exists.
-- **Do not recompute the forecast inside Step 3.** One set of cash numbers, from one place.
-- **Do not batch the anomaly review.** One decision per person per issue.
-- **Do not treat a missing payroll connector as a blocker.** The run sheet is a designed path. Check for QuickBooks Payroll before concluding there is no payroll source; a business on QuickBooks often has it without having Gusto.
-- **Do not promise collected cash as if it landed.** Projected is projected; label it.
-- **Do not reproduce anyone's SSN, date of birth, home address, or bank number** anywhere in the chain's outputs (`../../shared/personal-data.md`).
+## Wat je niet doet
 
-## After the chain
+- **Start geen verloning en doe geen betaling.** De keten zet klaar; de salarisadministratie verloont en de ondernemer betaalt. Dat blijft zo, ook als de ondernemer vraagt om door te gaan.
+- **Verstuur geen herinnering en geen mutatieoverzicht zonder goedkeuring.** Concepten tot anders gezegd.
+- **Sla stap 1 niet over omdat de ondernemer "zet gewoon de lonen klaar" zei.** De kascontrole kost dertig seconden en is de reden dat deze keten bestaat.
+- **Reken de prognose in stap 3 niet opnieuw uit.** Eén set kasgetallen, van één plek.
+- **Bundel de beoordeling van afwijkingen niet.** Eén beslissing per persoon per kwestie.
+- **Bereken geen loon of loonheffing.** Loonkosten komen van de salarisadministratie, of staan er niet.
+- **Zie een ontbrekende salariskoppeling niet als blokkade.** Het mutatieoverzicht is een ontworpen route.
+- **Breng verwacht geld niet als ontvangen.** Verwacht is verwacht; zet dat erbij.
+- **Neem nergens in de uitvoer van de keten een BSN, geboortedatum, woonadres of rekeningnummer over** (`../../shared/personal-data.md`).
 
-Payroll is covered, the reminders are out, and the run is staged for the owner to submit. The natural next step is "pay the bills" — `/pay-the-bills` handles the vendor side with the same cash picture on screen. Also nearby: "cash forecast" (`cash-flow-snapshot`) to watch the position as the reminders convert, and "close the month" (`/close-month`) when the period wraps. Offer at most three, and skip any offer the owner already declined this session.
+## Na de keten
 
-## Using a tool that isn't listed
+De lonen zijn gedekt, de herinneringen zijn verstuurd en het mutatieoverzicht staat klaar voor de salarisadministratie. De logische volgende stap is "betaal de rekeningen": `/pay-the-bills` regelt de kant van de leveranciers met hetzelfde kasbeeld op het scherm. Ook in de buurt: "kasprognose" (`cash-flow-snapshot`) om de positie te volgen terwijl de herinneringen worden betaald, en "sluit de maand af" (`/close-month`) als de periode rond is. Bied er hooguit drie aan, en sla een aanbod over dat de ondernemer deze sessie al heeft afgewezen.
 
-The connectors named in this skill are the tested paths, not a wall. If the owner wants this flow to use a tool that isn't connected or listed, offer `build-connector` — it checks the connector directory first and connects through Zapier otherwise, never hand-building against a raw API. Once the connection exists, the tool joins this skill like any other optional connector, under the same approval gates.
+## Een pakket gebruiken dat hier niet staat
+
+De koppelingen in deze skill zijn de geteste routes, geen muur. Wil de ondernemer dat deze werkwijze een pakket gebruikt dat niet gekoppeld is of hier niet staat, bied dan `build-connector` aan. Die kijkt eerst in de officiële koppelingenlijst en koppelt anders via Zapier, en bouwt nooit zelf iets tegen een kale API. Is de koppeling er eenmaal, dan hoort het pakket bij deze skill zoals elke andere optionele koppeling, met dezelfde goedkeuringsmomenten.

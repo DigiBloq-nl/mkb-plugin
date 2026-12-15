@@ -1,72 +1,76 @@
-# Books Sync
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Posting the payroll to the ledger after it runs — through the connector when it has a
-journal-write path, otherwise as a balanced entry handed to the owner or bookkeeper to
-key in. Which ledgers can take the post through their connector is a capability that
-changes by release; check before promising it, and never name one ledger as the
-expected home for the entry.
+# Boeken in de administratie
+
+De loonrun in de administratie zetten nadat hij is verloond: via de koppeling als die
+boekingen kan schrijven, anders als sluitende boeking die de ondernemer of de boekhouder
+invoert. Welke boekhoudpakketten via hun koppeling boekingen kunnen ontvangen, verschilt per
+versie; controleer het voordat je het belooft, en noem nooit één pakket als de vanzelfsprekende
+plek voor de boeking (`../../../shared/connector-neutrality.md`).
 
 ---
 
 ## Timing
 
-**Sync after the run is submitted, never before.** The proposed run and the run that actually happened differ any time the owner edited a line at the last step, and posting the proposal creates a journal entry that will not reconcile to the bank.
+**Boek na de verloning, nooit ervoor.** Het voorstel en de run die werkelijk is gedraaid verschillen zodra de ondernemer of de salarisadministratie op het laatste moment iets heeft aangepast, en een boeking op het voorstel sluit nooit aan op de bank.
 
-Pull the final figures from the payroll provider where possible. Where the owner ran payroll manually, ask them to confirm the final gross and tax amounts before posting.
+Neem de definitieve bedragen uit de **loonjournaalpost** die de salarisadministratie levert. Heeft de ondernemer die niet, vraag dan of hij hem bij de salarisadministratie opvraagt. Reken de bedragen nooit zelf uit.
 
 ---
 
-## The entry
+## De boeking
 
-A standard payroll journal has these components:
+Een loonjournaalpost bevat in de regel deze onderdelen. De precieze rekeningen staan in het rekeningschema van het bedrijf; neem de indeling over van de journaalpost van de salarisadministratie.
 
-| Account | Side | Source |
+| Rekening | Kant | Bron |
 |---|---|---|
-| Wages expense (or job cost) | Debit | Gross wages by person, allocated |
-| Employer payroll tax expense | Debit | Employer share only |
-| Payroll liabilities — taxes withheld | Credit | Employee withholding |
-| Payroll liabilities — employer taxes | Credit | Employer share |
-| Cash | Credit | Net pay actually disbursed |
+| Brutolonen (of projectkosten) | Debet | Brutoloon per persoon, verdeeld |
+| Werkgeverslasten (sociale lasten, pensioen) | Debet | Alleen het werkgeversdeel |
+| Af te dragen loonheffing | Credit | Ingehouden loonheffing |
+| Af te dragen werkgeverslasten en pensioenpremies | Credit | Werkgeversdeel |
+| Netto te betalen lonen | Credit | Netto uit te betalen aan medewerkers |
 
-The entry must balance. If it does not, something in the source figures is wrong — say so and stop rather than plugging the difference to a suspense account. A forced balance hides the error permanently.
+De boeking moet sluiten. Doet ze dat niet, dan klopt er iets niet in de brongegevens. Zeg dat en stop, in plaats van het verschil op een tussenrekening te zetten. Een geforceerd sluitende boeking verstopt de fout voorgoed.
 
----
-
-## Job costing
-
-When the business tracks labor to jobs, allocate wages expense by the job hours already captured on the timesheets.
-
-- Allocate at **fully burdened cost** when the owner has given a burden rate. Otherwise allocate raw wages and label it as such.
-- **Do not invent a burden rate.** A made-up 22% loading makes every job margin wrong in the same invisible direction.
-- Hours with no job assigned go to unallocated labor, visibly, so the owner can see how much is drifting there. A large unallocated bucket is itself worth reporting.
+De betaling van de nettolonen en later de afdracht van de loonheffing aan de Belastingdienst lopen via de bank en worden tegen deze rekeningen afgeletterd. Die betalingen zijn een beslissing van de ondernemer; deze skill doet ze niet.
 
 ---
 
-## Reconciliation check
+## Uren op projecten
 
-After posting, verify:
+Boekt het bedrijf uren op projecten, verdeel de loonkosten dan over de projecturen die al op de urenstaten staan.
 
-1. Total debits equal total credits
-2. Net pay in the entry matches the actual bank debit from the payroll provider
-3. Job-allocated hours sum to total paid hours, minus whatever went unallocated
-4. The period the entry lands in matches the pay date, not the period end
-
-Point 4 catches the month-end straddle. A period ending March 31 with an April 4 pay date posts to April cash and, if the owner accrues, March wages. Ask which treatment they use rather than picking one.
+- Verdeel tegen een **integrale kostprijs per uur** als de ondernemer die heeft opgegeven. Anders verdeel je het kale brutoloon en zeg je dat erbij.
+- **Verzin geen opslag.** Een bedachte opslag van 22% maakt elke projectmarge verkeerd, en allemaal in dezelfde onzichtbare richting.
+- Uren zonder project gaan zichtbaar naar "niet toegerekende uren", zodat de ondernemer ziet hoeveel daar terechtkomt. Een grote post daar is op zich al het melden waard.
 
 ---
 
-## Accruals
+## Aansluitcontrole
 
-If the owner accrues wages at month end, the portion of the period worked in the prior month gets an accrual entry and a reversal. Ask once whether they accrue and remember the answer. Most small businesses do not, and adding accruals to books that have never had them makes the year harder to close, not easier.
+Controleer na het boeken:
+
+1. Totaal debet is gelijk aan totaal credit
+2. De netto lonen in de boeking komen overeen met de werkelijke afschrijving van de bank
+3. De projecturen tellen op tot het totaal betaalde uren, min wat niet is toegerekend
+4. De periode waarin de boeking valt, past bij de manier waarop het bedrijf boekt
+
+Punt 4 vangt de maandgrens. Een periode die op 31 maart eindigt met betaling op 4 april geeft een betaling in april en, als de ondernemer toerekent, loonkosten in maart. Vraag welke werkwijze hij gebruikt in plaats van er een te kiezen.
 
 ---
 
-## What to confirm back
+## Toerekenen aan de maand
 
-After posting, report plainly:
+Rekent de ondernemer lonen toe aan de maand waarin is gewerkt, dan krijgt het deel van de periode dat in de vorige maand viel een overlopende post en een terugboeking. Vraag één keer of hij dat doet en onthoud het antwoord. Veel kleine bedrijven doen het niet, en toerekening invoeren in een administratie die dat nooit had, maakt de jaarafsluiting zwaarder, niet lichter.
 
-> Posted to QuickBooks, March 20: USD 9,840 wages, USD 812 employer taxes, USD 10,652 cash.
-> USD 7,210 allocated across four jobs, USD 2,630 unallocated.
-> Entry balances and matches the Gusto debit.
+---
 
-Any of those three failing to line up gets said out loud, not smoothed over.
+## Wat je terugmeldt
+
+Meld na het boeken gewoon:
+
+> Geboekt in de administratie, 20-03: € 9.840 brutolonen, € 812 werkgeverslasten, € 7.050 netto te betalen (bedragen uit de loonjournaalpost van de salarisadministratie).
+> € 7.210 verdeeld over vier projecten, € 2.630 niet toegerekend.
+> De boeking sluit en de netto lonen komen overeen met de bankafschrijving.
+
+Klopt een van die drie niet, dan zeg je dat hardop en strijk je het niet glad.
