@@ -1,82 +1,86 @@
-# Onboarding
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-From "they said yes" to the end of the first 30 days.
+# Inwerken
 
----
-
-## The checklist
-
-Six groups. Generate it when the owner picks someone, with owners and dates on every line.
-
-**Paperwork.** Offer letter, employment agreement, the country's right-to-work and tax-withholding forms (in the US: I-9 and supporting documents, W-4 and state equivalent — substitute the local equivalents elsewhere, per `Country` in the `## Business context` block), direct deposit, emergency contact, any policy acknowledgments, and role-specific items — a driving record consent for a driving role, certification copies where the work requires them.
-
-**Payroll and benefits.** Employee record, pay rate, pay schedule, classification, tax withholding, benefits enrollment and its deadline, PTO accrual start.
-
-**Access and accounts.** Email, phone, any software they need, building or shop keys, alarm code, vehicle assignment and fuel card.
-
-**Equipment.** Tools, laptop or tablet, uniforms, PPE, vehicle. Ordered with enough lead time that day one is not spent waiting.
-
-**People and schedule.** Who they report to, who they shadow in week one, the day-one schedule hour by hour, and introductions to everyone they will work with.
-
-**Learning.** The SOPs relevant to the role, in reading order, from whatever the business already has written down. Safety and compliance training with its deadline. The first-week goal, stated concretely.
+Van "ze zeiden ja" tot het einde van de eerste 30 dagen. Dit is geen arbeidsrechtelijk of HR-advies; de juridische stukken laat de ondernemer controleren (`../../../shared/nl-fiscaal-kader.md`, paragraaf Loon en personeel).
 
 ---
 
-## The payroll handoff
+## De checklist
 
-Hand to `payroll-prep` and Gusto with: legal name, start date, pay rate and basis, classification (employee or contractor, exempt or non-exempt), work location, and pay schedule.
+Zes groepen. Maak hem als de ondernemer iemand kiest, met een eigenaar en een datum op elke regel.
 
-**Every one of those is confirmed by the owner before anything is created.** Wage, classification, and start date carry legal and tax consequences, and a misclassification is expensive to unwind months later.
+**Papierwerk.** Aanbiedingsbrief, arbeidsovereenkomst (met proeftijd, opzegtermijn en eventuele cao zoals de ondernemer of diens adviseur die vaststelt), controle van het identiteitsbewijs en een kopie voor de loonadministratie, de gegevens voor de loonheffingen (inclusief of de medewerker loonheffingskorting wil), bankrekening voor de loonbetaling, contactpersoon voor noodgevallen, ondertekende huisregels of reglementen, en functiegebonden zaken: een VOG als die voor de functie nodig is, kopieën van certificaten waar het werk dat vraagt. Zit het bedrijf niet in Nederland, gebruik dan de stukken van dat land, volgens `Country` in het blok `## Business context`.
 
-**Never create a payroll record automatically.** Show the values, get an explicit yes on each, then hand off.
+**Salaris en arbeidsvoorwaarden.** Gegevens voor de salarisadministratie, loon en inschaling, betaalritme, soort dienstverband, aanmelding voor de pensioenregeling als die er is, reiskosten- en andere vergoedingen, en vanaf wanneer vakantie-uren worden opgebouwd.
 
-**Classification is not a guess.** If it is genuinely unclear whether a role is employee or contractor, or exempt or non-exempt, say so and point the owner at their accountant or counsel. Getting it wrong is a real liability and this skill is not the place to decide it.
+**Toegang en accounts.** Mail, telefoon, de software die nodig is, sleutels van pand of werkplaats, alarmcode, bedrijfsauto en tankpas.
 
----
+**Spullen.** Gereedschap, laptop of tablet, werkkleding, persoonlijke beschermingsmiddelen, bedrijfsauto. Op tijd besteld, zodat dag één niet opgaat aan wachten.
 
-## Offer letter and signatures
+**Mensen en rooster.** Aan wie ze rapporteren, met wie ze in week één meelopen, het rooster van dag één per uur, en kennismaking met iedereen met wie ze gaan werken.
 
-The offer letter states role, start date, pay, classification, reporting line, and any conditions — background check, license verification, probation period.
+**Leren.** De werkinstructies die bij de functie horen, in leesvolgorde, uit wat het bedrijf al heeft opgeschreven. Veiligheids- en verplichte trainingen met hun deadline (bijvoorbeeld VCA als het werk dat vraagt). Het doel van de eerste week, concreet.
 
-**With DocuSign connected**, route for signature. **Without it**, produce the DOCX and PDF and the owner sends them. Either way the owner approves the exact document and the recipient before it goes anywhere.
-
-**Do not send an offer before the owner has confirmed the numbers in it.** An offer letter is a commitment, and a wrong rate in writing is a conversation nobody wants to have twice.
+**Leg alleen vast wat nodig is.** BSN, kopie identiteitsbewijs en bankgegevens horen in de salarisadministratie, niet in deze checklist, de pagina of de chat (`../../../shared/personal-data.md`). De checklist noemt dat het geregeld moet worden, niet de gegevens zelf.
 
 ---
 
-## Day one
+## De overdracht aan de salarisadministratie
 
-A bad first day is the most common cause of a hire not sticking, and it is entirely preventable. Almost always it is the same failure: their access does not work and nobody knows what they should be doing.
+Draag over aan `payroll-prep` en de salarisadministratie (Loket, Nmbrs of de accountant; via `build-connector` of een overzicht, er is geen standaardkoppeling) met: naam zoals op het identiteitsbewijs, startdatum, loon en grondslag (per uur of per maand), aantal uren, soort dienstverband (vast of tijdelijk, werknemer of oproepkracht), werkplek en betaalritme.
 
-The day-one schedule is specific:
+**Elk van die gegevens bevestigt de ondernemer voordat er iets wordt aangemaakt.** Loon, soort dienstverband en startdatum hebben juridische en fiscale gevolgen, en een fout is maanden later duur om terug te draaien.
+
+**Maak nooit automatisch een record in de salarisadministratie aan.** Laat de waarden zien, krijg op elke waarde een uitdrukkelijk ja, en draag dan over.
+
+**Werknemer of zelfstandige is geen gok.** Is echt onduidelijk of iemand werknemer is of als zelfstandige (zzp'er) werkt, zeg dat dan en verwijs de ondernemer naar de accountant of een jurist. Schijnzelfstandigheid is een reëel risico en deze skill is niet de plek om het te beslissen. Bereken ook geen loon, nettoloon of loonheffing.
+
+---
+
+## Aanbiedingsbrief en ondertekening
+
+De aanbiedingsbrief noemt functie, startdatum, loon, aantal uren, soort dienstverband, aan wie de medewerker rapporteert, en eventuele voorwaarden: een VOG, controle van certificaten, de proeftijd zoals de ondernemer die vaststelt. Het concept wordt gemarkeerd als te controleren door een jurist of HR-adviseur; schrijf geen arbeidsrechtelijke bepalingen als vaststaand.
+
+**Is DocuSign gekoppeld**, stuur dan ter ondertekening. **Zonder DocuSign** maak je DOCX en PDF en verstuurt de ondernemer ze. In beide gevallen keurt de ondernemer het exacte document en de ontvanger goed voordat het ergens heen gaat.
+
+**Verstuur geen aanbod voordat de ondernemer de getallen erin heeft bevestigd.** Een aanbiedingsbrief is een toezegging, en een verkeerd loon op papier is een gesprek dat niemand twee keer wil voeren.
+
+---
+
+## Dag één
+
+Een slechte eerste dag is de vaakste reden dat een nieuwe medewerker niet blijft, en het is volledig te voorkomen. Bijna altijd is het dezelfde fout: de toegang werkt niet en niemand weet wat de nieuwe moet doen.
+
+Het rooster van dag één is concreet:
 
 ```
-7:00  Ray - welcome, paperwork, walk the shop
-8:00  Marcus - truck, tools, inventory
-9:00  Ride along with Marcus, 3 service calls
-3:00  Ray - questions, what week 1 looks like
+07:00  Ruud: welkom, papierwerk, rondgang werkplaats
+08:00  Marco: bus, gereedschap, voorraad
+09:00  Mee met Marco, 3 servicebezoeken
+15:00  Ruud: vragen, hoe week 1 eruitziet
 ```
 
-**Confirm access works the day before, not on the morning.** Email, keys, alarm code, vehicle. This is the single highest-value item on the checklist.
+**Controleer de dag ervoor dat de toegang werkt, niet op de ochtend zelf.** Mail, sleutels, alarmcode, bus. Dit is het waardevolste punt op de checklist.
 
 ---
 
-## The first 30 days
+## De eerste 30 dagen
 
-Three checkpoints, on the calendar before day one:
+Drie momenten, in de agenda vóór dag één:
 
-**End of week 1.** Do they have what they need? What is unclear? Cheap to fix now.
+**Einde week 1.** Heeft de nieuwe medewerker wat nodig is? Wat is onduidelijk? Nu nog goedkoop om op te lossen.
 
-**Day 14.** How is the work going, from both sides. First real feedback, in both directions.
+**Dag 14.** Hoe gaat het werk, van beide kanten. De eerste echte feedback, in beide richtingen.
 
-**Day 30.** Honest read on fit against the rubric that got them hired. The same criteria, now with evidence from actual work. This is the moment to address a mismatch, and it is the moment most SMBs skip and then regret at month six.
+**Dag 30.** Een eerlijk beeld van hoe het past bij de criteria waarop de medewerker werd aangenomen. Dezelfde criteria, nu met bewijs uit echt werk. Dit is het moment om een mismatch te bespreken, ruim binnen een eventuele proeftijd, en het is het moment dat de meeste mkb-bedrijven overslaan en in maand zes betreuren.
 
 ---
 
-## Closing the loop
+## De cirkel rond maken
 
-Two things worth doing when the hire is settled:
+Twee dingen die de moeite waard zijn als de nieuwe medewerker is ingewerkt:
 
-**Feed the outcome back.** Which rubric criteria actually predicted performance, and which turned out not to matter. The next hire's rubric gets better for it, and that compounds.
+**Leg de uitkomst terug.** Welke criteria voorspelden de prestaties echt, en welke deden er achteraf niet toe. De criteria voor de volgende vacature worden er beter van, en dat stapelt zich op.
 
-**Capture their first-weeks questions.** Every question a new person had to ask is a gap in the knowledge base. Collect them into a running list for the owner — a new hire is the best SOP auditor the company will ever have, and only for about a month.
+**Verzamel de vragen uit de eerste weken.** Elke vraag die een nieuwe medewerker moest stellen, is een gat in de vastgelegde kennis. Verzamel ze in een doorlopende lijst voor de ondernemer: een nieuwe medewerker is de beste controleur van werkinstructies die het bedrijf ooit krijgt, en dat maar een maand lang.

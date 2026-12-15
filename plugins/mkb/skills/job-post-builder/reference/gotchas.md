@@ -1,68 +1,86 @@
-# Gotchas
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-## 1. DocuSign login state
+# Valkuilen
 
-✗ **Bad:** Claude navigates to `https://app.docusign.com` and immediately tries
-to upload the offer letter without checking whether the user is logged in.
+## 1. Inlogstatus van DocuSign
 
-✓ **Good:** Immediately after navigating to DocuSign, check for a login screen.
-If a login prompt appears, pause and ask the user to log in, then wait for
-confirmation before continuing.
+✗ **Fout:** Claude gaat naar `https://app.docusign.com` en probeert meteen de
+aanbiedingsbrief te uploaden zonder te kijken of de ondernemer is ingelogd.
 
-**Why it matters:** DocuSign redirects unauthenticated sessions silently. If the
-login check is skipped, the automation tries to click UI elements that don't exist
-and fails mid-flow with no clear error.
+✓ **Goed:** kijk direct na het openen van DocuSign of er een inlogscherm is. Verschijnt er
+een, wacht dan en vraag de ondernemer in te loggen, en ga pas verder na bevestiging.
 
----
-
-## 2. Missing candidate details before entering the browser
-
-✗ **Bad:** Claude reaches Phase 6, opens DocuSign in Chrome, and then asks mid-flow:
-"What's the candidate's email address?"
-
-✓ **Good:** If the user chose DocuSign delivery in Phase 1, collect the candidate's
-full name and email address before Phase 6 begins — either in Phase 1 or at the
-end of Phase 5. Never enter the browser flow without both fields.
-
-**Why it matters:** Interrupting an open browser session to collect missing data
-disrupts the automation state and confuses the user.
+**Waarom het telt:** DocuSign stuurt niet-ingelogde sessies stilletjes door. Sla je de
+controle over, dan probeert de automatisering te klikken op onderdelen die er niet zijn en
+loopt hij halverwege vast zonder duidelijke fout.
 
 ---
 
-## 3. Re-asking for context the user already provided
+## 2. Gegevens van de kandidaat ontbreken als de browser opengaat
 
-✗ **Bad:** The user says "we need to hire a senior PM, fully remote, USD 160–180k"
-and Phase 1 asks for role title, location, and compensation anyway.
+✗ **Fout:** Claude komt bij fase 6, opent DocuSign in Chrome en vraagt dan midden in de
+route: "Wat is het mailadres van de kandidaat?"
 
-✓ **Good:** Extract role title, location, and compensation from the message, confirm
-them in a single sentence, and ask only for the fields that are genuinely missing.
+✓ **Goed:** koos de ondernemer in fase 1 voor DocuSign, verzamel dan vóór fase 6 de
+volledige naam en het mailadres van de kandidaat, in fase 1 of aan het eind van fase 5.
+Begin nooit aan de browserroute zonder beide.
 
-**Why it matters:** The skill explicitly requires "one focused clarifying question
-rather than a long form." Redundant questions break trust and slow the workflow.
-
----
-
-## 4. Silently expanding the user's existing format
-
-✗ **Bad:** The user has a 3-section job post on file. Claude produces a 7-section
-post based on `job-post-structure.md` without asking.
-
-✓ **Good:** Map the user's existing format against the reference, identify missing
-sections, and ask one question: "Your existing JD has X and Y — want me to add Z,
-or keep your current format?"
-
-**Why it matters:** The user's format is the source of truth. Overriding it silently
-may conflict with internal HR or legal standards the user hasn't mentioned.
+**Waarom het telt:** een open browsersessie onderbreken voor ontbrekende gegevens
+verstoort de automatisering en verwart de ondernemer.
 
 ---
 
-## 5. Inventing compensation figures
+## 3. Opnieuw vragen wat de ondernemer al gaf
 
-✗ **Bad:** No salary range was provided, so Claude writes "USD 120,000–USD 150,000 DOE"
-in the job post or offer letter.
+✗ **Fout:** de ondernemer zegt "we zoeken een ervaren projectleider, volledig thuis,
+€ 4.500 tot € 5.200 bruto per maand", en fase 1 vraagt toch naar functienaam, werkplek en
+salaris.
 
-✓ **Good:** If compensation isn't provided, omit the range from the job post entirely.
-In the offer letter, use `[ANNUAL SALARY — confirm with HR]` as a bracketed placeholder.
+✓ **Goed:** haal functienaam, werkplek en salaris uit het bericht, bevestig ze in één zin,
+en vraag alleen naar wat echt ontbreekt.
 
-**Why it matters:** Inventing compensation figures creates legal and HR liability.
-The skill's instructions are explicit: "Don't invent a range."
+**Waarom het telt:** de skill vraagt uitdrukkelijk om één gerichte vraag in plaats van een
+lang formulier. Overbodige vragen kosten vertrouwen en vertragen het werk.
+
+---
+
+## 4. De bestaande opmaak van de ondernemer stilletjes uitbreiden
+
+✗ **Fout:** de ondernemer heeft een vacature met 3 onderdelen. Claude maakt een vacature
+met 7 onderdelen op basis van `job-post-structure.md` zonder het te vragen.
+
+✓ **Goed:** leg de bestaande opmaak naast de referentie, stel vast welke onderdelen
+ontbreken, en stel één vraag: "Je bestaande vacature heeft X en Y; zal ik Z toevoegen, of
+houden we je huidige opmaak aan?"
+
+**Waarom het telt:** de opmaak van de ondernemer is leidend. Ongevraagd overschrijven kan
+botsen met interne afspraken die de ondernemer niet noemde.
+
+---
+
+## 5. Salaris of arbeidsvoorwaarden verzinnen
+
+✗ **Fout:** er is geen salaris gegeven, dus Claude schrijft "€ 3.200 tot € 3.800, afhankelijk
+van ervaring" in de vacature of de aanbiedingsbrief, of vult zelf een proeftijd of
+opzegtermijn in.
+
+✓ **Goed:** is er geen salaris gegeven, laat het onderdeel dan helemaal uit de vacature. In de
+aanbiedingsbrief zet je `<SALARIS: bevestigen>` als invulveld. Proeftijd, opzegtermijn,
+cao en pensioen blijven invulvelden tot de ondernemer ze heeft laten controleren.
+
+**Waarom het telt:** verzonnen salarissen en voorwaarden leveren juridische en
+personeelsrisico's op. De skill zegt het uitdrukkelijk: verzin geen bedrag.
+
+---
+
+## 6. Een vacature die onbedoeld onderscheid maakt
+
+✗ **Fout:** "Wij zoeken een jonge, enthousiaste monteur (m) met Nederlands als moedertaal."
+
+✓ **Goed:** "Wij zoeken een enthousiaste servicemonteur (m/v/x) die vlot in het Nederlands
+met klanten communiceert."
+
+**Waarom het telt:** leeftijd, geslacht en afkomst zijn beschermde kenmerken. Een
+vacature met zulke formuleringen kan leiden tot een klacht bij het College voor de
+Rechten van de Mens, en ze schrikt goede kandidaten af. Het werk bepaalt de eis, niet het
+beeld van de vorige medewerker.

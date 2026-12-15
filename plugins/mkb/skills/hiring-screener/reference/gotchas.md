@@ -1,183 +1,199 @@
-# Gotchas
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Failure modes that produce an unfair shortlist, an indefensible one, or a candidate experience that costs the owner their reputation.
+# Valkuilen
 
----
-
-## Gotcha: screening without a rubric
-
-**Why it matters:** With no rubric, scoring runs on impressions. Impressions are where bias lives, and there is nothing to show the owner or the candidate when someone asks why.
-
-### Bad
-
-```
-"I've read all 40. Here are the 5 strongest."
-```
-
-Strongest by what measure? Nobody can check it, including the model that wrote it.
-
-### Good
-
-```
-"Before I read any of these — there's no scoring rubric from the job post.
-Ten minutes to build one and every score afterward is defensible. Want to
-do that now?"
-```
+Fouten die een oneerlijke of onverdedigbare shortlist opleveren, of een ervaring voor kandidaten die de ondernemer de reputatie kost. Alle namen zijn verzonnen.
 
 ---
 
-## Gotcha: scoring something the rubric does not name
+## Valkuil: beoordelen zonder criteria
 
-**Why it matters:** Several of these are unlawful, all of them are noise, and the owner cannot see it happening because the score looks the same either way.
+**Waarom het telt:** zonder criteria wordt er op indruk gescoord. In indrukken zit vooringenomenheid, en er is niets om de ondernemer of de kandidaat te laten zien als iemand vraagt waarom.
 
-### Bad
-
-```
-Candidate 12: 5 years commercial rooftop, strong diagnostics.
-Note: two-year gap 2022-2024, and the resume has several typos.
-```
-
-Neither of those is in the rubric. Both just moved the ranking.
-
-### Good
+### Fout
 
 ```
-Candidate 12: 5 years commercial rooftop (3), diagnostics on packaged
-units (3), direct customer contact (2). Work orders and controls not
-evidenced — scored as dashes.
-73.3 points earned of 80 assessed weight = 92.
-Evidence quoted for each.
+"Ik heb alle 40 gelezen. Dit zijn de 5 sterkste."
 ```
 
-That number is reproducible: 35 + 25 + (20 × 2/3) = 73.3, over the 80 of weight actually assessed. The 20 behind the two dashes is out of both sides, per `rubric.md`.
+Sterkst volgens welke maatstaf? Niemand kan het controleren, ook het model niet dat het schreef.
 
-Never raise the gap yourself. If the owner brings it up first, say plainly that it cannot be scored, and offer the legitimate version: an interview question you can draft for them. It is never a score.
-
----
-
-## Gotcha: the prestige proxy
-
-**Why it matters:** School name, resume polish, and job-title inflation all track money and schooling far more than they track competence in the work. In the trades particularly, the best candidate frequently has the worst-looking document.
-
-### Bad
-
-Rank the tidy two-page resume from the well-known company above the one-page list from the small shop, without comparing what each person actually did.
-
-### Good
-
-Strip names, schools, and formatting before scoring. Compare the described work against the criteria. Bring identity back only once the ranking is done.
-
----
-
-## Gotcha: rejecting for a missing fact
-
-**Why it matters:** People who are bad at resumes are not bad at the job. Silently dropping them is how an SMB loses the hire it wanted over a formatting problem.
-
-### Bad
+### Goed
 
 ```
-Candidate 23: no EPA cert listed. Declined.
-```
-
-### Good
-
-```
-Candidate 23: cannot assess — 608 not mentioned, everything else scores
-well. Drafted a two-line question. 4 candidates are in this band.
+"Voordat ik er een lees: er zijn geen beoordelingscriteria bij de vacature.
+Tien minuten om ze op te stellen, en elke score daarna is te verdedigen.
+Zullen we dat nu doen?"
 ```
 
 ---
 
-## Gotcha: the invented rejection reason
+## Valkuil: iets scoren wat de criteria niet noemen
 
-**Why it matters:** It is a lie the candidate can sometimes check, and in a mid-size town those circulate. It also invites an argument the owner never needed to have.
+**Waarom het telt:** een aantal van deze signalen is verboden om op te selecteren, allemaal zijn ze ruis, en de ondernemer ziet het niet gebeuren omdat de score er hetzelfde uitziet.
 
-### Bad
-
-```
-"We've decided to go with candidates who have more experience."
-```
-
-Written about someone with more experience than the person hired.
-
-### Good
-
-Either a true and useful reason:
+### Fout
 
 ```
-"The 608 Universal is what ruled it out for this role. If you get it,
-send me a note."
+Kandidaat 12: 5 jaar dakunits zakelijk, sterke storingsdiagnose.
+Opmerking: gat van twee jaar 2022 tot 2024, en het cv heeft een paar taalfouten.
 ```
 
-Or no reason at all, kindly. Both are honest. The invented middle is not.
+Geen van beide staat in de criteria. Beide hebben net de rangschikking verschoven.
+
+### Goed
+
+```
+Kandidaat 12: 5 jaar dakunits zakelijk (3), storingsdiagnose op compacte
+units (3), rechtstreeks klantcontact (2). Werkbonnen en regeltechniek niet
+aangetoond: gescoord als streepjes.
+73,3 punten behaald van 80 beoordeeld gewicht = 92.
+Bewijs geciteerd bij elk.
+```
+
+Dat getal is na te rekenen: 35 + 25 + (20 × 2/3) = 73,3, over de 80 aan gewicht die echt is beoordeeld. De 20 achter de twee streepjes valt aan beide kanten weg, volgens `rubric.md`.
+
+Begin nooit zelf over het gat. Brengt de ondernemer het eerst ter sprake, zeg dan ronduit dat het niet te scoren is, en bied de legitieme versie aan: een vraag voor het gesprek die je voor hem kunt opschrijven. Het is nooit een score.
 
 ---
 
-## Gotcha: silence
+## Valkuil: het aanzien als maatstaf
 
-**Why it matters:** The two-week no-reply costs more goodwill than any decline. The candidate tells people, and in a trade in a mid-size town that reaches the person the owner wants to hire next year.
+**Waarom het telt:** naam van de opleiding, verzorgdheid van het cv en opgeblazen functietitels hangen veel meer samen met geld en opleiding dan met vakmanschap. Juist in technische beroepen heeft de beste kandidaat vaak het minst mooie document.
 
-### Bad
+### Fout
 
-Send the three invites. Deal with the other 37 later, which means never.
+Het nette cv van twee pagina's van het bekende bedrijf boven de lijst van één pagina van het kleine bedrijf zetten, zonder te vergelijken wat ieder echt deed.
 
-### Good
+### Goed
 
-Draft all 40 replies in the same pass. Declines go out as soon as the decision is real, not when the role closes.
-
----
-
-## Gotcha: sending without approval
-
-**Why it matters:** A rejection sent to the person who was supposed to get an interview cannot be recalled. It is the kind of mistake an owner remembers for years, and it is one mis-sorted list away.
-
-### Bad
-
-Send the batch and report it afterward.
-
-### Good
-
-```
-Ready to send, pending your yes:
-  3 interview invites — Marcus O., Dana R., Priya S.
-  2 holds through Aug 8 — Luis T., Ana G.
-  31 declines — Alvarez, Brennan, Cho, Deng, Ferro, … (full list below)
-  4 question emails (cannot-assess) — Kim, Osei, Vance, Whitlock
-Want to read any before I send?
-```
-
-Grouped, so approving forty is one decision. But it is still a decision.
+Haal namen, opleidingen en opmaak weg vóór het scoren. Vergelijk het beschreven werk met de criteria. Breng de identiteit pas terug als de rangschikking klaar is.
 
 ---
 
-## Gotcha: deciding the hire
+## Valkuil: afwijzen op een ontbrekend feit
 
-**Why it matters:** The owner has context no resume carries — a reference they trust, how the person fits the crew, what happened in the room. Presenting a ranking as a decision takes that away and puts the responsibility somewhere it does not belong.
+**Waarom het telt:** wie slecht is in cv's, is niet slecht in het werk. Ze stilletjes laten vallen is hoe een mkb-bedrijf de kandidaat die het wilde verliest op de opmaak.
 
-### Bad
-
-```
-"Marcus is your hire."
-```
-
-### Good
+### Fout
 
 ```
-"Ranked by the rubric: Marcus 89, Dana 84, Priya 81. Evidence on each below.
-Dana scores lower on rooftop specifically but higher on customer contact,
-which you weighted at 20 — worth a look if that's the bigger gap on the crew."
+Kandidaat 23: geen F-gassencertificaat vermeld. Afgewezen.
+```
+
+### Goed
+
+```
+Kandidaat 23: niet te beoordelen. Certificaat niet genoemd, de rest scoort
+goed. Vraag van twee regels klaargezet. Er zitten 4 kandidaten in deze groep.
 ```
 
 ---
 
-## Gotcha: auto-creating the payroll record
+## Valkuil: een verzonnen reden voor afwijzing
 
-**Why it matters:** Pay rate, classification, and start date have legal and tax consequences. A misclassification found six months later is expensive, and nobody remembers who typed it.
+**Waarom het telt:** het is een leugen die de kandidaat soms kan nagaan, en in een middelgrote stad gaan die rond. Het lokt ook een discussie uit die de ondernemer nooit had hoeven voeren.
 
-### Bad
+### Fout
 
-Push the new hire to Gusto as part of the onboarding checklist.
+```
+"We hebben gekozen voor kandidaten met meer ervaring."
+```
 
-### Good
+Geschreven aan iemand met meer ervaring dan degene die werd aangenomen.
 
-Show the exact values, confirm each with the owner, then hand off. When employee-versus-contractor or exempt-versus-non-exempt is genuinely unclear, say so and point at their accountant rather than picking one.
+### Goed
+
+Een ware en nuttige reden:
+
+```
+"Het ontbrekende F-gassencertificaat was voor deze functie de doorslag. Haal
+je het, stuur me dan een berichtje."
+```
+
+Of helemaal geen reden, vriendelijk. Beide zijn eerlijk. Het verzonnen midden niet.
+
+---
+
+## Valkuil: stilte
+
+**Waarom het telt:** twee weken zonder antwoord kost meer goodwill dan welke afwijzing ook. De kandidaat vertelt het door, en in een vak in een middelgrote stad bereikt dat de persoon die de ondernemer volgend jaar wil aannemen.
+
+### Fout
+
+De drie uitnodigingen versturen. De andere 37 later doen, dus nooit.
+
+### Goed
+
+Schrijf alle 40 antwoorden in dezelfde ronde. Afwijzingen gaan weg zodra het besluit echt is, niet als de vacature sluit.
+
+---
+
+## Valkuil: versturen zonder goedkeuring
+
+**Waarom het telt:** een afwijzing aan de persoon die een uitnodiging had moeten krijgen, is niet terug te halen. Het is het soort fout dat een ondernemer jaren onthoudt, en het zit één verkeerd gesorteerde lijst ver weg.
+
+### Fout
+
+De hele reeks versturen en het achteraf melden.
+
+### Goed
+
+```
+Klaar om te versturen, wacht op je ja:
+  3 uitnodigingen: Marco R., Daan W., Priya S.
+  2 keer even wachten tot 08-08: Luuk T., Anouk G.
+  31 afwijzingen: Bakker, De Groot, Jansen, Kaya, Mulder, ... (volledige lijst hieronder)
+  4 mails met een vraag (niet te beoordelen): Kim, Osei, Visser, Willems
+Wil je er eerst een paar lezen voordat ik ze verstuur?
+```
+
+Gegroepeerd, zodat veertig goedkeuren één beslissing is. Maar het blijft een beslissing.
+
+---
+
+## Valkuil: zelf beslissen wie wordt aangenomen
+
+**Waarom het telt:** de ondernemer heeft context die geen cv draagt: een referentie die die vertrouwt, hoe iemand in het team past, wat er in het gesprek gebeurde. Een rangschikking als besluit presenteren haalt dat weg en legt de verantwoordelijkheid op een plek waar ze niet hoort. Een besluit over mensen hoort onder de AVG ook niet volledig geautomatiseerd te worden genomen.
+
+### Fout
+
+```
+"Marco wordt je nieuwe monteur."
+```
+
+### Goed
+
+```
+"Gerangschikt op de criteria: Marco 89, Daan 84, Priya 81. Bewijs bij elk
+hieronder. Daan scoort lager op dakunits maar hoger op klantcontact, dat je
+op 20 woog; de moeite van een blik waard als dat het grotere gat in het team is."
+```
+
+---
+
+## Valkuil: automatisch een record in de salarisadministratie aanmaken
+
+**Waarom het telt:** loon, soort dienstverband en startdatum hebben juridische en fiscale gevolgen. Een fout die zes maanden later wordt gevonden, is duur, en niemand weet nog wie hem intikte.
+
+### Fout
+
+De nieuwe medewerker als onderdeel van de inwerkchecklist doorzetten naar de salarisadministratie.
+
+### Goed
+
+Laat de exacte waarden zien, bevestig ze elk met de ondernemer, en draag dan over. Is werknemer of zelfstandige echt onduidelijk, zeg dat dan en verwijs naar de accountant in plaats van er een te kiezen.
+
+---
+
+## Valkuil: sollicitatiegegevens blijven rondslingeren
+
+**Waarom het telt:** cv's bevatten persoonsgegevens, en de AVG vraagt dat je ze niet langer bewaart dan nodig. Een map met veertig cv's van drie jaar geleden is een risico zonder nut.
+
+### Fout
+
+De procedure afronden en de sollicitatiemap laten staan.
+
+### Goed
+
+Meld aan het eind van de procedure welke gegevens er nog zijn en dat ze verwijderd horen te worden, behalve bij kandidaten die toestemming gaven om ze langer te bewaren. Verwijder zelf niets zonder opdracht van de ondernemer.

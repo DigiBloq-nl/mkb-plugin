@@ -1,116 +1,120 @@
-# Reply drafting
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Read [the shared voice profile](../../../shared/voice-profile.md) first. Every draft here goes out under the owner's name, and voice drift between skills is the thing owners notice fastest.
+# Antwoorden schrijven
 
-If no profile exists, write plainly in a neutral register and say the profile is missing. Do not guess a personality — a guessed voice produces exactly the generic copy the owner is trying to escape.
+Lees eerst [het gedeelde stemprofiel](../../../shared/voice-profile.md). Elk concept hier gaat weg onder de naam van de ondernemer, en een stem die per skill verschilt, valt ondernemers het snelst op.
 
----
+Bestaat er geen profiel, schrijf dan gewoon in een neutrale toon en zeg dat het profiel ontbreekt. Raad geen persoonlijkheid; een geraden stem levert precies de algemene tekst op waar de ondernemer vanaf wil. Volg "u" of "je" zoals de ondernemer die relatie aanspreekt; weet je het niet, neem dan over wat er in de mailwisseling staat.
 
-## The rules that apply to every draft
-
-**Answer the question first.** Owners' customers ask specific things. A reply that opens with pleasantries and gets to the answer in paragraph three is a reply the owner rewrites.
-
-**Match the length of the incoming email.** A one-line question gets a one-line answer. Padding a short reply to look thorough wastes everyone's time and reads as a template.
-
-**Never write a number the owner has not already given.** Prices, dates, quantities, lead times. If the thread does not contain it, either leave it for the owner or write direction instead of a figure.
-
-**Never invent context.** No "great to hear from you again" if there is no prior thread. No "hope the install went well" if nothing says it did.
-
-**Do not apologize for the delay unless the owner is genuinely late.** Reflexive apology in every reply trains customers to expect slowness.
+Alle namen in de voorbeelden zijn verzonnen.
 
 ---
 
-## Patterns by email type
+## De regels voor elk concept
 
-### Routine question
+**Beantwoord eerst de vraag.** Klanten van ondernemers vragen concrete dingen. Een antwoord dat met beleefdheden begint en pas in de derde alinea antwoordt, wordt door de ondernemer herschreven.
 
-Answer, then close. No preamble.
+**Pas de lengte aan de binnenkomende mail aan.** Een vraag van één regel krijgt een antwoord van één regel. Een kort antwoord opvullen om grondig te lijken, kost iedereen tijd en leest als een sjabloon.
 
-```
-Hi Marisol,
-Yes — the filter size for that unit is 20x25x1. Any hardware store carries it.
-Swap it every three months and you'll be fine.
-Thanks, Ray
-```
+**Schrijf nooit een getal dat de ondernemer nog niet heeft gegeven.** Prijzen, data, aantallen, levertijden. Staat het niet in de mailwisseling, laat het dan aan de ondernemer of geef een richting in plaats van een getal.
 
-### Scheduling
+**Verzin geen context.** Geen "leuk weer iets van je te horen" als er geen eerdere mail is. Geen "hopelijk is de installatie goed gegaan" als niets zegt dat dat zo was.
 
-Propose real times from the live calendar. If no calendar is connected, ask for their availability instead of inventing slots — a slot that turns out to be taken costs a second exchange and an apology.
+**Bied geen excuses aan voor de vertraging, tenzij de ondernemer echt laat is.** Elke keer reflexmatig sorry zeggen leert klanten dat ze traagheid kunnen verwachten.
 
-```
-Hi Dana,
-Thursday morning or Friday after 1 both work on my end. Which is easier?
-Thanks, Ray
-```
+---
 
-### A promise coming due
+## Patronen per soort mail
 
-Acknowledge the promise by name. Do not pretend it is a fresh conversation.
+### Gewone vraag
+
+Antwoord, en sluit af. Geen inleiding.
 
 ```
-Hi Tom,
-Said Wednesday and here it is. Numbers attached.
-Thanks, Ray
+Hoi Mariska,
+Ja, het filter voor die unit is 500 x 625 x 25 mm. Elke bouwmarkt heeft het.
+Vervang het elke drie maanden en je zit goed.
+Groet, Ruud
 ```
 
-### An unhappy customer
+### Planning
 
-Do not draft the fix, and do not draft an offer. Draft the acknowledgement and get it to the owner fast. Compensation and blame are owner decisions.
-
-```
-Hi Marisol,
-Sorry — that shouldn't still be cycling after we were out. I'm looking at it
-now and I'll call you today.
-Thanks, Ray
-```
-
-Then flag it in "needs you" so Ray actually calls.
-
-### Something you can't answer
-
-Say so. A holding reply that is honest beats a confident wrong one.
+Stel echte tijden voor uit de actuele agenda. Is er geen agenda gekoppeld, vraag dan naar hun beschikbaarheid in plaats van tijden te verzinnen; een tijd die bezet blijkt, kost een extra mail en een excuus.
 
 ```
-Hi Ellen,
-Need to check the unit specs before I answer that properly. Back to you
-tomorrow.
-Thanks, Ray
+Hoi Daan,
+Donderdagochtend of vrijdag na 13:00 kan bij mij allebei. Wat komt jou beter uit?
+Groet, Ruud
 ```
 
-### Declining
+### Een belofte die afloopt
 
-Short, honest, and refer on when you can. Small markets remember both the no and the referral.
+Noem de belofte bij naam. Doe niet alsof het een nieuw gesprek is.
 
 ```
-Hi Pete,
-Commercial refrigeration isn't something we're certified for. Basin Cooling
-handles it — ask for Teri.
-Thanks, Ray
+Hoi Tom,
+Ik zei woensdag, en hier is hij. De prijs zit in de bijlage.
+Groet, Ruud
+```
+
+### Een ontevreden klant
+
+Schrijf niet de oplossing en schrijf geen aanbod. Schrijf de erkenning en zorg dat het snel bij de ondernemer komt. Vergoeding en schuld zijn beslissingen van de ondernemer.
+
+```
+Hoi Mariska,
+Sorry, die hoort na ons bezoek niet meer zo aan en af te slaan. Ik kijk er
+nu naar en ik bel je vandaag.
+Groet, Ruud
+```
+
+Zet het daarna bij "jij moet hier iets mee", zodat Ruud ook echt belt.
+
+### Iets wat je niet kunt beantwoorden
+
+Zeg dat. Een eerlijk tussenbericht is beter dan een zelfverzekerd fout antwoord.
+
+```
+Hoi Ellen,
+Ik moet eerst de specificaties van de unit nakijken voordat ik dat goed kan
+beantwoorden. Je hoort morgen van me.
+Groet, Ruud
+```
+
+### Afslaan
+
+Kort, eerlijk, en verwijs door als dat kan. In een kleine markt onthouden mensen zowel het nee als de doorverwijzing.
+
+```
+Hoi Piet,
+Bedrijfskoeling doen wij niet, daar zijn we niet voor gecertificeerd. Koeltechniek
+Noord doet dat wel; vraag naar Tineke.
+Groet, Ruud
 ```
 
 ---
 
-## Lines to never write
+## Zinnen die je nooit schrijft
 
-These are tells that someone other than the owner wrote the message:
+Dit zijn tekenen dat iemand anders dan de ondernemer het bericht schreef:
 
-- "I hope this email finds you well"
-- "Just circling back" / "Just following up" / "Touching base"
-- "Per my last email"
-- "I wanted to reach out"
-- "Please don't hesitate to reach out"
-- "At your earliest convenience"
-- "As per our discussion"
+- "Ik hoop dat deze mail u in goede gezondheid bereikt"
+- "Even terugkomend op" / "Ik wilde even navragen" / "Even checken"
+- "Zoals in mijn vorige mail aangegeven"
+- "Ik wilde even contact met je opnemen"
+- "Aarzel niet om contact op te nemen"
+- "Bij voorbaat dank voor uw spoedige reactie"
+- "Naar aanleiding van ons gesprek"
 
-If the owner's profile lists their own never-dos, those take priority over this list.
+Staan er in het profiel van de ondernemer eigen dingen die die nooit doet, dan gaan die voor deze lijst.
 
 ---
 
-## When the owner edits a draft
+## Als de ondernemer een concept aanpast
 
-Every edit is data. Ask what the change was about if it is not obvious, and append it to the shared voice profile. The whole point of a shared profile is that a correction made once is never needed twice — and this skill produces more owner edits than any other in the plugin.
+Elke aanpassing is informatie. Vraag waar de wijziging over ging als dat niet duidelijk is, en voeg haar toe aan het gedeelde stemprofiel. Het hele punt van een gedeeld profiel is dat een correctie die één keer is gemaakt nooit een tweede keer nodig is, en deze skill levert meer aanpassingen van de ondernemer op dan elke andere in de plugin.
 
 ```
-Updated: 2026-08-02 — cut "Sorry for the slow reply" from routine answers.
-         Ray: "I wasn't slow, don't say I was."
+Bijgewerkt: 2026-08-02. "Sorry voor mijn late reactie" weggehaald bij gewone antwoorden.
+            Ruud: "Ik was niet laat, zeg dat dan ook niet."
 ```

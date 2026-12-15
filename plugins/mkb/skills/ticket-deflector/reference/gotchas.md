@@ -1,57 +1,73 @@
-# Gotchas — ticket-deflector
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Edge cases where this skill is most likely to go wrong.
+# Valkuilen: ticket-deflector
+
+Randgevallen waar deze skill het makkelijkst misgaat. Alle namen en bedragen zijn verzonnen.
 
 ---
 
-## Gotcha: Matching the owner's voice, not a generic "professional" tone
+## Valkuil: de stem van de ondernemer, niet een algemene "professionele" toon
 
-**Why it matters:** The value of this skill is that responses sound like the owner wrote them. A bland corporate draft gets rewritten from scratch — wasted effort.
+**Waarom het telt:** de waarde van deze skill is dat antwoorden klinken alsof de ondernemer ze schreef. Een vlak zakelijk concept wordt vanaf nul herschreven, en dan was het werk voor niets.
 
-### ✗ Bad
+### ✗ Fout
 
-> Dear Customer,
+> Geachte klant,
 >
-> Thank you for reaching out. We apologize for any inconvenience and are committed to resolving your issue in a timely manner. Please allow 3–5 business days for processing.
+> Hartelijk dank voor uw bericht. Wij betreuren het ongemak en zetten ons in om uw kwestie zo spoedig mogelijk op te lossen. Houdt u rekening met een verwerkingstijd van 3 tot 5 werkdagen.
 >
-> Sincerely, Customer Support
+> Met vriendelijke groet, Klantenservice
 
-### ✓ Good
+### ✓ Goed
 
-Read `../../../shared/voice-profile.md` first and draft in the owner's actual register. If that file holds no profile yet, follow its "When there is no sample" instruction — ask for three emails the owner was happy with. If they decline or have nothing handy, write plainly and say the draft is un-voiced rather than inventing a personality. A short, direct owner gets a short direct draft. A warm, chatty owner gets warmth and their punctuation quirks preserved.
-
----
-
-## Gotcha: Flagging data gaps inline, not at the end
-
-**Why it matters:** If PayPal has no matching transaction and the draft says "your refund of USD 64.00 is being processed," the owner will send a false claim. Data gaps must be visible at the point they affect the message.
-
-### ✗ Bad
-
-Draft the reply as if all data is available, then add a footnote: "Note: I couldn't find a PayPal transaction."
-
-### ✓ Good
-
-Insert the gap notice inside the draft at the exact sentence where it matters:
-
-> Hi Sarah, thanks for reaching out. I've looked into your order *[Note: No PayPal transaction found for this email — verify order ID before sending]* and want to get this sorted.
-
-The owner sees the problem before clicking send.
+Lees eerst `../../../shared/voice-profile.md` en schrijf in het register van de ondernemer. Staat daar nog geen profiel in, volg dan de aanwijzing voor als er geen voorbeeld is: vraag drie mails waar de ondernemer tevreden over was. Wil die dat niet of heeft die niets bij de hand, schrijf dan gewoon en zeg dat het concept zonder eigen stem is, in plaats van een persoonlijkheid te verzinnen. Een korte, directe ondernemer krijgt een kort, direct concept. Een warme, praatgrage ondernemer krijgt warmte, met de eigen eigenaardigheden in leestekens behouden. Ook "u" of "je" volgt de ondernemer.
 
 ---
 
-## Gotcha: Multiple PayPal transactions for the same customer
+## Valkuil: ontbrekende gegevens in de tekst melden, niet aan het eind
 
-**Why it matters:** A customer with two orders — one refunded, one not — will break a simple "most recent" lookup and produce the wrong draft.
+**Waarom het telt:** heeft PayPal geen passende transactie en zegt het concept "je terugbetaling van € 64,00 wordt verwerkt", dan verstuurt de ondernemer een onjuiste bewering. Ontbrekende gegevens moeten zichtbaar zijn op de plek waar ze het bericht raken.
 
-### ✗ Bad
+### ✗ Fout
 
-Auto-pick the most recent transaction and proceed without telling the owner.
+Het antwoord schrijven alsof alle gegevens er zijn, en dan een voetnoot toevoegen: "Let op: ik vond geen PayPal-transactie."
 
-### ✓ Good
+### ✓ Goed
 
-Surface all matching transactions and pause:
+Zet de melding in het concept, precies bij de zin waar het telt:
 
-> *"Found 2 PayPal transactions for this customer: (1) USD 49.00 · 2026-03-14 · Completed · (2) USD 129.00 · 2026-04-01 · Completed. Which one is this about?"*
+> Hoi Sanne, bedankt voor je bericht. Ik heb je bestelling bekeken *[Notitie: geen PayPal-transactie gevonden voor dit mailadres; controleer het bestelnummer voor je verstuurt]* en ik wil dit graag voor je regelen.
 
-Wait for the owner to confirm before writing the draft.
+De ondernemer ziet het probleem voordat die op versturen klikt.
+
+---
+
+## Valkuil: meerdere PayPal-transacties voor dezelfde klant
+
+**Waarom het telt:** een klant met twee bestellingen, één terugbetaald en één niet, breekt een simpele zoekactie op "meest recent" en levert het verkeerde concept op.
+
+### ✗ Fout
+
+Automatisch de meest recente transactie kiezen en doorgaan zonder het de ondernemer te zeggen.
+
+### ✓ Goed
+
+Laat alle passende transacties zien en wacht:
+
+> *"2 PayPal-transacties gevonden voor deze klant: (1) € 49,00 · 14-03-2026 · Voltooid · (2) € 129,00 · 01-04-2026 · Voltooid. Over welke gaat het?"*
+
+Wacht tot de ondernemer het bevestigt voordat je het concept schrijft.
+
+---
+
+## Valkuil: een nee dat onder de wet zakt
+
+**Waarom het telt:** bij consumenten gelden naast het eigen retourbeleid het wettelijke herroepingsrecht bij aankoop op afstand en de wettelijke garantie. Een concept dat "buiten onze termijn, dus niets" zegt terwijl de wet de klant wel iets geeft, zet de ondernemer in een zwakke positie en kost de klant.
+
+### ✗ Fout
+
+> Helaas valt je aankoop buiten onze retourtermijn van 30 dagen, dus we kunnen niets voor je doen. Neem contact op met de fabrikant.
+
+### ✓ Goed
+
+Zeg nee op wat het beleid niet biedt, en bied aan wat er wel is: reparatie of vervanging als het product te vroeg stukging, geregeld door het bedrijf. Twijfel je of de wet hier iets geeft, leg het dan aan de ondernemer voor in plaats van het concept te schrijven (`../../../shared/nl-fiscaal-kader.md`). Dit is geen juridisch advies.

@@ -1,98 +1,101 @@
-# Example: Refund request outside policy — declined, alternative offered
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-**Scenario:** A long-standing customer is angry. She wants a refund on an item bought fourteen months ago. The written policy allows returns for 60 days. The item is still covered by a two-year manufacturer warranty. The owner forwards the email and says "answer this one, she's a good customer."
+# Voorbeeld: verzoek om terugbetaling buiten het beleid, afgewezen met een alternatief
 
-This is the harder case. The reply says no, and it still has to keep the customer.
+**Situatie:** een trouwe klant is boos. Ze wil haar geld terug voor een apparaat dat ze veertien maanden geleden kocht. Het geschreven retourbeleid staat retour toe binnen 60 dagen. Het apparaat is een consumentenaankoop, dus naast het beleid geldt de wettelijke garantie; de fabrikant geeft daarnaast twee jaar garantie op motor en tandwielkast. De ondernemer stuurt de mail door en zegt "beantwoord deze, ze is een goede klant". Alle namen en nummers zijn verzonnen.
+
+Dit is het lastiger geval. Het antwoord zegt nee op terugbetaling, en moet de klant toch houden.
 
 ---
 
-## Customer email (forwarded)
+## Mail van de klant (doorgestuurd)
 
-> **Subject:** This is ridiculous
+> **Onderwerp:** Dit is belachelijk
 >
-> I have bought from you for four years and spent thousands. The stand mixer I got from you has started making a grinding noise and now it barely turns. I want my money back. I am not paying to fix something that should not have broken in the first place.
+> Ik koop al vier jaar bij jullie en heb duizenden euro's uitgegeven. De keukenmachine die ik bij jullie kocht maakt een malend geluid en draait bijna niet meer. Ik wil mijn geld terug. Ik ga niet betalen voor iets wat gewoon niet kapot had mogen gaan.
 >
-> — Deb Whitaker
+> Dorien de Wit
 
 ---
 
-## Step 2 — PayPal lookup result
+## Stap 2: resultaat PayPal
 
-Found 1 transaction matching deb.whitaker@email.com:
+1 transactie gevonden voor dorien.dewit@voorbeeld.nl:
 
-- **Transaction ID:** PP-5512-XXXX
-- **Amount:** USD 329.00
-- **Date:** 2025-05-14 (14 months ago)
-- **Status:** Completed
-- **Refund issued:** No
-
----
-
-## Step 3 — HubSpot lookup result
-
-Contact found: Deb Whitaker (deb.whitaker@email.com)
-- Lifecycle stage: Customer
-- Prior orders: 11
-- Notes: "Repeat customer since 2022. Referred two others."
+- **Transactienummer:** PP-5512-XXXX
+- **Bedrag:** € 329,00
+- **Datum:** 14-05-2025 (14 maanden geleden)
+- **Status:** Voltooid
+- **Al terugbetaald:** Nee
 
 ---
 
-## Step 4 — Policy check (the step that decides this reply)
+## Stap 3: resultaat HubSpot
 
-Read before drafting:
-
-- **Refund policy:** returns and refunds accepted within 60 days of purchase, item unused or defective on arrival. Fourteen months is well outside it.
-- **Help-centre article "Appliance warranty claims":** stand mixers carry a two-year manufacturer warranty covering motor and gearbox failure. The business files the claim on the customer's behalf; the manufacturer ships a repair or a replacement unit.
-
-So: the refund she asked for is not available, and a real remedy that costs her nothing is.
-
-**What not to do here.** Do not draft a refund because she is a good customer and the email is angry. Eleven orders is a reason to handle her carefully, not a reason to invent an exception the owner never wrote. If the owner wants to make an exception, that is the owner's call, made after reading the draft.
+Contact gevonden: Dorien de Wit (dorien.dewit@voorbeeld.nl)
+- Fase: klant
+- Eerdere bestellingen: 11
+- Notities: "Vaste klant sinds 2022. Heeft twee anderen aangebracht."
 
 ---
 
-## Step 5 — Draft reply (presented to owner for review)
+## Stap 4: beleid en wet (de stap die dit antwoord bepaalt)
 
-> **Subject:** Re: This is ridiculous
+Gelezen vóór het schrijven:
+
+- **Retourbeleid:** retour en terugbetaling binnen 60 dagen na aankoop, ongebruikt of defect bij aankomst. Veertien maanden valt daar ruim buiten.
+- **Helpartikel "Garantie op apparaten":** keukenmachines hebben twee jaar fabrieksgarantie op motor en tandwielkast. Het bedrijf meldt de claim namens de klant; de fabrikant repareert of stuurt een vervangend apparaat.
+- **Wettelijke garantie:** een consument mag verwachten dat een product zo lang meegaat als redelijk is. Een keukenmachine die na veertien maanden stukgaat, valt daar waarschijnlijk onder; de verkoper is dan aanspreekpunt, en reparatie of vervanging zonder kosten is het gangbare eerste middel (`../../../../shared/nl-fiscaal-kader.md`). Dit is geen juridisch advies; de ondernemer beslist.
+
+Dus: de terugbetaling die ze vraagt, biedt het beleid niet, maar een kosteloze reparatie of vervanging wel, en die regelt het bedrijf.
+
+**Wat je hier niet doet.** Geen terugbetaling schrijven omdat ze een goede klant is en de mail boos is. Elf bestellingen is een reden om haar zorgvuldig te behandelen, geen reden om een uitzondering te verzinnen die de ondernemer nooit opschreef. En schrijf ook niet dat ze bij de fabrikant moet zijn: het bedrijf is haar aanspreekpunt. Wil de ondernemer een uitzondering maken, dan is dat diens keuze, na het lezen van het concept.
+
+---
+
+## Stap 5: conceptantwoord (ter controle aan de ondernemer)
+
+> **Onderwerp:** Re: Dit is belachelijk
 >
-> Hi Deb,
+> Hoi Dorien,
 >
-> A grinding motor at fourteen months is not what should happen, and I'm sorry you're dealing with it.
+> Een malende motor na veertien maanden hoort niet, en het spijt me dat je hiermee zit.
 >
-> Straight answer on the refund: our returns window is 60 days, so I can't refund the mixer. What I can do is better than it sounds — that model has a two-year manufacturer warranty that covers exactly this, motor and gearbox. I file the claim for you, you don't pay anything, and they either repair it or send a replacement unit.
+> Eerlijk antwoord over je geld terug: onze retourtermijn is 60 dagen, dus de keukenmachine terugbetalen kan ik niet. Wat ik wel doe, is beter dan het klinkt: ik regel dat hij kosteloos wordt gerepareerd of vervangen. Ik meld het bij de fabrikant via de garantie op motor en tandwielkast, jij betaalt niets, en je krijgt hem gerepareerd terug of een nieuw exemplaar.
 >
-> If you can send me a short video of the noise it's making, I'll open the claim today. Usual turnaround is about two weeks.
+> Als je me een kort filmpje van het geluid stuurt, zet ik het vandaag nog in gang. Meestal duurt het ongeveer twee weken.
 >
-> [Owner name]
+> [Naam ondernemer]
 >
-> *[Note: Refund declined per the 60-day policy. Warranty claim offered per the appliance warranty article. If you want to make an exception for her, tell me and I'll redraft.]*
+> *[Notitie: terugbetaling afgewezen volgens het retourbeleid van 60 dagen. Kosteloze reparatie of vervanging aangeboden; dat past bij de fabrieksgarantie en bij de wettelijke garantie, waarvoor jij als verkoper aanspreekpunt bent. Wil je voor haar een uitzondering maken, zeg het en ik herschrijf het.]*
 
-Three things the draft does: it says no early and plainly, it gives the reason once without apologising for the policy twice, and it lands on the thing she can actually do next.
+Drie dingen die het concept doet: het zegt vroeg en duidelijk nee, het geeft de reden één keer zonder twee keer excuses te maken voor het beleid, en het eindigt bij wat ze nu echt kan doen.
 
 ---
 
-## Step 6 — Owner reviews
+## Stap 6: de ondernemer leest het
 
-The owner replies: "Good. Send it, and if the claim gets denied I'll eat the repair cost."
+De ondernemer antwoordt: "Goed. Verstuur maar, en als de fabrikant het afwijst, betaal ik de reparatie zelf."
 
-That second half is a new commitment the owner just made. It does not go in this email — it goes in the notes, so it is there if the claim is denied.
-
----
-
-## Step 7 — Refund approval prompt
-
-Skipped. No refund is being issued, so no refund prompt is shown. Never show a refund confirmation for a declined request; it invites an accidental yes.
+Die tweede helft is een nieuwe toezegging van de ondernemer. Ze hoort niet in deze mail maar in de notities, zodat ze er is als de claim wordt afgewezen.
 
 ---
 
-## Step 8 — Send + HubSpot note
+## Stap 7: goedkeuringsvraag terugbetaling
 
-Reply sent via Gmail.
-
-HubSpot note logged on Deb Whitaker's contact:
-> "Ticket Deflector — 2026-07-27: Refund requested on PP-5512-XXXX (USD 329, 14 months old). Declined — outside 60-day window. Offered manufacturer warranty claim (motor/gearbox, 2-year). Awaiting video from customer. Owner has agreed to cover repair cost personally if the warranty claim is denied."
+Overgeslagen. Er wordt niets terugbetaald, dus er komt geen goedkeuringsvraag voor terugbetaling. Toon nooit een bevestiging voor terugbetaling bij een afgewezen verzoek; dat lokt een per ongeluk gegeven ja uit.
 
 ---
 
-## Step 9 — Report
+## Stap 8: versturen en notitie in HubSpot
 
-> Reply sent to Deb Whitaker · Refund declined, outside the 60-day window · Warranty claim offered, waiting on her video · HubSpot note logged, including your offer to cover the repair if the claim fails.
+Antwoord verstuurd via Gmail.
+
+Notitie op het contact van Dorien de Wit in HubSpot:
+> "Klantvraag 27-07-2026: terugbetaling gevraagd op PP-5512-XXXX (€ 329, 14 maanden oud). Afgewezen, buiten retourtermijn van 60 dagen. Kosteloze reparatie of vervanging aangeboden via garantie motor en tandwielkast. Wacht op filmpje van de klant. Ondernemer betaalt de reparatie zelf als de fabrikant de claim afwijst."
+
+---
+
+## Stap 9: verslag
+
+> Antwoord verstuurd aan Dorien de Wit · Terugbetaling afgewezen, buiten de retourtermijn van 60 dagen · Kosteloze reparatie of vervanging aangeboden, wacht op haar filmpje · Notitie in HubSpot vastgelegd, inclusief jouw toezegging om de reparatie te betalen als de claim mislukt.

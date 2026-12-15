@@ -1,129 +1,131 @@
-# Compliance matrix, then drafting
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Mechanics first, prose second. A technically excellent response that misses a required form scores zero.
+# Eerst de eisenmatrix, dan schrijven
+
+Eerst de formele eisen, dan de tekst. Een inhoudelijk uitstekende inschrijving waarin een verplicht formulier ontbreekt, scoort nul.
 
 ---
 
-## Part 1 — The compliance matrix
+## Deel 1: de eisenmatrix
 
-Built before any writing. It is the checklist the submission is validated against.
+Gebouwd voordat er geschreven wordt. Het is de checklist waartegen de inschrijving of aanvraag wordt gecontroleerd.
 
-**Extract from the solicitation:**
+**Haal uit de aanbestedingsstukken of de regeling:**
 
-- Every required section, in the order the solicitation names them
-- Page limits, per section and overall
-- Format constraints — font, size, margins, line spacing, file type, file size
-- Every required form, certification, and attachment
-- Evaluation criteria with their point values
-- Question deadline, submission deadline with time zone, submission method
+- Elk verplicht onderdeel, in de volgorde waarin de stukken ze noemen
+- Paginagrenzen, per onderdeel en in totaal
+- Opmaakeisen: lettertype, grootte, marges, regelafstand, bestandstype, bestandsgrootte
+- Elk verplicht formulier, elke verklaring en elke bijlage
+- Gunnings- of beoordelingscriteria met hun weging
+- Termijn voor vragen, indiendeadline met datum en tijdstip, indienwijze
 
-**Map every requirement to the section that answers it:**
+**Koppel elke eis aan het onderdeel dat hem beantwoordt:**
 
 ```
-Req    Source        Requirement                     Answered in    Status
-L-3.1  Sec L p.14    Technical approach, ≤10 pages   Vol I §2       Draft
-L-3.2  Sec L p.14    Past performance, 3 refs        Vol I §3       Draft
-L-4    Sec L p.16    SF-33 signed                    Vol III        Not started
-M-2    Sec M p.19    Key personnel resumes           Vol I §4       Missing 1
+Eis    Bron              Eis                                Beantwoord in   Status
+3.1    Leidraad p.14     Plan van aanpak, max. 10 pagina's  Deel A §2       Concept
+3.2    Leidraad p.14     Referenties, 3 stuks               Deel A §3       Concept
+4.1    Leidraad p.16     UEA ingevuld en ondertekend        Bijlage 2       Niet begonnen
+5.2    Leidraad p.19     Cv's sleutelpersonen               Deel A §4       1 ontbreekt
 ```
 
-**Every row gets a status.** A requirement with no row is the one that gets missed, and evaluators are usually required to reject rather than allowed to overlook.
+**Elke regel krijgt een status.** Een eis zonder regel is de eis die gemist wordt, en een aanbestedende dienst moet een ongeldige inschrijving in de regel terzijde leggen in plaats van er overheen te kijken.
 
 ---
 
-## Weighting the writing to the evaluation criteria
+## Het schrijfwerk verdelen naar de criteria
 
-The evaluation section is the scoring rubric, published. Treat it as instruction.
+Het onderdeel met de gunnings- of beoordelingscriteria is de gepubliceerde beoordelingsmaatstaf. Behandel het als opdracht.
 
 ```
-Technical approach       40 pts
-Past performance         30 pts
-Key personnel            20 pts
-Price                    10 pts
+Plan van aanpak          40%
+Referenties en ervaring  30%
+Sleutelpersonen          20%
+Prijs                    10%
 ```
 
-That means past performance gets three times the care of key personnel. Small organizations routinely write the section they find most interesting rather than the one worth the most points, and then lose by a margin the reallocation would have covered.
+Dat betekent dat referenties drie keer zoveel zorg krijgen als sleutelpersonen. Kleine organisaties schrijven vaak het onderdeel dat ze het interessantst vinden in plaats van het onderdeel dat de meeste punten waard is, en verliezen dan met een verschil dat een andere verdeling had goedgemaakt.
 
-**Mirror the evaluators' language.** If the criterion says "demonstrated experience with occupied-facility work," use that phrase. Evaluators score against a sheet, often quickly, and making the match findable is not a trick — it is basic courtesy to the reader.
-
----
-
-## Part 2 — Drafting from real material
-
-**Start from past submissions.** Pull the closest prior response and adapt it. This is not laziness; it is how experienced bidders hit volume, and the reused language has usually already survived an evaluation.
-
-**Adapt, do not paste.** The three reliable failures of copied text: the wrong agency name survives, an outdated number survives, and the requirement it answered last time is not the one being asked now. Read every reused paragraph against the current requirement.
+**Gebruik de taal van de beoordelaars.** Staat in het criterium "aantoonbare ervaring met werken in gebruikte gebouwen", gebruik dan die woorden. Beoordelaars scoren tegen een formulier, vaak snel, en het makkelijk vindbaar maken van de aansluiting is geen truc maar gewone beleefdheid tegenover de lezer.
 
 ---
 
-## The honesty line
+## Deel 2: schrijven op basis van echt materiaal
 
-**Never fabricate past performance, staff credentials, program outcomes, financials, or partnerships.**
+**Begin bij eerdere aanvragen en inschrijvingen.** Pak het meest vergelijkbare eerdere stuk en pas het aan. Dat is geen luiheid; zo halen ervaren inschrijvers volume, en hergebruikte tekst heeft meestal al eens een beoordeling doorstaan.
 
-On a federal application this is not a style problem. The certification page states that the submission is true and complete, and false statements carry consequences under the False Claims Act. It is a legal exposure the organization cannot afford, and it is created by one invented sentence.
-
-The realistic failure is not a bold lie. It is small and it looks like this:
-
-- "Served over 500 students annually" when the real figure is 380
-- A staff bio saying "certified" when the certification lapsed
-- A partnership listed before the partner agreed
-- A past contract described at a scope slightly larger than it was
-- An outcome percentage nobody can source
-
-**Every one of those is checkable, and several of them get checked.**
+**Pas aan, plak niet.** De drie vaste fouten van gekopieerde tekst: de naam van de verkeerde dienst blijft staan, een verouderd getal blijft staan, en de eis die het vorige keer beantwoordde is niet de eis van nu. Lees elke hergebruikte alinea tegen de eis van nu.
 
 ---
 
-## Handling gaps
+## De grens van eerlijkheid
 
-When a number, reference, or credential is missing, mark it and ask. Precisely:
+**Verzin nooit referenties, diploma's of certificaten, resultaten, financiële gegevens of samenwerkingen.**
+
+Bij een subsidieaanvraag of inschrijving is dat geen stijlkwestie. De verklaring die je ondertekent zegt dat de gegevens juist en volledig zijn. Onjuiste gegevens kunnen leiden tot uitsluiting van de aanbesteding, weigering of intrekking van de subsidie, terugvordering van wat al is betaald, en in ernstige gevallen strafrechtelijke vervolging. Eén verzonnen zin brengt dat risico mee.
+
+De echte fout is zelden een grote leugen. Hij is klein en ziet er zo uit:
+
+- "Jaarlijks meer dan 500 deelnemers" terwijl het echte aantal 380 is
+- Een cv met "gecertificeerd" terwijl het certificaat verlopen is
+- Een partner genoemd voordat die akkoord gaf
+- Een eerdere opdracht net iets groter beschreven dan hij was
+- Een resultaatpercentage zonder bron
+
+**Elk daarvan is na te gaan, en een aantal wordt ook nagegaan**, zeker bij de vaststelling van een subsidie.
+
+---
+
+## Omgaan met gaten
+
+Ontbreekt een getal, referentie of diploma, markeer het dan en vraag het. Precies:
 
 ```
-[NEEDS RAY] Section 3, past performance ref #3 — need the contract value
-and period for the Millbrook school district job. Says "approximately
-USD 200k" in the 2024 proposal; the solicitation wants exact figures.
+[NODIG VAN RAY] Deel A §3, referentie 3: contractwaarde en looptijd van de opdracht
+voor scholengroep De Brug. In de inschrijving van 2024 staat
+"ongeveer € 200.000"; deze leidraad vraagt exacte bedragen.
 ```
 
-Three properties of a good gap marker: it names who can answer, it says exactly what is needed, and it says why the placeholder is not good enough.
+Drie kenmerken van een goede markering: ze noemt wie het kan beantwoorden, ze zegt precies wat nodig is, en ze zegt waarom de tijdelijke invulling niet goed genoeg is.
 
-**A gap the owner fills in five minutes beats an invented figure that survives into three future proposals** because it was already written down and looked authoritative.
+**Een gat dat de ondernemer in vijf minuten invult, is beter dan een verzonnen getal dat in drie volgende aanvragen opduikt**, omdat het al eens was opgeschreven en betrouwbaar leek.
 
-**Never let a placeholder ship.** The pre-submission check greps for every marker and blocks on any that remain.
-
----
-
-## Writing that scores
-
-**Answer the question that was asked.** The single most common scoring failure is a well-written section that answers an adjacent question. Re-read the requirement after drafting and check it literally.
-
-**Be specific.** "We have extensive experience serving at-risk youth" scores below "Since 2019 we have served 380 students annually across four school districts, with 71% advancing two grade levels in reading within twelve months." Numbers with sources beat adjectives, always.
-
-**Respect the page limit exactly.** Over-length responses get truncated or rejected. The limit is a constraint on what to include, and deciding what to cut is part of the work.
-
-**Do not pad.** Evaluators read many of these in a sitting. A tight response that answers the criteria is more pleasant to score, and pleasantness at hour six of scoring is worth real points.
+**Laat nooit een markering meegaan.** De controle vóór indienen zoekt naar elke markering en houdt alles tegen zolang er een over is.
 
 ---
 
-## Cover letters and funder correspondence
+## Tekst die punten scoort
 
-Cover letters, question submissions, and any correspondence with a program officer read [the shared voice profile](../../../shared/voice-profile.md) so they sound like the organization rather than a proposal shop.
+**Beantwoord de vraag die gesteld is.** De vaakste scorefout is een goed geschreven onderdeel dat een vraag ernaast beantwoordt. Lees de eis na het schrijven opnieuw en controleer hem letterlijk.
 
-A program officer relationship is a real asset for a nonprofit, and correspondence that reads as boilerplate wastes it.
+**Wees concreet.** "We hebben ruime ervaring met kwetsbare jongeren" scoort lager dan "Sinds 2019 begeleiden we jaarlijks 380 deelnemers in vier gemeenten, van wie 71% binnen twaalf maanden twee niveaus vooruitgaat in lezen." Getallen met een bron winnen het altijd van bijvoeglijke naamwoorden.
+
+**Houd je exact aan de paginagrens.** Te lange inschrijvingen worden afgekapt of ongeldig verklaard. De grens bepaalt wat erin past, en beslissen wat eruit gaat hoort bij het werk.
+
+**Vul niet op.** Beoordelaars lezen er veel achter elkaar. Een strakke tekst die de criteria beantwoordt, scoort prettiger, en prettig in het zesde uur van beoordelen is echte punten waard.
 
 ---
 
-## Pre-submission check
+## Begeleidende brieven en correspondentie
 
-Run before anything is sent:
+Begeleidende brieven, vragen voor de nota van inlichtingen en alle correspondentie met een contactpersoon bij de verstrekker of dienst volgen [het gedeelde stemprofiel](../../../shared/voice-profile.md), zodat ze klinken als de organisatie en niet als een schrijfbureau.
 
-1. Every compliance matrix row is complete
-2. Every page and format limit respected, measured not estimated
-3. Every form present and signed
-4. No placeholder or gap marker remaining anywhere
-5. Portal registration active and credentials tested
-6. Deadline confirmed, in the solicitation's time zone
-7. File names and formats match what was specified
+Een goede relatie met een contactpersoon bij een fonds of verstrekker is voor een stichting echt kapitaal, en correspondentie die als standaardtekst leest verspilt dat.
 
-**Then the owner approves the submission explicitly.** They see what is going, to whom, by when, and what it commits the organization to — the certifications, the delivery obligation, and the reporting that follows a win.
+---
 
-**Submit early.** Portal traffic on deadline day is a real and recurring cause of missed submissions, and there is no appeal.
+## Controle vóór indienen
+
+Voer dit uit voordat er iets weggaat:
+
+1. Elke regel van de eisenmatrix is af
+2. Elke pagina- en opmaakgrens gerespecteerd, gemeten en niet geschat
+3. Elk formulier aanwezig en ondertekend
+4. Nergens nog een markering of gat
+5. eHerkenning en platformaccount actief, en inloggen getest
+6. Deadline bevestigd, met datum en tijdstip uit de stukken
+7. Bestandsnamen en formaten zoals gevraagd
+
+**Daarna keurt de ondernemer het indienen uitdrukkelijk goed.** Die ziet wat er weggaat, naar wie, wanneer, en waartoe het de organisatie verplicht: de verklaringen, de leverplicht, en de rapportages die na winst volgen.
+
+**Dien vroeg in.** Drukte op het platform op de laatste dag is een echte en terugkerende oorzaak van gemiste inschrijvingen, en te laat is te laat.

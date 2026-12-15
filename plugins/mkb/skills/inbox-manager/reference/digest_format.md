@@ -1,110 +1,114 @@
-# Digest format
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-The digest is the product. Everything else this skill does is upstream of it.
+# Vorm van het overzicht
 
-**Target: ninety seconds to read.** The owner is holding coffee. If it takes longer than that, the triage was too loose, not the format too tight.
+Het overzicht is het product. Al het andere wat deze skill doet, komt daarvóór.
 
----
-
-## Shape
-
-1. **One-line headline** — how much came in, how much needs them.
-2. **Needs you** — ranked by consequence, each with the ask in one line and what happens if it waits.
-3. **Drafted and waiting** — sender, one-line summary of the reply, grouped where similar.
-4. **Handed off** — one line each, naming the receiving skill *and what happens next*: where the item now sits and what the owner says to pick it up (e.g. "→ ap-processor — bill staged there; say 'process my bills' to review"). A handoff line the owner can't act on is a dead end.
-5. **Covered by someone else** — threads a colleague already answered. One line each, no draft written.
-6. **Handled** — a single count with categories, ending with a fixed suffix so the owner knows what "handled" means: "filed and archived — nothing needs you; ask to see any category."
-7. **The approval prompt** — one question.
-
-The draft bodies come after the digest, not inside it. In the artifact
-rendering, each draft body is a copy block (the style guide's copy-button
-component) so a single reply can be copied and sent by hand without
-approving the batch. The digest stays skimmable; the full text of every draft follows underneath it, in the same order as the drafted list, so the owner can read any one before approving.
-
-Needs-you always goes first. Chronological order buries the item that matters.
+**Doel: in anderhalve minuut te lezen.** De ondernemer heeft koffie in de hand. Duurt het langer, dan was de indeling te ruim, niet de vorm te krap.
 
 ---
 
-## Worked example — Okonkwo Mechanical
+## Opbouw
+
+1. **Kop van één regel**: hoeveel er binnenkwam, hoeveel de ondernemer nodig heeft.
+2. **Jij moet hier iets mee**: gerangschikt op gevolg, elk met de vraag in één regel en wat er gebeurt als het blijft liggen.
+3. **Concept klaar**: afzender, samenvatting van het antwoord in één regel, gegroepeerd waar ze op elkaar lijken.
+4. **Doorgegeven**: één regel per stuk, met de ontvangende skill *en wat er nu gebeurt*: waar het punt nu staat en wat de ondernemer zegt om het op te pakken (bijvoorbeeld "→ ap-processor: factuur staat daar klaar; zeg 'verwerk mijn inkoopfacturen' om te bekijken"). Een overdrachtsregel waar de ondernemer niets mee kan, loopt dood.
+5. **Al door een ander gedaan**: mailwisselingen die een collega al beantwoordde. Eén regel per stuk, geen concept.
+6. **Afgehandeld**: één aantal met categorieën, met een vaste slotregel zodat de ondernemer weet wat "afgehandeld" betekent: "gearchiveerd, je hoeft niets; vraag gerust om een categorie te zien."
+7. **De goedkeuringsvraag**: één vraag.
+
+De volledige teksten van de concepten komen na het overzicht, niet erin. Op de
+pagina is elke concepttekst een kopieerblok (het onderdeel met de kopieerknop
+uit de stijlgids), zodat één antwoord kan worden gekopieerd en zelf verstuurd
+zonder de hele reeks goed te keuren. Het overzicht blijft snel te lezen; de volledige tekst van elk concept volgt eronder, in dezelfde volgorde als de lijst, zodat de ondernemer er elk kan lezen voordat die goedkeurt.
+
+"Jij moet hier iets mee" staat altijd bovenaan. Op volgorde van binnenkomst verdwijnt het punt dat ertoe doet.
+
+---
+
+## Uitgewerkt voorbeeld: Installatiebedrijf Okkerse (verzonnen)
 
 ```
-63 emails since yesterday. 4 need you.
+63 mails sinds gisteren. 4 hebben jou nodig.
 
-NEEDS YOU
-1. Bexar County — mechanical license renewal, USD 340, expires Friday.
-   Needs your signature. Missing it stops three active jobs.
-2. Delgado Properties — change order, USD 4,200, two extra rooftop units at
-   Rosewood. Ellen needs yes or no before Thursday's board meeting.
-3. Marisol Reyes — second email, unit still cycling after last week's
-   service. First one was Thursday, unanswered. I've drafted an
-   acknowledgement but this needs a call.
-4. Fitzgerald & Co — you told Tom you'd have a price Wednesday. It's
-   Wednesday.
+JIJ MOET HIER IETS MEE
+1. Verlenging erkenning installatiebedrijf, € 340, verloopt vrijdag.
+   Jouw handtekening nodig. Zonder liggen drie lopende klussen stil.
+2. Vastgoed Dekker: meerwerk, € 4.200, twee extra dakunits aan de
+   Rozenlaan. Ellen wil een ja of nee vóór het directieoverleg van donderdag.
+3. Mariska Reijnders: tweede mail, installatie slaat nog steeds aan en af na
+   het onderhoud van vorige week. De eerste was van donderdag, onbeantwoord.
+   Ik heb een erkenning klaargezet, maar dit vraagt om een telefoontje.
+4. Visser & Zn: je zei tegen Tom dat je woensdag een prijs had. Het is
+   woensdag.
 
-DRAFTED — 11 ready to send
-   3 scheduling replies (Dana Whitfield, Corley, Nguyen)
-   2 supplier confirmations (Ferguson, Johnstone)
-   4 routine service questions
-   2 referral thank-yous
+CONCEPT KLAAR: 11 klaar om te versturen
+   3 planningsantwoorden (Daan Wijnands, Kort, Nguyen)
+   2 bevestigingen aan leveranciers (Groothandel Van Dijk, Groothandel De Vries)
+   4 gewone servicevragen
+   2 bedankjes voor een doorverwijzing
 
-HANDED OFF — 3
-   Ferguson invoice #88214, USD 1,847 → ap-processor — staged with your other
-      bills; say "process my bills" to review
-   Sid Harvey statement, USD 612 → ap-processor — same payment run as above
-   Web inquiry, Alamo Heights homeowner, 11:40pm → speed-to-lead — first
-      reply drafted there, waiting on your approval
+DOORGEGEVEN: 3
+   Factuur Groothandel Van Dijk nr. 88214, € 1.847 → ap-processor: staat klaar
+      bij je andere facturen; zeg "verwerk mijn inkoopfacturen" om te bekijken
+   Rekeningoverzicht Groothandel De Vries, € 612 → ap-processor: zelfde
+      betaalronde als hierboven
+   Webaanvraag, particulier in Tilburg, 23:40 → speed-to-lead: eerste
+      antwoord daar klaargezet, wacht op je goedkeuring
 
-COVERED BY SOMEONE ELSE — 2
-   Nguyen warranty question — Teresa answered it 9:15am
-   Corley reschedule — Teresa confirmed Friday
+AL DOOR EEN ANDER GEDAAN: 2
+   Garantievraag Nguyen: Thea antwoordde om 09:15
+   Verzetten afspraak Kort: Thea bevestigde vrijdag
 
-HANDLED — 48
-   26 receipts · 11 newsletters · 7 shipping · 4 platform notices
-   Filed and archived — nothing needs you. Ask to see any category.
+AFGEHANDELD: 48
+   26 bonnetjes · 11 nieuwsbrieven · 7 verzendberichten · 4 platformmeldingen
+   Gearchiveerd, je hoeft niets. Vraag gerust om een categorie te zien.
 
-Send all 11 drafts, or review them one at a time?
+Alle 11 concepten versturen, of eerst een voor een bekijken?
 
---- DRAFTS ---
-1. To Dana Whitfield — re: Thursday walkthrough
-   Hi Dana,
-   Thursday at 9 works. I'll bring the plan for all six buildings.
-   Thanks, Ray
+--- CONCEPTEN ---
+1. Aan Daan Wijnands, over: rondgang donderdag
+   Hoi Daan,
+   Donderdag om 09:00 is goed. Ik neem het plan voor alle zes gebouwen mee.
+   Groet, Ruud
 
-(…the other ten, same shape…)
+(...de andere tien, in dezelfde vorm...)
 ```
 
 ---
 
-## The approval prompt
+## De goedkeuringsvraag
 
-One question, two ways to answer. Not three.
+Eén vraag, twee mogelijke antwoorden. Geen drie.
 
 ```
-Send all 11 drafts, or review them one at a time?
+Alle 11 concepten versturen, of eerst een voor een bekijken?
 ```
 
-**Never send before the answer.** Drafting is automatic because it saves the hour. Sending is not, because every reply carries the owner's name and becomes a commitment they will be held to.
+**Verstuur nooit voor het antwoord er is.** Schrijven gaat automatisch omdat het het uur bespaart. Versturen niet, omdat elk antwoord de naam van de ondernemer draagt en een toezegging wordt waar die op wordt aangesproken.
 
-If the owner says "send all," send all and report what went out. If they say review, show one at a time with the original above the draft, so they can see what is being answered.
+Zegt de ondernemer "alles versturen", verstuur dan alles en meld wat er weg is. Zegt die bekijken, laat ze dan een voor een zien met de oorspronkelijke mail boven het concept, zodat te zien is waarop wordt geantwoord.
 
 ---
 
-## When there is no connector
+## Als er geen koppeling is
 
-Same digest, different last line. The drafts are the deliverable:
+Hetzelfde overzicht, een andere laatste regel. De concepten zijn het product:
 
 ```
-Here are the 11 drafts, ready to copy into your mail client. Want them as
-one file or one at a time?
+Hier zijn de 11 concepten, klaar om in je mailprogramma te plakken. Wil je ze
+als één bestand of een voor een?
 ```
 
-That is a complete outcome, not a degraded one. The owner still skipped the hour of triage and the hour of writing.
+Dat is een volledige uitkomst, geen mindere. De ondernemer bespaarde nog steeds het uur indelen en het uur schrijven.
 
 ---
 
-## What to leave out
+## Wat je weglaat
 
-- **Subject lines in bulk.** A list of 63 subjects is the problem restated.
-- **Explanations of how the sorting worked.** The owner cares that it is right, not how.
-- **Anything in the handled bucket, itemized.** A count and categories. They can ask.
-- **Confidence hedging on every item.** If you were unsure about one, say so on that one.
+- **Onderwerpregels in bulk.** Een lijst van 63 onderwerpen is het probleem opnieuw verteld.
+- **Uitleg over hoe het indelen werkte.** De ondernemer wil dat het klopt, niet hoe.
+- **Wat in de groep afgehandeld zit, per stuk.** Een aantal en categorieën. Er kan altijd om worden gevraagd.
+- **Bij elk punt een slag om de arm.** Twijfelde je over één punt, zeg dat bij dat punt.
+- **Codes en wachtwoorden.** Een inlog- of verificatiecode uit een mail komt nooit in het overzicht (`../../../shared/gmail-inbox-traps.md`).

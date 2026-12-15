@@ -1,122 +1,124 @@
-# The rubric
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-The list of things the job actually requires. Everything downstream is measured against it and nothing else.
+# De beoordelingscriteria
 
----
-
-## Where it comes from
-
-**In order of preference:**
-
-1. **From `job-post-builder`.** That skill produces the post, the structured interview guide, and the scoring rubric together. If it ran, the rubric already exists and is already agreed.
-2. **Derived from the job post.** Read the post and pull out every stated requirement, responsibility, and preference. Show it back for correction.
-3. **Built with the owner now.** Fifteen minutes of questions. Use this only when there is no post.
-
-**Do not read resumes before the rubric exists.** Once you have seen the candidates, the rubric gets written to fit whoever looked good, which is exactly backwards and impossible to defend later.
+De lijst van wat de functie echt vraagt. Alles daarna wordt daaraan gemeten en aan niets anders.
 
 ---
 
-## What goes in it
+## Waar ze vandaan komen
 
-Three tiers, and the tier matters more than the wording.
+**Op volgorde van voorkeur:**
 
-**Must-have.** Absence disqualifies. Keep this list short and honest — three or four items. A must-have that is really a nice-to-have shrinks the field for no reason and disproportionately screens out good candidates from non-traditional paths.
+1. **Uit `job-post-builder`.** Die skill maakt de vacature, de gestructureerde gespreksleidraad en de criteria samen. Heeft hij gedraaid, dan bestaan de criteria al en zijn ze al afgesproken.
+2. **Afgeleid uit de vacature.** Lees de vacature en haal elke genoemde eis, taak en voorkeur eruit. Laat het terugzien om te corrigeren.
+3. **Nu samen met de ondernemer opgesteld.** Een kwartier vragen. Alleen als er geen vacature is.
 
-Examples: the license the work legally requires, a clean driving record for a driving role, availability for the actual shift.
-
-**Should-have.** The real differentiators. Weighted, scored, and where the ranking comes from.
-
-Examples: years doing comparable work, specific systems or equipment, scale handled, supervisory experience where the role includes it.
-
-**Nice-to-have.** Small positive weight. Never disqualifying.
+**Lees geen cv's voordat de criteria er zijn.** Heb je de kandidaten eenmaal gezien, dan worden de criteria geschreven rond wie er goed uitzag, en dat is precies verkeerd om en later niet te verdedigen.
 
 ---
 
-## Weighting
+## Wat erin staat
 
-Assign weights to the should-have criteria totaling 100. Force the owner to make the trade-off explicitly, because they are making it either way.
+Drie niveaus, en het niveau telt meer dan de formulering.
 
-Ask directly: "If one candidate has five years of commercial rooftop work and no supervisory experience, and another has two years plus three years leading a crew — who do you want in the room?" The answer sets the weights faster than any abstract discussion.
+**Harde eis.** Ontbreekt het, dan valt de kandidaat af. Houd deze lijst kort en eerlijk: drie of vier punten. Een harde eis die eigenlijk een wens is, maakt het veld zonder reden kleiner en sluit vooral goede kandidaten met een niet-traditionele route uit. Een harde eis mag ook geen verkapt onderscheid maken (bijvoorbeeld "moedertaalspreker" waar "goed Nederlands" bedoeld is).
 
-**Cap any single criterion at 40.** Above that the rubric is really a one-question screen, and everything else is decoration.
+Voorbeelden: het certificaat dat het werk wettelijk vereist, een geldig rijbewijs voor een functie met rijden, beschikbaarheid voor de werkelijke werktijden.
 
----
+**Belangrijk.** De echte onderscheidende punten. Gewogen, gescoord, en daar komt de rangschikking vandaan.
 
-## Writing a criterion so it can be scored
+Voorbeelden: jaren in vergelijkbaar werk, specifieke systemen of apparatuur, schaal, leidinggevende ervaring als de functie dat vraagt.
 
-A criterion has to be checkable against a resume. Vague criteria get scored on impressions.
-
-**Bad:** "Strong communicator." Unmeasurable from a resume, and in practice it becomes a proxy for writing polish, which is a proxy for schooling.
-
-**Good:** "Has worked directly with commercial customers on site — scheduling, explaining work, handling complaints." Now there is something to look for and quote.
-
-**Bad:** "Culture fit." Not a criterion. It is the place unexamined preference hides, and it will not survive being read aloud.
-
-**Good:** Whatever the owner actually means by it, stated as behavior: "Has worked in a small team without a dispatcher, self-directed on route."
+**Pluspunt.** Klein positief gewicht. Nooit uitsluitend.
 
 ---
 
-## The scale
+## Wegen
 
-Four points per criterion. More granularity is false precision from a one-page document.
+Geef de belangrijke criteria gewichten die samen 100 zijn. Laat de ondernemer de afweging uitdrukkelijk maken, want die maakt hem toch.
 
-| Score | Means |
+Vraag het direct: "De ene kandidaat heeft vijf jaar ervaring met dakunits bij zakelijke klanten en nooit leidinggegeven, de andere twee jaar plus drie jaar als ploegleider. Wie wil je aan tafel?" Het antwoord zet de gewichten sneller dan een abstracte discussie.
+
+**Maximaal 40 voor één criterium.** Daarboven zijn de criteria eigenlijk één vraag, en de rest is versiering.
+
+---
+
+## Een criterium zo schrijven dat het te scoren is
+
+Een criterium moet te controleren zijn aan een cv. Vage criteria worden op indruk gescoord.
+
+**Fout:** "Sterk communicatief." Niet te meten uit een cv, en in de praktijk wordt het een maatstaf voor schrijfstijl, en dus voor opleiding.
+
+**Goed:** "Heeft rechtstreeks met zakelijke klanten op locatie gewerkt: afspraken plannen, werk uitleggen, klachten afhandelen." Nu is er iets om naar te zoeken en te citeren.
+
+**Fout:** "Past in het team." Geen criterium. Daar verstopt ongetoetste voorkeur zich, en het overleeft niet hardop voorlezen.
+
+**Goed:** wat de ondernemer er echt mee bedoelt, als gedrag: "Heeft in een klein team gewerkt zonder planner, en zelfstandig een route gereden."
+
+---
+
+## De schaal
+
+Vier punten per criterium. Meer detail is schijnprecisie uit een document van één pagina.
+
+| Score | Betekent |
 |---|---|
-| 3 | Clear evidence, at or above what the role needs |
-| 2 | Evidence of something close or adjacent |
-| 1 | Little evidence, but not contradicted |
-| 0 | Absent, or evidence points the other way |
-| — | Cannot assess from what was submitted |
+| 3 | Duidelijk bewijs, op of boven wat de functie vraagt |
+| 2 | Bewijs van iets wat dichtbij komt of aanpalend is |
+| 1 | Weinig bewijs, maar niet tegengesproken |
+| 0 | Ontbreekt, of het bewijs wijst de andere kant op |
+| - | Niet te beoordelen uit wat is ingestuurd |
 
-**The dash is not a zero.** It routes the candidate to the "cannot assess" band and generates a question, not a rejection.
-
----
-
-## The scoring math
-
-One formula, used for every candidate:
-
-**weighted = sum(score ÷ 3 × weight) over scored criteria; dashes excluded from numerator and denominator; report as % of assessed weight.**
-
-Read that as three rules:
-
-1. **Each scored criterion contributes score ÷ 3 of its weight.** A 3 earns the full weight, a 2 earns two-thirds, a 1 earns one-third, a 0 earns none.
-2. **A dash is excluded from both sides.** It does not earn points and its weight drops out of the total the candidate is measured against. That is what keeps a missing fact from acting like a zero.
-3. **Report the result as a percentage of the weight actually assessed**, and say how much weight that was.
-
-Worked through, for a candidate scoring 3 on rooftop (weight 35), 3 on diagnostics (25), 2 on customer contact (20), and dashes on work orders (15) and controls (5):
-
-```
-35 × 3/3  = 35.0
-25 × 3/3  = 25.0
-20 × 2/3  = 13.3
-                    73.3 points earned
-Assessed weight     80  (100 less the 20 behind the two dashes)
-Reported score      73.3 ÷ 80 = 92
-```
-
-Always show the assessed weight next to the score. 92 out of 80 assessed weight is a very different candidate from 92 out of 100, and the difference is exactly the questions worth asking them.
+**Het streepje is geen nul.** Het stuurt de kandidaat naar de groep "niet te beoordelen" en levert een vraag op, geen afwijzing.
 
 ---
 
-## Worked example — Okonkwo Mechanical, Commercial Service Tech
+## De berekening
+
+Eén formule, voor elke kandidaat dezelfde:
+
+**gewogen = som(score ÷ 3 × gewicht) over gescoorde criteria; streepjes tellen niet mee in teller en noemer; meld als % van het beoordeelde gewicht.**
+
+Lees dat als drie regels:
+
+1. **Elk gescoord criterium levert score ÷ 3 van zijn gewicht op.** Een 3 levert het volle gewicht, een 2 twee derde, een 1 een derde, een 0 niets.
+2. **Een streepje valt aan beide kanten weg.** Het levert geen punten op en zijn gewicht verdwijnt uit het totaal waaraan de kandidaat wordt gemeten. Zo werkt een ontbrekend feit niet als een nul.
+3. **Meld de uitkomst als percentage van het gewicht dat echt is beoordeeld**, en zeg hoeveel gewicht dat was.
+
+Uitgewerkt, voor een kandidaat met een 3 op dakunits (gewicht 35), een 3 op storingsdiagnose (25), een 2 op klantcontact (20), en streepjes op werkbonnen (15) en regeltechniek (5):
 
 ```
-MUST-HAVE
-  EPA 608 Universal certification
-  Valid driver's license, insurable record
-  Available weekdays 7am-4pm, on-call rotation 1 week in 4
-
-SHOULD-HAVE (weighted to 100)
-  35  Commercial rooftop unit experience — install, service, or both
-  25  Diagnostic depth on packaged units and splits
-  20  Direct customer contact on site
-  15  Documented work orders / service records
-   5  Controls and BAS familiarity
-
-NICE-TO-HAVE
-  Refrigeration experience beyond HVAC
-  Spanish
+35 × 3/3  = 35,0
+25 × 3/3  = 25,0
+20 × 2/3  = 13,3
+                    73,3 punten behaald
+Beoordeeld gewicht  80  (100 min de 20 achter de twee streepjes)
+Gemelde score       73,3 ÷ 80 = 92
 ```
 
-Note what is not there: no degree, no "professional appearance," no minimum years figure that would exclude a strong two-year tech. Everything listed is something Ray would defend out loud to the person he did not hire.
+Laat het beoordeelde gewicht altijd naast de score zien. 92 op 80 beoordeeld gewicht is een heel andere kandidaat dan 92 op 100, en het verschil zijn precies de vragen die je hem moet stellen.
+
+---
+
+## Uitgewerkt voorbeeld: Installatiebedrijf Okkerse, servicemonteur klimaattechniek (verzonnen)
+
+```
+HARDE EISEN
+  Geldig F-gassencertificaat voor het werk dat de functie vraagt
+  Rijbewijs B
+  Beschikbaar op werkdagen 07:00 tot 16:00, storingsdienst 1 week op 4
+
+BELANGRIJK (gewogen tot 100)
+  35  Ervaring met dakunits bij zakelijke klanten: plaatsen, onderhoud of beide
+  25  Diepgang in storingsdiagnose op compacte units en splitunits
+  20  Rechtstreeks klantcontact op locatie
+  15  Werkbonnen en servicerapporten bijhouden
+   5  Bekendheid met regeltechniek en gebouwbeheersystemen
+
+PLUSPUNTEN
+  Koeltechniek buiten klimaattechniek
+  Engels of een andere taal voor klantcontact
+```
+
+Let op wat er niet staat: geen diploma-eis, geen "representatief voorkomen", geen minimum aantal jaren dat een sterke monteur met twee jaar ervaring uitsluit. Alles wat er staat, zou Ruud hardop verdedigen tegenover de persoon die hij niet aannam.

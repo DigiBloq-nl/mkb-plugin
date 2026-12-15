@@ -1,81 +1,94 @@
-# Organization profile
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Built once, read by every later step. Without it, every search is guesswork and every go/no-go is slow.
+# Profiel van de organisatie
+
+Eén keer opgebouwd, gelezen door elke latere stap. Zonder profiel is elke zoekactie giswerk en elke go/no-go traag.
+
+Vul niets in wat niet uit een bron komt. Een veld dat de ondernemer niet weet, blijft leeg met een open vraag; een nummer verzin je nooit.
 
 ---
 
-## What it holds
+## Wat erin staat
 
-**Identity and registration**
+**Identiteit en inschrijvingen**
 
-| Field | Why it matters |
+| Veld | Waarom het telt |
 |---|---|
-| Legal name and entity type | Eligibility turns on it constantly |
-| EIN | Required on nearly every application |
-| UEI (Unique Entity ID) | Mandatory for federal awards |
-| CAGE code | Federal contracting |
-| SAM.gov status and expiry | Expired registration is an instant disqualification |
-| State charity registration | Required in most states to solicit funds |
-| 501(c)(3) determination letter | Attached to nearly every foundation application |
+| Statutaire naam en rechtsvorm | De geschiktheid hangt er steeds van af (bv, eenmanszaak, vof, stichting, vereniging) |
+| KvK-nummer | Gevraagd bij vrijwel elke aanvraag en inschrijving |
+| Btw-identificatienummer | Op inschrijvingen en facturen |
+| eHerkenning en niveau, met vervaldatum | Nodig voor Mijn RVO en veel overheidsportalen; verlopen of te laag niveau betekent niet kunnen indienen |
+| Accounts op aanbestedingsplatforms | TenderNed en de platforms die de diensten in je regio gebruiken |
+| ANBI-status (goede doelen) | Veel fondsen vragen erom |
+| Gedragsverklaring aanbesteden, en datum | Wordt bij sommige aanbestedingen gevraagd en is maar beperkt geldig `[te controleren]` |
 
-**Classification**
+**Indeling**
 
-NAICS codes for contracting, NTEE code for nonprofits, size standard against the relevant NAICS, and any set-aside certifications: 8(a), HUBZone, WOSB or EDWOSB, SDVOSB, minority-owned, state and local equivalents.
+SBI-code(s) uit de KvK-inschrijving, de CPV-codes die bij het werk passen (voor het filter op TenderNed), de omvang van de organisatie volgens de mkb-definitie waar een regeling daarnaar vraagt, en eventuele voorbehouden status (bijvoorbeeld als sociale werkplaats of sociale onderneming).
 
-**Certifications are the highest-leverage field in the profile.** They cut the eligible universe down to something a small organization can actually compete in, and set-aside solicitations are where the realistic wins live.
+**Certificeringen**
 
-**Capacity**
+Bijvoorbeeld ISO 9001, ISO 27001, VCA, CO2-Prestatieladder, PSO (Prestatieladder Socialer Ondernemen), of branche-erkenningen. Met vervaldatum.
 
-Annual budget or revenue, staff count, service area, bonding capacity, insurance limits and carriers, audit status and most recent audit date, indirect cost rate and whether it is federally negotiated, and accounting system adequacy where a funder tests it.
+**Certificeringen zijn bij aanbestedingen vaak een geschiktheidseis of leveren punten op.** Ze bepalen welk deel van de markt een kleine organisatie echt kan bedienen.
 
-**Programs**
+**Capaciteit**
 
-Program areas with the outcome data behind each: who is served, how many, over what period, with what results. Real numbers with real sources.
+Jaarbegroting of omzet van de laatste jaren, aantal medewerkers, werkgebied, mogelijkheid tot bankgaranties, verzekeringen (bedrijfs- en beroepsaansprakelijkheid) met verzekerde bedragen, status van de jaarrekening en datum van de laatste accountantscontrole, en of de administratie een projectadministratie of urenregistratie kan leveren waar een regeling dat vraagt (bij de WBSO is een S&O-administratie verplicht).
 
-**People**
+**Programma's of producten**
 
-Key staff with actual credentials, degrees, licenses, and years of experience. Board composition where funders ask for it.
+Programmagebieden of productlijnen met de resultaten erachter: wie wordt bediend, hoeveel, over welke periode, met welke uitkomst. Echte cijfers met een echte bron.
 
----
+**Mensen**
 
-## Past submissions — the real asset
-
-Past applications and proposals, won and lost, are the single most valuable input to every future draft.
-
-**Gather them** from Drive, M365, or uploads — from a store confirmed as the organization's, searched by its name, per `../../../shared/tenant-scope.md`. Index each one with: funder or agency, opportunity title and number, date, amount requested, outcome, and the score or debrief if there was one.
-
-**Extract the reusable pieces:**
-
-- Organizational background and history boilerplate
-- Program descriptions, by program
-- Staff bios
-- Past performance write-ups, by contract or grant
-- Logic models, theories of change, evaluation plans
-- Budget narratives and standard cost categories
-- Letters of support and who provided them
-
-**Losses are more instructive than wins.** A debrief that says the past performance section scored 12 of 40 tells you exactly what to rebuild, and most organizations file the loss and never read it again.
+Sleutelpersonen met echte diploma's, certificaten, registraties en jaren ervaring. Samenstelling van het bestuur of de raad van toezicht waar fondsen erom vragen.
 
 ---
 
-## Keeping it current
+## Eerdere aanvragen en inschrijvingen: het echte kapitaal
 
-The fields that expire will silently disqualify a submission if nobody watches them:
+Eerdere aanvragen en inschrijvingen, gewonnen en verloren, zijn de waardevolste invoer voor elk volgend concept.
 
-- **SAM.gov registration** — annual renewal, and lapses are common
-- **State charity registrations** — annual, per state
-- **Insurance certificates** — annual
-- **Audit** — the most recent one, which funders date-check
-- **Certifications** — 8(a) has a nine-year term; HUBZone requires recertification
+**Verzamel ze** uit Drive, Microsoft 365 of uploads, uit een opslag die bevestigd is als van de organisatie en doorzocht op haar naam, volgens `../../../shared/tenant-scope.md`. Leg per stuk vast: verstrekker of aanbestedende dienst, titel en kenmerk van de regeling of opdracht, datum, gevraagd bedrag, uitkomst, en de score of toelichting als die er was.
 
-Put each expiry on the calendar with at least 60 days of lead time. An expired SAM registration discovered on submission day has ended otherwise-winning bids.
+**Haal de herbruikbare stukken eruit:**
+
+- Achtergrond en geschiedenis van de organisatie
+- Beschrijvingen van programma's of diensten, per programma
+- Korte cv's van medewerkers
+- Referentieprojecten, per opdracht of subsidie
+- Projectplannen, veranderingstheorieën, evaluatieplannen
+- Toelichting op begrotingen en vaste kostensoorten
+- Steunbrieven en wie ze schreef
+
+**Verliezen leren meer dan winst.** Een toelichting waarin staat dat het onderdeel referenties 12 van de 40 punten scoorde, zegt precies wat je moet herbouwen, en de meeste organisaties archiveren het verlies en lezen het nooit meer.
 
 ---
 
-## Two shapes of organization
+## Actueel houden
 
-**The nonprofit.** Riverbend Literacy Council, a four-person nonprofit running adult reading programs. Profile is heavy on program outcomes, 501(c)(3) status, board composition, audit, and foundation relationships. The material that wins is outcome data and a credible theory of change.
+De velden die verlopen, laten een aanvraag stil stranden als niemand erop let:
 
-**The contractor.** Okonkwo Mechanical, bidding public-facility HVAC work. Profile is heavy on NAICS codes, bonding capacity, past performance on comparable contracts, licensed staff, and set-aside certifications. The material that wins is past performance on similar-size, similar-scope jobs.
+- **eHerkenning**: verloopt, en een nieuwe aanvragen kost dagen
+- **Accounts op platforms**: wachtwoorden en gemachtigden die vertrokken zijn
+- **Verzekeringsbewijzen**: jaarlijks
+- **Jaarrekening en accountantscontrole**: de meest recente, waarvan fondsen en diensten de datum controleren
+- **Certificeringen**: hebben elk een eigen looptijd en hercertificering
+- **Gedragsverklaring aanbesteden**: beperkt geldig
 
-**The go/no-go differs sharply between them.** A nonprofit's hard stops are usually eligibility and geography. A contractor's are usually past performance thresholds and bonding. Build the profile knowing which one the organization is, because it determines which checks kill a bid fastest.
+Zet elke vervaldatum in de agenda met minstens 60 dagen aanloop. Een verlopen eHerkenning die op de dag van indienen wordt ontdekt, heeft al inschrijvingen gekost die anders gewonnen hadden.
+
+---
+
+## Drie soorten organisaties
+
+Alle namen hieronder zijn verzonnen.
+
+**De stichting.** Stichting Leesmaatje, vier medewerkers, met leesprogramma's voor volwassenen. Het profiel leunt op resultaten van programma's, ANBI-status, samenstelling van het bestuur, accountantscontrole en relaties met fondsen en de gemeente. Wat wint, zijn resultaten en een geloofwaardige veranderingstheorie.
+
+**De opdrachtnemer.** Installatiebedrijf Okkerse, dat inschrijft op onderhoud van klimaatinstallaties in openbare gebouwen. Het profiel leunt op CPV-codes, referenties bij vergelijkbare opdrachten, certificeringen, gekwalificeerd personeel, omzet en bankgaranties. Wat wint, zijn referenties bij opdrachten van vergelijkbare omvang en aard.
+
+**Het innovatieve mkb-bedrijf.** Softwarebedrijf Noorderlicht, zes ontwikkelaars, dat WBSO aanvraagt en een MIT-haalbaarheidsproject overweegt. Het profiel leunt op een heldere beschrijving van de technische knelpunten, de geplande uren en een sluitende urenadministratie. Wat telt, is dat het werk binnen de definitie van de regeling valt en dat de verantwoording klopt.
+
+**De go/no-go verschilt sterk per soort.** Bij een stichting zijn de harde stops meestal geschiktheid en werkgebied. Bij een opdrachtnemer zijn het meestal referentie-eisen, omzet en certificeringen. Bij een innovatief bedrijf is het meestal of het project onder de regeling valt. Bouw het profiel in het besef welke soort het is, want dat bepaalt welke toets het snelst een nee geeft.

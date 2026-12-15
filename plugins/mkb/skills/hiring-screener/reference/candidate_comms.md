@@ -1,132 +1,140 @@
-# Candidate communications
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Everyone who applied hears back. Drafted in the owner's voice, sent only with approval.
+# Berichten aan kandidaten
 
-Read [the shared voice profile](../../../shared/voice-profile.md) before drafting. A hiring email that sounds like a corporate HR department from a four-truck company reads as fake, and candidates notice.
+Iedereen die solliciteerde, krijgt antwoord. Geschreven in de stem van de ondernemer, alleen verstuurd na goedkeuring. Alle namen in de voorbeelden zijn verzonnen.
 
----
-
-## Why every candidate gets a reply
-
-For an SMB this is reputation management, not courtesy. The candidate who never heard back tells people. In a trade in a mid-size town, that reaches the exact person the owner wants to hire next year.
-
-It is also cheap. Three drafted messages cover the entire field.
+Lees [het gedeelde stemprofiel](../../../shared/voice-profile.md) voordat je schrijft. Een sollicitatiemail die klinkt als de HR-afdeling van een concern, terwijl hij komt van een bedrijf met vier bussen, leest als nep, en kandidaten merken dat.
 
 ---
 
-## Invite to interview
+## Waarom elke kandidaat antwoord krijgt
 
-Short. The point is to get a time on the calendar, not to sell the job yet.
+Voor een mkb-bedrijf is dit reputatiebeheer, geen beleefdheid. De kandidaat die nooit iets hoorde, vertelt het door. In een vak in een middelgrote stad bereikt dat precies de persoon die de ondernemer volgend jaar wil aannemen.
 
-Carries: that they are moving forward, what the interview is (who, how long, in person or call), two or three specific time options, and anything to bring — license, references, tools.
+Het is ook goedkoop. Drie conceptberichten dekken het hele veld.
+
+---
+
+## Uitnodiging voor een gesprek
+
+Kort. Het doel is een tijd in de agenda, de functie verkopen komt later.
+
+Bevat: dat ze door zijn, wat het gesprek is (met wie, hoe lang, op locatie of telefonisch), twee of drie concrete tijden, en wat ze mee moeten nemen: certificaten, referenties.
 
 ```
-Hi Marcus,
+Hoi Marco,
 
-Thanks for applying for the commercial service tech role. I'd like to talk.
+Bedankt voor je sollicitatie als servicemonteur klimaattechniek. Ik wil graag
+kennismaken.
 
-It's about 45 minutes with me at the shop on Vernon. Any of these work?
-  Tue Jul 29, 8am
-  Tue Jul 29, 2pm
-  Thu Jul 31, 8am
+Het gesprek duurt ongeveer 45 minuten, met mij, bij ons in de werkplaats.
+Past een van deze momenten?
+  di 29-07, 08:00
+  di 29-07, 14:00
+  do 31-07, 08:00
 
-Bring your 608 card if you have it handy.
+Neem je F-gassencertificaat mee als je het bij de hand hebt.
 
-Thanks, Ray
+Groet, Ruud
 ```
 
 ---
 
-## Hold
+## Even wachten
 
-For strong candidates who are not first in line. Honest that they are still in it, with a date.
+Voor sterke kandidaten die niet als eerste aan de beurt zijn. Eerlijk dat ze nog meedoen, met een datum.
 
-Carries: that they are under consideration, roughly where things stand, and a specific date by which they will hear. The date is the whole value of the message.
+Bevat: dat ze nog in beeld zijn, ongeveer waar het staat, en een concrete datum waarop ze iets horen. De datum is de hele waarde van het bericht.
 
 ```
-Hi Dana,
+Hoi Daan,
 
-Wanted to update you rather than leave you hanging. You're still in
-consideration for the service tech role — I'm talking to a couple of people
-this week and will know by Friday Aug 8.
+Ik laat je liever even weten hoe het staat dan je te laten wachten. Je doet
+nog mee voor de functie van servicemonteur. Ik spreek deze week een paar
+mensen en weet het vrijdag 08-08.
 
-I'll let you know either way by then.
+Ik laat het je dan hoe dan ook weten.
 
-Thanks, Ray
+Groet, Ruud
 ```
 
-**Then actually follow up on that date.** A hold message with a broken promise is worse than no message. Put the date on the calendar as part of sending it.
+**Kom die datum dan ook echt na.** Een bericht met een gebroken belofte is erger dan geen bericht. Zet de datum in de agenda als onderdeel van het versturen.
 
 ---
 
-## Decline
+## Afwijzing
 
-Kind, prompt, honest. In that order.
+Vriendelijk, snel, eerlijk. In die volgorde.
 
-Carries: a clear no, thanks for the time they spent, and nothing else. It does not need a reason and it should not have an invented one.
+Bevat: een duidelijk nee, dank voor de tijd die ze erin staken, en verder niets. Een reden is niet nodig, en een verzonnen reden hoort er niet in.
 
 ```
-Hi Sam,
+Hoi Sam,
 
-Thanks for applying for the service tech role, and for taking the time.
+Bedankt voor je sollicitatie als servicemonteur, en voor de tijd die je erin
+hebt gestoken.
 
-We're moving forward with other candidates for this one. I appreciate you
-putting your name in.
+We gaan voor deze functie verder met andere kandidaten. Fijn dat je op ons
+hebt gereageerd.
 
-Thanks, Ray
+Groet, Ruud
 ```
 
-**Fast beats gentle.** Two weeks of silence costs the owner far more goodwill than a clear no on day three. Send declines as soon as the decision is real.
+**Snel is beter dan voorzichtig.** Twee weken stilte kost de ondernemer veel meer goodwill dan een duidelijk nee op dag drie. Verstuur afwijzingen zodra het besluit echt is.
+
+**Bewaren van gegevens.** Wil de ondernemer de gegevens van een afgewezen kandidaat bewaren voor een volgende vacature, vraag dan in de afwijzing om toestemming; zonder toestemming worden de gegevens na de procedure verwijderd (`fair_screening.md`, paragraaf AVG).
 
 ---
 
-## Reasons in a decline
+## Redenen in een afwijzing
 
-**Do not invent one.** "We went with someone with more experience" when that is not what happened is a lie the candidate may be able to check, and it is the kind that circulates.
+**Verzin er geen.** "We hebben gekozen voor iemand met meer ervaring" terwijl dat niet is wat er gebeurde, is een leugen die de kandidaat soms kan nagaan, en zulke verhalen gaan rond.
 
-**A true, specific reason is a gift when it is genuinely useful and factual:**
+**Een ware, concrete reden is een cadeau als hij echt nuttig en feitelijk is:**
 
 ```
-For what it's worth: the 608 Universal is the piece that ruled it out for
-this role. If you get it, send me a note — we hire a couple of times a year.
+Voor de duidelijkheid: het ontbrekende F-gassencertificaat was voor deze
+functie de doorslag. Haal je het, stuur me dan een berichtje; we nemen een
+paar keer per jaar iemand aan.
 ```
 
-That is honest, actionable, and it keeps a good person available.
+Dat is eerlijk, bruikbaar, en het houdt een goede kandidaat in beeld.
 
-**When the reason is a judgment call rather than a fact, stay general.** Kind and vague beats specific and arguable. Never write a reason that touches anything from the off-limits list, even as a compliment.
+**Is de reden een afweging en geen feit, blijf dan algemeen.** Vriendelijk en algemeen is beter dan concreet en betwistbaar. Schrijf nooit een reden die raakt aan iets van de lijst die buiten beschouwing blijft, ook niet als compliment.
 
 ---
 
-## Special cases
+## Bijzondere gevallen
 
-**The internal or referred candidate.** The owner may want to make that call personally. Ask before drafting anything.
+**De interne of aangedragen kandidaat.** De ondernemer wil dat besluit misschien zelf brengen. Vraag het voordat je iets schrijft.
 
-**The overqualified applicant.** Not a rejection reason on its own — it is a conversation. Flag it for the owner rather than deciding it.
+**De overgekwalificeerde sollicitant.** Op zichzelf geen reden om af te wijzen; het is een gesprek. Leg het aan de ondernemer voor in plaats van het te beslissen.
 
-**The candidate who applied before.** Note it. Someone applying a second time is showing real interest, and the owner will want to know.
+**De kandidaat die eerder solliciteerde.** Noteer het. Wie een tweede keer solliciteert, toont echte interesse, en de ondernemer wil dat weten.
 
-**The angry reply to a decline.** Draft nothing automatically. Show it to the owner and let them decide whether to respond at all.
+**De boze reactie op een afwijzing.** Schrijf niets automatisch. Laat het de ondernemer zien en laat die beslissen of er überhaupt wordt gereageerd.
 
 ---
 
-## Approval
+## Goedkeuring
 
-**Every message and every calendar invite is shown before it sends.** No exceptions and no batching past the owner's eyes.
+**Elk bericht en elke agenda-uitnodiging wordt getoond voordat het weggaat.** Geen uitzonderingen en niets in bulk langs de ondernemer heen.
 
-Present them grouped, with counts, so approving forty is one decision and not forty:
+Leg ze gegroepeerd voor, met aantallen, zodat veertig goedkeuren één beslissing is en geen veertig:
 
 ```
-Ready to send, pending your yes:
-  3 interview invites — Marcus R., Dana W., Priya S. (times below)
-  2 holds — through Aug 8 — Luis T., Ana G.
-  31 declines — Alvarez, Brennan, Cho, Deng, Ferro, … (full list below)
-  4 question emails — the "cannot assess" group — Kim, Osei, Vance, Whitlock
+Klaar om te versturen, wacht op je ja:
+  3 uitnodigingen: Marco R., Daan W., Priya S. (tijden hieronder)
+  2 keer even wachten tot 08-08: Luuk T., Anouk G.
+  31 afwijzingen: Bakker, De Groot, Jansen, Kaya, Mulder, ... (volledige lijst hieronder)
+  4 mails met een vraag, de groep "niet te beoordelen": Kim, Osei, Visser, Willems
 
-Want to read any of them before I send?
+Wil je er eerst een paar lezen voordat ik ze verstuur?
 ```
 
-**Name every recipient, including the declines.** A bare count of 31 is unauditable, and the whole point of the approval step is that the owner can spot the name that is in the wrong group.
+**Noem elke ontvanger, ook bij de afwijzingen.** Een kaal aantal van 31 is niet te controleren, en het hele doel van de goedkeuring is dat de ondernemer de naam ziet die in de verkeerde groep staat.
 
-A misdirected rejection cannot be recalled, and a decline sent to someone who was supposed to get an invite is the kind of mistake an owner remembers for years.
+Een afwijzing aan de verkeerde persoon is niet terug te halen, en een afwijzing aan iemand die een uitnodiging had moeten krijgen, is het soort fout dat een ondernemer jaren onthoudt.
 
-**Without a mail connector**, the same grouped list is the deliverable: every message in full, labelled with its recipient, ready for the owner to paste and send. Nothing about that is degraded — the writing and the sorting were the work.
+**Zonder mailkoppeling** is dezelfde gegroepeerde lijst het product: elk bericht volledig, met de ontvanger erbij, klaar om te plakken en te versturen. Daar is niets minders aan: het schrijven en sorteren was het werk.

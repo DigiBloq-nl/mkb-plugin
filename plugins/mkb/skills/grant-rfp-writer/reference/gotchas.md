@@ -1,180 +1,181 @@
-# Gotchas
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Failure modes that waste an evening, lose a winnable bid, or put the organization at legal risk.
+# Valkuilen
 
----
-
-## Gotcha: drafting before the go/no-go
-
-**Why it matters:** This is the most expensive failure in the whole skill. An evening — often several — spent on a response the organization was never eligible for, from a person who has very few evenings. The rejection arrives without the proposal ever being scored.
-
-### Bad
-
-```
-"I'll start on the technical approach section for the Fort Whitfield HVAC
-solicitation."
-```
-
-Section L required three federal contracts over USD 500k. There is one.
-
-### Good
-
-```
-NO-BID — mandatory past performance requires 3 federal contracts over USD 500k
-in 5 years. You have 1 (USD 310k, 2024). Hard disqualifier in Section L.
-Recompetes in 2029; two more qualifying contracts makes it a real target.
-```
-
-Ninety seconds, and the evening stays free for a bid that can be won.
+Fouten die een avond kosten, een winbare inschrijving laten verliezen, of de organisatie juridisch in gevaar brengen. Alle namen zijn verzonnen.
 
 ---
 
-## Gotcha: inventing past performance or outcomes
+## Valkuil: schrijven vóór de go/no-go
 
-**Why it matters:** On a federal application the certification page states the submission is true and complete. False statements carry consequences under the False Claims Act. This is a legal exposure, not a writing choice, and it is created by one sentence.
+**Waarom het telt:** dit is de duurste fout van de hele skill. Een avond, vaak meer, besteed aan een inschrijving waarvoor de organisatie nooit in aanmerking kwam, van iemand met weinig avonden. De afwijzing komt zonder dat er ooit is beoordeeld.
 
-### Bad
-
-```
-Riverbend has served over 500 students annually since 2019, with strong
-outcomes in reading advancement.
-```
-
-The real figure is 380 and "strong outcomes" has no source.
-
-### Good
+### Fout
 
 ```
-[NEEDS DIRECTOR] Section 2 — need the exact annual served count and the
-reading advancement figure with its source. The 2024 proposal said "over
-400" with no citation; this solicitation asks for documented outcomes.
+"Ik begin aan het plan van aanpak voor de aanbesteding onderhoud klimaatinstallaties."
 ```
 
-Then, once answered:
+De leidraad vroeg drie referenties boven € 500.000. Er is er één.
+
+### Goed
 
 ```
-Since 2019 Riverbend has served 380 students annually across four school
-districts. 71% advanced two grade levels in reading within twelve months
-(internal pre/post assessment, 2024 program year).
+NIET INSCHRIJVEN: de geschiktheidseis vraagt 3 referenties boven € 500.000 in de
+afgelopen 5 jaar. Je hebt er 1 (€ 310.000, 2024). Harde knock-out in paragraaf 4.2.
+Wordt naar verwachting in 2029 opnieuw aanbesteed; met nog twee passende referenties
+is het dan een echt doel.
 ```
+
+Anderhalve minuut, en de avond blijft vrij voor een inschrijving die te winnen is.
 
 ---
 
-## Gotcha: writing prose before the compliance matrix
+## Valkuil: referenties of resultaten verzinnen
 
-**Why it matters:** A missing required form scores zero regardless of how good the narrative is. Evaluators are usually required to reject rather than allowed to overlook.
+**Waarom het telt:** de verklaring bij een aanvraag of inschrijving zegt dat de gegevens juist en volledig zijn. Onjuiste gegevens kunnen leiden tot uitsluiting, intrekking of terugvordering van subsidie, en in ernstige gevallen tot vervolging. Dit is een juridisch risico, geen schrijfkeuze, en één zin veroorzaakt het.
 
-### Bad
-
-Write a strong technical approach, discover on submission day that SF-33 needs a wet signature and the director is out of town.
-
-### Good
-
-Build the matrix first — every requirement, mapped to a section, with a status. Signature routing gets counted backwards from the deadline like any other task.
-
----
-
-## Gotcha: ignoring the evaluation weights
-
-**Why it matters:** The evaluation section is a published scoring rubric. Writing the interesting section instead of the valuable one loses by a margin that reallocating the effort would have covered.
-
-### Bad
-
-Eight polished pages on the management plan (10 points). Two thin pages on past performance (30 points).
-
-### Good
+### Fout
 
 ```
-Scoring: technical 40, past performance 30, key personnel 20, price 10.
-Past performance is worth 3x key personnel — that's where the pages go.
+Stichting Leesmaatje begeleidt sinds 2019 jaarlijks meer dan 500 deelnemers,
+met sterke resultaten in leesvaardigheid.
+```
+
+Het echte aantal is 380 en "sterke resultaten" heeft geen bron.
+
+### Goed
+
+```
+[NODIG VAN DIRECTEUR] Deel 2: exact aantal deelnemers per jaar en het cijfer voor
+vooruitgang in lezen, met bron. In de aanvraag van 2024 stond "meer dan 400" zonder
+bron; deze regeling vraagt aantoonbare resultaten.
+```
+
+En na het antwoord:
+
+```
+Sinds 2019 begeleidt Stichting Leesmaatje jaarlijks 380 deelnemers in vier
+gemeenten. 71% ging binnen twaalf maanden twee niveaus vooruit in lezen
+(eigen voor- en nameting, programmajaar 2024).
 ```
 
 ---
 
-## Gotcha: leaving portal registration late
+## Valkuil: tekst schrijven vóór de eisenmatrix
 
-**Why it matters:** SAM.gov and several agency systems take days to weeks. A finished, winning proposal that cannot be uploaded is the most avoidable loss in this work, and it happens every year.
+**Waarom het telt:** een ontbrekend verplicht formulier scoort nul, hoe goed de rest ook is. Een aanbestedende dienst moet een ongeldige inschrijving in de regel terzijde leggen.
 
-### Bad
+### Fout
 
-Draft for three weeks, start the portal registration two days out.
+Een sterk plan van aanpak schrijven en op de dag van indienen ontdekken dat het UEA door een bestuurder ondertekend moet worden en dat die op vakantie is.
 
-### Good
+### Goed
 
-Portal status is checked in the go/no-go, before the go decision. If registration will not complete in time, that is a no-bid with a note to register now for the next cycle.
+Eerst de matrix: elke eis, gekoppeld aan een onderdeel, met een status. Het rondsturen voor handtekeningen wordt teruggerekend vanaf de deadline, net als elke andere taak.
 
 ---
 
-## Gotcha: copied text from the last proposal
+## Valkuil: de weging van de criteria negeren
 
-**Why it matters:** Three reliable failures — the wrong agency name survives, an outdated number survives, and the requirement it answered last time is not the one being asked now. Any of the three reads as carelessness to an evaluator.
+**Waarom het telt:** de gunningscriteria zijn een gepubliceerde beoordelingsmaatstaf. Het interessante onderdeel schrijven in plaats van het waardevolle, verliest met een verschil dat een andere verdeling had goedgemaakt.
 
-### Bad
+### Fout
+
+Acht verzorgde pagina's over de projectorganisatie (10%). Twee dunne pagina's over referenties (30%).
+
+### Goed
 
 ```
-Okonkwo Mechanical is pleased to submit this response to the Department of
-Veterans Affairs...
+Weging: plan van aanpak 40%, referenties 30%, sleutelpersonen 20%, prijs 10%.
+Referenties tellen 3 keer zo zwaar als sleutelpersonen: daar gaan de pagina's naartoe.
 ```
 
-In a submission to the Army Corps of Engineers.
+---
 
-### Good
+## Valkuil: eHerkenning en portaaltoegang te laat regelen
 
-Reuse aggressively, then read every reused paragraph against the current requirement and the current recipient before it stays.
+**Waarom het telt:** eHerkenning aanvragen of een hoger niveau regelen kost dagen, en een gemachtigde moet soms nog worden toegevoegd. Een afgeronde, winnende inschrijving die niet geüpload kan worden, is het meest vermijdbare verlies in dit werk, en het gebeurt elk jaar.
+
+### Fout
+
+Drie weken schrijven en twee dagen voor de deadline beginnen met eHerkenning.
+
+### Goed
+
+De toegang wordt in de go/no-go gecontroleerd, vóór het go-besluit. Lukt het niet op tijd, dan is het een niet-inschrijving met de notitie om de toegang nu te regelen voor de volgende ronde.
 
 ---
 
-## Gotcha: answering an adjacent question
+## Valkuil: gekopieerde tekst uit de vorige inschrijving
 
-**Why it matters:** The most common scoring failure is a well-written section that answers something near the requirement but not the requirement. It reads fine and scores badly, and the writer never understands why.
+**Waarom het telt:** drie vaste fouten: de naam van de verkeerde dienst blijft staan, een verouderd getal blijft staan, en de eis die het vorige keer beantwoordde is niet de eis van nu. Elk van de drie leest voor een beoordelaar als slordigheid.
 
-### Bad
+### Fout
 
-Requirement: "Describe your approach to maintaining service in occupied facilities."
-Response: three pages on the company's general maintenance methodology.
+```
+Installatiebedrijf Okkerse dient graag deze inschrijving in bij de gemeente Zeedorp...
+```
 
-### Good
+In een inschrijving bij een waterschap.
 
-Re-read the requirement after drafting and check it literally, phrase by phrase. Occupied facilities means occupied facilities: noise, hours, access, disruption, safety around building users.
+### Goed
 
----
-
-## Gotcha: winning something the organization cannot deliver
-
-**Why it matters:** Bad performance damages the past performance record, which is the asset that wins everything afterward. For a small organization, one bad record closes a lot of doors for years.
-
-### Bad
-
-Bid it because the dollar figure is attractive and worry about staffing later.
-
-### Good
-
-Capacity is check 4 of the go/no-go, before fit and odds. Reimbursement-basis awards get a specific cash-flow question, because floating six months of costs has broken small nonprofits that won.
+Hergebruik veel, en lees daarna elke hergebruikte alinea tegen de eis van nu en de ontvanger van nu voordat hij blijft staan.
 
 ---
 
-## Gotcha: submitting without explicit approval
+## Valkuil: een vraag ernaast beantwoorden
 
-**Why it matters:** A submission is a binding commitment with certifications attached. It obligates delivery, pricing, and reporting, and there is no editing it after the portal closes.
+**Waarom het telt:** de vaakste scorefout is een goed geschreven onderdeel dat iets beantwoordt wat in de buurt van de eis ligt, maar niet de eis zelf. Het leest prima en scoort slecht, en de schrijver begrijpt nooit waarom.
 
-### Bad
+### Fout
 
-Complete the package and upload it because the deadline is close.
+Eis: "Beschrijf hoe u het onderhoud uitvoert in gebouwen die in gebruik zijn."
+Antwoord: drie pagina's over de algemene onderhoudsmethode van het bedrijf.
 
-### Good
+### Goed
 
-State exactly what is going, to whom, by when, and what it commits the organization to — including the reporting burden that follows a win. Wait for a yes. Then submit, early enough that deadline-day portal traffic is not a risk.
+Lees de eis na het schrijven opnieuw en controleer hem letterlijk, zin voor zin. Gebouwen in gebruik betekent gebouwen in gebruik: geluid, werktijden, toegang, overlast, veiligheid voor de gebruikers.
 
 ---
 
-## Gotcha: dropping the post-award obligations
+## Valkuil: iets winnen wat de organisatie niet kan leveren
 
-**Why it matters:** A missed grant report can cost the next award and sometimes claws back the current one. It is a more common failure than losing the bid was, and it happens because the work feels finished at submission.
+**Waarom het telt:** een slechte uitvoering beschadigt de referenties, het kapitaal waarmee alles daarna wordt gewonnen. Voor een kleine organisatie sluit één slechte referentie jarenlang deuren.
 
-### Bad
+### Fout
 
-Award announced, celebrate, close the file.
+Inschrijven omdat het bedrag aantrekkelijk is en pas later nadenken over mensen.
 
-### Good
+### Goed
 
-On award, put every reporting date, drawdown deadline, and renewal date on the calendar with lead time. Say plainly what the ongoing burden is — for a small nonprofit, quarterly narrative and financial reporting is real work that has to be staffed.
+Capaciteit is toets 4 van de go/no-go, vóór kansen en passendheid. Bij een subsidie die achteraf of in termijnen wordt uitbetaald, hoort een specifieke vraag over liquiditeit, omdat het voorschieten van zes maanden kosten kleine stichtingen die wonnen al heeft gebroken.
+
+---
+
+## Valkuil: indienen zonder uitdrukkelijke goedkeuring
+
+**Waarom het telt:** een inschrijving is een bindend aanbod met verklaringen erbij. Ze verplicht tot leveren, tot de prijs en tot rapporteren, en na het sluiten van het platform is er niets meer aan te veranderen.
+
+### Fout
+
+Het pakket afmaken en uploaden omdat de deadline dichtbij is.
+
+### Goed
+
+Zeg precies wat er weggaat, naar wie, wanneer, en waartoe het de organisatie verplicht, inclusief de rapportagelast na winst. Wacht op een ja. Dien dan in, vroeg genoeg dat drukte op de laatste dag geen risico is.
+
+---
+
+## Valkuil: de verplichtingen na toekenning laten vallen
+
+**Waarom het telt:** een gemiste verantwoording kan de volgende subsidie kosten en soms leiden tot terugvordering van de huidige. Dat gebeurt vaker dan dat een aanvraag wordt afgewezen, en het komt doordat het werk bij het indienen af voelt.
+
+### Fout
+
+Toekenning binnen, feestje, dossier dicht.
+
+### Goed
+
+Zet bij toekenning elke rapportagedatum, elke aanvraag tot vaststelling en elke verlengingsdatum in de agenda met aanlooptijd. Zeg ronduit wat de doorlopende last is: voor een kleine stichting is een inhoudelijke en financiële rapportage per kwartaal echt werk dat bemenst moet worden. Bij de WBSO hoort daarbij een S&O-administratie die gedurende het jaar wordt bijgehouden, niet achteraf in elkaar gezet.

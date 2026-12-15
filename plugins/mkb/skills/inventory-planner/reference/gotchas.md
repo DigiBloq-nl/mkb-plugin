@@ -1,153 +1,155 @@
-# Gotchas
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-The mistakes that stock out a bestseller or bury cash in a pallet. Inventory errors are slow and expensive — they show up as a missed sale or a shelf nobody touches for two years.
+# Valkuilen
 
----
-
-## Gotcha: counting a stockout as zero demand
-
-**Why it matters:** This is the most damaging error in the whole skill, and it is self-reinforcing. The item ran out because it sells. The zero-sales days drag the velocity down. The next order is smaller. It runs out sooner. Repeat.
-
-### Bad
-
-```
-Merv 11 filter: 12 units sold in 28 days = 0.43/day. Slow mover, no reorder.
-```
-(the shelf was empty for 20 of those 28 days)
-
-### Good
-
-```
-Merv 11 filter: 12 units in the 8 days it was actually in stock = 1.5/day.
-Out of stock 20 of the last 28 days — that is suppressed demand, not slow sales.
-Planning on 1.5/day.
-```
+De fouten waardoor een bestseller opraakt of geld in een pallet verdwijnt. Voorraadfouten zijn traag en duur: ze worden zichtbaar als een gemiste verkoop of een schap waar twee jaar niemand aankomt. Getallen en namen zijn verzonnen; bedragen exclusief btw.
 
 ---
 
-## Gotcha: ordering into a one-week spike
+## Valkuil: een periode zonder voorraad tellen als nul vraag
 
-**Why it matters:** A single bulk order makes an ordinary item look like a runaway for exactly seven days. Sixty days of cover sized off that number is a pallet the owner paid for and will look at for a year.
+**Waarom het telt:** dit is de schadelijkste fout van de hele skill, en hij versterkt zichzelf. Het artikel raakte op omdat het verkoopt. De dagen zonder verkoop trekken de snelheid omlaag. De volgende bestelling is kleiner. Het raakt sneller op. Enzovoort.
 
-### Bad
-
-7-day velocity 5.8/day vs 28-day 0.4/day. Size 60 days at 5.8/day.
-
-### Good
+### Fout
 
 ```
-7-day rate is 14x the 28-day rate. Looking at the orders: one sale of 40 units
-on the 9th. That is a job, not a trend. Sizing on the 28-day rate and noting
-it in case that customer comes back.
+Paneelfilter F7: 12 stuks verkocht in 28 dagen = 0,43 per dag. Langzame loper, niet bijbestellen.
+```
+(het schap was 20 van die 28 dagen leeg)
+
+### Goed
+
+```
+Paneelfilter F7: 12 stuks in de 8 dagen dat hij echt op voorraad was = 1,5 per dag.
+20 van de laatste 28 dagen niet op voorraad: dat is onderdrukte vraag, geen trage verkoop.
+Gepland op 1,5 per dag.
 ```
 
 ---
 
-## Gotcha: recommending a reorder for a zero-velocity item
+## Valkuil: bestellen op een piek van één week
 
-**Why it matters:** Zero sales in 28 days means stop buying. A reorder point set years ago in the ERP will happily say otherwise, and following it converts working capital into shelf decoration.
+**Waarom het telt:** één grote bestelling laat een gewoon artikel precies zeven dagen lijken op een hardloper. 60 dagen voorraad op dat getal is een pallet die de ondernemer betaalde en een jaar lang ziet staan.
 
-### Bad
+### Fout
 
-NetSuite reorder point says 24, on hand is 6, so order 18.
+Snelheid 7 dagen 5,8 per dag tegenover 28 dagen 0,4 per dag. 60 dagen bestellen op 5,8 per dag.
 
-### Good
-
-```
-Zero units sold in 28 days. The stored reorder point says 24 — that is stale.
-Not a reorder. Six units, USD 340 tied up. Worth clearing.
-```
-
----
-
-## Gotcha: forgetting what is already on order
-
-**Why it matters:** Two orders for the same item three weeks apart is the classic double-buy, and it usually happens right after a stockout scare when the owner is paying attention.
-
-### Bad
-
-On hand 38, target 258, order 240.
-
-### Good
+### Goed
 
 ```
-On hand 38, 160 already inbound from the 3/2 order, target 258 total.
-That leaves 60 — 2 cases of 40, so 80 units. If that inbound number is
-wrong tell me, it changes this.
+De 7-dagensnelheid is 14x de 28-dagensnelheid. In de bestellingen: één verkoop van 40 stuks
+op de 9e. Dat is een klus, geen trend. Berekend op de 28-dagensnelheid, met een notitie
+voor als die klant terugkomt.
 ```
 
 ---
 
-## Gotcha: a stock count with no as-of date
+## Valkuil: bijbestellen voorstellen voor een artikel zonder verkoop
 
-**Why it matters:** Everything downstream is stock divided by velocity. A two-week-old count on a fast mover produces a stockout date that has already passed.
+**Waarom het telt:** geen verkoop in 28 dagen betekent stoppen met kopen. Een bestelpunt dat jaren geleden in het systeem is gezet, zegt vrolijk iets anders, en het volgen maakt van werkkapitaal schapversiering.
 
-### Bad
+### Fout
 
-Take the uploaded count at face value and project from today.
+Het bestelpunt in het systeem zegt 24, voorraad is 6, dus bestel 18.
 
-### Good
-
-Ask when it was counted. If the count is from the 1st and today is the 15th, either net out two weeks of sales or ask for a fresh count on the fast movers, and say which you did.
-
----
-
-## Gotcha: seasonality invented from partial history
-
-**Why it matters:** A multiplier computed from nine months looks exactly like one computed from three years. It gets used to buy real stock, and nobody can tell later which kind it was.
-
-### Bad
+### Goed
 
 ```
-June factor: 1.6x (computed)
-```
-(from 120 days of data that do not include a June)
-
-### Good
-
-```
-120 days of history — no June in there, so I cannot compute a season.
-You know this better than the data does. Roughly how much heavier is June?
+Nul stuks verkocht in 28 dagen. Het opgeslagen bestelpunt zegt 24: dat is verouderd.
+Niet bijbestellen. Zes stuks, € 340 vastgezet. Het waard om op te ruimen.
 ```
 
 ---
 
-## Gotcha: velocity at the product level instead of the variant
+## Valkuil: vergeten wat al besteld is
 
-**Why it matters:** A product that sells well in one size and never in another looks healthy in aggregate. The good size stocks out while the bad size accumulates, and the product-level number shows neither.
+**Waarom het telt:** twee bestellingen voor hetzelfde artikel met drie weken ertussen is de klassieke dubbele inkoop, en het gebeurt meestal vlak na een schrikmoment, als de ondernemer net goed oplet.
 
-### Bad
+### Fout
 
-Filter, 20x25: 4.1/day, 38 on hand, healthy.
+Voorraad 38, doel 258, bestel 240.
 
-### Good
+### Goed
 
-Split by variant. The 1-inch is running out in four days; the 4-inch has nine months of cover. Two different problems, one product line.
-
----
-
-## Gotcha: reporting units without dollars
-
-**Why it matters:** Owners decide about cash. "Order 240 filters" is not a decision they can make; "USD 888" is.
-
-### Bad
-
-A buy list of quantities with no cost column.
-
-### Good
-
-Every line costed, every vendor subtotaled, and the total stated before the approval question.
+```
+Voorraad 38, 160 al onderweg van de bestelling van 02-03, doel 258 in totaal.
+Blijft over: 60. Dat is 2 dozen van 40, dus 80 stuks. Klopt dat aantal onderweg niet,
+zeg het, dan verandert dit.
+```
 
 ---
 
-## Gotcha: quietly accepting a vendor substitution
+## Valkuil: een voorraadtelling zonder datum
 
-**Why it matters:** A different part number goes onto a customer's equipment. That is the owner's call and sometimes a warranty question, never a shipping detail.
+**Waarom het telt:** alles daarna is voorraad gedeeld door snelheid. Een telling van twee weken oud bij een snelle loper levert een datum op waarop het op is die al voorbij is.
 
-### Bad
+### Fout
 
-Vendor swaps a compatible capacitor, order updated, nothing said.
+De geüploade telling aannemen zoals hij is en vanaf vandaag rekenen.
 
-### Good
+### Goed
 
-Report the substitution, the part numbers both ways, and the effect on cover if the owner rejects it. Then let them decide.
+Vraag wanneer er geteld is. Is de telling van de 1e en is het vandaag de 15e, trek dan twee weken verkoop af of vraag om een nieuwe telling van de snelle lopers, en zeg welke van de twee je deed.
+
+---
+
+## Valkuil: seizoensinvloed verzonnen uit een halve geschiedenis
+
+**Waarom het telt:** een factor uit negen maanden ziet er precies zo uit als een uit drie jaar. Er wordt echte voorraad mee gekocht, en later weet niemand meer welke soort het was.
+
+### Fout
+
+```
+Factor juni: 1,6x (berekend)
+```
+(uit 120 dagen gegevens waar geen juni in zit)
+
+### Goed
+
+```
+120 dagen geschiedenis, daar zit geen juni in, dus ik kan geen seizoen berekenen.
+Jij weet dit beter dan de gegevens. Hoeveel drukker is juni ongeveer?
+```
+
+---
+
+## Valkuil: snelheid op productniveau in plaats van per variant
+
+**Waarom het telt:** een product dat in de ene maat goed verkoopt en in de andere nooit, ziet er bij elkaar opgeteld gezond uit. De goede maat raakt op terwijl de slechte zich ophoopt, en het getal op productniveau laat geen van beide zien.
+
+### Fout
+
+Filter 592 x 592: 4,1 per dag, 38 op voorraad, gezond.
+
+### Goed
+
+Splits per variant. De vlakke uitvoering is over vier dagen op; de zakkenfilter heeft voor negen maanden voorraad. Twee verschillende problemen, één productlijn.
+
+---
+
+## Valkuil: stuks melden zonder euro's
+
+**Waarom het telt:** ondernemers beslissen over geld. "Bestel 240 filters" is geen beslissing die ze kunnen nemen; "€ 888" wel.
+
+### Fout
+
+Een inkooplijst met aantallen en geen kolom met bedragen.
+
+### Goed
+
+Elke regel met een bedrag, elke leverancier met een subtotaal, en het totaal genoemd vóór de goedkeuringsvraag.
+
+---
+
+## Valkuil: een vervangend artikel van de leverancier stilletjes accepteren
+
+**Waarom het telt:** een ander artikelnummer wordt bij een klant ingebouwd. Dat is de keuze van de ondernemer en soms een garantievraag, nooit een detail van de levering.
+
+### Fout
+
+De leverancier stuurt een vergelijkbare condensator, de bestelling wordt aangepast, niemand zegt iets.
+
+### Goed
+
+Meld het vervangende artikel, beide artikelnummers, en het effect op de voorraad als de ondernemer het weigert. Laat de ondernemer dan beslissen.

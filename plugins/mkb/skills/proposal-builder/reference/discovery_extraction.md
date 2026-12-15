@@ -1,138 +1,140 @@
-# Discovery Extraction
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Discovery arrives in whatever form the owner could capture between jobs. Every one of these is a normal input, not a degraded one.
+# Het gesprek uitlezen
 
-The output of this step is always the same structure, regardless of what came in:
+Het kennismakingsgesprek komt binnen in de vorm die de ondernemer tussen twee klussen kon vastleggen. Elke vorm hieronder is gewone invoer, geen mindere.
+
+De uitkomst van deze stap heeft altijd dezelfde opbouw, wat er ook binnenkwam:
 
 ```
-Customer:      <who, and who signs>
-Wants:         <the job, in their words>
-Scope, clear:  <what is definitely in>
-Scope, fuzzy:  <what is implied but not stated>
-Constraints:   <access, timing, code, site conditions>
-Out of scope:  <anything explicitly excluded>
-Dates:         <deadlines, start windows>
-Budget signal: <anything said about money>
-Gaps:          <what is missing and would change the price>
+Klant:            <wie, en wie tekent>
+Wil:              <de klus, in hun woorden>
+Opdracht, helder: <wat er zeker in zit>
+Opdracht, vaag:   <wat bedoeld lijkt maar niet gezegd is>
+Beperkingen:      <toegang, tijden, regels en vergunningen, situatie ter plekke>
+Buiten opdracht:  <wat uitdrukkelijk is uitgesloten>
+Data:             <deadlines, startvensters>
+Budgetsignaal:    <alles wat over geld is gezegd>
+Gaten:            <wat ontbreekt en de prijs zou veranderen>
 ```
 
-The Gaps line is the one that protects the owner. Everything else describes the job; that line describes what could go wrong.
+De regel Gaten is de regel die de ondernemer beschermt. Al het andere beschrijft de klus; die regel beschrijft wat er mis kan gaan.
 
 ---
 
-## Call and meeting transcripts
+## Transcripten van gesprekken en vergaderingen
 
-The richest input. Read the whole thing — the useful details are usually in the middle, not the summary.
+De rijkste invoer. Lees alles: de bruikbare details staan meestal in het midden, niet in de samenvatting.
 
-**Zoom's limits, so a missing transcript is not mistaken for an empty call.** It is read-only.
-It only reaches meetings the owner hosted or attended. And a recordings list covers a
-one-month range per call, so history older than that needs a second, earlier request. When a
-meeting is not reachable, say which one and ask the owner for the recording or their notes —
-never build a proposal on a call you could not read.
+**De grenzen van Zoom (als het via `build-connector` gekoppeld is), zodat een ontbrekend transcript niet wordt aangezien voor een leeg gesprek.** De koppeling leest alleen.
+Ze bereikt alleen vergaderingen die de ondernemer organiseerde of bijwoonde. En een lijst met
+opnames dekt een maand per aanroep, dus oudere geschiedenis vraagt een tweede, eerdere
+aanvraag. Is een vergadering niet bereikbaar, zeg dan welke en vraag de ondernemer om de
+opname of de eigen aantekeningen; bouw nooit een offerte op een gesprek dat je niet kon lezen.
 
-Look for:
+Let op:
 
-- **Direct quotes about what they want.** Use their words in the proposal. Customers recognize their own phrasing and it signals they were heard.
-- **Constraints mentioned in passing.** "We can only get in after 6" is a cost driver that never appears in a scope list.
-- **Who actually decides.** "I'll need to run it by the board" changes the timeline and the follow-up.
-- **Budget signals.** "Last time we paid around 8" is the most valuable sentence in the transcript.
-- **What they complained about with their last vendor.** That is what the proposal should quietly address.
-
----
-
-## Voice memos
-
-Recorded in a truck, often mid-thought, often with detail nobody would write down.
-
-Treat interruptions and self-corrections as real. If the owner says "call it four units — no, five, there's one on the back roof," the answer is five, and the fact they nearly missed it means the back roof deserves a note.
-
-If audio is unclear on a number, do not guess it. Flag it: "couldn't make out the tonnage at 0:47 — confirm before this goes out."
+- **Letterlijke uitspraken over wat ze willen.** Gebruik hun woorden in de offerte. Klanten herkennen hun eigen formulering, en het laat zien dat er geluisterd is.
+- **Beperkingen die terloops worden genoemd.** "We kunnen er pas na zessen in" is een kostenpost die nooit in een opdrachtlijst verschijnt.
+- **Wie er echt beslist.** "Ik moet het nog aan de directie voorleggen" verandert de planning en het opvolgen.
+- **Budgetsignalen.** "Vorige keer betaalden we rond de 8" is de waardevolste zin uit het transcript.
+- **Waar ze over klaagden bij hun vorige leverancier.** Daar moet de offerte stilletjes op ingaan.
 
 ---
 
-## Photos
+## Spraakmemo's
 
-Photos are excellent for some things and worthless for others. Being honest about which is what keeps the owner out of trouble.
+Ingesproken in de bus, vaak midden in een gedachte, vaak met details die niemand zou opschrijven.
 
-**Photos can establish:** equipment make and model from a nameplate, visible condition and age, access constraints, obvious obstructions, approximate layout, what is already installed.
+Neem onderbrekingen en verbeteringen serieus. Zegt de ondernemer "doe maar vier units, nee, vijf, er staat er één op het achterdak", dan is het antwoord vijf, en dat die bijna gemist werd, betekent dat het achterdak een notitie verdient.
 
-**Photos cannot establish:** dimensions without a reference object, what is behind or above anything, condition of concealed components, code compliance, or capacity.
+Is een getal in de opname onduidelijk, gok het dan niet. Meld het: "het vermogen op 0:47 kon ik niet verstaan; bevestig dat voordat dit weggaat."
 
-Never derive a quantity from a photo unless something of known size is in frame. Estimated square footage from a photo is the single most common way a job goes underwater.
+---
 
-State what each photo contributed and what it left open:
+## Foto's
+
+Foto's zijn uitstekend voor sommige dingen en waardeloos voor andere. Eerlijk zijn over welke is wat de ondernemer uit de problemen houdt.
+
+**Foto's kunnen vaststellen:** merk en type van een typeplaatje, zichtbare staat en leeftijd, beperkingen in de toegang, duidelijke obstakels, de globale indeling, wat er al is geïnstalleerd.
+
+**Foto's kunnen niet vaststellen:** afmetingen zonder een voorwerp van bekende grootte, wat erachter of erboven zit, de staat van verborgen onderdelen, of het aan de regels voldoet, of capaciteit.
+
+Leid nooit een hoeveelheid af uit een foto, tenzij er iets van bekende grootte in beeld is. Een uit een foto geschat aantal vierkante meters is de meest voorkomende manier waarop een klus verlies wordt.
+
+Zeg wat elke foto opleverde en wat open bleef:
 
 ```
-Photo 3 shows a Carrier 48TC rooftop unit, nameplate legible, visible rust at
-the base pan. Age not determinable from the plate. Roof access appears to be
-ladder-only — confirm, because a crane changes the number materially.
-```
-
----
-
-## Drawings and plan sheets
-
-Read the title block first: revision, date, scale, and whether it is issued for construction or preliminary. A quote against a superseded revision is a quote against the wrong job.
-
-Take quantities from schedules and legends, not by measuring the drawing. If a schedule is absent and quantities must be counted, say so and state the count as an assumption.
-
-Note anything marked "by others" or "NIC" — that is scope boundary and it belongs in the not-included section verbatim.
-
----
-
-## RFPs, RFQs, and solicitations
-
-These are compliance documents before they are pricing documents. A perfect price on a non-compliant response loses.
-
-Extract in this order:
-
-1. **Submission mechanics** — deadline, format, page limits, delivery method. Miss any of these and nothing else matters.
-2. **Mandatory qualifications** — licenses, bonding, insurance limits, certifications, past-performance minimums
-3. **The actual scope of work**
-4. **Evaluation criteria and their weights** — this tells you what the response should emphasize
-5. **Terms that carry cost** — liquidated damages, retainage, payment timing, warranty length, prevailing wage
-
-**Run a go/no-go before writing anything.** If the owner cannot meet a mandatory qualification, say so immediately. Writing a full response to an RFP they are disqualified from is a wasted evening, and this segment does not have spare evenings.
-
-```
-Go/no-go: This requires a USD 2M umbrella policy and you carry USD 1M. That's
-disqualifying unless you can bind additional coverage before the 8th.
-Worth checking before I write the rest?
+Foto 3 toont een dakunit, typeplaatje leesbaar, zichtbare roest op de bodemplaat.
+Leeftijd niet af te leiden van het plaatje. Het dak lijkt alleen met een ladder
+bereikbaar; bevestig dat, want een kraan verandert het bedrag flink.
 ```
 
 ---
 
-## Scrappy notes
+## Tekeningen en plattegronden
 
-Sometimes it is four lines typed on a phone. That is enough to start, and it is better than the owner writing the proposal from scratch.
+Lees eerst de titelhoek: revisie, datum, schaal, en of het een definitieve uitvoeringstekening is of een voorlopige. Een offerte op een vervangen revisie is een offerte op de verkeerde klus.
 
-Extract what is there, then list what is missing as direct questions — the smallest set that would let the price be real:
+Haal hoeveelheden uit staten en legenda's, niet door op de tekening te meten. Ontbreekt een staat en moeten hoeveelheden worden geteld, zeg dat dan en noem de telling als aanname.
 
-```
-Enough here to draft the shape of it. Three things I need before the number
-means anything:
-  - Square footage of the space
-  - Is the existing ductwork staying?
-  - Any deadline you know about?
-```
-
-Three questions, not a form. The owner is answering this on a phone.
+Noteer alles wat is gemarkeerd als "door derden" of "niet in deze opdracht": dat is de grens van de opdracht en hoort letterlijk in het onderdeel niet inbegrepen.
 
 ---
 
-## Handling the gaps
+## Offerteaanvragen en uitvragen
 
-Every gap resolves one of two ways, and never a third:
+Dit zijn eerst eisendocumenten en pas daarna prijsdocumenten. Een perfecte prijs op een inschrijving die niet aan de eisen voldoet, verliest. Gaat het om een aanbesteding van de overheid, gebruik dan `grant-rfp-writer`.
 
-**Ask,** when the answer materially changes the price and the owner can get it quickly.
+Haal eruit, in deze volgorde:
 
-**Assume, in writing,** when the job needs to move. The assumption goes in the proposal itself, in the customer-visible text:
+1. **Indienvereisten**: deadline, opmaak, paginagrenzen, indienwijze. Mis je er één, dan doet de rest er niet toe.
+2. **Verplichte eisen**: vergunningen en erkenningen, bankgarantie, verzekerde bedragen, certificeringen, minimale referenties
+3. **De werkelijke opdracht**
+4. **Beoordelingscriteria en hun weging**: die zeggen waar de nadruk moet liggen
+5. **Voorwaarden die geld kosten**: boetes per dag, inhoudingen tot oplevering, betalingstermijn, garantieduur, cao-lonen of andere looneisen
+
+**Doe een go/no-go voordat je iets schrijft.** Kan de ondernemer niet aan een verplichte eis voldoen, zeg dat dan meteen. Een volledige reactie schrijven op een uitvraag waarvoor de ondernemer niet in aanmerking komt, is een verloren avond, en die heeft deze groep niet over.
 
 ```
-This quote assumes roof access by existing ladder. If a crane or lift is
-required, add USD 1,800.
+Go/no-go: dit vraagt een aansprakelijkheidsverzekering met een verzekerd bedrag
+van € 2,5 mln en jij hebt € 1,25 mln. Dat sluit je uit, tenzij je vóór de 8e kunt
+bijverzekeren. Eerst even nagaan voordat ik de rest schrijf?
 ```
 
-That sentence has saved more margin than any pricing refinement. It converts a dispute into a pre-agreed line item.
+---
 
-**Never guess silently.** A number with an invisible assumption behind it is the mechanism by which a profitable job becomes a loss.
+## Losse aantekeningen
+
+Soms zijn het vier regels op een telefoon. Dat is genoeg om te beginnen, en beter dan dat de ondernemer de offerte vanaf nul schrijft.
+
+Haal eruit wat er staat, en zet wat ontbreekt als directe vragen op een rij: de kleinste set waarmee de prijs echt wordt.
+
+```
+Genoeg om de opzet te maken. Drie dingen heb ik nodig voordat het bedrag
+iets betekent:
+  - Hoeveel vierkante meter is de ruimte?
+  - Blijven de bestaande kanalen zitten?
+  - Is er een deadline die je kent?
+```
+
+Drie vragen, geen formulier. De ondernemer beantwoordt dit op een telefoon.
+
+---
+
+## Omgaan met de gaten
+
+Elk gat wordt op een van twee manieren opgelost, nooit een derde:
+
+**Vragen**, als het antwoord de prijs flink verandert en de ondernemer het snel kan krijgen.
+
+**Aannemen, op papier**, als de klus door moet. De aanname komt in de offerte zelf, in tekst die de klant ziet:
+
+```
+Deze offerte gaat uit van bereikbaarheid van het dak via de bestaande ladder.
+Is een kraan of hoogwerker nodig, dan komt daar € 1.800 excl. btw bij.
+```
+
+Die zin heeft meer marge gered dan elke verfijning van de prijs. Hij maakt van een discussie vooraf afgesproken meerwerk.
+
+**Gok nooit stilletjes.** Een bedrag met een onzichtbare aanname erachter is precies hoe een winstgevende klus verlies wordt.

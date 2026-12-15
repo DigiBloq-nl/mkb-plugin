@@ -1,58 +1,66 @@
-# Working From a Document the User Already Has
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-The same rule governs Phases 3, 4 and 5. If Phase 2 turned up an existing job post,
-interview guide, or offer letter, that document is the structural template.
+# Werken vanuit een document dat de ondernemer al heeft
 
----
-
-## The rule
-
-**The user's format is the source of truth. The reference file is a checklist, not an
-override.**
-
-Mirror their section names, ordering, tone, and any boilerplate they have established —
-company description, benefits blurb, how-to-apply language, signature blocks, legal
-clauses. Someone who has already settled on a format has usually settled on it for a
-reason, and a silent rewrite reads as the skill knowing better.
+Dezelfde regel geldt in fase 3, 4 en 5. Vond fase 2 een bestaande vacature,
+gespreksleidraad of aanbiedingsbrief, dan is dat document het sjabloon voor de opbouw.
 
 ---
 
-## The merge step
+## De regel
 
-1. Map the existing document's sections against the matching reference file.
-2. Identify what the reference has that their version does not.
-3. Surface the gaps in **one** question before writing.
-4. Add the missing components **only** if the user confirms.
+**De opmaak van de ondernemer is leidend. Het referentiebestand is een checklist, geen
+vervanging.**
 
-Never silently expand their format.
-
----
-
-## How the question sounds
-
-Phase 3, job post:
-
-> "Your existing JD has a responsibilities section and requirements list, but I didn't see
-> an opening hook or a description of what success looks like in year one. Want me to add
-> those, or keep it to your current format?"
-
-Phase 4, interview guide:
-
-> "Your existing guide has a question bank and scoring rubric, but I noticed it doesn't
-> include an interview stage map or a debrief guide. Want me to add those, or keep it to
-> your current structure?"
-
-Phase 5, offer letter:
-
-> "Your existing offer letter has compensation and position details, but I noticed it
-> doesn't include an at-will employment clause or a legal review disclaimer. Want me to add
-> those, or keep it to your current format?"
-
-Short, specific about what is missing, and easy to decline.
+Volg hun namen van onderdelen, volgorde, toon, en elke vaste tekst die ze hebben: de
+beschrijving van het bedrijf, de alinea over arbeidsvoorwaarden, de tekst over
+solliciteren, ondertekening, juridische bepalingen. Wie al een vorm heeft gekozen, deed
+dat meestal met een reden, en ongevraagd herschrijven leest alsof de skill het beter weet.
 
 ---
 
-## When nothing was found
+## De samenvoegstap
 
-Build from scratch using the phase's reference file as the full template. No merge
-question is needed — there is nothing to merge with.
+1. Leg de onderdelen van het bestaande document naast het bijbehorende referentiebestand.
+2. Stel vast wat de referentie heeft en hun versie niet.
+3. Noem de gaten in **één** vraag voordat je schrijft.
+4. Voeg de ontbrekende onderdelen **alleen** toe als de ondernemer dat bevestigt.
+
+Breid hun opmaak nooit ongevraagd uit.
+
+**Eén uitzondering: tekst die de wet raakt.** Staat er in hun bestaande document iets wat
+op verboden onderscheid wijst (een leeftijdsgrens, "Nederlandse nationaliteit vereist"
+zonder grond, een vraag naar gezondheid), of een bepaling die duidelijk niet bij Nederland
+past, neem dat dan niet stil over. Meld het in dezelfde vraag en laat de ondernemer
+beslissen, met de aanbeveling het voor te leggen aan een jurist of HR-adviseur.
+
+---
+
+## Hoe de vraag klinkt
+
+Fase 3, vacature:
+
+> "Je bestaande vacature heeft een deel met taken en een lijst met eisen, maar ik zie geen
+> opening en geen beschrijving van hoe succes er na een jaar uitziet. Zal ik die toevoegen,
+> of houden we je huidige opmaak aan?"
+
+Fase 4, gespreksleidraad:
+
+> "Je bestaande leidraad heeft een vragenbank en een beoordelingsschaal, maar geen
+> overzicht van de rondes en geen leidraad voor het nagesprek. Zal ik die toevoegen, of
+> houden we je huidige opbouw aan?"
+
+Fase 5, aanbiedingsbrief:
+
+> "Je bestaande aanbiedingsbrief noemt salaris en functie, maar ik zie geen verwijzing naar
+> de arbeidsovereenkomst en geen regel over juridische controle. Zal ik die toevoegen, of
+> houden we je huidige opmaak aan?"
+
+Kort, concreet over wat ontbreekt, en makkelijk af te slaan.
+
+---
+
+## Als er niets is gevonden
+
+Bouw vanaf nul, met het referentiebestand van de fase als volledig sjabloon. Dan is er
+geen samenvoegvraag nodig: er is niets om mee samen te voegen.

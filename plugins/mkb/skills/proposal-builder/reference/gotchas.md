@@ -1,184 +1,201 @@
-# Gotchas
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Failure modes that lose money or lose the job. Proposals are binding documents — a mistake here has a dollar value attached.
+# Valkuilen
 
----
-
-## Gotcha: a quantity estimated from a photo
-
-**Why it matters:** This is the classic way a job goes underwater. A photo without a reference object cannot establish dimensions, and a square-footage guess that is 30% low turns a profitable job into a loss the owner cannot renegotiate.
-
-### Bad
-
-```
-Approximately 4,200 sq ft based on the photos.
-```
-
-### Good
-
-```
-Square footage not determinable from the photos — nothing in frame for scale.
-Two options: give me the number, or I price it per-unit and add a line that
-adjusts on field verification.
-```
-
-Photos establish make, model, condition, and access. They do not establish size.
+Fouten die geld of de klus kosten. Een offerte is een bindend aanbod: een fout hier heeft een prijskaartje. Alle namen en bedragen zijn verzonnen.
 
 ---
 
-## Gotcha: no "not included" section
+## Valkuil: een hoeveelheid geschat uit een foto
 
-**Why it matters:** Scope disputes are the single largest source of lost margin in service businesses, and every one of them starts with something nobody wrote down.
+**Waarom het telt:** dit is de klassieke manier waarop een klus verlies wordt. Een foto zonder voorwerp van bekende grootte legt geen afmetingen vast, en een schatting van het aantal vierkante meters die 30% te laag is, maakt van een winstgevende klus een verlies dat de ondernemer niet meer kan heronderhandelen.
 
-### Bad
+### Fout
 
-Scope section only. Customer assumes ductwork is included. It wasn't.
+```
+Ongeveer 390 m² op basis van de foto's.
+```
 
-### Good
+### Goed
 
-An explicit list of what a reasonable customer might assume is covered and isn't. It costs three lines and prevents the argument entirely.
+```
+Het aantal vierkante meters is niet af te leiden uit de foto's: niets in beeld
+voor de schaal. Twee opties: geef me het getal, of ik prijs per eenheid en voeg
+een regel toe die na inmeten ter plekke wordt verrekend.
+```
+
+Foto's leggen merk, type, staat en toegang vast. Afmetingen niet.
 
 ---
 
-## Gotcha: a silent assumption
+## Valkuil: geen onderdeel "niet inbegrepen"
 
-**Why it matters:** An assumption the owner knows about but the customer never saw is not protection. It becomes the owner's problem the moment it turns out wrong.
+**Waarom het telt:** discussies over de opdracht zijn de grootste bron van verloren marge bij dienstverleners, en elke discussie begint bij iets wat niemand opschreef.
 
-### Bad
+### Fout
 
-Price the job assuming ladder access. Mention it to the owner. Leave it out of the document.
+Alleen een opdrachtomschrijving. De klant neemt aan dat de kanalen erbij zitten. Dat was niet zo.
 
-### Good
+### Goed
 
-```
-This price assumes roof access by the existing ladder. If a crane or lift is
-required, add USD 1,800.
-```
-
-In the customer-visible text, with the consequence named. That converts a dispute into a pre-agreed change order.
+Een uitdrukkelijke lijst van wat een redelijke klant zou kunnen aannemen en wat er niet bij zit. Het kost drie regels en voorkomt de discussie helemaal.
 
 ---
 
-## Gotcha: an invented rate
+## Valkuil: een stille aanname
 
-**Why it matters:** Labor rate is the owner's core economics. A plausible-looking number they don't catch either loses them the job or loses them money on it.
+**Waarom het telt:** een aanname die de ondernemer kent maar de klant nooit zag, beschermt niet. Ze wordt het probleem van de ondernemer zodra ze niet klopt.
 
-### Bad
+### Fout
 
-```
-Line 4 — Controls integration: USD 4,200
-```
+De klus prijzen met de aanname dat het dak met een ladder bereikbaar is. Het tegen de ondernemer zeggen. Het uit het document laten.
 
-Derived from nothing.
-
-### Good
+### Goed
 
 ```
-Line 4 — Controls integration: $______
-
-No comparable in your history, nothing in the rate card. Everything else is
-priced. Give me a number and it's ready.
+Deze prijs gaat uit van bereikbaarheid van het dak via de bestaande ladder. Is een
+kraan of hoogwerker nodig, dan komt daar € 1.800 excl. btw bij.
 ```
 
-A blank is honest and takes the owner five seconds. A fabricated number takes ten minutes to notice and might not get noticed.
+In de tekst voor de klant, met het gevolg erbij. Dat maakt van een discussie vooraf afgesproken meerwerk.
 
 ---
 
-## Gotcha: redesigning their template
+## Valkuil: een verzonnen tarief
 
-**Why it matters:** A proposal that doesn't look like their other proposals gets rebuilt by hand, which is the exact work this skill exists to remove. Familiar beats better.
+**Waarom het telt:** het uurtarief is de kern van de bedrijfsvoering. Een aannemelijk getal dat de ondernemer niet opmerkt, kost de klus of kost geld op de klus.
 
-### Bad
+### Fout
 
-Produce a cleaner, more modern layout than the owner's own.
+```
+Regel 4, regeltechniek koppelen: € 4.200
+```
 
-### Good
+Nergens op gebaseerd.
 
-Match their template exactly, including the parts that could be improved. Offer improvements separately, after the proposal is out the door.
+### Goed
+
+```
+Regel 4, regeltechniek koppelen: € ______
+
+Niets vergelijkbaars in je geschiedenis, niets op de tarievenkaart. De rest is
+geprijsd. Geef me een bedrag en hij is klaar.
+```
+
+Een open plek is eerlijk en kost de ondernemer vijf seconden. Een verzonnen bedrag kost tien minuten om op te merken, en wordt misschien niet opgemerkt.
 
 ---
 
-## Gotcha: writing an RFP response the owner is disqualified from
+## Valkuil: een verkeerd of vergeten btw-tarief
 
-**Why it matters:** A full RFP response is an evening of work. If a mandatory qualification can't be met, that evening is gone for nothing, and this segment has no spare evenings.
+**Waarom het telt:** een offerte aan een particulier zonder btw, of met het verkeerde tarief, is een bindende prijs die de ondernemer de btw zelf laat betalen.
 
-### Bad
+### Fout
 
-Write the whole response, then mention the insurance requirement at the end.
+Een particulier krijgt een offerte van € 18.650 zonder vermelding van btw.
 
-### Good
+### Goed
 
-Go/no-go first, before drafting anything:
+Aan een particulier noem je prijzen inclusief btw; aan een bedrijf exclusief btw met het btw-bedrag apart. Het tarief neem je over van wat de ondernemer voor dit soort werk factureert; weet je het niet, vraag het (`../../../shared/nl-fiscaal-kader.md`).
+
+---
+
+## Valkuil: hun sjabloon opnieuw ontwerpen
+
+**Waarom het telt:** een offerte die er anders uitziet dan hun andere offertes, wordt met de hand overgebouwd, en dat is precies het werk dat deze skill moet weghalen. Vertrouwd wint van beter.
+
+### Fout
+
+Een strakkere, modernere opmaak maken dan die van de ondernemer.
+
+### Goed
+
+Sluit precies aan bij hun sjabloon, ook bij de delen die beter kunnen. Bied verbeteringen apart aan, nadat de offerte de deur uit is.
+
+---
+
+## Valkuil: een reactie schrijven op een uitvraag waarvoor de ondernemer niet in aanmerking komt
+
+**Waarom het telt:** een volledige reactie is een avond werk. Kan aan een verplichte eis niet worden voldaan, dan is die avond voor niets weg, en deze groep heeft geen avonden over.
+
+### Fout
+
+De hele reactie schrijven en pas aan het eind de verzekeringseis noemen.
+
+### Goed
+
+Eerst go/no-go, voordat je iets schrijft:
 
 ```
-Go/no-go: requires a USD 2M umbrella, you carry USD 1M. Disqualifying unless you
-can bind more before the 8th. Worth checking before I write the rest?
+Go/no-go: vraagt een verzekerd bedrag van € 2,5 mln, jij hebt € 1,25 mln. Dat
+sluit je uit, tenzij je vóór de 8e kunt bijverzekeren. Eerst nagaan voordat ik
+de rest schrijf?
 ```
 
 ---
 
-## Gotcha: burying the risk in the customer document
+## Valkuil: het risico verstoppen in het document voor de klant
 
-**Why it matters:** The owner needs the honest read; the customer needs the proposal. Mixing them either alarms the customer or hides the risk from the owner.
+**Waarom het telt:** de ondernemer heeft de eerlijke inschatting nodig; de klant heeft de offerte nodig. Door ze te mengen, schrik je de klant af of verberg je het risico voor de ondernemer.
 
-### Bad
+### Fout
 
-Soften the risk into the proposal's assumptions section and say nothing directly.
+Het risico verzacht in de aannames van de offerte stoppen en het niet rechtstreeks zeggen.
 
-### Good
+### Goed
 
-Two separate things. The proposal contains assumptions in neutral, customer-appropriate language. The chat message to the owner says what actually worries you, bluntly.
-
----
-
-## Gotcha: sending without explicit approval
-
-**Why it matters:** A priced proposal commits money, calendar, and reputation, and it cannot be recalled once the customer has read it.
-
-### Bad
-
-Route to DocuSign because the owner said the proposal looked good.
-
-### Good
-
-State what will happen — recipient, total, routing, what fires on acceptance — and wait for a yes on that specific action.
+Twee aparte dingen. De offerte bevat de aannames in neutrale taal voor de klant. Het chatbericht aan de ondernemer zegt ronduit wat je echt zorgen baart.
 
 ---
 
-## Gotcha: not recording the outcome
+## Valkuil: versturen zonder uitdrukkelijke goedkeuring
 
-**Why it matters:** Won proposals are tomorrow's comparables. Lost ones are more valuable still, and nothing else in the plugin captures them.
+**Waarom het telt:** een offerte met prijzen legt geld, agenda en reputatie vast, en is niet terug te halen zodra de klant hem heeft gelezen.
 
-### Bad
+### Fout
 
-Send it and move on.
+Naar DocuSign sturen omdat de ondernemer zei dat de offerte er goed uitzag.
 
-### Good
+### Goed
 
-Record won, lost, or no response, with the final price and the reason when it's known:
-
-```
-Ridgeline — lost. USD 18,650. Dana said a competitor came in at USD 16,000.
-Our per-unit was USD 3,550; theirs implies about USD 3,050.
-```
-
-That single line makes every future quote in this category sharper, and the owner would never have written it down themselves.
+Zeg wat er gaat gebeuren (ontvanger, totaal, route, wat er bij akkoord gebeurt) en wacht op een ja voor precies die actie.
 
 ---
 
-## Gotcha: a deposit weaker than their standard
+## Valkuil: de uitkomst niet vastleggen
 
-**Why it matters:** Deposit terms are cash flow. A quiet drop from 50% to 25% on a material-heavy job can leave the owner financing the customer's equipment.
+**Waarom het telt:** gewonnen offertes zijn de vergelijkingen van morgen. Verloren offertes zijn nog waardevoller, en niets anders in de plugin legt ze vast.
 
-### Bad
+### Fout
 
-Use a reasonable-sounding deposit without checking what they normally do.
+Versturen en doorgaan.
 
-### Good
+### Goed
 
-Pull terms from past proposals, and flag any softening:
+Leg gewonnen, verloren of geen reactie vast, met de definitieve prijs en de reden als die bekend is:
 
 ```
-Your usual deposit is 50%. I put 40% here since it's a repeat-adjacent
-customer. Change it if you'd rather not.
+Rietland: verloren. € 18.650. Daan zei dat een concurrent op € 16.000 zat.
+Onze prijs per unit was € 3.550; die van hen komt neer op ongeveer € 3.050.
+```
+
+Die ene regel maakt elke volgende offerte in deze categorie scherper, en de ondernemer had hem zelf nooit opgeschreven.
+
+---
+
+## Valkuil: een aanbetaling die zwakker is dan normaal
+
+**Waarom het telt:** aanbetalingsvoorwaarden zijn liquiditeit. Een stille daling van 50% naar 25% bij een klus met veel materiaal kan betekenen dat de ondernemer de apparatuur van de klant voorfinanciert.
+
+### Fout
+
+Een redelijk klinkende aanbetaling gebruiken zonder te kijken wat de ondernemer normaal doet.
+
+### Goed
+
+Haal de voorwaarden uit eerdere offertes en meld elke verzwakking:
+
+```
+Je gebruikelijke aanbetaling is 50%. Ik zette hier 40% omdat het een klant is die
+al eerder iets afnam. Pas het aan als je dat liever niet doet.
 ```

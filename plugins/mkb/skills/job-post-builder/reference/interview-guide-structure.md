@@ -1,93 +1,102 @@
-# Interview Guide Structure
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-This reference covers how to build the interview guide and scoring rubric.
-A good guide reduces bias, improves consistency, and makes debrief conversations
-sharper because everyone evaluated the same things the same way.
+# Opbouw van de gespreksleidraad
 
----
-
-## Recommended Document Structure
-
-### Section 1: Role Summary
-One paragraph. Remind interviewers what we're hiring for and why.
-Include the stage of the process this guide covers (phone screen, full loop, etc.)
-
-### Section 2: Interview Stage Map
-A simple table showing who interviews the candidate at each stage and what
-competency each stage is assessing. This avoids interviewers asking the same
-questions and lets them compare notes on different dimensions.
-
-| Stage | Interviewer(s) | Competencies Assessed |
-|---|---|---|
-| Phone screen | Recruiter | Communication, baseline fit |
-| Hiring manager interview | HM | Role-specific scope, leadership |
-| Peer interview | Team member | Collaboration, working style |
-| Skills/case interview | Senior IC | Technical depth, problem-solving |
-
-### Section 3: Competency Question Bank
-For each competency, include 4–6 behavioral questions and 2–3 follow-up probes.
-
-**Format:**
-
-#### [Competency Name]
-*What we're evaluating:* [1-sentence description of what good looks like]
-
-**Questions:**
-1. Tell me about a time you [specific situation relevant to this competency]...
-2. Describe a moment when you had to [challenge]...
-3. Walk me through how you [process or decision relevant to the role]...
-
-**Follow-up probes (use any of these to go deeper):**
-- What was the outcome?
-- What would you do differently?
-- Who else was involved and what was your specific role?
-- What was the hardest part?
-
-**Typical competency areas to cover (adapt to the role):**
-- Communication & stakeholder management
-- Problem-solving & analytical thinking
-- Ownership & accountability
-- Collaboration & influence
-- Domain/technical skills
-- Adaptability & learning
-
-### Section 4: Scoring Rubric
-For each competency, define what a 1, 3, and 5 look like.
-This gives interviewers a shared frame of reference and prevents grade inflation.
-
-| Score | Label | What it means |
-|---|---|---|
-| 5 | Exceptional | Exceeds bar; would be a top 10% hire for this competency |
-| 4 | Strong | Clearly meets bar; evidence is specific and compelling |
-| 3 | Meets bar | Adequate evidence; some gaps but nothing disqualifying |
-| 2 | Below bar | Gaps are significant; would need close management in this area |
-| 1 | Does not meet bar | Clear deficiency; would be a blocker for this role |
-
-Write out the 1/3/5 behavioral anchors for each competency so interviewers
-aren't just using their gut.
-
-**Example — Ownership & Accountability:**
-- **5:** Proactively identified a problem no one asked them to solve; drove it
-  to resolution and documented learnings for the team.
-- **3:** Followed through on assigned work reliably; flagged risks early but
-  didn't typically expand scope independently.
-- **1:** Waited for direction; examples were vague about their personal
-  contribution vs. the team's contribution.
-
-### Section 5: Debrief Guide
-A short set of instructions for running the post-interview debrief:
-- Each interviewer shares their scores before discussion begins (no anchoring)
-- Focus debrief time on competencies where scores diverged
-- Identify any disqualifying signals separately from overall score
-- Decision framework: "Would we be excited to have this person on the team?"
-  not just "Did they clear the bar?"
+Hoe je de gespreksleidraad en de beoordelingscriteria opbouwt. Een goede leidraad
+beperkt vooringenomenheid, maakt gesprekken vergelijkbaar en maakt het nagesprek
+scherper, omdat iedereen hetzelfde op dezelfde manier beoordeelde.
 
 ---
 
-## Question Writing Tips
+## Aanbevolen opbouw van het document
 
-- Behavioral questions ("Tell me about a time...") surface real evidence, not hypotheticals
-- Situational questions ("What would you do if...") are fine for roles where
-  the candidate has no prior experience in that specific domain
-- Avoid leading questions ("We value collaboration — how collaborative are you?")
-- One question at a time — don't bundle two questions into one
+### Deel 1: samenvatting van de functie
+Eén alinea. Herinner de gesprekspartners aan wie we zoeken en waarom.
+Noem welke fase van de procedure deze leidraad dekt (kennismaking, volledige ronde, enzovoort).
+
+### Deel 2: overzicht van de rondes
+Een eenvoudige tabel met wie de kandidaat in elke ronde spreekt en welke competentie
+elke ronde beoordeelt. Zo stellen gesprekspartners niet dezelfde vragen en kunnen ze
+aantekeningen over verschillende kanten vergelijken.
+
+| Ronde | Gesprekspartner(s) | Beoordeelde competenties |
+|---|---|---|
+| Telefonische kennismaking | Recruiter | Communicatie, basisgeschiktheid |
+| Gesprek met leidinggevende | Leidinggevende | Inhoud van de functie, leiderschap |
+| Gesprek met collega | Teamlid | Samenwerking, manier van werken |
+| Vaardigheid of casus | Ervaren collega | Technische diepgang, probleemoplossing |
+
+### Deel 3: vragenbank per competentie
+Neem per competentie 4 tot 6 vragen naar gedrag in het verleden op, en 2 tot 3 doorvragen.
+
+**Vorm:**
+
+#### <Naam competentie>
+*Wat we beoordelen:* <één zin over hoe goed eruitziet>
+
+**Vragen:**
+1. Vertel eens over een keer dat je <concrete situatie die bij deze competentie hoort>...
+2. Beschrijf een moment waarop je <uitdaging> moest...
+3. Neem me mee in hoe je <proces of beslissing die bij de functie hoort>...
+
+**Doorvragen (gebruik er een paar om dieper te gaan):**
+- Wat was het resultaat?
+- Wat zou je nu anders doen?
+- Wie waren er nog meer bij betrokken, en wat was jouw rol precies?
+- Wat was het lastigste deel?
+
+**Gebruikelijke competenties (pas aan op de functie):**
+- Communicatie en omgaan met belanghebbenden
+- Problemen oplossen en analytisch denken
+- Eigenaarschap en verantwoordelijkheid
+- Samenwerken en beïnvloeden
+- Vakinhoudelijke of technische vaardigheden
+- Aanpassingsvermogen en leren
+
+**Vragen die je nooit stelt:** naar gezondheid of ziekteverzuim, zwangerschap of
+kinderwens, geloof, politieke voorkeur, afkomst, seksuele gerichtheid, burgerlijke staat
+of leeftijd. Ze hebben niets met het werk te maken en zijn in een sollicitatie niet
+toegestaan of leiden tot verboden onderscheid.
+
+### Deel 4: beoordelingsschaal
+Leg per competentie vast hoe een 1, 3 en 5 eruitzien.
+Zo hebben gesprekspartners een gedeeld kader en lopen de cijfers niet op.
+
+| Score | Label | Betekenis |
+|---|---|---|
+| 5 | Uitzonderlijk | Boven de lat; zou op deze competentie bij de beste 10% horen |
+| 4 | Sterk | Duidelijk op de lat; het bewijs is concreet en overtuigend |
+| 3 | Voldoende | Voldoende bewijs; wat gaten maar niets uitsluitends |
+| 2 | Onder de lat | Flinke gaten; zou op dit punt veel begeleiding nodig hebben |
+| 1 | Voldoet niet | Duidelijk tekort; zou een blokkade zijn voor deze functie |
+
+Schrijf voor elke competentie de ankers 1/3/5 in gedrag uit, zodat gesprekspartners niet
+op hun gevoel afgaan.
+
+**Voorbeeld: eigenaarschap en verantwoordelijkheid:**
+- **5:** zag uit zichzelf een probleem dat niemand had gevraagd op te lossen, loste het
+  op en legde de les vast voor het team.
+- **3:** maakte opgedragen werk betrouwbaar af; meldde risico's vroeg, maar breidde de
+  opdracht meestal niet zelf uit.
+- **1:** wachtte op aanwijzingen; voorbeelden waren vaag over de eigen bijdrage tegenover
+  die van het team.
+
+### Deel 5: leidraad voor het nagesprek
+Een paar korte aanwijzingen voor het nagesprek na de gesprekken:
+- Elke gesprekspartner deelt eerst zijn scores, vóór de discussie (geen anker)
+- Besteed de tijd aan competenties waar de scores uiteenliepen
+- Benoem uitsluitende signalen apart van de totaalscore
+- Beslisvraag: "Zouden we blij zijn als deze persoon bij ons team komt?", niet alleen
+  "Haalde die de lat?"
+- Beoordeel alleen op de criteria; "past er gewoon niet bij" is geen reden zonder
+  concreet gedrag erachter
+
+---
+
+## Tips voor het schrijven van vragen
+
+- Vragen naar gedrag in het verleden ("Vertel eens over een keer dat...") leveren echt bewijs, geen hypotheses
+- Situatievragen ("Wat zou je doen als...") zijn prima voor functies waarin de kandidaat
+  nog geen ervaring in dat specifieke gebied heeft
+- Geen sturende vragen ("Wij vinden samenwerken belangrijk; hoe goed werk jij samen?")
+- Eén vraag tegelijk; stop er geen twee in één

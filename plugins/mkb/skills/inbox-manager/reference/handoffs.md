@@ -1,77 +1,80 @@
-# Handoffs
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-The inbox is where most business events first appear. A bill, a new lead, a scheduling request, and a customer complaint all arrive as email before they exist anywhere else. That makes this skill the trigger surface for the rest of the plugin.
+# Overdrachten
 
-**Every handoff gets a line in the digest.** An item that disappears into another skill without being mentioned reads to the owner as a lost email, and one of those undoes a week of trust.
+De inbox is waar de meeste gebeurtenissen in een bedrijf als eerste opduiken. Een inkoopfactuur, een nieuwe lead, een afsprakenverzoek en een klacht komen allemaal als mail binnen voordat ze ergens anders bestaan. Daarom is deze skill het startpunt voor de rest van de plugin.
+
+**Elke overdracht krijgt een regel in het overzicht.** Een punt dat zonder vermelding in een andere skill verdwijnt, leest voor de ondernemer als een verloren mail, en één daarvan maakt een week vertrouwen ongedaan.
 
 ---
 
-## What goes where
+## Wat waarheen gaat
 
-| What arrived | Goes to | What that skill does with it |
+| Wat er binnenkwam | Gaat naar | Wat die skill ermee doet |
 |---|---|---|
-| Vendor bill, invoice, statement, receipt over the owner's threshold | `ap-processor` | Extracts line items, codes them, stages the entry, and proposes a payment run for separate approval |
-| Web form notification, inbound inquiry, "do you handle…" from a stranger | `speed-to-lead` | Qualifies, writes the instant reply with real meeting times, flags hot ones for a human |
-| Meeting request, calendar back-and-forth, agenda for something already booked | stays in this skill — no handoff | The scheduling reply is drafted here, per `reply_drafting.md`, with any calendar conflict named |
-| Customer replying about an overdue invoice | `invoice-chase` | Owns the collection thread and the payment arrangement |
-| Contract, NDA, MSA, or agreement attached | `contract-review` | Flags non-standard terms and produces a redline |
+| Inkoopfactuur, rekeningoverzicht, bonnetje boven de grens van de ondernemer | `ap-processor` | Leest de regels uit, boekt ze voor, zet de boeking klaar en stelt een betaalronde voor met aparte goedkeuring |
+| Melding van een webformulier, binnenkomende aanvraag, "doen jullie ook..." van een onbekende | `speed-to-lead` | Kwalificeert, schrijft het snelle antwoord met echte afspraaktijden, en meldt de warme leads aan een mens |
+| Afsprakenverzoek, heen-en-weer over de agenda, agenda voor iets wat al gepland is | blijft in deze skill, geen overdracht | Het planningsantwoord wordt hier geschreven, volgens `reply_drafting.md`, met een eventueel agendaconflict erbij |
+| Klant die reageert op een te late betaling | `invoice-chase` | Neemt de incassowisseling en de betalingsregeling over |
+| Contract, geheimhoudingsovereenkomst, raamovereenkomst of algemene voorwaarden als bijlage | `contract-review` | Wijst afwijkende bepalingen aan en maakt voorgestelde wijzigingen |
 
-Anything that does not match stays here and gets triaged normally.
+Wat nergens past, blijft hier en wordt gewoon ingedeeld.
 
-**A handed-off inquiry is still draft-only.** `speed-to-lead` never sends on its own either; a reply that starts life in this inbox waits for the owner's yes like every other draft here. The handoff moves the qualifying work, not the send permission.
+**Een doorgegeven aanvraag blijft alleen een concept.** `speed-to-lead` verstuurt ook nooit zelf; een antwoord dat in deze inbox begon, wacht net als elk ander concept hier op het ja van de ondernemer. De overdracht verplaatst het kwalificeren, niet de toestemming om te versturen.
 
-**Nor does a scheduling thread ever leave the owner's hands.** This skill drafts the reply; it never books, accepts, or declines anything. Say the reply is drafted and waiting.
-
----
-
-## How to spot each one
-
-**A bill, not a receipt.** A bill asks for money that has not moved yet: an invoice number, a due date, an amount owed, payment instructions. A receipt confirms money that already moved. Receipts are handled and filed; bills go to `ap-processor`. Getting this backwards means a bill sits in the archive until it goes past due.
-
-**A real inquiry, not a sales pitch.** An inquiry describes their own problem and asks whether the owner can help. A pitch describes the sender's product. Pitches are handled and never surfaced. When it is genuinely ambiguous, treat it as an inquiry — the cost of one wasted qualification is far below the cost of one missed customer.
-
-**A scheduling thread, not a mention of a date.** "Can we do Thursday at 2" is scheduling. "We finished Thursday" is not.
+**Ook een planningsmail gaat nooit uit handen van de ondernemer.** Deze skill schrijft het antwoord; hij boekt, accepteert of weigert nooit iets. Zeg dat het antwoord klaarstaat en wacht.
 
 ---
 
-## What to pass along
+## Hoe je ze herkent
 
-Hand over the whole thread, not a summary. The receiving skill needs the attachment, the sender's address, the full history, and the timestamps. A summary loses the invoice PDF, which is the only part `ap-processor` actually needs.
+**Een inkoopfactuur, geen bonnetje.** Een factuur vraagt om geld dat nog niet is betaald: een factuurnummer, een vervaldatum, een openstaand bedrag, betaalinstructies. Een bonnetje bevestigt geld dat al is betaald. Bonnetjes worden afgehandeld en gearchiveerd; facturen gaan naar `ap-processor`. Draai je dat om, dan ligt een factuur in het archief tot hij te laat is.
 
-**In pasted mode, hand over the full pasted text exactly as the owner gave it**, and say plainly that the attachment is not there:
+**Een echte aanvraag, geen verkooppraatje.** Een aanvraag beschrijft het eigen probleem en vraagt of de ondernemer kan helpen. Een verkooppraatje beschrijft het product van de afzender. Verkooppraatjes worden afgehandeld en nooit getoond. Is het echt onduidelijk, behandel het dan als aanvraag: de kosten van één overbodige kwalificatie zijn veel lager dan die van één gemiste klant.
 
-```
-Ferguson bill → ap-processor. I only have the pasted text, not the PDF, so
-the line items will have to come from what's below or from the file itself.
-```
-
-Also pass what you already know, so the work is not repeated:
-
-- Which bucket you had put it in
-- Any deadline or amount you extracted
-- Whether anyone at the business already replied
+**Een planningsmail, niet een mail waarin een datum staat.** "Kan donderdag om 14:00?" is planning. "We waren donderdag klaar" niet.
 
 ---
 
-## When the receiving skill is not installed
+## Wat je doorgeeft
 
-Say so by name and keep the item. Do not drop it and do not pretend it was handled.
+Geef de hele mailwisseling door, geen samenvatting. De ontvangende skill heeft de bijlage nodig, het adres van de afzender, de hele geschiedenis en de tijden. Een samenvatting verliest de pdf van de factuur, en dat is het enige wat `ap-processor` echt nodig heeft.
+
+**Geef in de plakstand de volledige geplakte tekst door, precies zoals de ondernemer hem gaf**, en zeg gewoon dat de bijlage ontbreekt:
 
 ```
-2 vendor bills came in (Ferguson USD 1,847, Sid Harvey USD 612). ap-processor isn't
-installed, so I've left them in "needs you" with the due dates pulled out.
+Factuur Groothandel Van Dijk → ap-processor. Ik heb alleen de geplakte tekst,
+niet de pdf, dus de regels moeten uit de tekst hieronder of uit het bestand zelf komen.
 ```
 
-The owner can then decide whether to install it or handle the bills by hand. Either way nothing is lost, which is the promise this skill is making.
+Geef ook door wat je al weet, zodat het werk niet dubbel gebeurt:
+
+- In welke groep je het had gezet
+- Een deadline of bedrag dat je eruit haalde
+- Of iemand van het bedrijf al antwoordde
 
 ---
 
-## Worked example — Okonkwo Mechanical
+## Als de ontvangende skill niet is geïnstalleerd
 
-Ray's Tuesday triage produced three handoffs:
+Zeg dat met naam en houd het punt vast. Laat het niet vallen en doe niet alsof het is afgehandeld.
 
-- **Ferguson Enterprises invoice #88214, USD 1,847, net 30, due Aug 12** → `ap-processor`. Full PDF attached, coded nothing yet.
-- **Sid Harvey statement, USD 612** → `ap-processor`. Statement, not an invoice, so flagged for Ray to confirm it matches the two bills already paid.
-- **Web form — Alamo Heights homeowner, "AC not cooling upstairs"** → `speed-to-lead`. Arrived 11:40 pm, unanswered, so it is the oldest thing in the queue by response-time.
+```
+Er kwamen 2 inkoopfacturen binnen (Groothandel Van Dijk € 1.847, Groothandel De Vries € 612).
+ap-processor is niet geïnstalleerd, dus ze staan bij "jij moet hier iets mee", met de
+vervaldata erbij.
+```
 
-All three appeared in the digest under "handed off," with one line each. Ray knows where they went.
+De ondernemer kan dan kiezen of die hem installeert of de facturen met de hand doet. Hoe dan ook gaat er niets verloren, en dat is de belofte van deze skill.
+
+---
+
+## Uitgewerkt voorbeeld: Installatiebedrijf Okkerse (verzonnen)
+
+Het indelen op dinsdag leverde voor Ruud drie overdrachten op:
+
+- **Factuur Groothandel Van Dijk nr. 88214, € 1.847, betalen binnen 30 dagen, vervalt 12-08** → `ap-processor`. Volledige pdf bijgevoegd, nog niets geboekt.
+- **Rekeningoverzicht Groothandel De Vries, € 612** → `ap-processor`. Een overzicht, geen factuur, dus gemarkeerd zodat Ruud kan bevestigen dat het klopt met de twee facturen die al betaald zijn.
+- **Webformulier, particulier in Tilburg, "airco koelt boven niet"** → `speed-to-lead`. Binnengekomen om 23:40, onbeantwoord, dus qua reactietijd het oudste punt in de wachtrij.
+
+Alle drie stonden in het overzicht onder "doorgegeven", met één regel elk. Ruud weet waar ze heen zijn.

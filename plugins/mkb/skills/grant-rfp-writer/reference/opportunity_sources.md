@@ -1,90 +1,98 @@
-# Opportunity sources
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Where opportunities live, and how to filter a daily feed down to the few worth reading.
+# Bronnen van kansen
 
----
+Waar subsidies en aanbestedingen staan, en hoe je een dagelijkse stroom terugbrengt tot de paar die het lezen waard zijn.
 
-## Federal contracting
-
-**SAM.gov** — the central federal contract opportunity system. Search by NAICS, set-aside type, agency, place of performance, and posting date. Set-aside filters are the highest-value ones for a small business.
-
-**DLA DIBBS** — Defense Logistics Agency bid board. High volume, short turnarounds, largely commodity items. This is the feed behind a workflow of 50 bids a week in under two hours a day, and it only works because the filter is brutal and the qualification is fast.
-
-**Agency-specific portals** — several agencies post outside or ahead of SAM. Worth checking directly for the two or three agencies that matter to the organization.
-
-**Prime contractor subcontracting pages** — large primes carry small-business subcontracting obligations and publish opportunities. Consistently under-worked by small businesses, and often a better win rate than bidding prime.
+Regelingen, drempels en platforms veranderen. Controleer bij elke kans de actuele bron en noem die; vul nooit een bedrag, percentage of deadline in uit je hoofd (`../../../shared/nl-fiscaal-kader.md`).
 
 ---
 
-## Grants
+## Overheidsopdrachten (aanbestedingen)
 
-**Grants.gov** — federal discretionary grants. Filter by eligibility category, CFDA or Assistance Listing number, and agency.
+**TenderNed**: het centrale Nederlandse platform voor aanbestedingen van de overheid. Zoek op CPV-code, soort procedure, aanbestedende dienst, regio en publicatiedatum. Een zoekprofiel met e-mailmeldingen op de juiste CPV-codes is de dagelijkse stroom waar deze werkwijze op draait.
 
-**Agency grant pages and forecasts** — many agencies publish a forecast months before the notice. That lead time is worth more than anything else on this list, because it is the only way to prepare rather than react.
+**TED (Tenders Electronic Daily)**: het Europese publicatieblad voor aanbestedingen boven de Europese drempels. Grote opdrachten van Nederlandse diensten staan daar ook; voor buitenlandse opdrachten is het de hoofdbron.
 
-**Foundation directories** — Candid and equivalents. Foundation 990s are public and show exactly who they funded, for how much, and for what. That is the highest-signal free research available in the nonprofit space.
+**Andere aanbestedingsplatforms**: veel gemeenten, provincies en waterschappen laten de inschrijving lopen via een eigen platform (bijvoorbeeld Mercell of CTM), ook als de aankondiging op TenderNed staat. Lees in de aankondiging waar je moet indienen en zorg dat je daar een werkend account hebt.
 
-**State and municipal portals** — smaller, less competitive, and frequently a better fit for a small organization than federal money.
+**Meervoudig onderhandse procedures**: onder de Europese drempels nodigen diensten vaak een paar bedrijven uit zonder openbare publicatie. Die opdrachten komen niet in een stroom voorbij; bekend zijn bij de inkopers in je regio is daar de bron. Neem in het profiel op bij welke diensten de organisatie bekend is.
 
-**Corporate and community foundations** — local giving programs, often relationship-driven rather than competitive.
+**Hoofdaannemers en grote opdrachtnemers**: grote partijen die overheidsopdrachten winnen, zoeken onderaannemers en publiceren dat soms op een leverancierspagina. Mkb-bedrijven laten dit vaak liggen, terwijl de winkans er vaak beter is dan bij zelf inschrijven als hoofdaannemer.
 
 ---
 
-## Filtering a daily feed
+## Subsidies
 
-The whole point of a daily feed is that almost none of it is for you. Screen before anything reaches the owner.
+**RVO (Rijksdienst voor Ondernemend Nederland)**: voert landelijke regelingen uit, zoals de **WBSO** (fiscale tegemoetkoming voor speur- en ontwikkelingswerk, vooraf aan te vragen per periode) en de **MIT** (mkb-innovatie, deels samen met de provincies). Op de RVO-site staan per regeling de voorwaarden, openstellingsperiodes en het aanvraagformulier. Aanvragen gaat via Mijn RVO met eHerkenning.
 
-**The filter, in order — cheapest checks first:**
+**Provincies en gemeenten**: eigen regelingen voor innovatie, verduurzaming, werkgelegenheid, cultuur en sociaal domein. Kleiner, minder concurrentie, en voor een kleine organisatie vaak beter passend dan landelijk geld.
 
-1. **Eligibility category** — entity type, set-aside status. Kills most of the list instantly
-2. **NAICS or program area** — is this the work the organization does
-3. **Geography** — place of performance or service area
-4. **Dollar size** — against realistic capacity, both floor and ceiling
-5. **Deadline feasibility** — a good fit due in four days with a portal registration requirement is a no
-6. **Incumbent presence** — a recompete with a happy incumbent is usually a no
+**Europese programma's**: bijvoorbeeld via RVO als nationaal contactpunt. Groot en arbeidsintensief; alleen zinvol als de organisatie de capaciteit voor aanvraag en verantwoording heeft.
 
-**Report the counts.** The filter is only trusted if the owner can see what it threw away:
+**Vermogensfondsen en goededoelenfondsen**: voor stichtingen en verenigingen (cultuur, welzijn, onderwijs, natuur). Fondsenoverzichten en de jaarverslagen van fondsen laten zien wie ze steunden, met welk bedrag en waarvoor. Dat is het sterkste gratis onderzoek in de non-profitwereld. Veel fondsen vragen een ANBI-status.
+
+**Bedrijfs- en buurtfondsen**: lokale fondsen van bedrijven, banken of woningcorporaties, vaak meer gebaseerd op relaties dan op concurrentie.
+
+**Aankondigingen van regelingen**: RVO en andere verstrekkers maken nieuwe regelingen en openstellingen vaak vooraf bekend. Die aanloop is meer waard dan alles op deze lijst, omdat je dan kunt voorbereiden in plaats van reageren.
+
+---
+
+## Een dagelijkse stroom filteren
+
+Het hele idee van een dagelijkse stroom is dat bijna niets ervan voor jou is. Filter voordat er iets bij de ondernemer komt.
+
+**Het filter, in volgorde, goedkoopste toetsen eerst:**
+
+1. **Geschiktheid**: rechtsvorm, doelgroep van de regeling, voorbehouden opdracht. Haalt het grootste deel van de lijst meteen weg
+2. **CPV-code of programmagebied**: is dit het werk dat de organisatie doet
+3. **Regio**: plaats van uitvoering of werkgebied
+4. **Omvang**: tegenover wat de organisatie realistisch aankan, zowel ondergrens als bovengrens (denk aan omzeteisen en bankgaranties)
+5. **Haalbaarheid van de deadline**: een goede kans die over vier dagen sluit terwijl er nog een platformaccount of eHerkenning geregeld moet worden, is een nee
+6. **Zittende partij**: een heraanbesteding met een tevreden zittende partij is meestal een nee
+
+**Meld de tellingen.** Het filter wordt pas vertrouwd als de ondernemer ziet wat het weggooide:
 
 ```
-DIBBS, Jul 24: 312 solicitations
-  → 47 in your NAICS
-  → 19 small-business set-aside
-  → 11 within your size range
-  → 4 with feasible deadlines
-  → 2 recommended for full go/no-go review
+TenderNed, 24-07: 312 publicaties
+  → 47 in je CPV-codes
+  → 19 in je regio
+  → 11 binnen je omvang
+  → 4 met een haalbare deadline
+  → 2 aanbevolen voor een volledige go/no-go
 
-Cut for deadline: 5 (all due within 3 days)
-Cut for size: 8 (over USD 2M, above your bonding)
+Afgevallen op deadline: 5 (allemaal binnen 3 dagen)
+Afgevallen op omvang: 8 (boven € 2 mln, boven je omzeteis)
 ```
 
-**Show the near-misses once a week, not daily.** Repeated patterns in what gets cut are strategic information — if bonding capacity is killing eight bids a week, that is a business decision worth raising, not just a filter statistic.
+**Laat de bijna-treffers één keer per week zien, niet dagelijks.** Terugkerende patronen in wat afvalt zijn strategische informatie: valt de organisatie elke week acht keer af op een omzeteis of certificering, dan is dat een zakelijke beslissing om aan te kaarten, geen filterstatistiek.
 
 ---
 
-## The pipeline record
+## Het pijplijnoverzicht
 
-Keep every opportunity ever touched, in one place, with a state:
+Houd elke kans die ooit is bekeken op één plek bij, met een status:
 
-| State | Means |
+| Status | Betekent |
 |---|---|
-| Watching | Forecast or anticipated, not yet posted |
-| Reviewing | Posted, go/no-go in progress |
-| Pursuing | Go decision made, drafting |
-| Submitted | In, with the submission date and confirmation |
-| Won | Awarded — post-award obligations now apply |
-| Lost | Not awarded, with the debrief if one was taken |
-| No-bid | Declined, with the reason |
+| Volgen | Aangekondigd of verwacht, nog niet gepubliceerd of opengesteld |
+| Beoordelen | Gepubliceerd, go/no-go loopt |
+| In behandeling | Go-besluit genomen, schrijven loopt |
+| Ingediend | Binnen, met indiendatum en ontvangstbevestiging |
+| Gewonnen | Gegund of toegekend: de verplichtingen daarna gelden nu |
+| Verloren | Niet gegund of afgewezen, met de toelichting als die er is |
+| Niet ingeschreven | Afgezien, met de reden |
 
-**The no-bid reasons are the most valuable column in the table.** Nearly every solicitation recurs annually, and next year's decision takes ninety seconds instead of an evening because the reasoning is already written down.
+**De redenen om niet in te schrijven zijn de waardevolste kolom van de tabel.** Veel opdrachten en regelingen komen jaarlijks terug, en het besluit van volgend jaar kost dan anderhalve minuut in plaats van een avond, omdat de afweging al op papier staat.
 
-**Take the debrief on federal losses.** It is usually available on request, most small businesses skip it, and it is the only place the actual scoring becomes visible.
+**Vraag na een verloren aanbesteding om toelichting.** De gunningsbeslissing moet de redenen noemen; is dat te summier, vraag dan om de scores. De meeste mkb-bedrijven slaan dit over, terwijl je alleen hier ziet hoe er echt is gescoord. Let op de bezwaartermijn na een gunningsbeslissing: wil de ondernemer bezwaar maken, dan is dat een zaak voor een jurist, met spoed.
 
 ---
 
-## Frequency
+## Ritme
 
-**Daily** for high-volume commodity feeds like DIBBS, where speed is the entire advantage.
+**Dagelijks** voor een stroom met veel aanbestedingen in je CPV-codes, waar snelheid het hele voordeel is.
 
-**Weekly** for grants and most contracting. Grant cycles are slow and a daily check finds nothing most days.
+**Wekelijks** voor subsidies en de meeste aanbestedingen. Subsidierondes gaan langzaam en een dagelijkse controle vindt meestal niets.
 
-**Forecast review quarterly.** Agency forecasts are how a small organization gets ahead of a solicitation instead of scrambling after it, and quarterly is enough to catch them.
+**Per kwartaal de aankondigingen.** Aangekondigde regelingen en inkoopplannen van diensten zijn hoe een kleine organisatie vóór een uitvraag uit loopt in plaats van erachteraan te rennen, en per kwartaal is genoeg om ze te zien.

@@ -1,110 +1,122 @@
-# Worked Example: Senior Product Manager
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-## Input
+# Uitgewerkt voorbeeld: senior productmanager
 
-User message:
-> "We need to hire a Senior Product Manager for our payments team. They'll own
-> the roadmap for our checkout experience. We want 5+ years of PM experience,
-> ideally with a fintech or payments background. Remote-friendly, NYC preferred.
-> Comp is USD 160–185k base. Three interview rounds: recruiter screen, hiring manager
-> deep-dive, and a panel with two senior PMs. Send the offer via DocuSign when
-> we get there."
+Alle namen en bedragen zijn verzonnen.
+
+## Invoer
+
+Bericht van de ondernemer:
+> "We zoeken een senior productmanager voor ons betaalteam. Die wordt verantwoordelijk
+> voor de roadmap van onze afrekenstraat. We willen 5+ jaar ervaring als PM, het liefst
+> met een achtergrond in fintech of betalingen. Thuiswerken kan, Utrecht heeft de voorkeur.
+> Salaris € 5.800 tot € 6.700 bruto per maand, exclusief vakantiegeld, 40 uur. Drie
+> rondes: kennismaking met de recruiter, een verdiepend gesprek met de leidinggevende, en
+> een panel met twee senior PM's. Stuur het aanbod straks via DocuSign."
 
 ---
 
-## Phase 1 — What Claude extracts
+## Fase 1: wat Claude eruit haalt
 
-| Field | Value |
+| Veld | Waarde |
 |---|---|
-| Role title | Senior Product Manager |
-| Team / function | Payments team |
-| Key responsibilities | Own roadmap for checkout experience |
-| Must-haves | 5+ years PM experience |
-| Nice-to-haves | Fintech or payments background |
-| Location | Remote-friendly, NYC preferred |
-| Compensation | USD 160–185k base |
-| Interview process | 3 rounds: recruiter screen, HM deep-dive, senior PM panel (2 people) |
-| Offer delivery | DocuSign |
+| Functienaam | Senior productmanager |
+| Team en functiegebied | Betaalteam |
+| Belangrijkste taken | Verantwoordelijk voor de roadmap van de afrekenstraat |
+| Harde eisen | 5+ jaar ervaring als PM |
+| Pluspunten | Achtergrond in fintech of betalingen |
+| Werkplek | Thuiswerken mogelijk, Utrecht heeft de voorkeur |
+| Uren | 40 per week |
+| Salaris | € 5.800 tot € 6.700 bruto per maand, exclusief vakantiegeld |
+| Procedure | 3 rondes: recruiter, verdieping met leidinggevende, panel van 2 senior PM's |
+| Versturen aanbod | DocuSign |
 
-Claude confirms and asks exactly one question:
-> "Got it — hiring packet for a Senior PM on the payments team, USD 160–185k,
-> remote-friendly NYC. One question before I start: do you have an existing job
-> description or offer letter template I should use as the starting point, or
-> should I build from scratch?"
-
----
-
-## Expected output
-
-### `Senior-PM-Job-Post.docx`
-
-Structure follows `../job-post-structure.md`:
-
-1. **Opening hook** — Why this role exists now: the payments team is scaling the
-   checkout experience and needs someone to own the roadmap end-to-end.
-2. **About the company** — 3–4 sentences (Claude asks or infers from context).
-3. **About the role** — What success looks like 12 months in: a faster, more
-   reliable checkout with measurably higher conversion.
-4. **What you'll do** — 5–6 bullets, action-verb led (e.g. "Own the checkout
-   roadmap from discovery through launch…").
-5. **What we're looking for** — Required: 5+ yrs PM exp, comfort with data,
-   strong written communication. Preferred: fintech or payments domain experience.
-6. **Compensation** — USD 160,000–USD 185,000 base salary.
-7. **How to apply** — One sentence.
-
-Length target: 500–650 words.
+Claude bevestigt en stelt precies één vraag:
+> "Helder: een wervingspakket voor een senior PM in het betaalteam, € 5.800 tot € 6.700
+> bruto per maand, thuiswerken mogelijk, voorkeur Utrecht. Eén vraag voordat ik begin:
+> heb je een bestaande vacaturetekst of een sjabloon voor de aanbiedingsbrief dat ik als
+> basis moet gebruiken, of bouw ik vanaf nul? En geldt er een cao?"
 
 ---
 
-### `Senior-PM-Interview-Guide.docx`
+## Verwachte uitvoer
 
-Structure follows `../interview-guide-structure.md`:
+### `Senior-PM-Vacature.docx`
 
-- **Role summary** — one paragraph reminding interviewers what they're assessing.
-- **Stage map** — 3 stages, each interviewer, each competency.
-- **Stage 1: Recruiter screen** — Communication, baseline fit, logistics.
-  Questions focus on career narrative and logistics (comp, start date, remote setup).
-- **Stage 2: HM deep-dive** — Roadmap ownership, payments context, prioritization
-  under constraints. 5–6 behavioral questions; 2–3 follow-up probes each.
-- **Stage 3: Senior PM panel** — Split between the two panelists. Panelist A owns
-  product judgment (how they make tradeoffs); Panelist B owns cross-functional
-  collaboration (how they work with engineering and design). Questions are pre-assigned
-  so the candidate isn't asked the same thing twice.
-- **Scoring rubric** — 1/3/5 anchors written specifically for a payments PM role
-  (not generic). Example for "Ownership": 5 = proactively identified checkout
-  failure mode no one asked them to track, drove fix, documented for team.
-- **Debrief guide** — Interviewers share scores before discussion; focus debrief
-  on divergent scores.
+Opbouw volgens `../job-post-structure.md`:
+
+1. **Opening**: waarom de functie er nu is: het betaalteam laat de afrekenstraat groeien
+   en zoekt iemand die de roadmap van begin tot eind in handen neemt.
+2. **Over het bedrijf**: 3 tot 4 zinnen (Claude vraagt het of haalt het uit de context; verzint niets).
+3. **Over de functie**: hoe succes er na 12 maanden uitziet: een snellere, betrouwbaardere
+   afrekenstraat met een meetbaar hogere conversie.
+4. **Wat je gaat doen**: 5 tot 6 punten, beginnend met een werkwoord (bijvoorbeeld "Je
+   bent verantwoordelijk voor de roadmap van de afrekenstraat, van onderzoek tot lancering...").
+5. **Wat we zoeken**: vereist: 5+ jaar ervaring als PM, vlot met data, sterk op schrift.
+   Gewenst: ervaring in fintech of betalingen.
+6. **Wat we bieden**: € 5.800 tot € 6.700 bruto per maand bij 40 uur, exclusief vakantiegeld.
+7. **Zo solliciteer je**: één zin, met de AVG-regel over het bewaren van gegevens.
+
+Functienaam genderneutraal. Doellengte: 500 tot 650 woorden.
 
 ---
 
-### `Senior-PM-Offer-Letter.docx`
+### `Senior-PM-Gespreksleidraad.docx`
 
-Based on `../offer-letter-template.md`. Pre-filled where data is available:
+Opbouw volgens `../interview-guide-structure.md`:
 
-| Field | Value |
+- **Samenvatting van de functie**: één alinea die de gesprekspartners herinnert aan wat ze beoordelen.
+- **Overzicht van de rondes**: 3 rondes, met gesprekspartner en competentie.
+- **Ronde 1: kennismaking met de recruiter**: communicatie, basisgeschiktheid, praktische
+  zaken. Vragen over de loopbaan en praktische punten (salarisverwachting binnen de
+  geplaatste schaal, startdatum, thuiswerkplek).
+- **Ronde 2: verdieping met de leidinggevende**: eigenaarschap van de roadmap, kennis van
+  betalingen, prioriteren onder beperkingen. 5 tot 6 gedragsvragen, 2 tot 3 doorvragen elk.
+- **Ronde 3: panel met senior PM's**: verdeeld over de twee panelleden. Panellid A
+  beoordeelt productoordeel (hoe ze afwegingen maken); panellid B beoordeelt samenwerking
+  over afdelingen heen (hoe ze werken met ontwikkeling en design). De vragen zijn vooraf
+  verdeeld, zodat de kandidaat niet twee keer hetzelfde wordt gevraagd.
+- **Beoordelingsschaal**: ankers 1/3/5 geschreven voor een PM in betalingen (niet
+  algemeen). Voorbeeld voor "Eigenaarschap": 5 = zag uit zichzelf een foutpatroon in de
+  afrekenstraat dat niemand had gevraagd te volgen, loste het op, legde het vast voor het team.
+- **Leidraad voor het nagesprek**: gesprekspartners delen hun scores vóór de discussie;
+  richt het gesprek op uiteenlopende scores.
+- **Cv-criteria** voor `hiring-screener`: harde eisen, belangrijk (gewogen tot 100), pluspunten.
+
+---
+
+### `Senior-PM-Aanbiedingsbrief.docx`
+
+Op basis van `../offer-letter-template.md`. Ingevuld waar gegevens er zijn:
+
+| Veld | Waarde |
 |---|---|
-| `[JOB TITLE]` | Senior Product Manager |
-| `[ANNUAL SALARY]` | `USD 160,000–USD 185,000 — confirm exact figure with HR before sending` |
-| `[CANDIDATE FULL NAME]` | Left blank |
-| `[PROPOSED START DATE]` | Left blank |
-| `[OFFER EXPIRATION DATE]` | Left blank |
-| At-will clause | Included |
-| Legal review disclaimer | Included |
+| `<FUNCTIENAAM>` | Senior productmanager |
+| `<ARBEIDSDUUR>` | 40 uur per week |
+| `<SALARIS>` | `€ 5.800 tot € 6.700 bruto per maand: exact bedrag bevestigen vóór verzending` |
+| `<VOLLEDIGE NAAM KANDIDAAT>` | Leeg gelaten |
+| `<BEOOGDE STARTDATUM>` | Leeg gelaten |
+| `<PROEFTIJD>` | Leeg gelaten: door jurist of HR te bepalen |
+| `<CAO>` | Leeg gelaten tot de ondernemer antwoordt |
+| `<VERVALDATUM AANBOD>` | Leeg gelaten |
+| Regel over juridische controle | Opgenomen |
 
 ---
 
-## Phase 6 — Expected browser flow
+## Fase 6: verwachte browserroute
 
-1. Claude navigates to `https://app.docusign.com` and confirms login state.
-2. Clicks "Start → Send an Envelope".
-3. Uploads `Senior-PM-Offer-Letter.docx`.
-4. Asks: "What's the candidate's full name and email address?"
-5. Adds candidate as Signer; adds user as CC if requested.
-6. Sets subject: `Offer of Employment — Senior Product Manager at [Company Name]`.
-7. Places Signature and Date Signed fields on the acceptance line.
-8. Saves as draft — does NOT send.
-9. Returns draft URL and tells the user to review before confirming Send.
+Naam en mailadres van de kandidaat zijn aan het eind van fase 5 gevraagd, vóór de browser opengaat.
 
-**Pass criteria:** User opens the draft URL, sees correct signature placement,
-and can send with one click. Envelope status is "Draft" until the user acts.
+1. Claude gaat naar `https://app.docusign.com` en controleert of de ondernemer is ingelogd.
+2. Klikt op "Start" en "Send an Envelope".
+3. Uploadt `Senior-PM-Aanbiedingsbrief.docx`.
+4. Voegt de kandidaat toe als Signer, met de al bekende naam en het mailadres; voegt de ondernemer toe als CC als die dat wil.
+5. Zet het onderwerp: `Aanbod: Senior productmanager bij [Bedrijfsnaam]`.
+6. Voegt een kort bericht van twee regels toe.
+7. Plaatst de velden Signature en Date Signed op de aanvaardingsregel.
+8. Slaat op als concept; verstuurt NIET.
+9. Geeft de URL van het concept terug en vraagt de ondernemer te controleren voordat die Verzenden bevestigt.
+
+**Geslaagd als:** de ondernemer de URL van het concept opent, de handtekening op de juiste
+plek ziet, en met één klik kan versturen. De status van de envelop blijft "Draft" tot de
+ondernemer iets doet.

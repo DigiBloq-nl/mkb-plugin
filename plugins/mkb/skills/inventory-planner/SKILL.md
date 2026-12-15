@@ -1,126 +1,130 @@
 ---
 name: inventory-planner
 description: >
-  Works out what to reorder and when, from what is actually selling: pulls
-  sales history and stock on hand from Shopify, Square, NetSuite, or an
-  uploaded CSV, computes 7-day and 28-day sales velocity per item, projects a
-  conservative stockout date for each, sizes a 60-day reorder quantity, and
-  drafts the purchase orders and vendor emails to cover it. Flags the money
-  sitting still too — overstock, dead stock, and zero-velocity items, reported
-  as slow movers to clear rather than things to buy more of. Seasonality is
-  applied where the history supports it and named where it does not. Nothing
-  is ordered and no vendor is emailed without approval. Reach for this
-  whenever stock comes up — "what do I need to reorder," "am I going to run
-  out," "what should I order this month," "we keep running out of filters,"
-  "how much cash is sitting in the warehouse," "what is not moving," or "draft
-  a PO for my supplier."
+  Rekent uit wat je moet bijbestellen en wanneer, op basis van wat echt
+  verkoopt: haalt verkoopgeschiedenis en voorraad op uit Shopify of een
+  geüploade CSV (andere kassa- of voorraadsystemen via build-connector of een
+  export), berekent per artikel de verkoopsnelheid over 7 en 28 dagen,
+  voorspelt voorzichtig wanneer elk artikel op is, bepaalt een
+  bestelhoeveelheid voor 60 dagen en zet de inkooporders en mails aan
+  leveranciers klaar. Laat ook zien waar geld stilstaat: te veel voorraad,
+  incourante voorraad en artikelen die niet verkopen, gemeld als langzame
+  lopers om op te ruimen. Seizoensinvloed alleen als de geschiedenis het
+  draagt. Niets wordt besteld of gemaild zonder goedkeuring. Pak dit zodra het
+  over voorraad gaat: "wat moet ik bijbestellen", "raak ik iets kwijt", "de
+  filters zijn steeds op", "hoeveel geld staat er in het magazijn", "wat loopt
+  er niet" of "maak een inkooporder voor mijn leverancier".
 allowed-tools: Read, WebFetch
 ---
 
-# Inventory Planner
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Buy what sells, before it runs out, and stop buying what doesn't.
+# Voorraad plannen
 
-Stock is cash the owner already spent. Two things go wrong: running out of the item customers came for, and sitting on a pallet of something nobody wants. Both are visible in the sales history well before they become a problem, which is what this skill reads for.
+Koop wat verkoopt, voordat het op is, en stop met kopen wat niet verkoopt.
 
-## Step 1 — Get sales and stock
+Voorraad is geld dat de ondernemer al heeft uitgegeven. Er gaan twee dingen mis: het artikel waarvoor klanten kwamen is op, of er staat een pallet van iets wat niemand wil. Beide zijn ruim van tevoren te zien in de verkoopgeschiedenis, en daar kijkt deze skill naar.
 
-**Preferred:** Shopify for sales and inventory levels. Square and NetSuite work the same way.
+Bedragen in de uitvoer zijn inkoopbedragen exclusief btw, in euro, tenzij de bron iets anders geeft (`../../shared/currency-and-locale.md`).
 
-**Fallback, fully supported:** a CSV of sales history plus a stock-on-hand count. Two files, or one with both. This path works with zero connectors and gives the same output. Many businesses count on a clipboard, and that is a legitimate input.
+## Stap 1: haal verkoop en voorraad op
 
-You need, per item: SKU, name, units sold by date, current stock on hand, unit cost, unit price, vendor, and lead time if known. Missing lead time is asked for once and remembered — see `reference/data_sources.md`.
+**Voorkeur:** Shopify voor verkoop en voorraadniveaus. Een ander kassasysteem of ERP (bijvoorbeeld Lightspeed, Square, NetSuite of Exact Online) werkt op dezelfde manier via `build-connector` of een export.
 
-**Say what the count is as of.** A stock figure two weeks old produces a stockout date two weeks wrong.
+**Terugvalroute, volledig ondersteund:** een CSV met verkoopgeschiedenis plus een telling van de voorraad. Twee bestanden, of één met beide. Deze route werkt zonder een enkele koppeling en geeft dezelfde uitkomst. Veel bedrijven tellen met een klembord, en dat is gewone invoer.
 
-## Step 2 — Compute velocity, both windows
+Per artikel heb je nodig: artikelnummer (SKU), naam, verkochte aantallen per datum, huidige voorraad, inkoopprijs, verkoopprijs, leverancier en levertijd als die bekend is. Een ontbrekende levertijd vraag je één keer en onthoud je; zie `reference/data_sources.md`.
 
-For every item, compute:
+**Zeg van wanneer de telling is.** Een voorraadcijfer van twee weken oud levert een datum op waarop het artikel op is die twee weken verkeerd is.
 
-- **7-day velocity** — units per day over the last week. Catches what is happening now.
-- **28-day velocity** — units per day over four weeks. The stable baseline.
+## Stap 2: bereken de verkoopsnelheid, over beide periodes
 
-Both matter, and disagreement between them is information. An item selling three times its 28-day rate this week is either trending or had one bulk order, and those need different responses. `reference/velocity_and_reorder.md` covers how to tell them apart.
+Bereken voor elk artikel:
 
-Exclude one-off distortions from the baseline where you can identify them: a single wholesale order, a returned batch, a stockout period where the item could not sell. **A period of zero sales because there was no stock is not zero demand**, and treating it as such is how an item gets under-ordered forever.
+- **Snelheid over 7 dagen**: stuks per dag in de afgelopen week. Vangt wat er nu gebeurt.
+- **Snelheid over 28 dagen**: stuks per dag over vier weken. De stabiele basis.
 
-## Step 3 — Project stockout dates, conservatively
+Beide tellen, en een verschil tussen de twee is informatie. Een artikel dat deze week drie keer zo hard gaat als het 28-dagengemiddelde, is in opkomst of had één grote bestelling, en die vragen een andere reactie. `reference/velocity_and_reorder.md` legt uit hoe je ze uit elkaar houdt.
 
-Stockout date is stock on hand divided by the daily velocity you trust least — the higher of the two windows. Being early is cheap; being late loses the sale.
+Haal eenmalige verstoringen uit de basis als je ze kunt herkennen: één grote zakelijke bestelling, een teruggestuurde partij, een periode waarin het artikel op was en niet kon verkopen. **Een periode zonder verkoop omdat er geen voorraad was, is geen periode zonder vraag**, en wie dat als nul behandelt, bestelt dat artikel voor altijd te weinig.
 
-Then compare against lead time. The number that matters is not when it runs out, it is whether there is still time to order:
+## Stap 3: voorspel voorzichtig wanneer het op is
 
-- **Past the point of no return** — lead time exceeds days of cover. Already going to stock out. Say so plainly.
-- **Order now** — cover is within lead time plus a safety buffer.
-- **Order soon** — comfortable, but on the next cycle.
-- **Fine** — no action.
+De datum waarop het op is, is de voorraad gedeeld door de dagsnelheid die je het minst vertrouwt: de hoogste van de twee periodes. Te vroeg is goedkoop; te laat kost de verkoop.
 
-**Never state a stockout date for an item with no reliable velocity.** New items with two weeks of history and items whose sales were interrupted get flagged as "not enough history," by name.
+Vergelijk dat met de levertijd. Waar het om gaat is niet wanneer het op is, maar of er nog tijd is om te bestellen:
 
-## Step 4 — Size the reorder
+- **Te laat**: de levertijd is langer dan de dagen voorraad. Het raakt hoe dan ook op. Zeg dat gewoon.
+- **Nu bestellen**: de voorraad valt binnen de levertijd plus een veiligheidsmarge.
+- **Binnenkort bestellen**: ruim genoeg, maar mee in de volgende ronde.
+- **Goed**: niets doen.
 
-Default target is **60 days of cover plus the lead time**, sized on the **28-day rate** — not on the faster of the two. The stock has to last from the day it lands until the next order lands, so leaving the lead time out runs the item short by exactly that many days every cycle. Then adjust for pack size, minimum order quantity, and what is already on order.
+**Noem nooit een datum waarop een artikel op is als er geen betrouwbare snelheid is.** Nieuwe artikelen met twee weken geschiedenis en artikelen waarvan de verkoop werd onderbroken, worden met naam gemeld als "te weinig geschiedenis".
 
-The two rates do different jobs and both get named on the line: the higher one says when it runs out, the 28-day one says how much to buy. Sizing a 60-day order off a one-week spike is how cash ends up in a pallet.
+## Stap 4: bepaal de bestelhoeveelheid
 
-Never size a reorder without subtracting inbound stock. Double-ordering a slow item is how a business ends up with three years of it.
+Het standaarddoel is **60 dagen voorraad plus de levertijd**, berekend op de **28-dagensnelheid**, niet op de snelste van de twee. De voorraad moet meegaan vanaf de dag dat hij binnenkomt tot de volgende bestelling binnenkomt; laat je de levertijd weg, dan kom je elke ronde precies zoveel dagen tekort. Pas daarna aan voor verpakkingseenheid, minimale bestelhoeveelheid en wat al besteld is.
 
-Round to the vendor's pack size and say which direction you rounded. Show the dollar cost of every recommendation — the owner is deciding about cash, not units.
+De twee snelheden doen verschillend werk en beide staan op de regel: de hoogste zegt wanneer het op is, de 28-dagensnelheid zegt hoeveel je koopt. Een bestelling voor 60 dagen baseren op een piek van één week is hoe geld in een pallet belandt.
 
-## Step 5 — Handle the items that are not moving
+Bepaal nooit een bestelhoeveelheid zonder af te trekken wat al onderweg is. Een langzaam artikel twee keer bestellen is hoe een bedrijf voor drie jaar voorraad krijgt.
 
-Zero-velocity and very slow items are a separate list with a separate purpose. **They are never reorder candidates.**
+Rond af op de verpakkingseenheid van de leverancier en zeg welke kant je op afrondde. Laat bij elk voorstel het bedrag in euro zien: de ondernemer beslist over geld, niet over stuks.
 
-- **Zero velocity** — no units in 28 days. Report as a slow mover with the cash tied up in it. **Never compute days of cover for these** — nothing is selling, so nothing is running out, and the number is either an error or nonsense. The one exception is an item inside a season the owner has named, which goes on a dated watch list instead of the clear-out list.
-- **Overstock** — more than 120 days of cover. Report the excess units and the dollars.
-- **Dead stock** — no movement in 90 days. Suggest clearing, bundling, or discounting.
+## Stap 5: wat niet beweegt
 
-Total the cash sitting in these. That figure is usually the most surprising number in the whole report and often the most useful one.
+Artikelen zonder verkoop en heel langzame artikelen staan op een aparte lijst met een apart doel. **Het zijn nooit kandidaten om bij te bestellen.**
 
-## Step 6 — Apply seasonality only where history supports it
+- **Geen verkoop**: geen stuks in 28 dagen. Meld als langzame loper met het geld dat erin vastzit. **Bereken hier nooit dagen voorraad voor**: er verkoopt niets, dus er raakt niets op, en het getal is dan een fout of onzin. De enige uitzondering is een artikel binnen een seizoen dat de ondernemer heeft genoemd; dat komt op een volglijst met datum in plaats van op de opruimlijst.
+- **Te veel voorraad**: meer dan 120 dagen voorraad. Meld de overtollige stuks en het bedrag.
+- **Incourant**: 90 dagen geen beweging. Stel opruimen, bundelen of afprijzen voor.
 
-With at least a year of history, compare the coming period against the same period last year and adjust.
+Tel het geld op dat hierin stilstaat. Dat bedrag is meestal het meest verrassende getal in het hele overzicht, en vaak het nuttigste.
 
-**With less than a year, say so and do not adjust.** A seasonal multiplier invented from nine months of data is a guess wearing a suit. Ask the owner instead — they know their season better than a short history does. `reference/seasonality.md` covers both paths.
+## Stap 6: seizoensinvloed alleen als de geschiedenis het draagt
 
-## Step 7 — Present the buy list
+Met minstens een jaar geschiedenis vergelijk je de komende periode met dezelfde periode vorig jaar en pas je aan.
 
-Lead with the total dollar amount and the count of items about to stock out. Then: order now, order soon, slow movers, and anything with too little history to judge.
+**Met minder dan een jaar zeg je dat en pas je niets aan.** Een seizoensfactor verzonnen uit negen maanden gegevens is een gok in een net pak. Vraag het de ondernemer: die kent het eigen seizoen beter dan een korte geschiedenis. `reference/seasonality.md` behandelt beide routes, ook vaste momenten als de bouwvak en feestdagen.
 
-Every line carries the numbers behind it — velocity, days of cover, lead time, quantity, cost. An owner who can see the reasoning approves in a minute; one who cannot rebuilds the whole thing by hand.
+## Stap 7: presenteer de inkooplijst
 
-Render the buy list as an HTML artifact using the house artifact style (`../../shared/artifact-style.md`): a stockout table sorted by stockout date with mono tabular-nums numerals, urgency status pills (order now / order soon / fine / past the point of no return), a reorder panel with quantities and dollar totals, and a slow-movers section with the cash tied up in it. The chat summary stays — the artifact is the full picture, not the only one.
+Begin met het totaalbedrag en het aantal artikelen dat op het punt staat op te raken. Daarna: nu bestellen, binnenkort bestellen, langzame lopers, en alles met te weinig geschiedenis om te beoordelen.
 
-## Step 8 — Draft POs and vendor emails, with approval
+Elke regel heeft de getallen erachter: snelheid, dagen voorraad, levertijd, aantal, bedrag. Een ondernemer die de redenering ziet, keurt in een minuut goed; een die hem niet ziet, rekent alles met de hand opnieuw uit.
 
-Purchase orders commit money and vendor emails go out under the owner's name, so both wait for an explicit yes.
+Maak de inkooplijst als HTML-pagina (artifact) in de huisstijl (`../../shared/artifact-style.md`): een tabel gesorteerd op de datum waarop het op is, met cijfers in monospace tabelcijfers, statuslabels voor urgentie (nu bestellen, binnenkort bestellen, goed, te laat), een bestelpaneel met aantallen en totaalbedragen, en een deel met langzame lopers en het geld dat erin vastzit. De samenvatting in de chat blijft: de pagina is het volledige beeld, niet het enige.
 
-State the vendor, the line items, and the total before asking. Draft the vendor email in the owner's voice per [the shared voice profile](../../shared/voice-profile.md). **If no profile exists yet, follow that file's "When there is no sample" instruction** — ask for three emails they have already sent a supplier. If they would rather not, write the email plain and neutral and say it is not in their voice. Never invent a personality for someone's vendor relationship.
+## Stap 8: inkooporders en mails aan leveranciers, met goedkeuring
 
-With Google Calendar connected, offer a recurring block for the restock decision — this works far better as a rhythm than as a fire drill. Keep the approved PO document here — this skill owns it. With QuickBooks or NetSuite connected, hand `ap-processor` the coded memo for each one (vendor, PO number, total, expected date, and the account, class, and job), so the bill three-way-matches against a real record when it arrives. `ap-processor` reads POs; it does not create them.
+Inkooporders leggen geld vast en mails aan leveranciers gaan weg onder de naam van de ondernemer, dus beide wachten op een uitdrukkelijk ja.
 
-## Closing offer
+Noem leverancier, regels en totaal voordat je het vraagt. Schrijf de mail aan de leverancier in de stem van de ondernemer volgens [het gedeelde stemprofiel](../../shared/voice-profile.md). **Bestaat er nog geen profiel, volg dan de aanwijzing in dat bestand voor als er geen voorbeeld is**: vraag drie mails die de ondernemer al eens aan een leverancier stuurde. Wil die dat liever niet, schrijf de mail dan gewoon en neutraal en zeg dat hij niet in de eigen stem is. Verzin nooit een persoonlijkheid voor iemands relatie met een leverancier.
 
-Close with one line on what was decided — the total buy and the items about to run out. Then offer the most relevant next step with its exact trigger phrase: "reorder" (`/restock`) when the owner wants the POs drafted and sent end to end. Up to two more from the router's table, such as "cash forecast" (`cash-flow-snapshot`) or "pay the bills" (`/pay-the-bills`). Three offers at most, and never repeat one the owner already declined this session.
+Is Google Agenda gekoppeld, bied dan een terugkerend blok aan voor het bestelbesluit: dit werkt veel beter als ritme dan als brandoefening. De goedgekeurde inkooporder blijft hier: deze skill is er eigenaar van. Is een boekhoudpakket gekoppeld dat inkooporders kan vastleggen (controleer dat in de toollijst van de server; Digibloq is in de eerste versie alleen lezen), geef `ap-processor` dan per order de gegevens (leverancier, ordernummer, totaal, verwachte datum, en grootboekrekening, kostenplaats en project), zodat de inkoopfactuur bij binnenkomst kan worden gematcht met een echte order. `ap-processor` leest inkooporders; hij maakt ze niet aan.
 
-## What not to do
+## Afsluitend aanbod
 
-- **Do not invent a velocity, a lead time, or a stockout date.** Too little history is reported by SKU, not smoothed over.
-- **Do not treat an out-of-stock period as zero demand.** It is suppressed demand and it biases everything downstream.
-- **Do not recommend reordering a zero-velocity item.** No sales means stop buying, not buy more.
-- **Do not size a reorder without subtracting what is already inbound.**
-- **Do not apply seasonality without a year of history.** Ask the owner instead.
-- **Do not send a PO or a vendor email without approval.** Both spend money or spend goodwill.
-- **Do not report units without dollars.** The owner thinks in cash.
+Sluit af met één regel over wat er is besloten: het totaal om in te kopen en de artikelen die bijna op zijn. Bied dan de meest zinvolle volgende stap aan met de exacte zin die hem start: "bestel bij" (`/restock`) als de ondernemer de inkooporders van begin tot eind klaargezet en verstuurd wil hebben. Hooguit twee andere uit de tabel van de router, zoals "hoe staat het met mijn geld de komende weken" (`cash-flow-snapshot`) of "betaal de rekeningen" (`/pay-the-bills`). Maximaal drie, en herhaal nooit een aanbod dat de ondernemer eerder in deze sessie afsloeg.
 
-## Reference files
+## Wat je niet doet
 
-- `reference/data_sources.md` — Shopify, Square, NetSuite, and the CSV path, with required fields
-- `reference/velocity_and_reorder.md` — the 7/28-day math, distortion handling, and reorder sizing
-- `reference/seasonality.md` — when to adjust, when to ask, and how to say which you did
-- `reference/po_drafting.md` — purchase order structure and vendor email drafting
-- `reference/gotchas.md` — the mistakes that stock out a bestseller or bury cash in a pallet
+- **Verzin geen snelheid, levertijd of datum waarop iets op is.** Te weinig geschiedenis wordt per artikel gemeld, niet weggepoetst.
+- **Behandel een periode zonder voorraad niet als nul vraag.** Het is onderdrukte vraag en het vertekent alles erna.
+- **Stel nooit voor een artikel zonder verkoop bij te bestellen.** Geen verkoop betekent stoppen met kopen, niet meer kopen.
+- **Bepaal geen bestelhoeveelheid zonder af te trekken wat al onderweg is.**
+- **Pas geen seizoensinvloed toe zonder een jaar geschiedenis.** Vraag het de ondernemer.
+- **Verstuur geen inkooporder of mail aan een leverancier zonder goedkeuring.** Beide kosten geld of goodwill.
+- **Meld geen stuks zonder euro's.** De ondernemer denkt in geld.
 
-## Using a tool that isn't listed
+## Referentiebestanden
 
-The connectors named in this skill are the tested paths, not a wall. If the owner wants this flow to use a tool that isn't connected or listed, offer `build-connector` — it checks the connector directory first and connects through Zapier otherwise, never hand-building against a raw API. Once the connection exists, the tool joins this skill like any other optional connector, under the same approval gates.
+- `reference/data_sources.md`: Shopify, andere systemen via een export, en de CSV-route, met de verplichte velden
+- `reference/velocity_and_reorder.md`: de berekening over 7 en 28 dagen, omgaan met verstoringen, en de bestelhoeveelheid
+- `reference/seasonality.md`: wanneer je aanpast, wanneer je vraagt, en hoe je zegt welke van de twee je deed
+- `reference/po_drafting.md`: opbouw van een inkooporder en de mail aan de leverancier
+- `reference/gotchas.md`: de fouten waardoor een bestseller opraakt of geld in een pallet verdwijnt
+
+## Een tool gebruiken die er niet bij staat
+
+De koppelingen in deze skill zijn de geteste routes, geen muur. Wil de ondernemer dat deze werkwijze een tool gebruikt die niet gekoppeld is of hier niet staat, bied dan `build-connector` aan: die kijkt eerst in de koppelingenlijst en koppelt anders via Zapier, nooit met zelfgebouwde code tegen een kale API. Bestaat de koppeling eenmaal, dan doet de tool mee als elke andere optionele koppeling, onder dezelfde goedkeuringsmomenten.

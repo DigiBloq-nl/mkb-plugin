@@ -1,77 +1,85 @@
-# Example: Refund request — PayPal transaction found
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-**Scenario:** A customer emails saying their product arrived damaged and they want a full refund. The owner forwards the email and says "answer this customer."
+# Voorbeeld: verzoek om terugbetaling, PayPal-transactie gevonden
+
+**Situatie:** een klant mailt dat het product beschadigd is aangekomen en wil het hele bedrag terug. De ondernemer stuurt de mail door en zegt "beantwoord deze klant". Alle namen, adressen en nummers zijn verzonnen.
 
 ---
 
-## Customer email (forwarded)
+## Mail van de klant (doorgestuurd)
 
-> **Subject:** Damaged product — need refund
+> **Onderwerp:** Beschadigd product, graag geld terug
 >
-> Hi, I ordered a cutting board set last month and it arrived cracked. I'd like a full refund please. My order number is PP-3847-XXXX.
+> Hoi, ik heb vorige maand een set snijplanken besteld en die kwam gebarsten aan. Ik wil graag mijn geld terug. Mijn bestelnummer is PP-3847-XXXX.
 >
-> — Sarah M.
+> Sanne M.
 
 ---
 
-## Step 2 — PayPal lookup result
+## Stap 2: resultaat PayPal
 
-Found 1 transaction matching sarah.m@email.com:
+1 transactie gevonden voor sanne.m@voorbeeld.nl:
 
-- **Transaction ID:** PP-3847-XXXX
-- **Amount:** USD 64.00
-- **Date:** 2026-03-28
-- **Status:** Completed
-- **Refund issued:** No
-
----
-
-## Step 3 — HubSpot lookup result
-
-Contact found: Sarah M. (sarah.m@email.com)
-- Lifecycle stage: Customer
-- Prior orders: 2
-- Notes: "Returning customer — sent holiday promo Dec 2025."
+- **Transactienummer:** PP-3847-XXXX
+- **Bedrag:** € 64,00
+- **Datum:** 28-03-2026
+- **Status:** Voltooid
+- **Al terugbetaald:** Nee
 
 ---
 
-## Step 4 — Draft reply (presented to owner for review)
+## Stap 3: resultaat HubSpot
 
-> **Subject:** Re: Damaged product — need refund
+Contact gevonden: Sanne M. (sanne.m@voorbeeld.nl)
+- Fase: klant
+- Eerdere bestellingen: 2
+- Notities: "Vaste klant, kerstactie gestuurd dec 2025."
+
+---
+
+## Stap 4: beleid
+
+Retourbeleid: beschadigd bij aankomst wordt volledig terugbetaald of vervangen, naar keuze van de klant. Past binnen het beleid.
+
+---
+
+## Stap 5: conceptantwoord (ter controle aan de ondernemer)
+
+> **Onderwerp:** Re: Beschadigd product, graag geld terug
 >
-> Hi Sarah,
+> Hoi Sanne,
 >
-> So sorry to hear your cutting board set arrived cracked — that's definitely not okay. I've pulled up your order and I'm issuing a full refund of USD 64.00. You should see it back on your original payment method within 3–5 business days.
+> Wat vervelend dat je snijplanken gebarsten zijn aangekomen, dat hoort echt niet. Ik heb je bestelling erbij gepakt en ik betaal je het volledige bedrag van € 64,00 terug. Je ziet het binnen een paar werkdagen terug via de manier waarop je betaalde.
 >
-> Thanks for letting me know, and I appreciate your patience. Really sorry about this.
+> Bedankt dat je het liet weten, en sorry voor het gedoe.
 >
-> [Owner name]
+> [Naam ondernemer]
 
 ---
 
-## Step 5 — Owner approves draft (no edits)
+## Stap 6: de ondernemer keurt het concept goed (geen wijzigingen)
 
 ---
 
-## Step 6 — Refund approval prompt
+## Stap 7: goedkeuringsvraag terugbetaling
 
-> *"Issue refund of USD 64.00 to Sarah M. (sarah.m@email.com) for transaction PP-3847-XXXX? Reply Y to proceed."*
+> *"Terugbetaling van € 64,00 aan Sanne M. (sanne.m@voorbeeld.nl) voor transactie PP-3847-XXXX in PayPal uitvoeren? Antwoord J om door te gaan."*
 
-Owner replies: **Y**
+De ondernemer antwoordt: **J**
 
-→ Refund issued via PayPal.
-
----
-
-## Step 7 — Send + HubSpot note
-
-Reply sent via Gmail.
-
-HubSpot note logged on Sarah M.'s contact:
-> "Ticket Deflector — 2026-04-23: Customer reported damaged product. Full refund of USD 64.00 issued via PayPal (PP-3847-XXXX). Reply sent via email."
+→ De PayPal-koppeling heeft geen tool voor terugbetalingen. De terugbetaling is klaargezet: de ondernemer voert hem in PayPal uit met transactienummer PP-3847-XXXX, € 64,00, Sanne M. (Met Stripe gekoppeld zou hij hier na het ja direct zijn uitgevoerd.)
 
 ---
 
-## Step 8 — Report
+## Stap 8: versturen en notitie in HubSpot
 
-> Reply sent to Sarah M. · Refund of USD 64.00 issued (PP-3847-XXXX) · HubSpot note logged.
+Antwoord verstuurd via Gmail, nadat de ondernemer bevestigde dat de terugbetaling in PayPal is gedaan.
+
+Notitie op het contact van Sanne M. in HubSpot:
+> "Klantvraag 23-04-2026: klant meldde beschadigd product. Volledige terugbetaling € 64,00 via PayPal (PP-3847-XXXX), uitgevoerd door de ondernemer. Antwoord per mail verstuurd."
+
+---
+
+## Stap 9: verslag
+
+> Antwoord verstuurd aan Sanne M. · Terugbetaling € 64,00 klaargezet en door jou in PayPal uitgevoerd (PP-3847-XXXX) · Notitie in HubSpot vastgelegd.

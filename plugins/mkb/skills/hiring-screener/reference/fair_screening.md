@@ -1,103 +1,115 @@
-# Fair screening
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-The constraint, what it rules out, and how to read an application inside it.
+# Eerlijk beoordelen
 
----
-
-## The rule
-
-**Score only against the rubric.** Skills, experience, and requirements stated in the job post. Nothing else enters the score.
-
-Two reasons, and both matter.
-
-**It is the law in most of the work this touches.** Screening decisions that turn on age, sex, race, national origin, disability, religion, or several state-protected characteristics are unlawful. An SMB owner without an HR department is exactly the person most exposed and least equipped to defend it.
-
-**It produces a better shortlist.** The strongest field hire in a trade often has the worst resume in the stack. Every point of score spent on presentation is a point not spent on whether they can do the job.
+De regel, wat hij uitsluit, en hoe je een sollicitatie daarbinnen leest. Dit is geen juridisch of HR-advies; bij twijfel legt de ondernemer het voor aan een HR-adviseur of jurist.
 
 ---
 
-## Off-limits, explicitly
+## De regel
 
-Do not score, rank, comment on, or let influence the ordering:
+**Scoor alleen op de criteria.** Kennis, ervaring en eisen die in de vacature staan. Niets anders telt mee in de score.
 
-| Signal | Why it is out |
+Twee redenen, en beide tellen.
+
+**Het is de wet.** De Nederlandse wetgeving voor gelijke behandeling verbiedt onderscheid bij werving en selectie op onder meer godsdienst, levensovertuiging, politieke gezindheid, ras, geslacht, nationaliteit, seksuele gerichtheid, burgerlijke staat, leeftijd, handicap of chronische ziekte, en arbeidsduur of soort contract. Een mkb-ondernemer zonder HR-afdeling is precies degene die daar het meest kwetsbaar voor is en het minst toegerust om het te verdedigen. Een afgewezen kandidaat kan een oordeel vragen aan het College voor de Rechten van de Mens.
+
+**Het levert een betere shortlist op.** De sterkste vakman heeft vaak het slechtste cv van de stapel. Elk punt dat naar presentatie gaat, gaat niet naar de vraag of iemand het werk kan.
+
+---
+
+## Buiten beschouwing, uitdrukkelijk
+
+Scoor, rangschik en becommentarieer deze signalen niet, en laat ze de volgorde niet beïnvloeden:
+
+| Signaal | Waarom het eruit is |
 |---|---|
-| Name | Proxy for ethnicity, gender, and national origin |
-| Age, graduation years, "digital native" reads | Age discrimination, directly |
-| Gender, pronouns, photo | Protected, and irrelevant to the work |
-| Address, neighborhood, commute guess | Proxy for race and class. Let the candidate judge their own commute |
-| School name or prestige | Proxy for class and money, and a weak predictor of trade performance |
-| Employer prestige or brand name | Score the work described, not the logo it was done under. A big name buys no points and a small shop loses none |
-| Employment gaps | Caregiving, illness, immigration, layoffs. Not evidence of anything |
-| Resume formatting, typos beyond job relevance | Proxy for schooling. Only counts if the job requires written output |
-| Accent, ESL markers in a cover letter | Protected, and unrelated unless the role is language-specific |
-| Current or prior salary | Perpetuates existing pay gaps; unlawful to ask in many states |
-| Arrest records, and convictions unrelated to the role | Heavily regulated; the owner's counsel handles this, not this skill |
-| "Culture fit," "vibe," "seems like one of us" | Where unexamined preference hides |
+| Naam | Staat voor afkomst, geslacht en nationaliteit |
+| Leeftijd, jaartallen van diploma's, "digital native" | Rechtstreeks onderscheid naar leeftijd |
+| Geslacht, voornaamwoorden, foto | Beschermd, en niet relevant voor het werk |
+| Adres, woonwijk, inschatting van reistijd | Staat voor afkomst en inkomen. Laat de kandidaat zelf de reistijd beoordelen |
+| Naam of aanzien van de opleiding | Staat voor afkomst en geld, en voorspelt slecht hoe iemand het vak uitoefent |
+| Aanzien of merknaam van de werkgever | Scoor het beschreven werk, niet het logo waaronder het gebeurde. Een grote naam levert geen punten op en een klein bedrijf kost er geen |
+| Gaten in het cv | Zorg, ziekte, migratie, ontslag. Geen bewijs van wat dan ook |
+| Opmaak van het cv, taalfouten buiten wat de functie vraagt | Staat voor opleiding. Telt alleen als de functie schriftelijk werk vraagt |
+| Accent, tekenen van Nederlands als tweede taal in een brief | Beschermd, en niet relevant tenzij de functie taalgebonden is |
+| Gezondheid, ziekteverzuim, zwangerschap of kinderwens | Hier mag in een sollicitatie niet naar worden gevraagd of op worden geselecteerd |
+| Huidig of vorig salaris | Houdt bestaande loonverschillen in stand |
+| Strafrechtelijk verleden | Daarvoor bestaat de verklaring omtrent het gedrag (VOG), aan te vragen voor de specifieke functie; deze skill beoordeelt het niet |
+| "Past bij de club", "goed gevoel", "lijkt op ons" | Daar verstopt ongetoetste voorkeur zich |
 
-**If the owner asks for a screen on one of these, say no plainly and once, and offer the legitimate version.** "You can't screen on the gap, but you can ask about it — want me to draft that question for the interview?" is usually what they were actually after.
-
----
-
-## The anonymization pass
-
-Before scoring, strip what should not influence the read. It is a small step with a large effect, because the constraint is easier to hold when the information is not on the page.
-
-Remove or set aside: name, contact details, photo, address, graduation dates, school names, and any personal detail unrelated to the work.
-
-Keep: job titles, employers, tenure lengths, described responsibilities, tools and systems, certifications, and stated availability.
-
-Scoring runs on the stripped version. Identity comes back only when the ranking is done and the owner is looking at candidates as people.
-
-**Employers stay visible even though they carry some signal** — a resume without the companies is unreadable, and the work described is the whole point. The judgment is about the work done there, not the brand.
+**Vraagt de ondernemer om te selecteren op een van deze signalen, zeg dan één keer duidelijk nee en bied de legitieme versie aan.** "Op het gat kun je niet selecteren, maar je kunt er in het gesprek naar vragen. Zal ik die vraag voor je opschrijven?" is meestal wat die eigenlijk bedoelde. Bij gezondheid en zwangerschap is er geen legitieme versie: daar vraag je niet naar.
 
 ---
 
-## Extracting the evidence
+## De anonimiseringsstap
 
-For each rubric criterion, find the line in the application that speaks to it, and quote it.
+Haal vóór het scoren weg wat de beoordeling niet mag beïnvloeden. Een kleine stap met groot effect, omdat de regel makkelijker vol te houden is als de informatie niet op de pagina staat.
+
+Weghalen of apart zetten: naam, contactgegevens, foto, adres, geboortedatum, jaartallen van diploma's, namen van opleidingen, en elk persoonlijk detail dat niets met het werk te maken heeft.
+
+Bewaren: functietitels, werkgevers, duur van dienstverbanden, beschreven taken, gereedschappen en systemen, certificaten en diploma's die de functie vraagt (zonder jaartal als dat leeftijd verraadt), en opgegeven beschikbaarheid.
+
+Het scoren gebeurt op de geanonimiseerde versie. De identiteit komt pas terug als de rangschikking klaar is en de ondernemer de kandidaten als mensen bekijkt.
+
+**Werkgevers blijven zichtbaar, ook al zeggen ze iets**: een cv zonder bedrijven is onleesbaar, en het beschreven werk is waar het om draait. Het oordeel gaat over het werk dat daar is gedaan, niet over de naam.
+
+---
+
+## Het bewijs eruit halen
+
+Zoek per criterium de regel in de sollicitatie die erover gaat, en citeer hem.
 
 ```
-Criterion: Commercial rooftop unit experience (weight 35)
+Criterium: ervaring met dakunits bij zakelijke klanten (gewicht 35)
 Score: 3
-Evidence: "Serviced 40+ rooftop package units across 6 retail sites,
-          Carrier and Trane, 2021-2025" — Candidate 7, current role
+Bewijs: "Onderhoud aan 40+ dakunits op 6 winkellocaties, verschillende
+        merken, 2021 tot 2025", kandidaat 7, huidige functie
 ```
 
-**A score with no quoted evidence is an impression, not a screen.** The quote is what makes the ranking defensible to the owner, to the candidate who asks, and to anyone who reviews it later.
+**Een score zonder geciteerd bewijs is een indruk, geen beoordeling.** Het citaat maakt de rangschikking verdedigbaar tegenover de ondernemer, tegenover de kandidaat die ernaar vraagt, en tegenover iedereen die het later nakijkt.
 
-**Read past presentation.** "Fixed AC units at stores" and "Managed HVAC asset lifecycle across a retail portfolio" may describe the same work. Score the work.
+**Lees door de presentatie heen.** "Airco's gemaakt bij winkels" en "Verantwoordelijk voor de levenscyclus van klimaatinstallaties in een retailportefeuille" kunnen hetzelfde werk beschrijven. Scoor het werk.
 
-**When the resume does not say, mark it as a dash.** Do not infer. "Probably has rooftop experience since they worked commercial" is exactly the kind of guess that lets bias in through the back door, in both directions.
+**Zegt het cv het niet, zet dan een streepje.** Leid niets af. "Heeft vast ervaring met dakunits, want werkte zakelijk" is precies het soort gok waarmee vooringenomenheid via de achterdeur binnenkomt, in beide richtingen.
 
 ---
 
-## The "cannot assess" band
+## De groep "niet te beoordelen"
 
-Any candidate whose must-have or heavily weighted criteria came back as dashes goes here, not into the rejection pile.
+Elke kandidaat bij wie de harde eisen of zwaar wegende criteria een streepje kregen, komt hier, niet op de afwijzingsstapel.
 
-These are usually a two-line email away from a decision:
+Die zijn meestal twee regels mail verwijderd van een besluit:
 
 ```
-Hi Marcus — quick question before we go further. Does your EPA 608
-certification cover Universal? Wasn't clear from your application.
-Thanks, Ray
+Hoi Marco, nog een korte vraag voordat we verdergaan. Heb je een geldig
+F-gassencertificaat? Dat haalde ik niet uit je sollicitatie.
+Groet, Ruud
 ```
 
-**People who are bad at resumes are not bad at the job.** This band is where an SMB out-hires a company with an applicant tracking system, and losing it to a formatting problem is a real cost.
+**Wie slecht is in cv's, is niet slecht in het werk.** In deze groep wint een mkb-bedrijf het van een bedrijf met een sollicitatiesysteem, en die kandidaten verliezen op de opmaak is een echt verlies.
 
 ---
 
-## Showing the work
+## AVG: wat je met sollicitatiegegevens doet
 
-Every candidate the owner sees comes with the score per criterion and the quote behind each one.
-
-This does three things: it lets the owner disagree specifically rather than vaguely, it makes the process explainable to a candidate who asks why, and it keeps the ranking honest, because a score with nothing to quote becomes visible immediately.
+- **Alleen wat nodig is.** Gebruik voor de beoordeling alleen gegevens die bij de criteria horen. Neem BSN, identiteitsnummers, gezondheidsgegevens en andere bijzondere persoonsgegevens nergens over (`../../../shared/personal-data.md`).
+- **Bewaren en verwijderen.** Sollicitatiegegevens horen kort na afloop van de procedure te worden verwijderd; langer bewaren (bijvoorbeeld voor een volgende vacature) mag alleen met toestemming van de kandidaat. De Autoriteit Persoonsgegevens noemt hiervoor termijnen `[te controleren]`. Wijs de ondernemer erop aan het eind van de procedure; verwijder zelf niets zonder opdracht.
+- **Geen geautomatiseerd besluit.** De rangschikking is een hulpmiddel. Een mens beslist, en een kandidaat die vraagt waarom, krijgt een uitleg op basis van de criteria.
+- **Antecedentenonderzoek** (referenties, VOG, sociale media) alleen als de ondernemer het wil, voor de functie relevant is en de kandidaat het weet. Deze skill doet het niet zelf.
 
 ---
 
-## What the owner still decides
+## Het werk laten zien
 
-This skill produces an ordered, evidenced list. It does not hire anyone.
+Elke kandidaat die de ondernemer ziet, komt met de score per criterium en het citaat achter elke score.
 
-The owner brings context that is not on any resume and not in any rubric — a reference they trust, how the role fits the crew, what they saw in the interview. That is their job and it should stay their job. The value here is that they spend their judgment on five well-evidenced candidates instead of on sorting forty PDFs at 10pm.
+Dat doet drie dingen: de ondernemer kan precies het oneens zijn in plaats van vaag, het proces is uit te leggen aan een kandidaat die vraagt waarom, en de rangschikking blijft eerlijk, omdat een score zonder citaat direct opvalt.
+
+---
+
+## Wat de ondernemer nog beslist
+
+Deze skill levert een geordende, onderbouwde lijst. Er wordt niemand aangenomen.
+
+De ondernemer brengt context in die op geen cv en in geen criterium staat: een referentie die die vertrouwt, hoe de functie in het team past, wat die in het gesprek zag. Dat is diens werk en dat moet zo blijven. De waarde hier is dat het oordeel naar vijf goed onderbouwde kandidaten gaat in plaats van naar het sorteren van veertig pdf's om tien uur 's avonds.

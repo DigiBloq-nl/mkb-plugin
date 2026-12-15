@@ -1,97 +1,139 @@
-# Example: SaaS vendor agreement flagged summary
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-A worked example of contract-review output. Contract: a SaaS subscription agreement from a mid-size software vendor.
+# Voorbeeld: samenvatting op ernst van een SaaS-leverancierscontract
 
----
-
-## Input
-
-> "Review this SaaS agreement before I sign. We're a 12-person consulting firm."
-
-Contract: 18-page SaaS Subscription Agreement, vendor template, governing law: California.
+Een uitgewerkt voorbeeld van de uitvoer van contract-review. Contract: een
+SaaS-abonnement van een middelgrote softwareleverancier. Alle namen en bedragen
+zijn verzonnen.
 
 ---
 
-## Output
+## Invoer
 
-### 📋 Contract summary
+> "Kijk deze SaaS-overeenkomst na voordat ik teken. We zijn een adviesbureau met 12 mensen."
 
-12-month SaaS subscription, auto-renewing annually. Vendor provides project management software. You pay USD 2,400/year billed monthly. Vendor hosts data; you own your data but grant vendor a broad license to use it for "product improvement." You can terminate with 30 days notice but owe fees through end of the contract term.
+Contract: SaaS-abonnementsovereenkomst van 18 pagina's, standaardcontract van
+de leverancier, toepasselijk recht: Iers recht.
 
 ---
 
-### 🔴 Red flags (push back before signing)
+## Uitvoer
 
-**1. Uncapped liability**
+### 📋 Samenvatting van het contract
+
+Abonnement van 12 maanden, jaarlijks stilzwijgend verlengd. De leverancier
+levert software voor projectbeheer. Je betaalt € 2.400 per jaar, maandelijks
+gefactureerd. De leverancier host de gegevens; de gegevens blijven van jou,
+maar je geeft de leverancier een ruime licentie om ze te gebruiken voor
+"productverbetering". Je kunt opzeggen met een termijn van 30 dagen, maar
+betaalt dan door tot het einde van de looptijd.
+
+---
+
+### 🔴 Rode vlaggen (eerst tegenin gaan, dan tekenen)
+
+**1. Aansprakelijkheidsplafond veel te laag**
 
 > *"IN NO EVENT SHALL VENDOR'S LIABILITY EXCEED THE AMOUNTS ACTUALLY PAID BY CUSTOMER IN THE THREE (3) MONTHS PRECEDING THE CLAIM."*
 
-**Problem:** Three months of fees = USD 600. If a vendor data breach exposes your client data, your recovery is capped at USD 600 — regardless of actual damages. For a consulting firm handling client information, this is inadequate.
+**Probleem:** drie maanden abonnement is € 600. Lekt de leverancier de
+gegevens van je klanten, dan krijg je hooguit € 600 terug, wat de schade ook
+is. Voor een adviesbureau dat klantgegevens verwerkt is dat te weinig.
 
-**Ask for:** Cap at 12 months of fees paid (USD 2,400), or at a fixed floor of USD 50,000 for data security incidents. Suggested language:
+**Vraag om:** een plafond van 12 maanden abonnement (€ 2.400), of een vast
+minimum voor beveiligingsincidenten. Voorgestelde tekst:
 
-> *"Vendor's total liability shall not exceed the greater of (a) fees paid in the twelve (12) months preceding the claim or (b) USD 50,000 for claims arising from data security incidents."*
+> *"Vendor's total liability shall not exceed the greater of (a) fees paid in the twelve (12) months preceding the claim or (b) EUR [bedrag invullen] for claims arising from data security incidents."*
+
+Het bedrag in (b) kies je samen met je jurist en je verzekeraar; het staat hier
+bewust open.
 
 ---
 
-**2. Auto-renewal with 60-day opt-out window**
+**2. Stilzwijgende verlenging met een opzegvenster van 60 dagen**
 
 > *"This Agreement shall automatically renew for successive one-year terms unless either party provides written notice of non-renewal no less than sixty (60) days prior to the end of the then-current term."*
 
-**Problem:** You have a 60-day window to opt out. Miss it and you're committed to another year. With a USD 2,400/year contract, that's easy to overlook.
+**Probleem:** je moet uiterlijk 60 dagen voor het einde opzeggen. Mis je dat,
+dan zit je weer een jaar vast. Bij een contract van € 2.400 per jaar raak je
+die datum makkelijk uit het oog.
 
-**Ask for:** Reduce to 30-day opt-out, or add a reminder obligation from vendor. Alternatively, calendar the opt-out deadline now (2027-04-01 if signing May 1, 2026).
+**Vraag om:** een opzegtermijn van 30 dagen, of een herinneringsplicht voor de
+leverancier. Zet in elk geval de opzegdatum nu in je agenda (teken je op
+01-05-2026, dan is dat uiterlijk 02-03-2027).
 
 ---
 
-### 🟡 Yellow flags (negotiate if possible)
+### 🟡 Gele vlaggen (onderhandelen als het kan)
 
-**3. Broad data license**
+**3. Ruime licentie op je gegevens**
 
 > *"Customer grants Vendor a non-exclusive, worldwide license to use, process, and analyze Customer Data to improve Vendor's products and services."*
 
-**Concern:** Vendor can use your data — including client project data — to train their product. This may conflict with your client confidentiality obligations.
+**Zorg:** de leverancier mag je gegevens gebruiken, ook projectgegevens van
+je klanten, om het eigen product te verbeteren. Dat kan botsen met je
+geheimhoudingsafspraken met klanten. Zitten er persoonsgegevens in, dan hoort
+er onder de AVG ook een verwerkersovereenkomst bij; die ontbreekt in dit
+pakket.
 
-**Ask for:** Restrict to aggregated, anonymized usage only. Suggested language:
+**Vraag om:** alleen gebruik van samengevoegde, geanonimiseerde gegevens, en
+een verwerkersovereenkomst. Voorgestelde tekst:
 
 > *"...limited to aggregated, de-identified data and expressly excluding any Customer Data that identifies Customer's clients or projects."*
 
 ---
 
-**4. No termination for cause cure period**
+**4. Geen hersteltermijn bij ontbinding**
 
 > *"Vendor may terminate this Agreement immediately upon Customer's material breach."*
 
-**Concern:** Vendor can cut off access immediately for any "material breach" with no chance to fix it. No definition of "material." You could lose access to your data mid-project.
+**Zorg:** de leverancier kan je toegang meteen afsluiten bij elke "material
+breach", zonder kans om het te herstellen. Wat "material" is, staat er niet.
+Je kunt midden in een project je gegevens kwijt zijn.
 
-**Ask for:** 15-day cure period. Suggested: *"...upon written notice and Customer's failure to cure such breach within fifteen (15) days."*
-
----
-
-### 🟢 Key terms to note
-
-- **Payment:** Monthly, auto-charged. Keep credit card current or service suspends immediately.
-- **Data portability:** You can export your data at any time and for 30 days post-termination. Plan export before cancellation.
-- **Governing law:** California. Any disputes go to Santa Clara County courts.
-- **Uptime SLA:** 99.5% monthly. Credits issued as account credits, not cash.
+**Vraag om:** een hersteltermijn van 15 dagen na schriftelijke
+ingebrekestelling. Voorstel: *"...upon written notice and Customer's failure to cure such breach within fifteen (15) days."*
 
 ---
 
-### 💡 Negotiation playbook
+**5. Buitenlands recht en buitenlandse rechter**
 
-| Flag | Ask | Framing |
-|------|-----|---------|
-| Liability cap | Raise to 12 months (USD 2,400) or USD 50K for security incidents | "We handle client data — we need the liability cap to reflect actual risk" |
-| Auto-renewal window | Reduce to 30 days | "60 days is tight for a small team — 30 is more typical" |
-| Data license | Restrict to anonymized/aggregated | "Our client agreements restrict how we share their project data" |
-| Termination cure | Add 15-day cure period | "We need a chance to fix issues before access is cut off" |
+> *"This Agreement shall be governed by the laws of Ireland."*
 
----
+**Zorg:** een geschil voer je dan naar Iers recht, met hogere kosten en een
+taal- en afstandsdrempel. Voor een abonnement van deze omvang is dat vaak
+geen breekpunt, maar het is goed om te weten.
 
-*This is not legal advice. For binding decisions, consult an attorney.*
+**Vraag om:** Nederlands recht en de Nederlandse rechter. Grote leveranciers
+geven hier zelden op toe; schat in of het de moeite van het vragen waard is.
 
 ---
 
-## Redline DOCX
+### 🟢 Belangrijke afspraken
 
-A redlined DOCX with these suggested changes marked in tracked-changes format was exported to: `contract-review-redline-2026-05-01.docx`
+- **Betaling:** maandelijks automatisch afgeschreven. Houd de betaalgegevens actueel, anders wordt de dienst direct opgeschort.
+- **Gegevens meenemen:** je kunt je gegevens altijd exporteren, en tot 30 dagen na het einde. Plan de export vóór je opzegt.
+- **Beschikbaarheid:** 99,5% per maand. Compensatie gaat als tegoed op het account, niet in geld.
+
+---
+
+### 💡 Onderhandelingsplan
+
+| Vlag | Vraag | Zo breng je het |
+|------|-------|-----------------|
+| Aansprakelijkheidsplafond | Naar 12 maanden (€ 2.400) of een vast minimum bij beveiligingsincidenten | "We werken met klantgegevens, het plafond moet passen bij het werkelijke risico" |
+| Opzegvenster | Naar 30 dagen | "60 dagen is krap voor een klein team, 30 is gebruikelijker" |
+| Licentie op gegevens | Alleen geanonimiseerd en samengevoegd, plus verwerkersovereenkomst | "Onze klantafspraken beperken wat we met hun projectgegevens mogen doen" |
+| Hersteltermijn | 15 dagen na ingebrekestelling | "We willen een probleem kunnen oplossen voordat de toegang dichtgaat" |
+| Toepasselijk recht | Nederlands recht | "We zijn een Nederlands bedrijf met Nederlandse klanten" |
+
+---
+
+- *Dit is een zakelijke leesbeurt, geen juridisch advies. Punt 1 (aansprakelijkheid) en punt 3 (gegevens en verwerkersovereenkomst) zijn het waard om vóór het tekenen aan een jurist voor te leggen.*
+
+---
+
+## DOCX met wijzigingen
+
+Een DOCX met deze voorgestelde wijzigingen als bijgehouden wijzigingen is
+geëxporteerd naar: `contract-review-redline-2026-05-01.docx`

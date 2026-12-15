@@ -1,63 +1,76 @@
-# Routing the Offer Letter to DocuSign
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Phase 6 only, and only when the user chose DocuSign in Phase 1.
+# De aanbiedingsbrief naar DocuSign sturen
 
-Uses Claude in Chrome to drive the DocuSign UI, so the owner does not have to touch
-DocuSign manually.
+Alleen fase 6, en alleen als de ondernemer in fase 1 voor DocuSign koos.
 
----
-
-## The hard rule
-
-**The envelope is saved as a draft and never sent.** Phase 6 does not advance past
-"Save as draft" without the user explicitly confirming they have reviewed the envelope
-and want it sent. An offer letter reaching a candidate before the owner has read it is
-not recoverable.
+Gebruikt Claude in Chrome om de DocuSign-omgeving te bedienen, zodat de ondernemer niets
+met de hand in DocuSign hoeft te doen.
 
 ---
 
-## Why the browser and not the API
+## De harde regel
 
-The DocuSign API will only accept a document from a template already in the account or
-from a URL it can fetch without credentials. It does not accept file uploads. An offer
-letter names a person and states their pay, so standing it up at a publicly reachable
-address to satisfy the connector is not an option at any convenience.
-
-The browser flow sidesteps this: the file is uploaded from the user's own logged-in
-session, and nothing is ever published. That is why this phase is written as a UI flow.
+**De envelop wordt als concept opgeslagen en nooit verstuurd.** Fase 6 gaat niet verder
+dan "Opslaan als concept" zonder dat de ondernemer uitdrukkelijk bevestigt dat die de
+envelop heeft bekeken en hem verstuurd wil hebben. Een aanbiedingsbrief die een kandidaat
+bereikt voordat de ondernemer hem las, is niet terug te halen.
 
 ---
 
-## Browser flow
+## Waarom de browser en niet de API
 
-1. Navigate to `https://app.docusign.com`. The user should already be logged in. If a
-   login screen appears, pause and ask them to log in, then continue.
-2. Click **Start**, then **Send an Envelope**. Depending on the UI version this may be
-   labelled **New** or **Use a Template**.
-3. **Upload the offer letter.** Click "Upload Documents" and upload the
-   `[Role]-Offer-Letter.docx` file created in Phase 5.
-4. **Add the signer.** In Recipients, add the candidate as a signer with role "Signer".
-   Ask for the candidate's name and email if not already provided.
-5. **Add the sender as a CC recipient** if the user wants a copy. Ask if unsure.
-6. **Set the subject line:** `Offer of Employment — [Role Title] at [Company Name]`
-7. **Add a message.** A warm two-liner to the candidate by first name: pleased to extend
-   the offer, review and sign when they can, questions welcome.
-8. **Place signature fields.** On the document, place a Signature field and a Date Signed
-   field on the candidate acceptance line at the bottom of the letter.
-9. **Save as draft.** Do not send.
+De DocuSign-API neemt een document alleen aan uit een sjabloon dat al in het account
+staat, of vanaf een URL die hij zonder inloggegevens kan ophalen. Een bestandsupload
+accepteert hij niet. Een aanbiedingsbrief noemt een persoon en diens salaris; hem op een
+openbaar bereikbaar adres zetten om de koppeling tevreden te stellen, is onder geen
+enkele omstandigheid een optie.
 
-Then hand over the draft link and ask the user to review the signature placement and
-confirm here when they are ready to send.
+De browserroute omzeilt dat: het bestand wordt geüpload vanuit de eigen, ingelogde sessie
+van de ondernemer, en er wordt nooit iets gepubliceerd. Daarom is deze fase geschreven als
+route door de schermen.
 
 ---
 
-## Fallback
+## Vóór je de browser opent
 
-If DocuSign is unavailable or the browser flow fails at any step, draft an email via the
-the connected mail connector (Gmail or Microsoft 365) with the offer letter attached and a note to upload it to DocuSign manually.
+Zorg dat je de volledige naam en het mailadres van de kandidaat hebt. Vraag ze in fase 1
+of aan het eind van fase 5, nooit midden in de browserroute (`gotchas.md`, punt 2).
 
-**Show the draft to the user before sending.** The fallback does not lower the approval
-bar; it is the same gate reached a different way.
+---
 
-If neither path works, the `.docx` on disk is a complete outcome. Say the routing did not
-happen and hand over the file.
+## Browserroute
+
+1. Ga naar `https://app.docusign.com`. De ondernemer is normaal al ingelogd. Verschijnt
+   een inlogscherm, wacht dan en vraag de ondernemer in te loggen; ga daarna verder.
+2. Klik op **Start** en daarna op **Send an Envelope**. Afhankelijk van de versie en
+   taalinstelling heet dit **New** of **Use a Template**, of staat het er in het Nederlands.
+3. **Upload de aanbiedingsbrief.** Klik op "Upload Documents" en upload het bestand
+   `[Functie]-Aanbiedingsbrief.docx` uit fase 5.
+4. **Voeg de ondertekenaar toe.** Voeg bij Recipients de kandidaat toe als ondertekenaar
+   met rol "Signer", met de naam en het mailadres die je al hebt.
+5. **Voeg de afzender toe als CC** als de ondernemer een kopie wil. Vraag het bij twijfel.
+6. **Zet het onderwerp:** `Aanbod: [Functienaam] bij [Bedrijfsnaam]`
+7. **Voeg een bericht toe.** Twee hartelijke regels aan de kandidaat bij de voornaam:
+   blij om het aanbod te doen, lees en teken wanneer het uitkomt, vragen zijn welkom.
+8. **Plaats de handtekeningvelden.** Zet op het document een veld Signature en een veld
+   Date Signed op de aanvaardingsregel onderaan de brief.
+9. **Opslaan als concept.** Niet versturen.
+
+Geef daarna de link naar het concept en vraag de ondernemer de plaats van de handtekening
+te controleren en hier te bevestigen wanneer die klaar is om te versturen.
+
+---
+
+## Terugvalroute
+
+Is DocuSign niet beschikbaar of mislukt de browserroute bij een stap, schrijf dan via de
+gekoppelde mailkoppeling (Gmail, of Microsoft 365 via `build-connector`) een conceptmail
+met de aanbiedingsbrief als bijlage en een notitie om hem met de hand in DocuSign te
+uploaden.
+
+**Laat het concept zien voordat je het verstuurt.** De terugvalroute verlaagt de lat voor
+goedkeuring niet; het is hetzelfde moment, langs een andere weg.
+
+Werkt geen van beide, dan is de `.docx` op schijf een volledige uitkomst. Zeg dat het
+versturen niet is gebeurd en geef het bestand.

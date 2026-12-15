@@ -1,120 +1,124 @@
-# Proposal Structure
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Use the owner's own template when one exists. This structure is the fallback, and it is also what to offer to save as their template if they have never had one.
+# Opbouw van een offerte
 
----
-
-## Sections, in order
-
-**1. Header**
-
-Owner's business name and contact, customer name and contact, date, proposal number, and a validity date. The validity date protects the owner when material prices move.
-
-**2. What you asked for**
-
-Two or three sentences restating the customer's need in their own words, pulled from the discovery. This is not filler — customers scan for whether the vendor actually understood the job, and most proposals fail that test in the first paragraph.
-
-**3. What we'll do**
-
-The scope, in specifics. Quantities, equipment, locations, and sequence where it matters.
-
-Write it so a stranger could tell whether the work was completed. "Upgrade the HVAC system" is not scope. "Replace five rooftop units with Carrier 48TC, reconnect existing ductwork and electrical, haul away old units" is.
-
-**4. What's not included**
-
-The most valuable section in the document. Scope disputes are where service businesses lose money, and they begin with what nobody wrote down.
-
-Include anything a reasonable customer might assume is covered:
-
-```
-Not included:
-  - Ductwork replacement or modification beyond reconnection
-  - Electrical service upgrades, if required by inspection
-  - Roof repair or patching beyond the curb penetrations
-  - Crane or lift, if roof access proves inadequate (see assumptions)
-  - After-hours or weekend labor
-```
-
-Every line is a conversation that happens now instead of an argument later.
-
-**5. Assumptions**
-
-The conditions the price depends on, in customer-visible language, each with what happens if it turns out otherwise:
-
-```
-This price assumes:
-  - Roof access by the existing ladder. If a crane or lift is required, add USD 1,800.
-  - Existing electrical service is adequate. If an upgrade is needed, quoted separately.
-  - Work performed during normal business hours.
-```
-
-Naming the consequence converts a dispute into a pre-agreed change order.
-
-**6. Investment**
-
-The price, broken into lines the customer recognizes as decisions. Options presented as clearly labeled tiers if used, with the recommended one named.
-
-**7. Timeline**
-
-Start window, duration, and what it depends on. Say what would move it — permit approval, equipment lead time, customer access. A timeline with no dependencies listed is a promise the owner cannot keep.
-
-**8. Terms**
-
-Deposit, payment schedule, change-order process, warranty, validity window.
-
-**9. Next step**
-
-One sentence. Not "we look forward to hearing from you" — an actual instruction:
-
-```
-Sign below and I'll order the units. Lead time is 3 weeks from deposit.
-```
-
-**10. Signature block**
-
-Both parties, with dates. When DocuSign routes it, the fields go here.
+Gebruik het eigen sjabloon van de ondernemer als dat er is. Deze opbouw is de terugvaloptie, en ook wat je aanbiedt om als sjabloon te bewaren als de ondernemer er nooit een had.
 
 ---
 
-## Length
+## Onderdelen, in volgorde
 
-Most SMB proposals should run two to four pages.
+**1. Kop**
 
-An RFP response goes as long as the RFP requires — compliance beats brevity there, and page limits are usually mandated anyway.
+Bedrijfsnaam en contactgegevens van de ondernemer, met KvK-nummer en btw-identificatienummer zoals ze op eerdere offertes of facturen staan (nooit zelf invullen), naam en contactpersoon van de klant, datum, offertenummer en een geldigheidsdatum. De geldigheidsdatum beschermt de ondernemer als materiaalprijzen veranderen.
 
-A repeat customer for routine work can take one page. Do not make a customer who has bought this six times read a full proposal.
+**2. Wat u vroeg** (of "Wat je vroeg", afhankelijk van hoe de ondernemer klanten aanspreekt)
 
----
+Twee of drie zinnen die de vraag van de klant in hun eigen woorden herhalen, uit het gesprek gehaald. Dit is geen opvulling: klanten kijken of de leverancier de klus echt begreep, en de meeste offertes zakken voor die toets in de eerste alinea.
 
-## Tone
+**3. Wat we doen**
 
-Match [the shared voice profile](../../../shared/voice-profile.md). A proposal that reads nothing like the owner's emails is jarring, and the customer has usually already exchanged mail with them.
+De opdracht, concreet. Aantallen, apparatuur, locaties en volgorde waar het ertoe doet.
 
-**If that file has no profile yet**, follow its "When there is no sample" instruction — ask for three emails the owner was happy with. If they decline, write plain and neutral and say the proposal is un-voiced. Never invent a personality.
+Schrijf het zo dat een buitenstaander kan zien of het werk af is. "De klimaatinstallatie vernieuwen" is geen opdracht. "Vijf dakunits vervangen door nieuwe units van gelijk vermogen, bestaande kanalen en elektra opnieuw aansluiten, oude units afvoeren" wel.
 
-Plain language throughout. This audience sells to people reading on a phone between jobs.
+**4. Niet inbegrepen**
 
-Avoid the standard proposal padding: no mission statement, no "why choose us" section, no stock photos of handshakes. Owners in this segment win on being clear and being responsive, and a padded document undercuts both.
+Het waardevolste onderdeel van het document. Discussies over de opdracht zijn waar dienstverleners geld verliezen, en ze beginnen bij wat niemand opschreef.
 
----
-
-## Formatting
-
-- DOCX and PDF, both, every time. The customer wants the PDF; the owner sometimes needs to edit.
-- Owner's logo and colors when available from the template or brand assets
-- Price table right-aligned on numbers, currency formatted as currency
-- Page numbers and the proposal number in the footer, so pages don't get separated
-- Signature block on its own page if the document runs past two pages
-
----
-
-## Offering to save it as a template
-
-If the owner had no template and the proposal comes out well, offer once:
+Neem alles op waarvan een redelijke klant zou kunnen aannemen dat het erbij zit:
 
 ```
-Want me to save this layout as your standard proposal template? Next one would
-start from it instead of from scratch.
+Niet inbegrepen:
+  - Vervangen of aanpassen van kanalen, behalve opnieuw aansluiten
+  - Verzwaren van de elektrische aansluiting, als de keuring dat vraagt
+  - Dakreparaties buiten de doorvoeringen
+  - Kraan of hoogwerker, als het dak niet goed bereikbaar blijkt (zie aannames)
+  - Werk buiten kantoortijd of in het weekend
 ```
 
-If yes, store it so later runs match. That is the difference between a skill that saves an evening once and one that saves an evening every week.
+Elke regel is een gesprek dat nu plaatsvindt in plaats van een discussie achteraf.
+
+**5. Aannames**
+
+De voorwaarden waar de prijs van afhangt, in taal voor de klant, elk met wat er gebeurt als het anders uitpakt:
+
+```
+Deze prijs gaat uit van:
+  - Bereikbaarheid van het dak via de bestaande ladder. Is een kraan of hoogwerker
+    nodig, dan komt daar € 1.800 excl. btw bij.
+  - Een toereikende bestaande elektrische aansluiting. Is verzwaring nodig, dan
+    volgt een aparte offerte.
+  - Werk tijdens gewone werktijden.
+```
+
+Door het gevolg te noemen, wordt een discussie vooraf afgesproken meerwerk.
+
+**6. Investering**
+
+De prijs, verdeeld in regels die de klant herkent als keuzes, met het totaal exclusief btw, het btw-bedrag en het totaal inclusief btw (aan particulieren alle prijzen inclusief btw). Varianten, als je die gebruikt, duidelijk benoemd, met de aanbevolen variant genoemd.
+
+**7. Planning**
+
+Startperiode, duur en waar het van afhangt. Zeg wat het kan verschuiven: een vergunning, levertijd van apparatuur, toegang bij de klant. Een planning zonder afhankelijkheden is een belofte die de ondernemer niet kan waarmaken.
+
+**8. Voorwaarden**
+
+Aanbetaling, betalingsschema, meerwerkregeling, garantie, geldigheid, en de verwijzing naar de algemene voorwaarden van de ondernemer (als bijlage meegestuurd).
+
+**9. Volgende stap**
+
+Eén zin. Niet "wij zien uw reactie met belangstelling tegemoet", maar een echte instructie:
+
+```
+Teken hieronder en ik bestel de units. De levertijd is 3 weken na de aanbetaling.
+```
+
+**10. Ondertekening**
+
+Beide partijen, met datum. Als DocuSign het rondstuurt, komen de velden hier.
+
+---
+
+## Lengte
+
+De meeste mkb-offertes zijn twee tot vier pagina's.
+
+Een reactie op een uitvraag is zo lang als de uitvraag vraagt: daar wint volledigheid van beknoptheid, en paginagrenzen zijn meestal toch voorgeschreven.
+
+Een vaste klant voor routinewerk kan met één pagina toe. Laat een klant die dit al zes keer kocht geen volledige offerte lezen.
+
+---
+
+## Toon
+
+Volg [het gedeelde stemprofiel](../../../shared/voice-profile.md). Een offerte die heel anders leest dan de mails van de ondernemer, valt uit de toon, en de klant heeft meestal al met de ondernemer gemaild.
+
+**Staat er in dat bestand nog geen profiel**, volg dan de aanwijzing voor als er geen voorbeeld is: vraag drie mails waar de ondernemer tevreden over was. Wil die dat niet, schrijf dan gewoon en neutraal en zeg dat de offerte zonder eigen stem is geschreven. Verzin nooit een persoonlijkheid.
+
+Overal gewone taal. Deze klanten lezen op een telefoon tussen twee klussen door.
+
+Laat de gebruikelijke offerte-opvulling weg: geen missie, geen "waarom kiezen voor ons", geen stockfoto's van handdrukken. Ondernemers in deze groep winnen door duidelijk en snel te zijn, en een opgevuld document ondermijnt beide.
+
+---
+
+## Opmaak
+
+- DOCX en PDF, allebei, altijd. De klant wil de PDF; de ondernemer moet soms nog iets aanpassen.
+- Logo en kleuren van de ondernemer als die uit het sjabloon of de huisstijl komen
+- Bedragen in de prijstabel rechts uitgelijnd, in Nederlandse notatie (`€ 1.234,56`)
+- Paginanummers en offertenummer in de voettekst, zodat pagina's niet zoekraken
+- Ondertekening op een eigen pagina als het document langer is dan twee pagina's
+
+---
+
+## Aanbieden als sjabloon te bewaren
+
+Had de ondernemer geen sjabloon en is de offerte goed geworden, bied dan één keer aan:
+
+```
+Zal ik deze opmaak bewaren als je vaste offertesjabloon? De volgende begint
+er dan mee in plaats van vanaf nul.
+```
+
+Bij een ja bewaar je het, zodat volgende rondes erop aansluiten. Dat is het verschil tussen een skill die één keer een avond bespaart en een die elke week een avond bespaart.

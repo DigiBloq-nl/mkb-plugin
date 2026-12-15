@@ -1,88 +1,92 @@
 ---
 name: restock
-description: Turns what is actually selling into a reorder decision and gets it all the way into the books — computes sales velocity and conservative stockout dates per item, sizes the reorder, drafts the purchase order and the vendor email, and then stages the matching entry so the bill matches against the PO when it arrives. Flags the money sitting still too, so dead stock gets cleared instead of reordered. Runs on Shopify, Square, or an uploaded sales and stock CSV, and deepens with QuickBooks, Gmail or M365, Calendar, and NetSuite. No PO is sent and no vendor is emailed without approval. Use it when the owner says "what do I need to reorder," "am I going to run out," "restock," "we keep running out of filters," "draft a PO for my supplier," or "how much cash is sitting in the warehouse."
+description: Maakt van wat echt verkoopt een bestelbesluit en brengt het helemaal tot in de administratie. Berekent per artikel de verkoopsnelheid en een voorzichtige datum waarop het op is, bepaalt de bestelhoeveelheid, zet de inkooporder en de mail aan de leverancier klaar, en legt daarna een vastlegging klaar zodat de inkoopfactuur bij binnenkomst tegen de inkooporder kan worden gecontroleerd. Laat ook zien waar geld stilstaat, zodat incourante voorraad wordt opgeruimd in plaats van bijbesteld. Draait op Shopify of een geüploade CSV, en wordt rijker met een boekhoudpakket, Gmail en Google Agenda. Er wordt geen inkooporder verstuurd en geen leverancier gemaild zonder goedkeuring. Gebruik als de ondernemer zegt "wat moet ik bijbestellen", "raak ik iets kwijt", "bestel bij", "de filters zijn steeds op", "maak een inkooporder voor mijn leverancier" of "hoeveel geld staat er in het magazijn".
 allowed-tools: Read, WebFetch
 ---
 
-# Restock
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Chain two skills so reordering ends in the books rather than in a forgotten email: `inventory-planner` decides what to buy, `ap-processor` stages what it will cost.
+# Bijbestellen
 
-The gap this closes is small and expensive. The reorder gets figured out, the PO gets drafted, the email gets sent — and then nothing is recorded anywhere, so when the bill lands six weeks later nobody can tell whether the price or the quantity was right.
+Koppel twee skills zodat bijbestellen eindigt in de administratie en niet in een vergeten mail: `inventory-planner` beslist wat er gekocht wordt, `ap-processor` legt klaar wat het gaat kosten.
 
-## Step 1 — Work out what to buy (inventory-planner)
+Het gat dat dit dicht is klein en duur. Het bijbestellen wordt uitgezocht, de inkooporder wordt gemaakt, de mail gaat weg, en daarna wordt nergens iets vastgelegd. Komt de factuur zes weken later binnen, dan weet niemand of prijs en aantal klopten.
 
-Invoke `inventory-planner`.
+Bedragen zijn inkoopbedragen exclusief btw, in euro, tenzij de bron iets anders geeft (`../../shared/currency-and-locale.md`).
 
-- **Goes in:** sales history and stock on hand from Shopify, Square, or NetSuite, or an uploaded CSV of both.
-- **Comes out:** 7-day and 28-day velocity per item, conservative stockout dates, a sized 60-day reorder with dollar costs, and a separate slow-mover list.
+## Stap 1: bepaal wat er gekocht wordt (inventory-planner)
 
-`inventory-planner` owns all of the math — the two velocity windows, the distortion handling, the lead-time comparison, the seasonality rule. Do not redo any of it here.
+Roep `inventory-planner` aan.
 
-Two of its rules matter enough to name in the chain:
+- **Erin:** verkoopgeschiedenis en voorraad uit Shopify, of een geüploade CSV met beide (andere kassa- of voorraadsystemen via `build-connector` of een export).
+- **Eruit:** snelheid over 7 en 28 dagen per artikel, voorzichtige datums waarop het op is, een bestelling voor 60 dagen met bedragen in euro, en een aparte lijst met langzame lopers.
 
-- **Zero-velocity items are never reorder candidates.** They come through as slow movers with the cash tied up in them. No sales means stop buying, not buy more.
-- **An out-of-stock period is not zero demand.** It is suppressed demand, and treating it as zero under-orders the item forever.
+`inventory-planner` doet alle berekeningen: de twee periodes, het omgaan met verstoringen, de vergelijking met de levertijd, de regel voor seizoensinvloed. Doe daar hier niets van over.
 
-**Gate — the buy list.** Show the total dollars and the count of items about to stock out before anything is drafted. The owner approves the list, trims it, or changes quantities. Every line carries its velocity, days of cover, lead time, quantity, and cost, so the decision takes a minute instead of a rebuild.
+Twee van die regels zijn belangrijk genoeg om in de keten te noemen:
 
-## Step 2 — Draft the PO and the vendor email (inventory-planner)
+- **Artikelen zonder verkoop zijn nooit kandidaten om bij te bestellen.** Ze komen door als langzame lopers, met het geld dat erin vastzit. Geen verkoop betekent stoppen met kopen, niet meer kopen.
+- **Een periode zonder voorraad is geen nul vraag.** Het is onderdrukte vraag, en wie het als nul behandelt, bestelt het artikel voor altijd te weinig.
 
-For the approved lines, `inventory-planner` drafts a purchase order per vendor and the email to go with it, written in the owner's voice.
+**Goedkeuringsmoment: de inkooplijst.** Laat het totaalbedrag en het aantal artikelen dat bijna op is zien voordat er iets wordt klaargezet. De ondernemer keurt de lijst goed, schrapt erin of past aantallen aan. Elke regel heeft snelheid, dagen voorraad, levertijd, aantal en bedrag, zodat het besluit een minuut kost in plaats van alles opnieuw uit te rekenen.
 
-**Gate — both wait for an explicit yes, separately from Step 1.** Approving the buy list is agreeing on what to order. Sending the PO is committing the money and spending the vendor relationship. State the vendor, the line items, and the total before asking.
+## Stap 2: zet de inkooporder en de mail aan de leverancier klaar (inventory-planner)
 
-Without a mail connector (Gmail or Microsoft 365) connected, the PO and the email are files the owner sends by hand. That is a complete outcome.
+Voor de goedgekeurde regels maakt `inventory-planner` per leverancier een inkooporder en de mail die erbij hoort, in de stem van de ondernemer.
 
-## Step 3 — Leave a record the future bill can match against
+**Goedkeuringsmoment: beide wachten op een uitdrukkelijk ja, los van stap 1.** De inkooplijst goedkeuren is het eens worden over wat er besteld wordt. De inkooporder versturen legt het geld vast en zet de relatie met de leverancier in. Noem leverancier, regels en totaal voordat je het vraagt.
 
-Two different things happen here, and it matters which skill owns which.
+Is er geen mailkoppeling (Gmail, of Microsoft 365 via `build-connector`), dan zijn de inkooporder en de mail bestanden die de ondernemer zelf verstuurt. Dat is een volledige uitkomst.
 
-**`inventory-planner` keeps the purchase order itself.** The approved PO is its document — vendor, line items, quantities, prices, expected date. It is saved and handed to the owner in Step 2, and that is the record of what was ordered.
+## Stap 3: laat een vastlegging achter waartegen de factuur straks kan worden gecontroleerd
 
-**`ap-processor` takes the coded memo, not the PO.** Hand it the vendor, the PO number, the total, the expected date, and the account, class, and job the spend belongs to. `ap-processor` does not create purchase orders in the ledger — it reads them when a bill arrives, to run the three-way match of bill against PO against receiving ticket. What it needs from this step is a coded record sitting where that match will look for it.
+Hier gebeuren twee verschillende dingen, en het telt welke skill waarvan eigenaar is.
 
-- **Goes in:** vendor, PO number, total, expected date, and the coding.
-- **Comes out:** a coded memo filed against the vendor, so when the bill lands in six weeks the price and the quantity can be checked against what was actually approved.
+**`inventory-planner` bewaart de inkooporder zelf.** De goedgekeurde inkooporder is zijn document: leverancier, regels, aantallen, prijzen, verwachte datum. Hij wordt bewaard en in stap 2 aan de ondernemer gegeven, en dat is het record van wat er besteld is.
 
-**Gate — the coding approval.** This is `ap-processor`'s own gate and it holds here. Nothing is written to the ledger until the owner says yes, and nothing lands as a bill and never as a payment. **No money moves in this command at all** — paying for what arrives is `/pay-the-bills`.
+**`ap-processor` krijgt de voorgeboekte notitie, niet de inkooporder.** Geef hem de leverancier, het ordernummer, het totaal, de verwachte datum, en de grootboekrekening, kostenplaats en het project waar de uitgave bij hoort. `ap-processor` maakt geen inkooporders in het boekhoudpakket aan; hij leest ze als er een factuur binnenkomt, voor de drieweg-controle van factuur tegen inkooporder tegen ontvangstbon. Wat hij uit deze stap nodig heeft, is een voorgeboekte vastlegging op de plek waar die controle gaat zoeken.
 
-If a code is uncertain on a new vendor, `ap-processor` asks rather than guessing. One question now beats a miscoded year.
+- **Erin:** leverancier, ordernummer, totaal, verwachte datum en de boekingsgegevens.
+- **Eruit:** een voorgeboekte notitie bij de leverancier, zodat bij binnenkomst van de factuur over zes weken prijs en aantal kunnen worden vergeleken met wat echt is goedgekeurd.
 
-Without a ledger connector, the coded memo comes out as an import file and a summary alongside the PO. The three-way match still happens later, by hand, against a record that exists.
+**Goedkeuringsmoment: de boekingsgegevens.** Dit is het eigen goedkeuringsmoment van `ap-processor` en het geldt hier ook. Er wordt niets in het boekhoudpakket geschreven tot de ondernemer ja zegt, en wat er wordt vastgelegd, is hooguit een inkoopfactuur in concept en nooit een betaling. Controleer in de toollijst van de gekoppelde server of die schrijfactie bestaat; Digibloq is in de eerste versie alleen lezen (`../../shared/boekhoudpakket-valkuilen.md`). **In deze opdracht beweegt er helemaal geen geld**: betalen voor wat binnenkomt, is `/pay-the-bills`.
 
-## Step 4 — Make it a rhythm
+Is de boeking bij een nieuwe leverancier onzeker, dan vraagt `ap-processor` het in plaats van te gokken, ook het btw-tarief. Eén vraag nu is beter dan een jaar verkeerd geboekt.
 
-Ray Okonkwo runs Okonkwo Mechanical off a parts shelf he checks when something is missing, which is always too late. With Google Calendar connected, offer once — after a restock the owner found useful — to put a recurring block on the calendar for the reorder decision.
+Zonder koppeling met een boekhoudpakket komt de voorgeboekte notitie als importbestand en samenvatting naast de inkooporder. De drieweg-controle gebeurt later nog steeds, met de hand, tegen een vastlegging die bestaat.
 
-This works far better as a rhythm than as a fire drill. Offer it once. On a no or on silence, drop it.
+## Stap 4: maak er een ritme van
 
-## Fallback path
+Ruud Okkerse runt Installatiebedrijf Okkerse (verzonnen) met een schap onderdelen dat hij bekijkt als er iets ontbreekt, en dat is altijd te laat. Is Google Agenda gekoppeld, bied dan één keer aan (na een bijbestelronde die de ondernemer nuttig vond) om een terugkerend blok in de agenda te zetten voor het bestelbesluit.
 
-A sales CSV plus a stock count is a fully supported input. Many businesses count on a clipboard, and that is legitimate data. Velocity, stockout dates, reorder sizing, the PO, and the vendor email all come out the same. The books entry becomes an import file.
+Dit werkt veel beter als ritme dan als brandoefening. Bied het één keer aan. Bij een nee of bij stilte laat je het los.
 
-## What not to do
+## Terugvalroute
 
-- **Do not send a PO or a vendor email without approval.** One spends money, the other spends goodwill.
-- **Do not treat the buy-list approval as approval to send.** Two gates, two decisions.
-- **Do not reorder a zero-velocity item.**
-- **Do not size a reorder without subtracting what is already inbound.** Double-ordering a slow item buries cash for years.
-- **Do not invent a velocity, a lead time, or a stockout date.** Too little history is reported by SKU.
-- **Do not pay anything here.** POs are staged, not paid. Payment is `/pay-the-bills`.
-- **Do not report units without dollars.** The owner is deciding about cash, not pieces.
+Een verkoop-CSV plus een voorraadtelling is volledig ondersteunde invoer. Veel bedrijven tellen met een klembord, en dat zijn gewone gegevens. Snelheid, datums waarop het op is, bestelhoeveelheden, de inkooporder en de mail aan de leverancier komen er precies zo uit. De vastlegging in de administratie wordt een importbestand.
 
-## Output
+## Wat je niet doet
 
-**Deliver the reorder plan per the owner's stored output preference — never default to a markdown file.** Check the `## Business context` block's `Output preference` (shared style guide rule, `../../shared/artifact-style.md`):
+- **Verstuur geen inkooporder of mail aan een leverancier zonder goedkeuring.** Het een kost geld, het ander goodwill.
+- **Behandel goedkeuring van de inkooplijst niet als goedkeuring om te versturen.** Twee momenten, twee beslissingen.
+- **Bestel geen artikel zonder verkoop bij.**
+- **Bepaal geen bestelhoeveelheid zonder af te trekken wat al onderweg is.** Een langzaam artikel dubbel bestellen begraaft jarenlang geld.
+- **Verzin geen snelheid, levertijd of datum waarop iets op is.** Te weinig geschiedenis wordt per artikel gemeld.
+- **Betaal hier niets.** Inkooporders worden klaargezet, niet betaald. Betalen is `/pay-the-bills`.
+- **Meld geen stuks zonder euro's.** De ondernemer beslist over geld, niet over stuks.
 
-- **Visual artifact (the default):** render the plan as an HTML page in the house style — total committed as the lead stat tile in dollars, each SKU a row with velocity, stockout date, and reorder size in tabular-nums, and a pill on anything already inbound. The PO documents and any import file ride along as working files, not second deliverables.
-- **docx / md / notion / canva preference:** deliver the same content in that form — a DOCX or markdown file, a Notion page created via the connector (named destination, never overwriting), or a Canva Doc created via the Canva connector (a new design each run, named with the date; tables become lists); fall back to the visual artifact if Notion or Canva is not connected — and say that is why.
-- **Best for skill:** use the visual artifact — this output is a buy decision, not prose.
+## Uitvoer
 
-## After the run
+**Lever het bestelplan volgens de opgeslagen uitvoervoorkeur van de ondernemer, nooit standaard als markdownbestand.** Kijk naar `Output preference` in het blok `## Business context` (regel uit de gedeelde stijlgids, `../../shared/artifact-style.md`):
 
-The POs are out and a coded record is waiting for the bills to match against. When those bills land, the natural next step is "pay the bills" — `/pay-the-bills` runs the match, the cash check, and the payment gate. Also nearby: "cash forecast" (`cash-flow-snapshot`) to see what the committed orders do to the next 60 days, and "close the month" (`/close-month`) when the period ends. Offer at most three, and skip any offer the owner already declined this session.
+- **Visuele pagina (de standaard):** maak het plan als HTML-pagina in de huisstijl: het totaal dat wordt vastgelegd als kerncijfer bovenaan in euro, elk artikel als rij met snelheid, datum waarop het op is en bestelhoeveelheid in tabelcijfers, en een label bij alles wat al onderweg is. De inkooporders en een eventueel importbestand gaan mee als werkbestanden, niet als tweede product.
+- **Voorkeur docx, md, notion of canva:** lever dezelfde inhoud in die vorm: een DOCX- of markdownbestand, een Notion-pagina via de koppeling (op een genoemde plek, nooit overschrijven), of een Canva Doc via de Canva-koppeling (elke ronde een nieuw ontwerp, met de datum in de naam; tabellen worden lijsten); val terug op de visuele pagina als Notion of Canva niet gekoppeld is, en zeg dat dat de reden is.
+- **Best for skill:** gebruik de visuele pagina; deze uitvoer is een inkoopbesluit, geen lopende tekst.
 
-## Using a tool that isn't listed
+## Na de ronde
 
-The connectors named in this skill are the tested paths, not a wall. If the owner wants this flow to use a tool that isn't connected or listed, offer `build-connector` — it checks the connector directory first and connects through Zapier otherwise, never hand-building against a raw API. Once the connection exists, the tool joins this skill like any other optional connector, under the same approval gates.
+De inkooporders zijn weg en er ligt een voorgeboekte vastlegging klaar om de facturen tegen te controleren. Komen die facturen binnen, dan is de logische volgende stap "betaal de rekeningen": `/pay-the-bills` doet de controle, de liquiditeitscheck en het goedkeuringsmoment voor betaling. Ook dichtbij: "hoe staat het met mijn geld de komende weken" (`cash-flow-snapshot`) om te zien wat de vastgelegde bestellingen doen met de komende 60 dagen, en "sluit de maand af" (`/close-month`) als de periode eindigt. Bied hooguit drie aan, en sla over wat de ondernemer eerder in deze sessie heeft afgeslagen.
+
+## Een tool gebruiken die er niet bij staat
+
+De koppelingen in deze skill zijn de geteste routes, geen muur. Wil de ondernemer dat deze werkwijze een tool gebruikt die niet gekoppeld is of hier niet staat, bied dan `build-connector` aan: die kijkt eerst in de koppelingenlijst en koppelt anders via Zapier, nooit met zelfgebouwde code tegen een kale API. Bestaat de koppeling eenmaal, dan doet de tool mee als elke andere optionele koppeling, onder dezelfde goedkeuringsmomenten.

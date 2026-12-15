@@ -1,94 +1,97 @@
-# Data Sources
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Where sales and stock come from, and what has to be in the data before any of the math is trustworthy.
+# Gegevensbronnen
+
+Waar verkoop en voorraad vandaan komen, en wat er in de gegevens moet zitten voordat de berekening te vertrouwen is.
 
 ---
 
-## Required fields
+## Verplichte velden
 
-Everything downstream depends on these. Anything missing gets asked for once and remembered.
+Alles daarna hangt hiervan af. Wat ontbreekt, vraag je één keer en onthoud je.
 
-| Field | Needed for | If missing |
+| Veld | Nodig voor | Als het ontbreekt |
 |---|---|---|
-| SKU or item ID | Everything | Cannot proceed for that item |
-| Item name | The report being readable | Use the SKU and say the name is missing |
-| Units sold, by date | Velocity | No velocity, no stockout date. Flag the item |
-| Stock on hand | Days of cover | Flag; velocity alone cannot tell you when it runs out |
-| As-of date for the count | Accuracy of everything | Ask. A stale count is the most common silent error here |
-| Unit cost | Dollar figures on the buy list | Report units only for that item and say why |
-| Unit price | Overstock cash and margin context | Optional, useful |
-| Vendor | PO drafting | Group as "vendor unknown" and ask |
-| Lead time | Whether there is still time to order | Ask once per vendor and remember |
-| Units on order | Not double-ordering | Ask. This one is worth chasing — it causes real over-buying |
-| Pack size / MOQ | Realistic quantities | Round to whole units and note it was not applied |
+| Artikelnummer (SKU) of artikel-ID | Alles | Voor dat artikel kun je niet verder |
+| Artikelnaam | Een leesbaar overzicht | Gebruik het artikelnummer en zeg dat de naam ontbreekt |
+| Verkochte stuks, per datum | Snelheid | Geen snelheid, geen datum waarop het op is. Meld het artikel |
+| Voorraad | Dagen voorraad | Meld het; snelheid alleen zegt niet wanneer het op is |
+| Datum van de telling | De juistheid van alles | Vraag het. Een oude telling is hier de vaakste stille fout |
+| Inkoopprijs (excl. btw) | Bedragen op de inkooplijst | Meld voor dat artikel alleen stuks en zeg waarom |
+| Verkoopprijs | Geld in te veel voorraad, en marge | Optioneel, wel nuttig |
+| Leverancier | Inkooporder maken | Groepeer als "leverancier onbekend" en vraag het |
+| Levertijd | Of er nog tijd is om te bestellen | Vraag het één keer per leverancier en onthoud het |
+| Stuks in bestelling | Niet dubbel bestellen | Vraag het. Dit is het najagen waard: het leidt echt tot te veel inkopen |
+| Verpakkingseenheid of minimale bestelhoeveelheid | Realistische aantallen | Rond af op hele stuks en zeg dat het niet is toegepast |
 
 ---
 
 ## Shopify
 
-The preferred source. Pull:
+De voorkeursbron. Haal op:
 
-- Orders with line items over the lookback window, at least 90 days, 400 days if seasonality is in scope
-- Inventory levels per variant per location (`get-inventory-levels` takes one `productId` per call; loop the products the run needs — `../../../shared/connector-call-shapes.md`)
-- Product and variant records for cost, price, and vendor
+- Bestellingen met regels over de terugkijkperiode, minstens 90 dagen, 400 dagen als seizoensinvloed meetelt
+- Voorraadniveaus per variant per locatie (`get-inventory-levels` neemt één `productId` per aanroep; loop over de producten die de ronde nodig heeft, `../../../shared/connector-call-shapes.md`)
+- Product- en variantgegevens voor inkoopprijs, verkoopprijs en leverancier
 
-Watch for:
+Let op:
 
-- **Multi-location inventory.** Total across locations only if the owner sells from one pool. Otherwise stockouts are per location and a total hides them.
-- **Variants.** Velocity belongs at the variant level. A shirt that sells fine in medium and never in XL looks healthy at the product level.
-- **Cancelled and refunded orders.** Exclude them from units sold.
-- **Bundles and kits.** A bundle sale consumes component stock. If the store uses bundles, ask how components are tracked before trusting the numbers.
+- **Voorraad op meerdere locaties.** Tel alleen op over locaties als de ondernemer uit één voorraad verkoopt. Anders raken artikelen per locatie op en verbergt een totaal dat.
+- **Varianten.** Snelheid hoort bij de variant. Een shirt dat goed verkoopt in M en nooit in XL, ziet er op productniveau gezond uit.
+- **Geannuleerde en terugbetaalde bestellingen.** Tel ze niet mee als verkocht.
+- **Bundels en sets.** Een verkochte bundel verbruikt voorraad van de onderdelen. Gebruikt de winkel bundels, vraag dan hoe de onderdelen worden bijgehouden voordat je de getallen vertrouwt.
 
-## Square
+## Andere kassa- en voorraadsystemen
 
-Same shape, different names. Sales come from transactions, stock from the item catalog inventory counts. Square inventory tracking is often partially enabled — check which items actually have counts before treating a zero as a zero.
+Kassasystemen (zoals Lightspeed of Square) en ERP- of boekhoudpakketten met voorraad (zoals Exact Online of NetSuite) staan niet als koppeling in de plugin. Ze lopen via `build-connector` of via een export die de ondernemer aanlevert; behandel die export als de CSV-route hieronder.
 
-## NetSuite
+Twee dingen om op te letten, wat het systeem ook is:
 
-The ERP path for the top end. Item records carry cost, preferred vendor, lead time, and reorder points already set by someone. **Use the existing reorder points as context, not as truth** — they are frequently years stale, and pointing out where the computed number diverges from the stored one is genuinely useful.
+- **Voorraadbeheer staat vaak maar voor een deel aan.** Controleer welke artikelen echt een telling hebben voordat je een nul als nul behandelt.
+- **Bestelpunten die er al in staan zijn context, geen waarheid.** Ze zijn vaak jaren oud, en laten zien waar de berekende waarde afwijkt van de opgeslagen waarde is echt nuttig.
 
 ---
 
-## The CSV path
+## De CSV-route
 
-A fully supported first-class mode. Two files or one.
+Een volwaardige stand. Twee bestanden of één.
 
-**Sales history file**, one row per sale or per item-day:
+**Bestand met verkoopgeschiedenis**, één regel per verkoop of per artikel per dag:
 
 ```
 sku, date, units_sold
 ```
 
-**Stock file:**
+**Voorraadbestand:**
 
 ```
 sku, name, on_hand, unit_cost, vendor, lead_time_days, on_order
 ```
 
-Accept whatever column names came out of their system and map them. Report the mapping back so the owner can catch a wrong guess before it becomes a purchase order.
+Accepteer de kolomnamen die uit hun systeem komen en koppel ze. Meld de koppeling terug, zodat de ondernemer een verkeerde gok ziet voordat het een inkooporder wordt. Let op Nederlandse notatie in exports: een komma als decimaalteken en een punt als duizendtalscheiding (`1.234,56`).
 
-**Ask for the as-of date of the stock count.** It is almost never in the file, and it is the difference between a stockout date that is right and one that is two weeks late.
-
----
-
-## Data quality checks before any math
-
-Run these and report what they find:
-
-1. **Negative stock.** Real in most systems, and it means the count is wrong. Flag it.
-2. **Items with sales and no stock record**, or stock and no sales record.
-3. **Duplicate SKUs** with different names.
-4. **A history window shorter than 28 days** — say so; the 28-day velocity will not be reliable.
-5. **Zero-sales stretches** that coincide with zero stock. These are stockouts, not demand. See `velocity_and_reorder.md`.
+**Vraag naar de datum van de telling.** Die staat bijna nooit in het bestand, en is het verschil tussen een juiste datum waarop het op is en een die twee weken te laat is.
 
 ---
 
-## Worked example
+## Controles op de gegevens vóór de berekening
 
-Okonkwo Mechanical stocks common parts on the trucks and in the shop. No Shopify — Ray exported two CSVs from his supply-house portal and counted the shop shelf on a Saturday.
+Voer deze uit en meld wat ze vinden:
 
-- 84 SKUs, 120 days of usage history
-- Stock count as of 3/15, confirmed with Ray
-- Lead times missing for all of them; Ray gave two by vendor: Ferguson 3 days, Watsco 10 days
-- 6 SKUs had usage but no stock line — parts pulled straight to jobs, never shelved. Excluded and reported
-- 2 negative counts flagged, both compressors, both recounted
+1. **Negatieve voorraad.** Komt in de meeste systemen voor, en betekent dat de telling niet klopt. Meld het.
+2. **Artikelen met verkoop maar zonder voorraadregel**, of met voorraad maar zonder verkoop.
+3. **Dubbele artikelnummers** met verschillende namen.
+4. **Een geschiedenis korter dan 28 dagen**: zeg dat; de 28-dagensnelheid is dan niet betrouwbaar.
+5. **Periodes zonder verkoop** die samenvallen met nul voorraad. Dat zijn periodes waarin het op was, geen vraag. Zie `velocity_and_reorder.md`.
+
+---
+
+## Uitgewerkt voorbeeld (verzonnen)
+
+Installatiebedrijf Okkerse heeft gangbare onderdelen in de bussen en in de werkplaats. Geen Shopify: Ruud exporteerde twee CSV's uit het portaal van zijn groothandel en telde op een zaterdag het werkplaatsschap.
+
+- 84 artikelen, 120 dagen verbruiksgeschiedenis
+- Voorraad geteld op 15-03, bevestigd met Ruud
+- Levertijden ontbraken voor allemaal; Ruud gaf er twee per leverancier: Groothandel Van Dijk 3 dagen, Groothandel De Vries 10 dagen
+- 6 artikelen hadden verbruik maar geen voorraadregel: onderdelen die direct naar klussen gingen en nooit op het schap stonden. Uitgesloten en gemeld
+- 2 negatieve tellingen gemeld, beide compressoren, beide opnieuw geteld

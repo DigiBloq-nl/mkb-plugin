@@ -1,32 +1,34 @@
-# DocuSign: fetching contracts for review
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Use the DocuSign MCP connector to pull envelopes awaiting signature.
+# DocuSign: contracten ophalen om na te kijken
 
-## Fetch pending envelopes
+Gebruik de DocuSign-koppeling om enveloppen op te halen die op ondertekening wachten.
 
-Use `getEnvelopes` to list envelopes in `sent` or `delivered` status (awaiting recipient action):
+## Openstaande enveloppen ophalen
+
+Gebruik `getEnvelopes` om enveloppen met status `sent` of `delivered` op te halen (wachten op actie van de ontvanger):
 
 ```
 Tool: getEnvelopes
-Params: { status: "sent" }  // or "delivered"
+Params: { status: "sent" }  // of "delivered"
 ```
 
-Returns a list of envelopes with: `envelopeId`, `emailSubject`, `createdDateTime`, `status`, `recipients`.
+Je krijgt een lijst enveloppen met: `envelopeId`, `emailSubject`, `createdDateTime`, `status`, `recipients`.
 
-## Download document from envelope
+## Document uit een envelop halen
 
-Use `getEnvelope` with the `envelopeId` to get the full envelope details, then download the document for reading.
+Gebruik `getEnvelope` met het `envelopeId` voor de volledige gegevens van de envelop en download daarna het document om het te lezen.
 
-## What NOT to do
+## Wat je niet doet
 
-- Never call `triggerWorkflow` or any action that moves the envelope forward in the signing process.
-- Never call `updateEnvelope` to modify the document.
-- Never call `createEnvelope` — this skill is review-only.
+- Roep nooit `triggerWorkflow` aan of een andere actie die de envelop verder in het ondertekenproces brengt.
+- Roep nooit `updateEnvelope` aan om het document te wijzigen.
+- Roep nooit `createEnvelope` aan: deze skill kijkt alleen na.
 
-## Fallback
+## Terugvalroute
 
-If DocuSign is not connected or the envelope is not found:
+Is DocuSign niet gekoppeld of wordt de envelop niet gevonden:
 
 ```
-"DocuSign isn't connected — paste the contract text or attach the file directly."
+"DocuSign is niet gekoppeld. Plak de tekst van het contract of voeg het bestand toe."
 ```

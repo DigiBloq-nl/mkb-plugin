@@ -1,128 +1,132 @@
-# Output Template
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-The owner checks two things before sending: the price and the scope. Structure the review around that, then get out of the way.
+# Presentatie ter controle
 
----
-
-## Structure
-
-```
-## Proposal — <customer>, <job in four words>
-
-**<total>** · <one line on how it was priced>
-
-Based on: <the comparables used, with dates and amounts>
-
-### Open assumptions
-
-- <assumption> — <what happens if it's wrong, in dollars>
-
-### Worth knowing before you send
-
-- <risk, in plain terms>
-
-<DOCX and PDF attached.>
-
-<Send question.>
-```
-
-Everything above the attachment is for the owner alone. The customer never sees the risk section.
+De ondernemer controleert twee dingen voor het versturen: de prijs en de opdracht. Richt de controle daarop in, en ga dan uit de weg.
 
 ---
 
-## Worked example
+## Opbouw
 
 ```
-## Proposal — Ridgeline Property Group, 5 rooftop units
+## Offerte: <klant>, <klus in vier woorden>
 
-**USD 18,650** · Priced from your Fairmount job, adjusted for the extra unit
-and the lower-roof access.
+**<totaal excl. btw>** · <één regel over hoe het is geprijsd>
 
-Based on: Fairmount Commercial, Mar 2026 — 4 units, same scope, USD 14,200
-          (USD 3,550/unit). Corwin & Bay, Nov 2025 — 6 units, USD 21,300
-          (USD 3,550/unit). Your per-unit number has been steady.
+Gebaseerd op: <de gebruikte vergelijkingen, met data en bedragen>
 
-### Open assumptions
+### Open aannames
 
-- Roof access by existing ladder. If a crane is needed, add USD 1,800.
-  This one is stated in the proposal, so it's a change order rather than
-  an argument.
-- Existing electrical is adequate. Quoted separately if inspection says no.
+- <aanname>: <wat er gebeurt als hij niet klopt, in euro's>
 
-### Worth knowing before you send
+### Goed om te weten voor je verstuurt
 
-- The lower-roof unit is the risk on this job. Photo 3 shows ladder access
-  only and I couldn't see the parapet height. If it needs a lift, the USD 900
-  allowance won't cover it.
-- Dana mentioned "we paid around 8 last time" on the call. That was for two
-  units, so USD 18,650 for five is consistent — but it's worth saying that out
-  loud in your cover note, because the headline number is more than double
-  what she remembers.
-- Your usual deposit is 50%. I put 40% here because it's a repeat-adjacent
-  customer. Change it if you'd rather not.
+- <risico, in gewone woorden>
 
-Proposal-Ridgeline-2026-07-27.docx and .pdf attached.
+<DOCX en PDF als bijlage.>
 
-Send to Dana for signature via DocuSign, or do you want to change anything first?
+<Vraag om te versturen.>
 ```
 
-The second risk bullet is the kind of thing that wins jobs. It came from the transcript, not from the pricing, and no template would have surfaced it.
+Alles boven de bijlage is alleen voor de ondernemer. De klant ziet het risicodeel nooit.
 
 ---
 
-## When a price line is open
+## Uitgewerkt voorbeeld
 
-Show the proposal as complete except for the gap, and make the ask trivial:
+Alle namen zijn verzonnen.
 
 ```
-## Proposal — Corwin & Bay, controls upgrade
+## Offerte: Woonstichting Rietland, 5 dakunits
 
-**USD 12,400 + controls integration** · Everything priced except one line.
+**€ 18.650 excl. btw** · Geprijsd op je klus bij Vastgoed Hofzicht, aangepast
+voor de extra unit en de toegang tot het lagere dak.
 
-Line 4 — Controls integration: $______
+Gebaseerd op: Vastgoed Hofzicht, mrt 2026: 4 units, zelfde opdracht, € 14.200
+          (€ 3.550 per unit). Kantoren De Waag, nov 2025: 6 units, € 21.300
+          (€ 3.550 per unit). Je prijs per unit is stabiel.
 
-No comparable in your history and nothing in the rate card. Give me a number
-and this is ready to go. Everything else is built.
+### Open aannames
+
+- Dak bereikbaar via de bestaande ladder. Is een kraan nodig, dan € 1.800 erbij.
+  Dit staat in de offerte, dus het is meerwerk in plaats van een discussie.
+- De bestaande elektra is toereikend. Aparte offerte als de keuring nee zegt.
+
+### Goed om te weten voor je verstuurt
+
+- De unit op het lagere dak is het risico van deze klus. Foto 3 toont alleen
+  toegang via een ladder en ik kon de hoogte van de dakrand niet zien. Is er een
+  hoogwerker nodig, dan dekt de toeslag van € 900 dat niet.
+- Daan zei in het gesprek "vorige keer betaalden we rond de 8". Dat was voor twee
+  units, dus € 18.650 voor vijf klopt, maar zeg dat hardop in je begeleidende
+  mail, want het totaalbedrag is meer dan het dubbele van wat hij zich herinnert.
+- Je gebruikelijke aanbetaling is 50%. Ik zette hier 40% omdat het een klant is
+  die al eerder iets afnam. Pas het aan als je dat liever niet doet.
+
+Offerte-Rietland-2026-07-27.docx en .pdf als bijlage.
+
+Naar Daan sturen ter ondertekening via DocuSign, of wil je eerst nog iets aanpassen?
 ```
+
+Het tweede risicopunt is het soort ding dat klussen wint. Het kwam uit het transcript, niet uit de prijsberekening, en geen sjabloon had het naar boven gehaald.
 
 ---
 
-## For an RFP response
+## Als een prijsregel open staat
 
-Compliance leads, because a perfect price on a non-compliant submission loses:
+Laat de offerte compleet zien op het gat na, en maak de vraag simpel:
 
 ```
-## RFP response — Marion County, HVAC maintenance, RFP 26-114
+## Offerte: Kantoren De Waag, regeltechniek vernieuwen
 
-**USD 84,000/yr** · 3-year term, priced from your commercial service contracts.
+**€ 12.400 excl. btw + regeltechniek koppelen** · Alles geprijsd behalve één regel.
 
-### Compliance check
+Regel 4, regeltechniek koppelen: € ______
 
-✓ USD 2M umbrella — bound Jul 12
-✓ CCB license current
-✓ 3 references, all commercial, all over 2 years
-⚠ Prevailing wage applies. I priced at the current rate sheet, which is
-  about 22% over your standard labor. Confirm that's right.
-
-Due Aug 8, 2 pm, submitted via county portal. Page limit 15; we're at 12.
-
-### Worth knowing before you send
-
-- Liquidated damages are USD 500/day past the response window on emergency
-  calls. That's aggressive for a maintenance contract and it's the main
-  reason to walk if you're not confident on staffing.
+Niets vergelijkbaars in je geschiedenis en niets op de tarievenkaart. Geef me een
+bedrag en dit kan weg. De rest staat.
 ```
 
 ---
 
-## Rules
+## Voor een reactie op een uitvraag
 
-**Lead with the number.** It is what the owner opens the message to see.
+De eisen gaan voorop, want een perfecte prijs op een inschrijving die niet aan de eisen voldoet, verliest:
 
-**Always show the comparables.** It is the difference between a price the owner can approve in ten seconds and one they rebuild from scratch.
+```
+## Reactie op uitvraag: onderhoud klimaatinstallaties, kenmerk 26-114
 
-**Keep the risk section honest and separate.** It never appears in the customer document. Softening it to be encouraging removes the only reason it exists.
+**€ 84.000 per jaar excl. btw** · Looptijd 3 jaar, geprijsd op je onderhoudscontracten
+met zakelijke klanten.
 
-**One send question at the end.** Not a checklist of options — a single yes-or-change.
+### Controle van de eisen
 
-**Never send without an explicit yes.** A priced document commits the owner's money, their calendar, and their reputation.
+✓ Aansprakelijkheidsverzekering € 2,5 mln: bijverzekerd op 12-07
+✓ Branche-erkenning actueel
+✓ 3 referenties, allemaal zakelijk, allemaal langer dan 2 jaar
+⚠ De uitvraag vraagt beloning volgens de cao. Ik prijsde met de actuele cao-tabel,
+  ongeveer 22% boven je normale arbeidskosten. Bevestig dat dat klopt.
+
+Uiterlijk 08-08, 14:00, indienen via het portaal van de opdrachtgever. Maximaal 15
+pagina's; we zitten op 12.
+
+### Goed om te weten voor je verstuurt
+
+- De boete is € 500 per dag bij overschrijding van de reactietijd op storingen.
+  Dat is stevig voor een onderhoudscontract, en de belangrijkste reden om af te
+  zien als je niet zeker bent van je bezetting.
+```
+
+---
+
+## Regels
+
+**Begin met het bedrag.** Daarvoor opent de ondernemer het bericht.
+
+**Laat altijd de vergelijkingen zien.** Dat is het verschil tussen een prijs die de ondernemer in tien seconden goedkeurt en een die die helemaal opnieuw uitrekent.
+
+**Houd het risicodeel eerlijk en apart.** Het komt nooit in het document voor de klant. Het verzachten om bemoedigend te zijn, haalt de enige reden weg waarom het bestaat.
+
+**Eén vraag om te versturen aan het eind.** Geen checklist met opties, maar één keuze: versturen of aanpassen.
+
+**Verstuur nooit zonder uitdrukkelijk ja.** Een document met prijzen legt geld, agenda en reputatie van de ondernemer vast.

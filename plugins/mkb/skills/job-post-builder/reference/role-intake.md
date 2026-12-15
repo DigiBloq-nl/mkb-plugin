@@ -1,73 +1,76 @@
-# Role Intake
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Everything Phase 1 needs to collect before any research or writing starts.
+# Beschrijving van de functie
 
-Ask for whatever is genuinely missing in one grouped message rather than one question
-at a time. If the user has already provided most of this — including a stated preference
-like "send it to DocuSign" — extract it and confirm rather than re-asking.
+Alles wat fase 1 moet verzamelen voordat er onderzocht of geschreven wordt.
 
-**Never guess at a field to avoid asking.** A wrong assumption about compensation or
-credentials costs more than a question.
+Vraag wat echt ontbreekt in één gebundeld bericht, niet vraag voor vraag. Heeft de
+ondernemer het meeste al gegeven, inclusief een voorkeur als "stuur het via DocuSign",
+haal het eruit en bevestig het in plaats van het opnieuw te vragen.
+
+**Raad nooit een veld om een vraag te vermijden.** Een verkeerde aanname over salaris of
+diploma's kost meer dan een vraag.
 
 ---
 
-## Fields
+## Velden
 
-| Field | What to get |
+| Veld | Wat je ophaalt |
 |---|---|
-| Role title | The exact title they want to post |
-| Team and function | Who this person reports to and works with |
-| Key responsibilities | Three to five things this person will own day to day |
-| Must-have qualifications | Hard requirements: years of experience, specific skills, credentials |
-| Nice-to-have qualifications | Preferred but not required |
-| Location and remote policy | On-site, hybrid, or fully remote; location where it matters |
-| Compensation range | The salary band if they have one. Flag that it needs HR or legal sign-off |
-| Existing JD or template | Ask whether a prior version sits in Google Drive or M365, or on their Desktop |
-| Offer delivery preference | See below |
-| Interview process | See below |
+| Functienaam | De exacte titel die de ondernemer wil plaatsen, genderneutraal |
+| Team en functiegebied | Aan wie deze persoon rapporteert en met wie die werkt |
+| Belangrijkste taken | Drie tot vijf dingen waar deze persoon dagelijks verantwoordelijk voor is |
+| Harde eisen | Echte eisen: ervaring, specifieke vaardigheden, diploma's of certificaten die het werk vraagt |
+| Pluspunten | Gewenst maar niet verplicht |
+| Werkplek | Op locatie, hybride of volledig thuis; plaats als dat uitmaakt |
+| Uren en contract | Aantal uren per week; vast of tijdelijk als de ondernemer dat al weet |
+| Salaris | Bedrag of schaal bruto per maand (of per uur), eventuele cao, en of vakantiegeld erin zit. Meld dat het vast moet staan voordat de vacature wordt geplaatst |
+| Bestaande vacature of sjabloon | Vraag of er een eerdere versie in Google Drive of Microsoft 365 staat, of op het bureaublad |
+| Voorkeur voor het versturen van het aanbod | Zie hieronder |
+| Sollicitatieprocedure | Zie hieronder |
 
 ---
 
-## Offer delivery preference
+## Voorkeur voor het versturen van het aanbod
 
-Capture this in Phase 1 so the right Phase 5 and 6 path is clear before any writing starts.
+Leg dit vast in fase 1, zodat de juiste route voor fase 5 en 6 duidelijk is voordat er geschreven wordt.
 
-- **Send via DocuSign** — the skill opens DocuSign in Chrome, uploads the letter, sets up
-  the envelope, and saves a draft for review before sending.
-- **Word doc only** — the skill saves the offer letter as a `.docx` and stops. The user
-  handles routing themselves.
+- **Versturen via DocuSign**: de skill opent DocuSign in Chrome, uploadt de brief, zet de
+  envelop klaar en slaat een concept op om te bekijken voordat hij wordt verstuurd.
+- **Alleen een Word-bestand**: de skill bewaart de aanbiedingsbrief als `.docx` en stopt.
+  De ondernemer verstuurt hem zelf.
 
 ---
 
-## Interview process
+## Sollicitatieprocedure
 
-This one is critical. The interview guide is organized by stage, and each stage gets its
-own question set. Ask:
+Deze is essentieel. De gespreksleidraad is per ronde ingedeeld, en elke ronde krijgt
+eigen vragen. Vraag:
 
-- How many rounds or stages are there?
-- Who conducts each stage? Recruiter, hiring manager, peer, skip-level, panel.
-- What is each stage meant to assess? Culture fit, technical depth, cross-functional
-  collaboration.
-- Is there a take-home exercise or work sample at any stage?
+- Hoeveel rondes zijn er?
+- Wie voert elke ronde? Recruiter, leidinggevende, collega, de directie, een panel.
+- Wat moet elke ronde beoordelen? Vakinhoud, samenwerking, aanpak van problemen. (Niet
+  "klik", want dat is geen toetsbaar criterium; zie `job-post-structure.md`.)
+- Is er in een van de rondes een praktijkopdracht of meewerkdag?
 
-If the user does not know yet, suggest a sensible default based on role level and company
-size, then confirm before proceeding.
+Weet de ondernemer het nog niet, stel dan een logische standaard voor op basis van het
+niveau van de functie en de omvang van het bedrijf, en bevestig die voordat je verdergaat.
 
-### Default for a business under roughly 25 people
+### Standaard voor een bedrijf onder ongeveer 25 mensen
 
-There is no recruiter and no skip-level. Default to two owner-run stages plus a work
-sample:
+Er is geen recruiter en geen tussenlaag. Standaard zijn twee rondes met de ondernemer plus
+een praktijkopdracht:
 
-1. A 20-minute screening call
-2. A working interview
-3. A short final talk on terms and start date
+1. Een kennismakingsgesprek van 20 minuten, telefonisch of via video
+2. Een meewerkgesprek of meewerkdag
+3. Een kort afsluitend gesprek over arbeidsvoorwaarden en startdatum
 
-### Default for a mid-senior individual-contributor role at a larger company
+### Standaard voor een ervaren specialist bij een groter bedrijf
 
-| Stage | Interviewer | Focus |
+| Ronde | Gesprekspartner | Waar het om gaat |
 |---|---|---|
-| Phone screen | Recruiter | Communication, baseline fit, logistics |
-| Hiring manager interview | Hiring manager | Scope, ownership, role-specific depth |
-| Peer interview | Team member | Collaboration, working style |
-| Skills or case exercise | Senior IC | Relevant technical or domain depth |
-| Final or culture interview | Skip-level or exec | Values, long-term trajectory |
+| Telefonische kennismaking | Recruiter | Communicatie, basisgeschiktheid, praktische zaken |
+| Gesprek met leidinggevende | Leidinggevende | Reikwijdte, eigenaarschap, inhoudelijke diepgang |
+| Gesprek met collega | Teamlid | Samenwerking, manier van werken |
+| Vaardigheid of casus | Ervaren collega | Relevante technische of inhoudelijke diepgang |
+| Afsluitend gesprek | Directie | Waarden, perspectief op langere termijn |
