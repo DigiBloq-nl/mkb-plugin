@@ -1,75 +1,98 @@
-# Gotchas
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Known failure modes for invoice-chase.
+# Valkuilen
 
----
-
-**Customer paid via check or bank transfer — not visible in PayPal.**
-
-The PayPal cross-reference only catches PayPal payments. A customer who paid by check or ACH may still appear as overdue in AR. Note this in the summary: "PayPal history only — check/ACH payments not verified." Let the owner confirm before sending.
+Bekende manieren waarop invoice-chase misgaat.
 
 ---
 
-**QuickBooks AR includes internal or test accounts.**
+**De klant betaalde per overboeking of iDEAL: niet zichtbaar in PayPal.**
 
-Some setups include internal billing accounts or test records in AR. Before drafting, filter out customers whose email domain matches the owner's domain, and flag any customer name containing "Test," "Internal," or "Demo."
-
----
-
-**Multiple overdue invoices from the same customer — send one email only.**
-
-Never draft two separate reminders to the same customer in one batch. Consolidate all overdue invoices into one email with a total amount and a list of invoice numbers. Two emails to the same person in one batch looks disorganized and may trigger a spam filter.
-
----
-
-**PayPal reminder send fails for customers without a PayPal account.**
-
-PayPal reminders only work if the customer has an active PayPal account. If PayPal returns a send error, fall back to queuing a mail draft and report the fallback: "PayPal send failed for [customer] — queued as [mail app] draft instead." Do not silently drop the reminder.
+De PayPal-vergelijking ziet alleen PayPal-betalingen. Een klant die per
+overboeking, iDEAL of via Mollie betaalde, kan nog als openstaand in de
+debiteuren staan zolang de bank niet in het boekhoudpakket is verwerkt. Zet
+dat in de samenvatting: "Alleen PayPal-geschiedenis; overboekingen en
+iDEAL-betalingen niet gecontroleerd." Laat de ondernemer bevestigen voordat
+er iets wordt verstuurd. Is de bank recent ingelezen in het boekhoudpakket,
+zeg dan tot welke datum.
 
 ---
 
-**Stripe and QuickBooks may both carry the same invoice.**
+**De debiteuren bevatten interne of testrelaties.**
 
-If Stripe is enabled and a customer appears in both QuickBooks AR and Stripe overdue, it may be the same invoice in two systems. Match on invoice number first; if no number match, match on amount + due date. When uncertain, flag to the owner and send only one reminder rather than two.
-
----
-
-**PayPal API returns 429 rate limit errors.**
-
-PayPal's MCP connector rate-limits aggressively when the requested date window is wide. The most common cause is querying 14–30 days of transactions in a single call.
-
-*Fix:* Always query with `transaction_status: S` (settled only) and a **7-day window** ending today. This is the default in the workflow.
-
-*Retry pattern:* If a 7-day query returns 429, retry immediately with a **3-day window**. A narrower window reduces the response payload and usually succeeds.
-
-*Fallback:* If the 3-day retry also returns 429, skip the PayPal cross-reference for this run entirely. Flag every customer in the batch as "PayPal unavailable — verify manually" in the summary table. Proceed with QuickBooks-only scoring. Do not silently drop the caveat — the owner needs to know the cross-reference was skipped before approving any sends.
+Sommige administraties hebben interne factuurrelaties of testrecords in de
+debiteuren. Filter vóór het opstellen klanten weg waarvan het maildomein
+gelijk is aan dat van de ondernemer, en markeer elke klantnaam met "Test",
+"Intern" of "Demo" erin.
 
 ---
 
-**Airwallex invoice numbers match nothing in the ledger.**
+**Meerdere vervallen facturen van dezelfde klant: stuur maar één mail.**
 
-Airwallex numbers its invoices itself (`INV-XXXX-0002` style). Its numbers do not match a ledger invoice, while the ledger invoice number stored in each invoice's `metadata` does. Match on `metadata` first. When an invoice has no `metadata` (subscription-generated invoices often do not), resolve `billing_customer_id` with `retrieve_billing_customer` and match on customer plus amount plus due date. Never put Airwallex's own number in a reminder as the invoice number; the customer's copy carries the ledger number.
-
----
-
-**Airwallex voided invoices still report `payment_status: UNPAID`.**
-
-A voided invoice keeps `payment_status: UNPAID`, so a list filtered on payment status alone includes invoices nobody owes. Always pass `status: FINALIZED` too (or drop any row whose `status` is `VOIDED`).
+Stel in één reeks nooit twee aparte herinneringen op voor dezelfde klant.
+Voeg alle vervallen facturen samen in één mail met een totaalbedrag en een
+lijst met factuurnummers. Twee mails aan dezelfde persoon in één reeks komt
+rommelig over en kan in een spamfilter belanden.
 
 ---
 
-**Airwallex account name may not match the business name.**
+**Een herinnering via PayPal mislukt bij klanten zonder PayPal-account.**
 
-`get_account_details` can return a legal name that does not match the owner's business while the account nickname does. Confirm the account by the nickname or identifiers before treating it as the wrong account; do not stop the run on the legal name alone.
-
----
-
-**Airwallex cannot send a reminder.**
-
-There is no send-reminder or notify tool on an invoice; Airwallex's own billing skill says the same ("no API to email invoices directly"). Every Airwallex-sourced reminder goes out through the owner's mail connector, or comes back as copy, with the invoice's `hosted_url` as the pay link. `hosted_url` only exists when `collection_method` is `CHARGE_ON_CHECKOUT`; an `OUT_OF_BAND` invoice may have only `pdf_url` — link that and tell the owner the customer will pay by bank transfer. `create_payment_link` does take a `shopper_email` that emails the link from Airwallex — do not use it here; the reminder is the owner's message, in the owner's voice, from the owner's mailbox.
+Herinneringen via PayPal werken alleen als de klant een actief PayPal-account
+heeft. Geeft PayPal een fout bij het versturen, zet dan een conceptmail klaar
+en meld dat: "Versturen via PayPal mislukt voor [klant]; in plaats daarvan
+klaargezet als concept in [mailprogramma]." Laat de herinnering nooit
+stilletjes vallen.
 
 ---
 
-**Two Airwallex connectors exist; the owner wants the production one.**
+**Stripe en het boekhoudpakket kunnen dezelfde factuur hebben.**
 
-There are two: **airwallex** (production account, `mcp.airwallex.com/mcp`) and **airwallex-developer** (sandbox plus docs). The plugin declares the production one. Airwallex's own guidance is to take tool names from the connected server's tool list rather than assume them, so on first use confirm `list_billing_invoices`, `retrieve_billing_customer`, and `create_payment_link` exist by name and adapt if the production server names them differently. If the owner connected the developer connector by mistake, every figure is sandbox data: say so and stop.
+Is Stripe gekoppeld en staat een klant zowel in de debiteuren van het
+boekhoudpakket als bij de vervallen posten in Stripe, dan kan het dezelfde
+factuur in twee systemen zijn. Vergelijk eerst op factuurnummer; is er geen
+match op nummer, vergelijk dan op bedrag plus vervaldatum. Bij twijfel: meld
+het aan de ondernemer en stuur maar één herinnering, niet twee.
+
+---
+
+**De PayPal-API geeft een 429-fout (snelheidslimiet).**
+
+De PayPal-koppeling beperkt het aantal aanvragen streng als de gevraagde
+periode breed is. De meest voorkomende oorzaak is 14 tot 30 dagen aan
+transacties in één aanroep opvragen.
+
+*Oplossing:* vraag altijd op met `transaction_status: S` (alleen afgerond) en
+een **periode van 7 dagen** tot en met vandaag. Dat is de standaard in de
+werkwijze.
+
+*Opnieuw proberen:* geeft een opvraging over 7 dagen een 429, probeer het dan
+meteen opnieuw met een **periode van 3 dagen**. Een smallere periode maakt het
+antwoord kleiner en lukt meestal.
+
+*Terugval:* geeft ook de poging met 3 dagen een 429, sla de PayPal-vergelijking
+deze run dan helemaal over. Markeer elke klant in de reeks in de
+overzichtstabel met "PayPal niet beschikbaar, zelf controleren". Ga verder met
+de score op basis van alleen het boekhoudpakket. Laat het voorbehoud nooit
+stilletjes vallen: de ondernemer moet weten dat de vergelijking is
+overgeslagen voordat hij iets laat versturen.
+
+---
+
+**Een consument krijgt incassokosten zonder 14-dagenbrief.**
+
+Een herinnering die incassokosten aankondigt of rekent bij een consument,
+zonder dat eerst een geldige 14-dagenbrief is verstuurd, kan ertoe leiden dat
+de ondernemer die kosten niet mag rekenen. Zet nooit incassokosten in een
+gewone herinnering. Stel bij een consument de 14-dagenbrief voor als aparte
+stap (`tone-matching.md`) en laat de inhoud controleren
+(`../../../shared/nl-fiscaal-kader.md`).
+
+---
+
+**Een betaallink of IBAN in de herinnering verzinnen.**
+
+Een herinnering zonder betaalgegevens is onhandig; een herinnering met een
+verkeerd rekeningnummer is schadelijk. Neem de betaallink en het IBAN alleen
+uit de factuur of het boekhoudpakket. Zijn ze er niet, laat de plek dan leeg
+en zeg dat de ondernemer ze moet invullen.

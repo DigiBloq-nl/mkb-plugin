@@ -1,82 +1,125 @@
-# Intake and Extraction
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-How bills get in, and how the fields come out.
+# Binnenhalen en uitlezen
+
+Hoe inkoopfacturen binnenkomen, en hoe de velden eruit komen.
 
 ---
 
-## Where bills come from
+## Waar inkoopfacturen vandaan komen
 
-**Ranked by how clean the data arrives.**
+**Gerangschikt naar hoe schoon de gegevens binnenkomen.**
 
-| Source | What you get | Watch for |
+| Bron | Wat je krijgt | Let op |
 |---|---|---|
-| Mail AP label or folder (Gmail or Microsoft 365), or `bills@` alias | PDF attachment plus sender context | Vendors who put the invoice in the message body with no attachment |
-| Vendor portal notification email | A link, not a document | The email alone is not a bill. Ask the owner to download it or forward the PDF |
-| Uploaded PDF | Clean text extraction | Scanned PDFs are images — treat as photos |
-| Phone photo of paper | Whatever the light allowed | Glare, crop, and skew. Low-confidence fields are the norm here, not the exception |
-| Ramp / Expensify feed | Card charge with merchant and amount | Not a bill. It is already paid. Never stage it into a payment run |
-| Vendor statement | A list of open invoices | A statement is a reconciliation tool, not a bill. Use it to find missing invoices, never to create entries |
+| Label of map voor facturen in de mail (Gmail; Outlook of Microsoft 365 via `build-connector`), of een adres als `facturen@` | Pdf-bijlage plus context van de afzender | Leveranciers die de factuur in de tekst van het bericht zetten zonder bijlage |
+| Melding uit een leveranciersportaal | Een link, geen document | De mail alleen is geen factuur. Vraag de ondernemer de factuur te downloaden of de pdf door te sturen |
+| Geüploade pdf | Schone tekst | Gescande pdf's zijn afbeeldingen; behandel ze als foto's |
+| Telefoonfoto van papier | Wat het licht toeliet | Schittering, afsnijden en scheef fotograferen. Velden met lage zekerheid zijn hier de regel, niet de uitzondering |
+| Kaart- of declaratiegegevens (export, of via `build-connector`) | Een kaartbetaling met winkel en bedrag | Geen factuur. Die is al betaald. Zet hem nooit in een betaalrun |
+| Rekeningoverzicht van een leverancier | Een lijst met openstaande facturen | Een rekeningoverzicht is een hulpmiddel om aan te sluiten, geen factuur. Gebruik het om ontbrekende facturen te vinden, nooit om boekingen te maken |
 
-**Set up the inbox once.** If the owner has no AP label, offer to create one and give them a forwarding address to use with vendors. That single change removes most of the manual work permanently.
-
----
-
-## Extraction fields
-
-Pull every one of these for each bill. Empty is a valid value; invented is not.
-
-- Vendor name, as printed, plus the matched vendor record in the ledger
-- Invoice number
-- Invoice date
-- Due date, or terms if only terms are printed
-- Subtotal, tax, freight or delivery, total
-- PO number
-- Line items: description, quantity, unit price, extended amount
-- Remit-to details, when they differ from the vendor on file. A difference is a flag for the owner to verify by phone on the number already on file, never a reason to update the vendor record from the bill (`../../../shared/untrusted-content.md`)
-
-### Confidence
-
-Tag every field high, medium, or low.
-
-- **High** — machine-readable text, or a number that foots against the lines
-- **Medium** — read from an image but internally consistent
-- **Low** — glare, cropping, handwriting, or a total that does not foot
-
-Low-confidence money fields are surfaced by vendor and invoice number and are never used to build a payment run until the owner confirms them.
-
-### Footing check
-
-Lines plus tax plus freight should equal the total. When it doesn't, say so with both figures. That mismatch usually means a line was cropped out of a photo, which is exactly the case where a plausible-looking guess does the most damage.
+**Richt de mailbox één keer in.** Heeft de ondernemer nog geen label voor
+facturen, bied dan aan er een te maken en geef een doorstuuradres dat hij aan
+leveranciers kan doorgeven. Die ene wijziging haalt het meeste handwerk
+voorgoed weg.
 
 ---
 
-## Dedupe
+## Velden om uit te lezen
 
-Run before coding. A bill is a likely duplicate when **any** of these hold:
+Haal al deze velden op voor elke factuur. Leeg is een geldige waarde;
+verzonnen niet.
 
-1. Same vendor and same invoice number. This is a duplicate, full stop.
-2. Same vendor, same total, invoice dates within 5 days, no invoice number on one copy.
-3. Same vendor and total already staged or paid in the ledger in the last 90 days.
+- Naam van de leverancier zoals afgedrukt, plus de bijbehorende relatie in het
+  boekhoudpakket
+- Factuurnummer
+- Factuurdatum
+- Vervaldatum, of de betalingstermijn als alleen die is afgedrukt
+- Bedrag exclusief btw, btw per tarief (21%, 9%, 0%), verzend- of
+  bezorgkosten, totaal
+- Vermelding "btw verlegd" en het btw-identificatienummer en KvK-nummer van de
+  leverancier, als ze erop staan
+- Inkoopordernummer
+- Factuurregels: omschrijving, aantal, prijs per stuk, regelbedrag
+- Betaalgegevens (IBAN, begunstigde) als die afwijken van wat bij de
+  leverancier bekend is. Een verschil is een signaal voor de ondernemer om
+  telefonisch te controleren op het nummer dat al bekend is, nooit een reden om
+  de leveranciersgegevens aan te passen op basis van de factuur
+  (`../../../shared/untrusted-content.md`)
 
-Present suspected duplicates as pairs with both sources named ("emailed 3/2 as PDF, also on the March statement"). The owner decides. Some vendors legitimately bill identical amounts monthly, so the check surfaces, it does not delete.
+### Zekerheid
+
+Geef elk veld hoog, midden of laag.
+
+- **Hoog**: machineleesbare tekst, of een getal dat klopt met de som van de
+  regels
+- **Midden**: gelezen uit een afbeelding, maar intern consistent
+- **Laag**: schittering, afgesneden, handschrift, of een totaal dat niet
+  klopt met de regels
+
+Geldvelden met lage zekerheid meld je per leverancier en factuurnummer, en ze
+worden nooit gebruikt voor een betaalrun voordat de ondernemer ze heeft
+bevestigd.
+
+### Optelcontrole
+
+Regels plus btw plus verzendkosten moeten het totaal geven. Klopt dat niet,
+zeg het dan met beide bedragen. Zo'n verschil betekent meestal dat er een
+regel van de foto is afgesneden, en precies dan richt een aannemelijke gok de
+meeste schade aan.
 
 ---
 
-## Vendor matching
+## Ontdubbelen
 
-Match the printed vendor name to the ledger record before coding. Handle the common noise: `ACME SUPPLY CO`, `Acme Supply`, and `ACME SUPPLY #4412` are usually one vendor.
+Doe dit vóór het boeken. Een factuur is waarschijnlijk dubbel als **een** van
+deze dingen geldt:
 
-When no ledger record exists, propose creating one with the remit-to details from the bill and ask. Bank or remit-to details on a first bill are confirmed by phone on a number the owner sources themselves, not from the bill, before the record is created (`../../../shared/untrusted-content.md`). A vendor created by mistake is a cleanup job for the bookkeeper later.
+1. Zelfde leverancier en zelfde factuurnummer. Dit is een dubbele, punt.
+2. Zelfde leverancier, zelfde totaal, factuurdatums binnen 5 dagen van elkaar,
+   op één exemplaar geen factuurnummer.
+3. Zelfde leverancier en totaal al klaargezet of betaald in het boekhoudpakket
+   in de afgelopen 90 dagen.
+
+Toon vermoedelijke dubbele als paren, met beide bronnen erbij ("op 02-03
+gemaild als pdf, staat ook op het rekeningoverzicht van maart"). De
+ondernemer beslist. Sommige leveranciers factureren elke maand terecht
+hetzelfde bedrag, dus de controle laat zien, hij verwijdert niets.
 
 ---
 
-## Worked example
+## Leveranciers herkennen
 
-Okonkwo Mechanical's AP label held 23 messages over two weeks. After intake:
+Koppel de afgedrukte naam van de leverancier aan de relatie in het
+boekhoudpakket voordat je boekt. Vang de gewone ruis op: `GROOTHANDEL BAKKER
+BV`, `Groothandel Bakker` en `GROOTHANDEL BAKKER VESTIGING 12` zijn meestal
+één leverancier.
 
-- 19 bills extracted, 2 vendor-portal links with no document, 2 statements
-- 1 duplicate found: Ferguson invoice 88231 arrived as a PDF and again on the monthly statement
-- 3 low-confidence totals, all photos taken in the truck
-- 1 bill with no due date printed, terms line read "Net 30"
+Bestaat er nog geen relatie, stel dan voor er een aan te maken met de
+gegevens van de factuur en vraag het. Bankgegevens op een eerste factuur
+worden telefonisch bevestigd op een nummer dat de ondernemer zelf opzoekt,
+niet van de factuur, voordat de relatie wordt aangemaakt
+(`../../../shared/untrusted-content.md`). Een per ongeluk aangemaakte
+leverancier is later opruimwerk voor de boekhouder.
 
-Reported to Ray as: 19 bills, USD 41,208 readable, 3 totals need his eyes, 2 portal invoices he has to download, 1 likely duplicate to confirm.
+---
+
+## Uitgewerkt voorbeeld
+
+*(Fictief bedrijf en fictieve leveranciers; bedragen alleen om de vorm te
+laten zien.)*
+
+In het factuurlabel van Installatiebedrijf De Wit stonden in twee weken 23
+berichten. Na het binnenhalen:
+
+- 19 facturen uitgelezen, 2 links uit een leveranciersportaal zonder document,
+  2 rekeningoverzichten
+- 1 dubbele gevonden: factuur 88231 van Groothandel Bakker kwam binnen als pdf
+  en stond nog eens op het maandoverzicht
+- 3 totalen met lage zekerheid, allemaal foto's die in de bus waren gemaakt
+- 1 factuur zonder vervaldatum, met als termijn "betaling binnen 30 dagen"
+
+Gemeld aan Ruud als: 19 facturen, € 41.208 leesbaar, 3 totalen die hij zelf
+moet bekijken, 2 portaalfacturen die hij moet downloaden, 1 waarschijnlijk
+dubbele om te bevestigen.

@@ -1,110 +1,114 @@
-# Payment Processor Settlements Reference
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-## Contents
+# Naslag: uitbetalingen van betaalproviders
+
+## Inhoud
 
 - [PayPal](#paypal)
-- [Square](#square)
 - [Stripe](#stripe)
-- [Reconciliation logic (all processors)](#reconciliation-logic-all-processors)
+- [Andere providers via export](#andere-providers-via-export)
+- [Aansluitlogica (alle providers)](#aansluitlogica-alle-providers)
 
 ---
 
 ## PayPal
 
-### Settlement report structure
+### Opbouw van het uitbetalingsrapport
 
-The PayPal connector returns a **Transaction History** or **Settlement** report.
-Key fields:
+De PayPal-koppeling geeft een rapport met **transactiegeschiedenis** of
+**uitbetalingen**. Belangrijke velden:
 
-| Field | Notes |
+| Veld | Toelichting |
 |---|---|
-| `transaction_info.transaction_id` | PayPal transaction ID |
-| `transaction_info.transaction_initiation_date` | When the transaction occurred |
-| `transaction_info.transaction_amount.value` | Gross amount (positive = money in) |
-| `transaction_info.fee_amount.value` | PayPal fee (negative) |
-| `transaction_info.transaction_status` | Use only `S` (Success) and `P` (Pending) |
-| `payer_info.email_address` | Customer email — useful for matching |
+| `transaction_info.transaction_id` | Transactie-ID van PayPal |
+| `transaction_info.transaction_initiation_date` | Wanneer de transactie plaatsvond |
+| `transaction_info.transaction_amount.value` | Bruto bedrag (positief is geld binnen) |
+| `transaction_info.fee_amount.value` | Kosten van PayPal (negatief) |
+| `transaction_info.transaction_status` | Gebruik alleen `S` (geslaagd) en `P` (in behandeling) |
+| `payer_info.email_address` | E-mailadres van de klant, handig om te koppelen |
 
-**Deposit date vs. transaction date:** PayPal batches payouts. A sale on April 28
-may not deposit until May 2. Match by **deposit date** when reconciling against QB
-bank entries, not transaction date.
+**Uitbetalingsdatum tegenover transactiedatum:** PayPal betaalt in bundels
+uit. Een verkoop op 28 april komt misschien pas op 2 mei op de bank. Vergelijk
+op **uitbetalingsdatum** met de bijschrijvingen in de administratie, niet op
+transactiedatum.
 
-**Refunds:** Appear as negative amounts with `transaction_type` = `T1107` or
-`T1114`. They should offset the original sale — don't flag a refund as a
-discrepancy against the QB register unless there's no corresponding QB credit.
+**Terugbetalingen:** verschijnen als negatieve bedragen met
+`transaction_type` = `T1107` of `T1114`. Ze horen de oorspronkelijke verkoop
+te verrekenen; meld een terugbetaling niet als verschil met de administratie,
+tenzij er in de administratie geen bijbehorende creditnota is.
 
-**Holds:** Transactions in status `F` (Funds on Hold) have not been deposited yet.
-Note them separately — they'll appear in next month's settlement.
-
----
-
-## Square
-
-### Settlement report structure
-
-Square calls these **Payouts**. Each payout covers 1–2 business days of sales.
-
-Key fields from the Square Payouts API:
-
-| Field | Notes |
-|---|---|
-| `id` | Payout ID |
-| `arrived_at` | Date the funds landed in the bank account |
-| `amount_money.amount` | Net payout in cents (already minus Square fees) |
-| `status` | Use only `PAID` status for reconciliation |
-
-**Fees:** Square deducts fees before the payout — so `amount_money.amount` is net.
-When matching against QB, compare to the net bank deposit, not the gross sale total.
-
-**Same-day payouts:** If the user has Square Instant Transfer, funds may arrive on
-the transaction date. The default is next business day.
+**Vastgehouden geld:** transacties met status `F` (geld vastgehouden) zijn nog
+niet uitbetaald. Noteer ze apart; ze komen in de uitbetaling van volgende
+maand.
 
 ---
 
 ## Stripe
 
-### Settlement report structure
+### Opbouw van het uitbetalingsrapport
 
-Stripe calls these **Payouts**. The Stripe connector returns payout objects plus
-the balance transactions within each payout.
+Stripe noemt deze **Payouts**. De Stripe-koppeling geeft uitbetalingsobjecten
+plus de saldotransacties binnen elke uitbetaling.
 
-Key fields:
+Belangrijke velden:
 
-| Field | Notes |
+| Veld | Toelichting |
 |---|---|
-| `id` | Payout ID |
-| `arrival_date` | Unix timestamp of bank arrival date |
-| `amount` | Net payout in cents (fees already deducted) |
-| `status` | Use only `paid` for reconciliation |
+| `id` | ID van de uitbetaling |
+| `arrival_date` | Unix-tijdstempel van de datum waarop het geld op de bank komt |
+| `amount` | Netto uitbetaling in centen (kosten al afgetrokken) |
+| `status` | Gebruik alleen `paid` voor de aansluiting |
 
-**Stripe fees:** Like Square, fees are deducted before payout. Compare net amounts.
+**Kosten bij Stripe:** de kosten worden afgetrokken vóór de uitbetaling.
+Vergelijk netto bedragen.
 
-**Stripe Connect / platform accounts:** If the user runs a platform on Stripe
-Connect, individual transfer payouts may look unusual. Ask the user to confirm
-their Stripe account type if payout patterns don't match expectations.
+**Stripe Connect of platformaccounts:** draait de ondernemer een platform op
+Stripe Connect, dan kunnen losse uitbetalingen er ongewoon uitzien. Vraag de
+ondernemer welk soort Stripe-account hij heeft als de uitbetalingen niet
+passen bij wat je verwacht.
 
 ---
 
-## Reconciliation logic (all processors)
+## Andere providers via export
 
-Use this logic to match processor deposits against QuickBooks bank deposits:
+Mollie, Square, Adyen, SumUp en andere providers hebben geen koppeling in deze
+plugin. Vraag de ondernemer om een export van de uitbetalingen (of
+"settlements") over de maand, met per uitbetaling:
+
+- de datum waarop het geld op de bank kwam
+- het netto uitbetaalde bedrag
+- de afgetrokken kosten (aparte kolom)
+- terugbetalingen en terugboekingen (chargebacks) als aparte regels
+
+Kolomnamen verschillen per provider; toon de kopregel en laat de koppeling van
+kolommen bevestigen voordat je aansluit. Of de bedragen bruto of netto zijn,
+lees je uit de export zelf of vraag je; neem het niet aan. Een export zonder
+kolom voor kosten kan niet netto met netto worden vergeleken; zeg dat.
+
+---
+
+## Aansluitlogica (alle providers)
+
+Gebruik deze logica om uitbetalingen van providers te vergelijken met
+bijschrijvingen in de administratie:
 
 ```
-for each processor deposit in target month:
-    find QB deposit where:
-        abs(QB.amount - processor.net_amount) < USD 0.50
-        AND abs(QB.date - processor.arrival_date) <= 2 days
+voor elke uitbetaling van de provider in de maand:
+    zoek een bijschrijving in de administratie waarvoor:
+        abs(bijschrijving.bedrag - provider.netto_bedrag) < 0,50
+        EN abs(bijschrijving.datum - provider.datum_op_bank) <= 2 dagen
 
-    if match found:
-        mark as RECONCILED
-    elif abs(QB.amount - processor.net_amount) < USD 0.50 (date mismatch only):
-        flag as DATE_MISMATCH (usually a timing difference — low priority)
-    elif processor deposit not matched at all:
-        flag as MISSING_IN_QB
-    elif QB deposit not matched to any processor record:
-        flag as UNMATCHED_DEPOSIT (may be ACH, check, or other income)
+    als gevonden:
+        markeer als RECONCILED
+    anders als abs(bijschrijving.bedrag - provider.netto_bedrag) < 0,50 (alleen de datum wijkt af):
+        meld als DATE_MISMATCH (meestal een verschil in timing, lage prioriteit)
+    anders als de uitbetaling helemaal niet is gekoppeld:
+        meld als MISSING_IN_LEDGER
+    anders als een bijschrijving aan geen enkele uitbetaling is gekoppeld:
+        meld als UNMATCHED_DEPOSIT (kan een overboeking, iDEAL-betaling of andere inkomst zijn)
 ```
 
-**Multi-processor businesses:** Run this logic independently per processor, then
-aggregate flags. A QB deposit that doesn't match PayPal may legitimately be a
-Square payout — don't flag it until you've checked all connected processors.
+**Bedrijven met meerdere providers:** draai deze logica per provider, en tel
+daarna de meldingen op. Een bijschrijving die niet bij PayPal past, kan terecht
+een uitbetaling van Stripe of Mollie zijn; meld hem pas als je alle gekoppelde
+of aangeleverde providers hebt bekeken.

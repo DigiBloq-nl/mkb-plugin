@@ -1,77 +1,113 @@
-# Payment Run
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Proposing what to pay, and the gate in front of it.
+# Betaalrun
 
----
-
-## The gate
-
-Staging coded bills and proposing a payment are two separate approvals with two separate questions.
-
-1. **Coding gate:** "Stage 19 bills totaling USD 41,208 as unpaid bills in QuickBooks?"
-2. **Payment gate:** "Pay these 11 bills, USD 22,140 out of the operating account on Thursday?"
-
-Collapsing these is the single worst thing this skill could do. An owner who says yes to bookkeeping has not said yes to money leaving. Ask twice, always, even when the owner says to just handle it — and if they do say that, explain once why the second question still gets asked.
-
-**State the total before the question, not after.** The dollar amount is what the owner is actually deciding.
+Voorstellen wat er betaald wordt, en het goedkeuringsmoment ervoor.
 
 ---
 
-## Building the proposal
+## Het goedkeuringsmoment
 
-Order bills into the run by this logic:
+Geboekte facturen klaarzetten en een betaling voorstellen zijn twee aparte
+goedkeuringen met twee aparte vragen.
 
-1. **Already late** — anything past due, with how late and any relationship risk noted
-2. **Early-pay discount worth taking** — 2/10 net 30 on a USD 10,000 bill is USD 200 for paying 20 days early. Show the dollar value, not the terms code
-3. **Due within the run window** — normally the next 7 to 14 days
-4. **Everything else** — hold
+1. **Boekingsmoment:** "Zal ik 19 facturen, samen € 41.208, als openstaande
+   inkoopfacturen klaarzetten in Moneybird?"
+2. **Betaalmoment:** "Deze 11 facturen betalen, € 22.140 van de
+   bedrijfsrekening op donderdag?"
 
-Exclude automatically:
+Die twee samenvoegen is het ergste wat deze skill kan doen. Een ondernemer die
+ja zegt tegen de boekhouding, heeft geen ja gezegd tegen geld dat de deur
+uitgaat. Vraag het altijd twee keer, ook als de ondernemer zegt "regel het
+maar". Zegt hij dat, leg dan één keer uit waarom de tweede vraag toch komt.
 
-- Bills with unresolved exceptions
-- Bills with a low-confidence total
-- Anything already paid by card through Ramp or Expensify
-- Bills in active dispute
-
-Say what was excluded and why. A silently dropped bill becomes a late bill.
-
----
-
-## Cash awareness
-
-When `cash-flow-snapshot` data is available, show the balance after the run and whether payroll still clears. When it is not available, say that plainly rather than implying the run is affordable.
-
-If the proposed run would take the balance below the owner's stated floor, say so before asking, and offer a trimmed version. Do not just present a smaller run without explaining what was held back — the owner needs to know a vendor is waiting.
+**Noem het totaal vóór de vraag, niet erna.** Het bedrag is waar de
+ondernemer echt over beslist.
 
 ---
 
-## Payment methods
+## Het voorstel opbouwen
 
-Group by how each vendor gets paid: ACH, check, card, or vendor portal. The owner executes the payment in their bank or ledger; this skill stages and proposes.
+Zet de facturen in deze volgorde in de run:
 
-**No payment is ever initiated here.** Even where a connector technically allows it, the owner presses the button. That boundary is worth more than the two minutes it saves.
+1. **Al te laat**: alles wat vervallen is, met hoe laat en of de relatie
+   risico loopt
+2. **Korting voor snelle betaling die de moeite waard is**: 2% korting bij
+   betaling binnen 10 dagen op een factuur van € 10.000 is € 200 voor 20 dagen
+   eerder betalen. Toon de waarde in euro, niet de afkorting van de
+   voorwaarde
+3. **Vervalt binnen de periode van de run**: normaal de komende 7 tot 14
+   dagen
+4. **Al het andere**: wacht
+
+Automatisch uitsluiten:
+
+- Facturen met onopgeloste afwijkingen
+- Facturen met een totaal met lage zekerheid
+- Alles wat al met een kaart is betaald of als declaratie is vergoed
+- Facturen waarover een geschil loopt
+
+Zeg wat is uitgesloten en waarom. Een stilletjes weggelaten factuur wordt een
+te late factuur.
 
 ---
 
-## Short pays and disputes
+## Weten wat er op de rekening staat
 
-When the owner wants to pay part of a bill:
+Als er gegevens van `cash-flow-snapshot` zijn, laat dan het saldo na de run
+zien en of de lonen nog betaald kunnen worden. Zijn die er niet, zeg dat dan
+gewoon, in plaats van te suggereren dat de run betaalbaar is.
 
-- Record the amount being paid and the amount held
-- Draft the note to the vendor explaining the short pay, with the invoice number and the specific line — read the shared voice profile at `../../../shared/voice-profile.md` before writing it
-- Hold the note for approval
-- Keep the disputed balance visible in aging so it does not quietly age into a collections call
+Zou de voorgestelde run het saldo onder de ondergrens brengen die de ondernemer
+heeft opgegeven, zeg dat dan vóór de vraag en bied een kortere versie aan.
+Leg altijd uit wat er is tegengehouden: de ondernemer moet weten dat er een
+leverancier wacht.
 
 ---
 
-## Worked example
+## Betaalwijzen
 
-Ray's Thursday run, proposed:
+Groepeer per manier waarop de leverancier wordt betaald: SEPA-overboeking,
+automatische incasso, kaart of leveranciersportaal. Facturen met een
+automatische incasso worden door de leverancier zelf afgeschreven; neem ze op
+in het kasbeeld, maar zet er geen overboeking voor klaar. De ondernemer voert
+de betaling uit in zijn bank of boekhoudpakket; deze skill zet klaar en stelt
+voor.
 
-- 11 bills, USD 22,140 total
-- 2 past due: Johnstone USD 1,880 (18 days), Ferguson USD 940 (7 days)
-- 1 discount available: Watsco USD 6,200 at 2/10, worth USD 124 if paid by Friday
-- 3 held: two with quantity variances, one with an unreadable total
-- Balance after run, per the cash snapshot: USD 31,400, payroll of USD 18,900 clears on the 15th
+**Hier wordt nooit een betaling gestart.** Ook als een koppeling het
+technisch toelaat, drukt de ondernemer zelf op de knop. Die grens is meer waard
+dan de twee minuten die het scheelt.
 
-Asked as: "That's USD 22,140 out on Thursday, leaving USD 31,400 against an USD 18,900 payroll on the 15th. Send it?"
+---
+
+## Gedeeltelijke betalingen en geschillen
+
+Als de ondernemer een deel van een factuur wil betalen:
+
+- Leg vast welk bedrag wordt betaald en welk bedrag wordt vastgehouden
+- Stel het bericht aan de leverancier op waarin je de gedeeltelijke betaling
+  uitlegt, met het factuurnummer en de precieze regel. Lees eerst het gedeelde
+  stemprofiel in `../../../shared/voice-profile.md`
+- Houd het bericht vast voor goedkeuring
+- Houd het betwiste bedrag zichtbaar in de ouderdomsanalyse, zodat het niet
+  ongemerkt veroudert tot een incassozaak
+
+---
+
+## Uitgewerkt voorbeeld
+
+*(Fictieve leveranciers; bedragen alleen om de vorm te laten zien.)*
+
+De donderdagrun van Ruud, voorgesteld:
+
+- 11 facturen, samen € 22.140
+- 2 vervallen: Jansen Filters € 1.880 (18 dagen), Groothandel Bakker € 940
+  (7 dagen)
+- 1 korting mogelijk: Klimaatgroothandel Noord € 6.200 met 2% bij betaling
+  binnen 10 dagen, € 124 waard bij betaling vóór vrijdag
+- 3 tegengehouden: twee met een aantalverschil, één met een onleesbaar totaal
+- Saldo na de run, volgens het kasoverzicht: € 31.400; de lonen van € 18.900
+  op de 25e kunnen worden betaald
+
+Gevraagd als: "Dat is € 22.140 op donderdag de deur uit, dan blijft er
+€ 31.400 over tegenover € 18.900 aan lonen op de 25e. Klaarzetten?"

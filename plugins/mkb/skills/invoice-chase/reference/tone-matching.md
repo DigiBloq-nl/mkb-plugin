@@ -1,44 +1,77 @@
-# Tone Matching
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Scoring logic and email tone guidelines for invoice-chase.
+# Toon afstemmen
 
-## Scoring
+Rekenregels voor de score en richtlijnen voor de toon van de mails in
+invoice-chase.
 
-Score each customer using QuickBooks payment history for the last 12 months. Require a minimum of 3 invoices to score; fewer than 3 defaults to `occasionally-late`.
+## Score
 
-| Score | Criteria |
+Geef elke klant een score op basis van het betaalgedrag in het boekhoudpakket
+over de laatste 12 maanden. Er zijn minimaal 3 facturen nodig voor een score;
+met minder dan 3 wordt het `occasionally-late`.
+
+| Score | Criterium |
 |---|---|
-| `good-payer` | Paid on time or early in ≥ 75% of invoices |
-| `occasionally-late` | Paid late in 25–50% of invoices, or fewer than 3 invoices on record |
-| `repeat-late` | Paid late in > 50% of invoices |
+| `good-payer` | Op tijd of eerder betaald bij 75% of meer van de facturen |
+| `occasionally-late` | Te laat betaald bij 25% tot en met 50% van de facturen, of minder dan 3 facturen bekend |
+| `repeat-late` | Te laat betaald bij meer dan 50% van de facturen |
 
-"On time" means payment received on or before the invoice due date.
+"Op tijd" betekent dat de betaling op of vóór de vervaldatum van de factuur is
+ontvangen.
 
-## Tone by score
+## Toon per score
 
-| Score | Tone | Character |
+| Score | Toon | Karakter |
 |---|---|---|
-| `good-payer` | Gentle | Friendly, assumes oversight. Opens with grace. |
-| `occasionally-late` | Neutral | Professional, no judgment. Factual follow-up. |
-| `repeat-late` | Firm | Direct, states a deadline. No warmth, no accusation. |
+| `good-payer` | Vriendelijk | Hartelijk, gaat uit van een vergissing. Begint welwillend. |
+| `occasionally-late` | Neutraal | Zakelijk, zonder oordeel. Feitelijke opvolging. |
+| `repeat-late` | Stellig | Direct, noemt een uiterste datum. Niet warm, niet beschuldigend. |
 
-## Subject lines
+## Onderwerpregels
 
-- Gentle: `Quick reminder: Invoice #[N] for $[amount]`
-- Neutral: `Following up: Invoice #[N] — $[amount] past due`
-- Firm: `Past due notice: Invoice #[N] — $[amount] ([X] days overdue)`
+- Vriendelijk: `Herinnering: factuur [N] van € [bedrag]`
+- Neutraal: `Opvolging: factuur [N] van € [bedrag] is vervallen`
+- Stellig: `Betalingsachterstand: factuur [N] van € [bedrag] ([X] dagen over de vervaldatum)`
 
-## Body structure (all tones)
+## Opbouw van de tekst (elke toon)
 
-Every reminder includes: invoice number(s), total amount due, original due date, days overdue, and payment link or instructions.
+Elke herinnering bevat: factuurnummer(s), totaal openstaand bedrag, de
+oorspronkelijke vervaldatum, het aantal dagen te laat, en een betaallink of
+de betaalgegevens (IBAN van de ondernemer en het factuurnummer als kenmerk,
+uit het boekhoudpakket, nooit verzonnen).
 
-Tone-specific additions:
-- **Gentle**: one acknowledgment sentence ("I know things get busy")
-- **Neutral**: none — facts only
-- **Firm**: one deadline sentence ("Please remit by [date]")
+Aanvullingen per toon:
+- **Vriendelijk**: één zin begrip ("Het kan druk zijn, dat snap ik")
+- **Neutraal**: geen, alleen feiten
+- **Stellig**: één zin met een uiterste datum ("Wil je het bedrag uiterlijk
+  [datum] overmaken?")
 
-One call to action per email. Never two.
+Eén oproep tot actie per mail. Nooit twee.
 
-## Consolidation rule
+## De 14-dagenbrief (consumenten)
 
-If a customer has multiple overdue invoices, combine into one email. List each invoice (number, amount, due date), then state the combined total. Use the customer's score, not the most overdue invoice's score.
+Is de klant een consument en wil de ondernemer buitengerechtelijke
+incassokosten kunnen rekenen, dan is een gewone herinnering niet genoeg: eerst
+moet een aanmaning met een betaaltermijn van 14 dagen worden verstuurd, met
+daarin wat er gebeurt als er niet wordt betaald (de 14-dagenbrief, Wet
+incassokosten). Regels voor de skill:
+
+- Stel de 14-dagenbrief alleen voor bij een consument, en alleen als aparte
+  stap die de ondernemer bewust kiest.
+- Neem de verplichte inhoud en de hoogte van de incassokosten niet uit je
+  geheugen. Verwijs naar `../../../shared/nl-fiscaal-kader.md` en neem de
+  markering `[te controleren]` over. Vul geen bedrag aan incassokosten in dat
+  de ondernemer niet zelf heeft gecontroleerd.
+- Noem in de brief geen uiterste datum die je zelf hebt uitgerekend. Wanneer
+  de termijn van 14 dagen precies begint te lopen, laat je de ondernemer
+  vaststellen `[te controleren]`.
+- Bij bedrijven is geen 14-dagenbrief nodig; daar gelden de afspraken uit de
+  overeenkomst of de algemene voorwaarden. Verwijs daarnaar en citeer ze
+  letterlijk, of laat het weg.
+
+## Regel voor samenvoegen
+
+Heeft een klant meerdere vervallen facturen, voeg ze dan samen in één mail.
+Noem elke factuur (nummer, bedrag, vervaldatum) en daarna het totaal. Gebruik
+de score van de klant, niet die van de oudste factuur.

@@ -1,113 +1,147 @@
-# Gotchas
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Common mistakes and edge cases in month-end close. Each entry has the pattern,
-the reason it matters, and a Bad / Good example.
+# Valkuilen
 
----
+Gewone fouten en randgevallen bij de maandafsluiting. Elke valkuil heeft het
+patroon, de reden waarom het ertoe doet, en een voorbeeld van fout en goed.
 
-## Gotcha: Flagging split transactions as duplicates
-
-**Why it matters:** A single purchase split across multiple GL categories appears
-as multiple rows in a QuickBooks export — same vendor, same date, different amounts.
-Flagging these as duplicates sends the owner on a wild goose chase.
-
-### ✗ Bad
-
-> Flagged as duplicate: Office Depot USD 47.50 on March 12 and Office Depot USD 62.50
-> on March 12 — same vendor, same date.
-
-Both rows share the same `TxnID` — they're splits of a USD 110 purchase across
-"Office Supplies" and "Equipment."
-
-### ✓ Good
-
-Before flagging duplicates, group rows by the ledger's transaction id (`TxnID` in
-QuickBooks). Only compare transactions with distinct IDs. Splits of the same
-transaction are never duplicates. In Xero a split is one document whose
-`line_item_cardinality` is above 1: compare documents, never lines.
+*(Namen en bedragen hieronder zijn fictief.)*
 
 ---
 
-## Gotcha: Scanning bank lines for duplicates in a Xero ledger
+## Valkuil: gesplitste transacties als dubbel melden
 
-**Why it matters:** A bill entered twice in Xero sits as two unpaid documents and
-produces no bank line until one is paid. A bank-side scan reports the ledger clean
-while the duplicate waits to be paid twice.
+**Waarom het ertoe doet:** één aankoop die over meerdere grootboekrekeningen is
+verdeeld, verschijnt in een export als meerdere regels: zelfde leverancier,
+zelfde datum, verschillende bedragen. Die als dubbel melden stuurt de
+ondernemer op een zinloze zoektocht.
 
-### ✗ Bad
+### Fout
 
-> Scanned 212 bank transactions for the month. No duplicate pairs found.
+> Gemeld als dubbel: Kantoorvakhandel Noord € 47,50 op 12 maart en
+> Kantoorvakhandel Noord € 62,50 op 12 maart, zelfde leverancier, zelfde
+> datum.
 
-The duplicate is in the bills list, not the bank feed.
+Beide regels hebben hetzelfde transactie-ID: het zijn delen van één aankoop van
+€ 110 over "Kantoorartikelen" en "Inventaris".
 
-### ✓ Good
+### Goed
 
-For a Xero ledger, scan bills and invoices: same contact, same total, within 5
-days, both unpaid or one already paid inside the window (the paid-once-about-to-be-
-paid-twice case is the costly one). Say what was scanned ("bills and invoices, not bank lines") so
-the owner knows what the clean result covers. Mapping in
+Groepeer regels op het transactie- of boekingsnummer van het pakket voordat je
+dubbele zoekt. Vergelijk alleen transacties met verschillende nummers. Delen
+van dezelfde transactie zijn nooit dubbel. In Xero is een splitsing één
+document met `line_item_cardinality` groter dan 1: vergelijk documenten, nooit
+regels.
+
+---
+
+## Valkuil: in bankregels zoeken naar dubbele in een pakket met documenten
+
+**Waarom het ertoe doet:** een inkoopfactuur die twee keer is ingevoerd (in
+Xero, Moneybird, Digibloq of een ander pakket met documenten) staat als twee
+onbetaalde documenten en levert geen bankregel op tot er een wordt betaald. Een
+zoektocht in de bank meldt de administratie als schoon, terwijl de dubbele
+wacht om twee keer te worden betaald.
+
+### Fout
+
+> 212 bankmutaties van de maand doorzocht. Geen dubbele paren gevonden.
+
+De dubbele zit in de inkoopfacturen, niet in de bankmutaties.
+
+### Goed
+
+Zoek in inkoop- en verkoopfacturen: zelfde contact, zelfde totaal, binnen 5
+dagen, beide onbetaald of een al betaald binnen de periode (het geval
+"één keer betaald, staat op het punt twee keer betaald te worden" is het dure).
+Zeg waarop is gezocht ("inkoop- en verkoopfacturen, geen bankregels"), zodat
+de ondernemer weet wat de schone uitkomst dekt. Uitwerking voor Xero in
 [xero-reconcile.md](xero-reconcile.md).
 
 ---
 
-## Gotcha: Treating a refund as a missing settlement
+## Valkuil: een terugbetaling als ontbrekende uitbetaling zien
 
-**Why it matters:** A PayPal refund appears as a negative transaction in the
-settlement report. If you treat it as an unmatched outflow, you'll flag a
-legitimate refund as a problem.
+**Waarom het ertoe doet:** een terugbetaling via PayPal verschijnt als
+negatieve transactie in het uitbetalingsrapport. Behandel je die als niet
+gekoppelde uitgave, dan meld je een terechte terugbetaling als probleem.
 
-### ✗ Bad
+### Fout
 
-> Flagged: PayPal outflow of –USD 89.00 on March 18 has no matching QB deposit.
-> Possible missing transaction.
+> Gemeld: PayPal-uitgave van −€ 89,00 op 18 maart heeft geen bijbehorende
+> bijschrijving in de administratie. Mogelijk ontbrekende transactie.
 
-The –USD 89.00 is a refund to a customer. It should match a QB credit memo, not
-a deposit.
+De −€ 89,00 is een terugbetaling aan een klant. Die hoort bij een creditnota,
+niet bij een bijschrijving.
 
-### ✓ Good
+### Goed
 
-Separate inflows (positive) from outflows (negative) before reconciling. Match
-negative processor amounts against QB credit memos or refund transactions, not
-deposits. Only flag an unmatched negative if no credit memo exists in QB.
-
----
-
-## Gotcha: Comparing gross PayPal amount to net QB deposit
-
-**Why it matters:** QuickBooks often records the net bank deposit (after PayPal
-fees), but PayPal's transaction report shows the gross sale amount. Comparing
-gross to net will always show a discrepancy equal to the fee.
-
-### ✗ Bad
-
-> Discrepancy: PayPal settlement USD 500.00, QB deposit USD 484.80 — delta USD 15.20.
-> Flagged as reconciliation error.
-
-The USD 15.20 is PayPal's 3.04% processing fee. This is expected and correct.
-
-### ✓ Good
-
-Use the **net payout** field from the PayPal settlement report
-(`transaction_info.transaction_amount.value` minus
-`transaction_info.fee_amount.value`) when comparing to the QB bank deposit.
-If the delta is < USD 0.50 after fee adjustment, mark as RECONCILED.
+Scheid ontvangsten (positief) en uitgaven (negatief) voordat je aansluit.
+Vergelijk negatieve bedragen van de provider met creditnota's of
+terugbetalingen in de administratie, niet met bijschrijvingen. Meld een
+negatief bedrag alleen als er geen creditnota bestaat.
 
 ---
 
-## Gotcha: Advancing past Step 6 when there are unresolved flags
+## Valkuil: het bruto PayPal-bedrag vergelijken met de netto bijschrijving
 
-**Why it matters:** The close packet is the final artifact the owner files or
-shares with their accountant. Exporting it with open flags bakes errors into
-the record.
+**Waarom het ertoe doet:** de administratie boekt vaak de netto storting op de
+bank (na de kosten van PayPal), maar het transactierapport van PayPal toont het
+bruto verkoopbedrag. Bruto met netto vergelijken geeft altijd een verschil ter
+grootte van de kosten.
 
-### ✗ Bad
+### Fout
 
-> Owner hasn't responded about the 3 uncategorized transactions. Generating
-> the close packet now so they have something to look at.
+> Verschil: PayPal-uitbetaling € 500,00, bijschrijving € 484,80, verschil
+> € 15,20. Gemeld als aansluitfout.
 
-### ✓ Good
+De € 15,20 zijn de transactiekosten van PayPal. Dat is verwacht en klopt.
 
-Hold at the Step 6 gate until the owner acknowledges every flag — either
-resolving it ("categorize this as office supplies") or explicitly deferring it
-("mark that as 'to review later'"). Only then export. Open items that the owner
-deferred should appear in the Action Items sheet, not be silently dropped.
+### Goed
+
+Gebruik de **netto uitbetaling** uit het PayPal-rapport
+(`transaction_info.transaction_amount.value` min
+`transaction_info.fee_amount.value`) bij de vergelijking met de bijschrijving
+op de bank. Is het verschil na correctie voor de kosten kleiner dan € 0,50,
+markeer het dan als AANGESLOTEN.
+
+---
+
+## Valkuil: voorbij stap 6 gaan met niet opgeloste meldingen
+
+**Waarom het ertoe doet:** het afsluitpakket is het eindstuk dat de ondernemer
+bewaart of deelt met de boekhouder of accountant. Wie het maakt met open
+meldingen, bakt fouten in het archief.
+
+### Fout
+
+> De ondernemer heeft nog niet gereageerd op de 3 niet gecategoriseerde
+> transacties. Ik maak het pakket nu alvast, dan heeft hij iets om naar te
+> kijken.
+
+### Goed
+
+Wacht bij stap 6 tot de ondernemer elke melding heeft erkend: opgelost ("boek
+dit op kantoorartikelen") of uitdrukkelijk uitgesteld ("zet die op 'later
+bekijken'"). Pas dan maak je het pakket. Uitgestelde posten staan op het
+tabblad Acties en worden niet stilletjes weggelaten.
+
+---
+
+## Valkuil: een btw-tijdvak dat in deze maand eindigt negeren
+
+**Waarom het ertoe doet:** eindigt het btw-tijdvak met deze maand (bij
+kwartaalaangifte maart, juni, september en december), dan zijn niet
+gecategoriseerde posten, inkoopfacturen zonder btw-bedrag en verkopen zonder
+tarief niet alleen een rommeltje in de boeken, maar ook een fout in de
+aangifte.
+
+### Fout
+
+> Maand afgesloten. 6 posten op "Nog te verdelen" uitgesteld naar later.
+
+### Goed
+
+Zeg dat het tijdvak met deze maand eindigt en dat de uitgestelde posten de
+btw-aangifte raken. Bied `/tax-prep` aan als volgende stap
+(`../../../shared/nl-fiscaal-kader.md`). Reken de btw niet zelf uit.

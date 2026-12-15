@@ -1,84 +1,148 @@
-# More sources
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Additional data legs into the same forecast model. The logic is unchanged — these widen what it can see.
+# Meer bronnen
 
-Pull everything in one parallel batch. A forecast that touches five systems serially is a forecast the owner stops waiting for.
+Extra gegevensbronnen voor hetzelfde prognosemodel. De rekenwijze verandert
+niet; deze bronnen vergroten wat het model kan zien.
+
+Haal alles in één keer parallel op. Een prognose die vijf systemen na elkaar
+aanroept, is een prognose waar de ondernemer niet meer op wacht.
 
 ---
 
-## Ledger sources — whichever is connected
+## Boekhoudpakketten: wat er gekoppeld is
 
-Ledgers are peers (`../../../shared/connector-neutrality.md`). Whichever is connected supplies the ledger legs.
+Boekhoudpakketten zijn gelijkwaardig
+(`../../../shared/connector-neutrality.md`). Wat er gekoppeld is, levert de
+boekhoudgegevens.
 
-| Source | What it supplies |
+| Bron | Wat hij levert |
 |---|---|
-| MYOB | **AR and AP legs only** — read-only, no bank or cash balances, and reporting reaches back three financial years |
-| NetSuite | AR, AP, fixed costs, and the cash balance, via reports and SuiteQL |
-| QuickBooks | AR aging, AP in two calls: the balance sheet's A/P line for the total, and `qbo_accounting_get_ap_aging_detail` with `due_before` set to the forecast horizon for the timing of what leaves (rows bucketed by due date, credits kept apart); the AP aging summary nets vendor credits and goes negative, so it is never the source, and an unconstrained detail call overflows (Trap 1). Plus recurring costs and the balance sheet |
-| Xero | Aged receivables, bills, bank account balances, and the organisation record (currency, financial year) |
-| Zoho Books | Cash from `list_bank_accounts` (`current_balance`, summed across active accounts); AR from `list_invoices` `status=unpaid` with `due_date` per invoice (`response_option=1` for the summed balance); AP from open `list_purchase_orders` plus `list_expenses` `status=unbilled`; the organisation record via `get_organization`. **No bill object and no cash-flow report:** recurring fixed costs come from the owner or from recurring expenses, and the forecast is built from invoice due dates and purchase-order expected dates, not from a ledger projection — say so in the sources line |
+| Digibloq | Openstaande debiteuren, crediteuren, banksaldi en de gegevens van de administratie, voor zover de koppeling ze aanbiedt. Neem toolnamen over uit de toollijst van de gekoppelde server |
+| e-Boekhouden | Geen koppeling in deze plugin: via een CSV-export (openstaande posten, mutaties, saldi) of via `build-connector` |
+| Exact Online | Geen koppeling in deze plugin: via een export of via `build-connector` |
+| Moneybird | Openstaande verkoopfacturen, inkoopfacturen, saldi van financiële rekeningen en de gegevens van de administratie, voor zover de koppeling ze aanbiedt. Neem toolnamen over uit de toollijst van de gekoppelde server |
+| Xero | Openstaande debiteuren (aged receivables), inkoopfacturen, banksaldi en de gegevens van de organisatie (valuta, boekjaar) |
+| Zoho Books | Kas uit `list_bank_accounts` (`current_balance`, opgeteld over de actieve rekeningen); debiteuren uit `list_invoices` met `status=unpaid` en `due_date` per factuur (`response_option=1` voor het opgetelde saldo); crediteuren uit open `list_purchase_orders` plus `list_expenses` met `status=unbilled`; de gegevens van de organisatie via `get_organization`. **Geen object voor inkoopfacturen en geen kasstroomrapport:** terugkerende vaste lasten komen van de ondernemer of uit terugkerende uitgaven, en de prognose wordt gebouwd uit vervaldatums van facturen en verwachte datums van inkooporders, niet uit een prognose van het pakket. Zeg dat in de bronregel |
 
-**Two ledgers connected: read both, total from one.** Ask which is the source of record, say which in the output, and take every total (opening balance, AR, AP) from that one. Read the other only for detail it uniquely holds. Never sum the same figure across two ledgers.
+**Twee pakketten gekoppeld: lees beide, neem totalen uit één.** Vraag welke de
+bron van waarheid is, zeg in de uitvoer welke, en neem elk totaal
+(beginsaldo, debiteuren, crediteuren) uit dat pakket. Lees het andere alleen
+voor details die alleen daar staan. Tel nooit hetzelfde getal uit twee
+pakketten bij elkaar op.
 
-**MYOB is the one ledger that cannot give you the opening balance.** Pull AR aging, payables, sales totals, and standard payment terms from it, then ask the owner for the bank balance or take it from a processor. Heading the forecast "no opening balance — net change only" is the honest outcome when nobody can supply one.
+**Kan het pakket geen beginsaldo geven** (geen bankrekeningen in de koppeling,
+of een export zonder saldi), haal dan de debiteuren, crediteuren en
+betalingstermijnen eruit en vraag de ondernemer om het banksaldo, of neem het
+uit een rekeningafschrift. Boven de prognose "geen beginsaldo, alleen de
+verandering" zetten is de eerlijke uitkomst als niemand het kan leveren.
 
-From the ledger: AR aging with due dates, AP with due dates, recurring fixed costs, and the cash balance.
+Uit het boekhoudpakket: debiteuren met vervaldatums, crediteuren met
+vervaldatums, terugkerende vaste lasten, de btw die in de periode betaald moet
+worden, en het kassaldo.
 
----
-
-## Shopify — inflow timing
-
-For a commerce business this is often the largest single inflow, and it does not arrive when the order does.
-
-Pull orders, payouts, and the payout schedule. The gap between order date and payout date is the thing that matters — a business with USD 40,000 in orders this week and a two-day payout delay has a very different 30-day picture than one on a weekly settlement cycle.
-
-Model the payout dates, not the order dates. Using order dates makes a forecast that is optimistic by exactly the settlement lag, every time.
-
-**Payouts may not be readable.** The Shopify connector's scopes exclude Shopify Payments, so payout reads fail while orders succeed. When that happens, ask the owner for their payout schedule (daily, weekly, the lag in days) and model from that, and say in the Sources line that the timing came from the owner. Never infer a settlement lag from order dates or from another store's norm.
-
----
-
-## Ramp — the spend that hasn't landed
-
-The most common reason a cash forecast is quietly wrong: card spend that has been made but not yet coded into the books.
-
-Pull outstanding card transactions and unsubmitted expenses. Add them as a known outflow even where they have no ledger entry yet.
-
-**Ramp also answers the opening-balance question.** It exposes business and treasury account balances with history. For an owner banking on Ramp that turns "what's in the account right now" from a question into a sourced figure — which is the difference between a payroll answer and a payroll guess.
-
-Reimbursements pulled from Ramp may also live in the owner's expense tool (Expensify). Count them once.
-
-Say what was added and where it came from:
-
-```
-Outflows include USD 4,180 in card spend from Ramp that hasn't hit QuickBooks
-yet. Without it this forecast would be about USD 4k optimistic.
-```
-
-That sentence is often the single most useful line in the output.
+Lees vóór het eerste totaal `../../../shared/boekhoudpakket-valkuilen.md`:
+neem de crediteuren als totaal van de regel Crediteuren op de balans, en de
+timing uit de ouderdomsanalyse per post tot de horizon van de prognose
+(regels per vervaldatum, creditnota's apart). Een crediteurensamenvatting kan
+creditnota's verrekenen en negatief worden, dus die is nooit de bron, en een
+onbeperkte detailopvraging loopt over (valkuil 1).
 
 ---
 
-## What doesn't change
+## Shopify: wanneer het geld binnenkomt
 
-- Confidence bands still come from each customer's historical payment variance
-- Risk flags still name the specific customer, amount, and days overdue
-- The CSV path is still fully supported and still produces the same forecast
-- Never invent a number. A source that returned nothing is reported by name as unavailable
+Voor een webshop is dit vaak de grootste geldstroom, en het geld komt niet
+binnen op het moment van de bestelling.
+
+Haal bestellingen, uitbetalingen en het uitbetalingsschema op. Het verschil
+tussen besteldatum en uitbetalingsdatum is waar het om gaat: een bedrijf met
+€ 40.000 aan bestellingen deze week en twee dagen vertraging heeft een heel
+ander beeld voor 30 dagen dan een bedrijf dat wekelijks wordt uitbetaald.
+
+Reken met de uitbetalingsdatums, niet met de besteldatums. Besteldatums
+gebruiken maakt een prognose die precies de uitbetalingsvertraging te
+rooskleurig is, elke keer.
+
+**Uitbetalingen zijn misschien niet leesbaar.** De rechten van de
+Shopify-koppeling dekken Shopify Payments niet, dus het lezen van
+uitbetalingen mislukt terwijl bestellingen wel lukken. Vraag de ondernemer dan
+naar zijn uitbetalingsschema (dagelijks, wekelijks, de vertraging in dagen) en
+reken daarmee, en zeg in de bronregel dat de timing van de ondernemer kwam.
+Leid nooit een vertraging af uit besteldatums of uit wat bij een andere winkel
+gebruikelijk is.
 
 ---
 
-## Reporting sources
+## Andere betaalproviders: Mollie en de bank
 
-Always say what the forecast was built from. Owners take these to lenders, and "based on QuickBooks and Shopify payouts through Jul 27" is what makes it defensible.
+Veel Nederlandse webshops en dienstverleners ontvangen via Mollie (iDEAL,
+kaart, SEPA-incasso) of rechtstreeks op de bank. Daar is geen koppeling voor in
+deze plugin. Gebruik een CSV-export van de uitbetalingen of het
+rekeningafschrift, of laat de ondernemer een koppeling maken via
+`build-connector`. De regel blijft dezelfde: reken met de uitbetalingsdatum,
+niet met de betaaldatum.
 
-List anything unavailable too:
+---
+
+## Kaartuitgaven die nog niet zijn geboekt
+
+De meest voorkomende reden dat een kasprognose stilletjes fout is: uitgaven
+met de zakelijke creditcard die al zijn gedaan, maar nog niet in de boeken
+staan.
+
+Haal openstaande kaarttransacties en nog niet ingediende declaraties op (uit
+het creditcardafschrift, of uit een kaart- of declaratiesysteem via export of
+`build-connector`). Neem ze op als bekende uitgave, ook als er nog geen
+boeking voor is.
+
+**Het rekeningafschrift beantwoordt ook de vraag naar het beginsaldo.** Een
+recent afschrift of een export van de bank maakt van "wat staat er nu op de
+rekening" een getal uit een bron in plaats van een vraag. Dat is het verschil
+tussen een antwoord over de lonen en een gok over de lonen.
+
+Een declaratie kan zowel in het declaratiesysteem als op het kaartafschrift
+staan. Tel hem één keer.
+
+Zeg wat er is toegevoegd en waar het vandaan kwam:
 
 ```
-Built from: QuickBooks (AR, AP, fixed costs), Shopify (payout timing), Ramp
-(uncoded card spend).
-Not available this run: Stripe — auth expired. Any Stripe revenue is missing
-from these inflows.
+In de uitgaven zit € 4.180 aan kaartuitgaven van het creditcardafschrift die
+nog niet in Moneybird staan. Zonder die uitgaven zou deze prognose ongeveer
+€ 4k te rooskleurig zijn.
 ```
 
-The second half matters more than the first. An owner who knows what's missing can judge the number. One who doesn't will trust it completely.
+Die zin is vaak de nuttigste regel van de hele uitvoer.
+
+---
+
+## Wat niet verandert
+
+- De bandbreedte komt nog steeds uit het betaalgedrag van elke klant in het
+  verleden
+- Risico's noemen nog steeds de klant, het bedrag en het aantal dagen te laat
+- De CSV-route wordt nog steeds volledig ondersteund en levert dezelfde
+  prognose
+- Verzin nooit een getal. Een bron die niets teruggaf, meld je bij naam als
+  niet beschikbaar
+
+---
+
+## Bronnen melden
+
+Zeg altijd waar de prognose op gebouwd is. Ondernemers nemen dit mee naar de
+bank of een financier, en "gebaseerd op Moneybird en de uitbetalingen van
+Shopify tot en met 27-07" maakt het verdedigbaar.
+
+Noem ook wat er niet beschikbaar was:
+
+```
+Gebouwd op: Moneybird (debiteuren, crediteuren, vaste lasten), Shopify
+(uitbetalingsmomenten), creditcardafschrift (nog niet geboekte kaartuitgaven).
+Niet beschikbaar deze keer: Stripe, de toegang is verlopen. Omzet via Stripe
+ontbreekt in deze ontvangsten.
+```
+
+De tweede helft is belangrijker dan de eerste. Een ondernemer die weet wat er
+ontbreekt, kan het getal beoordelen. Een ondernemer die dat niet weet,
+vertrouwt het volledig.

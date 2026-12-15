@@ -1,27 +1,35 @@
-# Gentle Reminder — Good Customer Example
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-**Scenario:** Acme Corp, USD 1,200 invoice, 18 days past due. Paid on time in 5 of 5 prior invoices.
+# Vriendelijke herinnering: voorbeeld voor een goede klant
 
-**Score:** `good-payer` · **Tone:** Gentle
+*(Fictieve klant en bedragen.)*
 
----
+**Situatie:** Bakkerij De Linde, factuur van € 1.200, 18 dagen over de
+vervaldatum. De 5 eerdere facturen zijn alle 5 op tijd betaald.
 
-**Subject:** Quick reminder: Invoice #1042 for USD 1,200
-
-Hi Sarah,
-
-Just a quick note — Invoice #1042 for USD 1,200 was due on April 9 and I haven't seen payment come through yet.
-
-I know things get busy — if it's already on its way, please disregard! If not, here's the link to pay online: [Pay Invoice #1042 — USD 1,200]
-
-Thanks so much, and let me know if anything looks off on the invoice.
-
-[Owner name]
+**Score:** `good-payer` · **Toon:** vriendelijk
 
 ---
 
-**Why this works:**
-- Opens with assumption of oversight, not accusation
-- Gives an easy out ("if it's already on its way")
-- Single call to action — one payment link
-- Short. No lecture, no policy statement.
+**Onderwerp:** Herinnering: factuur 1042 van € 1.200
+
+Hoi Sarah,
+
+Even een kort berichtje: factuur 1042 van € 1.200 had op 9 april betaald
+moeten zijn, en ik heb de betaling nog niet binnen zien komen.
+
+Het kan druk zijn, dat snap ik. Is het al onderweg, dan kun je dit bericht
+negeren. Zo niet, dan kun je hier online betalen: [Betaal factuur 1042,
+€ 1.200]
+
+Alvast bedankt, en laat het me weten als er iets niet klopt aan de factuur.
+
+[Naam ondernemer]
+
+---
+
+**Waarom dit werkt:**
+- Gaat uit van een vergissing, niet van onwil
+- Geeft een makkelijke uitweg ("is het al onderweg")
+- Eén oproep tot actie: één betaallink
+- Kort. Geen preek, geen beleidstekst.

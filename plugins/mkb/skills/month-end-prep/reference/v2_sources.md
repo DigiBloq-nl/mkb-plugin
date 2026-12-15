@@ -1,125 +1,160 @@
-# More sources
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-More systems reconciled. Same close sequence, same packet.
+# Meer bronnen
+
+Meer systemen aangesloten. Dezelfde volgorde, hetzelfde pakket.
 
 ---
 
-## Ledger — whichever is connected
+## Boekhoudpakket: wat er gekoppeld is
 
-Ledgers are peers (`../../../shared/connector-neutrality.md`). Whichever is connected runs the close.
+Boekhoudpakketten zijn gelijkwaardig
+(`../../../shared/connector-neutrality.md`). Wat er gekoppeld is, draait de
+afsluiting.
 
-| Source | What it supplies |
+| Bron | Wat hij levert |
 |---|---|
-| MYOB | P&L, AR and AP balances, sales totals. No bank balances: the bank side comes from a statement upload |
-| NetSuite | P&L and register via reports and SuiteQL. Common at the larger end of the segment |
-| QuickBooks | P&L and transaction list; mapped in [quickbooks-reconcile.md](quickbooks-reconcile.md) |
-| Xero | P&L, bills, invoices, bank-transaction queue; mapped in [xero-reconcile.md](xero-reconcile.md) |
-| Zoho Books | Invoices, expenses, purchase orders, customer payments, bank and cash balances with an uncategorised count per account. No bill object, no bank-transaction feed, no report endpoints: the P&L and the bank statement come as exports; mapped in [zoho-books-reconcile.md](zoho-books-reconcile.md) |
+| Digibloq | Winst-en-verliesrekening, facturen, boekingen en bankmutaties, voor zover de koppeling ze aanbiedt. Neem toolnamen over uit de toollijst van de gekoppelde server |
+| e-Boekhouden | Geen koppeling in deze plugin: de winst-en-verliesrekening en de mutaties per grootboekrekening als export, of via `build-connector` |
+| Exact Online | Geen koppeling in deze plugin: dezelfde twee exports, of via `build-connector` |
+| Moneybird | Facturen, inkoopfacturen en bonnen, financiële mutaties en rapporten, voor zover de koppeling ze aanbiedt. Neem toolnamen over uit de toollijst van de gekoppelde server |
+| QuickBooks | Geen koppeling in deze plugin: exports, uitgewerkt in [quickbooks-reconcile.md](quickbooks-reconcile.md) |
+| Xero | Winst-en-verliesrekening, inkoopfacturen, verkoopfacturen, bankwachtrij; uitgewerkt in [xero-reconcile.md](xero-reconcile.md) |
+| Zoho Books | Verkoopfacturen, uitgaven, inkooporders, klantbetalingen, saldi van bank en kas met per rekening een aantal niet gecategoriseerde regels. Geen object voor inkoopfacturen, geen bankmutaties, geen rapporten: de winst-en-verliesrekening en het rekeningafschrift komen als export; uitgewerkt in [zoho-books-reconcile.md](zoho-books-reconcile.md) |
 
-**Two ledgers connected: read both, total from one.** Ask which holds the books being closed and name it in the packet as the source of record. Read the other for anything it uniquely holds (a bank feed the first one lacks, a bill register), but every total, and the reconciliation itself, runs against the named ledger. Never reconcile against both, and never sum a figure across two — that double-counts.
-
----
-
-## Shopify settlement reconciliation
-
-A first-class leg, and a common source of unexplained gaps.
-
-The trap: an order, its payout, and its fees all land on different dates and in different amounts. Reconciling gross order value against a net payout will never tie, and the difference is not an error.
-
-Pull three things separately:
-
-- **Orders** — gross, by date
-- **Payouts** — net, by settlement date
-- **Fees and refunds** — the difference between the two
-
-Then reconcile payout to bank, and orders to revenue. Those are two different reconciliations and conflating them produces a phantom discrepancy every month.
-
-If the payout read fails (the connector's scopes exclude Shopify Payments), the orders-to-revenue leg still runs; the payout-to-bank leg takes the payout report the owner exports from Shopify, or is listed as not reconciled this month. Say which.
-
-```
-Shopify: USD 38,400 in orders, USD 36,910 paid out, USD 1,490 in fees and refunds.
-Payouts tie to the bank. Fees are coded to merchant fees.
-```
+**Twee pakketten gekoppeld: lees beide, neem totalen uit één.** Vraag in welk
+pakket de boeken staan die worden afgesloten en noem het in het pakket als bron
+van waarheid. Lees het andere voor wat alleen daar staat (bankmutaties die het
+eerste mist, een lijst met inkoopfacturen), maar elk totaal, en de aansluiting
+zelf, gaat tegen het genoemde pakket. Sluit nooit tegen beide aan, en tel nooit
+een getal uit twee pakketten bij elkaar op: dan tel je dubbel.
 
 ---
 
-## Ramp and Expensify
+## Aansluiting van Shopify-uitbetalingen
 
-Card spend and expense detail. These close the gap between what was actually spent and what has been coded.
+Een volwaardige schakel, en een gewone bron van onverklaarde verschillen.
 
-Pull outstanding transactions and unsubmitted expenses, and flag anything uncoded as an open item in the close packet rather than letting it disappear:
+De valkuil: een bestelling, de uitbetaling en de kosten komen allemaal op
+verschillende datums en met verschillende bedragen binnen. De bruto waarde van
+bestellingen aansluiten met een netto uitbetaling sluit nooit, en het verschil
+is geen fout.
+
+Haal drie dingen apart op:
+
+- **Bestellingen**: bruto, per datum
+- **Uitbetalingen**: netto, per uitbetalingsdatum
+- **Kosten en terugbetalingen**: het verschil tussen de twee
+
+Sluit daarna uitbetalingen aan met de bank, en bestellingen met de omzet. Dat
+zijn twee verschillende aansluitingen, en wie ze door elkaar haalt, krijgt elke
+maand een spookverschil.
+
+Mislukt het lezen van uitbetalingen (de rechten van de koppeling dekken Shopify
+Payments niet), dan draait de aansluiting van bestellingen met omzet nog
+steeds; de aansluiting van uitbetalingen met de bank gebruikt het
+uitbetalingsrapport dat de ondernemer uit Shopify exporteert, of staat deze
+maand op de lijst als niet aangesloten. Zeg welke van de twee.
 
 ```
-Open items:
-  USD 4,180 in Ramp card spend, 23 transactions, not yet coded
-  USD 610 in Expensify reports submitted but not approved
+Shopify: € 38.400 aan bestellingen, € 36.910 uitbetaald, € 1.490 aan kosten en
+terugbetalingen. Uitbetalingen sluiten aan met de bank. Kosten zijn geboekt op
+transactiekosten.
 ```
-
-An owner who closes the month without seeing those closes on a number that is wrong.
-
-Two things to hold on to while pulling them:
-
-- **Expensify is read-only search.** It reports expenses, reports, receipts, and approval states; it changes nothing. The has-receipt filter is what surfaces the substantiation gap — "USD 2,140 across 17 expenses with no receipt attached" is a close-packet line an accountant will actually use.
-- **Ramp can write, and the close is not where it writes.** Approving a bill or marking it ready to sync belongs to `ap-processor` behind its own payment gate. Here, Ramp is read only: card spend, bill status, and account balances. Reimbursements overlap Expensify — count them once.
 
 ---
 
-## Payroll — whichever is connected
+## Kaart- en declaratiegegevens
 
-Gusto and QuickBooks Payroll are peers. Step 5a reads the month's totals from
-whichever is connected and checks them against the ledger's payroll expense.
+Uitgaven met de zakelijke creditcard en declaraties. Die dichten het gat tussen
+wat er echt is uitgegeven en wat er is geboekt. Er is geen kaart- of
+declaratiekoppeling in deze plugin; gebruik het creditcardafschrift, een
+export uit het declaratiesysteem, of een koppeling via `build-connector`.
 
-**Gusto.** Two reads:
-
-| Read | Parameters | Fields used |
-|---|---|---|
-| `list_payrolls` | `include=totals`; filter on `check_date` within the month (the list may also carry `pay_period.start_date` / `end_date`) | `totals.gross_pay`, `totals.employer_taxes`, `totals.employee_taxes`, `totals.net_pay`, `check_date` |
-| `list_contractor_payments` | `start_date`, `end_date` = first and last day of the month; `group_by_date=true` | `total.wages`, `total.reimbursements` |
-
-Keep only processed payrolls; an unprocessed run in the list is a plan, not a
-payment, and belongs to `payroll-prep`. Contractor payments cover US
-contractors only — say so in the footnote when the row is non-zero, and say it
-is absent when the business pays international contractors.
-
-**QuickBooks Payroll.** `qbo_payroll_get_company_last_payroll_run` returns the
-most recent run with its totals; runs earlier in the month are in the payroll
-summary export. Confirm the field names before the first close.
-
-**The cross-check.** Net pay + employer taxes + contractor wages, compared to
-the ledger's payroll expense lines for the month:
+Haal openstaande transacties en nog niet ingediende declaraties op, en meld
+alles wat niet is geboekt als open punt in het afsluitpakket in plaats van het
+te laten verdwijnen:
 
 ```
-Payroll (Gusto): 2 runs, GBP 18,420 gross, GBP 1,660 employer taxes,
-GBP 14,210 net. Contractors: GBP 2,400.
-Ledger payroll expense: GBP 18,270. Delta GBP 150 — the 28 Mar run posted to April.
+Open punten:
+  € 4.180 aan kaartuitgaven, 23 transacties, nog niet geboekt
+  € 610 aan ingediende declaraties, nog niet goedgekeurd
 ```
 
-**What never enters the packet:** employee names, rates, hours, deductions,
-home addresses, or any per-person amount. The connector returns them; the
-close does not need them and does not reproduce them.
+Een ondernemer die de maand afsluit zonder die te zien, sluit af op een getal
+dat niet klopt.
+
+Twee dingen om vast te houden bij het ophalen:
+
+- **Uitgaven zonder bon.** Een filter op "heeft bon" laat zien waar het bewijs
+  ontbreekt: "€ 2.140 over 17 uitgaven zonder bijgevoegde bon" is een regel in
+  het pakket waar een accountant echt iets mee doet.
+- **De afsluiting schrijft niet.** Kan een kaart- of declaratiesysteem facturen
+  goedkeuren of klaarzetten voor synchronisatie, dan hoort dat bij
+  `ap-processor`, achter het eigen betaalmoment. Hier wordt alleen gelezen:
+  kaartuitgaven, status van facturen en saldi. Declaraties kunnen op twee
+  plekken staan; tel ze één keer.
 
 ---
 
-## What doesn't change
+## Lonen: uit de salarisadministratie
 
-- The reconcile sequence, the P&L narrative, and the close packet format
-- Duplicate detection and split-transaction handling
-- The CSV and statement-upload path, which still produces a full close
-- Never invent a number. An unavailable source is named as unavailable, and the packet says so
+Er is geen salariskoppeling in deze plugin. Stap 5a leest de totalen van de
+maand uit wat de salarisadministratie aanlevert: een export of de
+loonjournaalpost uit een salarispakket (zoals Loket of Nmbrs, via export of
+`build-connector`), of het overzicht van de accountant.
+
+| Bron | Wat je gebruikt |
+|---|---|
+| Loonjournaalpost of loonstaat over de maand | Totalen brutoloon, af te dragen loonheffingen, werkgeverslasten, nettoloon, en de datum van elke loonrun |
+| Facturen van zzp'ers en uitzendkrachten | Komen als inkoopfacturen binnen via `ap-processor`, niet via de salarisadministratie; neem ze niet op in de looncontrole |
+
+Neem alleen verwerkte loonruns mee; een run die nog niet is verwerkt, is een
+plan en geen betaling, en hoort bij `payroll-prep`. Neem de bedragen over
+zoals ze in de bron staan; bereken geen loon of loonheffing
+(`../../../shared/nl-fiscaal-kader.md`).
+
+**De controle.** Loonkosten uit de bron, vergeleken met de loonkostenregels
+in de administratie over de maand:
+
+```
+Lonen (loonjournaalpost): 1 run, € 18.420 bruto, € 1.660 werkgeverslasten,
+€ 14.210 netto.
+Loonkosten in de administratie: € 18.270. Verschil € 150: de correctie van
+28-03 is in april geboekt.
+```
+
+**Wat nooit het pakket in gaat:** namen van medewerkers, uurlonen, uren,
+inhoudingen, adressen, BSN's of enig bedrag per persoon. De bron bevat ze; de
+afsluiting heeft ze niet nodig en neemt ze niet over.
 
 ---
 
-## Naming the sources in the packet
+## Wat niet verandert
 
-The close packet gets forwarded to accountants and lenders. It has to say what it was built from and what wasn't available:
+- De volgorde van aansluiten, de toelichting en de vorm van het pakket
+- Het zoeken naar dubbele boekingen en het omgaan met gesplitste transacties
+- De route via CSV en rekeningafschrift, die nog steeds een volledige
+  afsluiting oplevert
+- Verzin nooit een getal. Een bron die niet beschikbaar is, wordt bij naam
+  genoemd, en het pakket zegt dat
+
+---
+
+## De bronnen noemen in het pakket
+
+Het afsluitpakket wordt doorgestuurd naar boekhouders, accountants en
+financiers. Het moet zeggen waar het op gebouwd is en wat er niet beschikbaar
+was:
 
 ```
-Reconciled: Xero (ledger: bills, invoices, and bank transactions), Shopify
-(settlements), PayPal, Ramp (cards).
-Not available: Stripe — auth expired Jul 24. Stripe activity is not included
-in this close.
+Aangesloten: Moneybird (administratie: verkoopfacturen, inkoopfacturen en
+bankmutaties), Shopify (uitbetalingen), PayPal, creditcardafschrift.
+Niet beschikbaar: Stripe, de toegang is verlopen op 24-07. Stripe-activiteit
+zit niet in deze afsluiting.
 ```
 
-Name the ledger and, where its register was assembled from parts, say which parts.
+Noem het pakket en, waar de mutaties uit delen zijn samengesteld, welke delen.
 
-The second line protects the owner. A close packet that silently omits a processor is worse than one that says it did.
+De tweede regel beschermt de ondernemer. Een pakket dat stilletjes een
+betaalprovider weglaat, is erger dan een pakket dat zegt dat het dat deed.

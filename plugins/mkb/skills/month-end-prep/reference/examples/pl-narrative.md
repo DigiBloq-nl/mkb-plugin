@@ -1,52 +1,64 @@
-# P&L Narrative — Worked Example
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-## Scenario
+# Toelichting bij de winst-en-verliesrekening: uitgewerkt voorbeeld
 
-**Business:** Cascade Candle Co. — small DTC candle maker, primarily Shopify +
-occasional local markets.
+*(Fictief bedrijf, fictieve namen en bedragen.)*
 
-**Month:** March 2024
+## Situatie
 
-**Key figures:**
-- Revenue: USD 18,400 (Feb: USD 15,200) → +21% MoM
-- COGS: USD 7,360 (Feb: USD 5,776) → gross margin 60% (Feb: 62%)
-- Net income: USD 4,150 (Feb: USD 3,100) → +34% MoM
+**Bedrijf:** Kaarsenatelier De Walm, een kleine kaarsenmaker die vooral via
+een Shopify-webshop verkoopt, met af en toe een lokale markt.
 
-**Drivers:**
-- Spring collection launched March 8 — strong first two weeks
-- Beeswax costs rose ~8% MoM from a new supplier
-- Shopify fees higher due to volume; otherwise expenses flat
+**Maand:** maart 2026
 
----
+**Kerncijfers:**
+- Omzet: € 18.400 (februari: € 15.200), 21% hoger dan vorige maand
+- Inkoopwaarde van de omzet: € 7.360 (februari: € 5.776), brutomarge 60%
+  (februari: 62%)
+- Nettoresultaat: € 4.150 (februari: € 3.100), 34% hoger dan vorige maand
 
-## Example narrative
-
-> **March came in at USD 4,150 net — your best month yet, up 34% from February.**
->
-> Revenue hit USD 18,400, driven almost entirely by the Spring Collection launch on
-> March 8. The Lavender + Sage three-pack was your top seller, accounting for
-> roughly a third of units. The last week of the month slowed after the launch
-> buzz faded, which is normal — watch whether that holds in April.
->
-> Gross margin dipped slightly to 60% (from 62% in February). The culprit is
-> beeswax: your new supplier is running about 8% higher than your previous one.
-> At current volume that's roughly USD 200/month — not alarming, but worth a
-> conversation with them or a price comparison before next order.
->
-> Expenses were otherwise flat. Shopify fees ticked up proportionally with
-> sales, which is expected.
->
-> **Watch list for April:** (1) Whether the post-launch slowdown stabilizes or
-> continues. (2) Beeswax pricing — lock in a rate if you can. (3) You have
-> USD 2,800 in deposits from the Petal & Bloom wholesale order that haven't
-> shipped yet — those aren't revenue until delivery.
+**Wat het dreef:**
+- Voorjaarscollectie gelanceerd op 8 maart, sterke eerste twee weken
+- Bijenwas ongeveer 8% duurder dan vorige maand, bij een nieuwe leverancier
+- Shopify-kosten hoger door het volume; verder bleven de kosten gelijk
 
 ---
 
-## What makes this narrative work
+## Voorbeeld van de toelichting
 
-- Opens with the headline number, not a preamble
-- Names a specific product ("Lavender + Sage three-pack"), not just "top sellers"
-- Explains the margin compression in concrete dollars, not just percentages
-- Watch list is specific and actionable, not generic ("keep an eye on expenses")
-- Flags the deposit that isn't revenue yet — this is a common SMB blind spot
+> **Maart sloot af op € 4.150 netto: je beste maand tot nu toe, 34% hoger dan
+> februari.**
+>
+> De omzet kwam op € 18.400, bijna helemaal dankzij de lancering van de
+> voorjaarscollectie op 8 maart. Het drietal Lavendel en Salie was je
+> bestverkochte product, goed voor ongeveer een derde van de verkochte stuks.
+> De laatste week van de maand werd rustiger toen de drukte rond de lancering
+> afnam. Dat is normaal; kijk of het in april zo blijft.
+>
+> De brutomarge zakte iets, naar 60% (62% in februari). De oorzaak is
+> bijenwas: je nieuwe leverancier is ongeveer 8% duurder dan je vorige. Bij het
+> huidige volume is dat zo'n € 200 per maand. Niet zorgwekkend, maar een
+> gesprek met de leverancier of een prijsvergelijking vóór de volgende
+> bestelling is het waard.
+>
+> Verder bleven de kosten gelijk. De Shopify-kosten stegen mee met de
+> verkoop, zoals te verwachten was.
+>
+> **Om op te letten in april:** (1) Of de rustigere periode na de lancering
+> stabiliseert of doorzet. (2) De prijs van bijenwas: leg een prijs vast als
+> dat kan. (3) Je hebt € 2.800 aan aanbetalingen voor de groothandelsorder van
+> Bloemenhuis Petal die nog niet is verzonden. Dat is pas omzet als het is
+> geleverd.
+
+---
+
+## Waarom deze toelichting werkt
+
+- Begint met het kopgetal, niet met een inleiding
+- Noemt een concreet product ("drietal Lavendel en Salie"), niet alleen
+  "bestverkochte producten"
+- Legt de dalende marge uit in euro's, niet alleen in procenten
+- De lijst om op te letten is concreet en uitvoerbaar, niet algemeen ("let op
+  de kosten")
+- Meldt de aanbetaling die nog geen omzet is: een gewone blinde vlek bij
+  kleine bedrijven

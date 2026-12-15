@@ -1,168 +1,175 @@
-# Zoho Books — Reconciliation Reference
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Sibling of [quickbooks-reconcile.md](quickbooks-reconcile.md) and
-[xero-reconcile.md](xero-reconcile.md). Same close sequence, same packet;
-the reads and the "needs attention" signal differ because the connector's
-surface does.
+# Zoho Books: naslag voor de aansluiting
 
-Every call takes `organization_id`; get it once from
-`list_organizations` (or `get_organization`, which also returns the locale
-fields) and reuse it.
+Hoort bij [xero-reconcile.md](xero-reconcile.md). Zelfde volgorde van
+afsluiten, zelfde pakket; wat je leest en het signaal "heeft aandacht nodig"
+verschillen omdat de koppeling iets anders aanbiedt.
+
+Elke aanroep vraagt `organization_id`; haal die één keer op met
+`list_organizations` (of `get_organization`, dat ook de velden voor land en
+valuta geeft) en gebruik hem opnieuw.
 
 ---
 
-## What the connector holds, and what it does not
+## Wat de koppeling wel en niet bevat
 
-| Holds | Does not hold |
+| Wel | Niet |
 |---|---|
-| Invoices, estimates, sales orders, customer payments | Bills, vendor payments |
-| Expenses, purchase orders | Bank transactions or a bank feed |
-| Bank and cash accounts with balances and an uncategorised count | Journals |
-| Contacts (customers and vendors, with a 1099 flag) | Any report: P&L, cash flow, aging |
-| Chart of accounts with balances (`list_chart_of_accounts` with `showbalance`) | |
-| Organisation record: country, currency, fiscal year start | |
+| Verkoopfacturen, offertes, verkooporders, klantbetalingen | Inkoopfacturen, betalingen aan leveranciers |
+| Uitgaven, inkooporders | Bankmutaties of een bankkoppeling |
+| Bank- en kasrekeningen met saldi en een aantal niet gecategoriseerde regels | Memoriaalboekingen |
+| Contacten (klanten en leveranciers) | Rapporten: winst-en-verliesrekening, kasstroom, ouderdomsanalyse |
+| Rekeningschema met saldi (`list_chart_of_accounts` met `showbalance`) | |
+| Gegevens van de organisatie: land, valuta, begin van het boekjaar | |
 
-State this in the packet: an accountant needs to know which parts came from
-the connector and which from an export.
+Zeg dit in het pakket: een accountant moet weten welke delen uit de koppeling
+kwamen en welke uit een export.
 
 ---
 
-## Reports to pull
+## Rapporten om op te halen
 
-### Profit & Loss — from an export
+### Winst-en-verliesrekening: uit een export
 
-There is no P&L endpoint. Ask for the **Profit and Loss** export (Reports →
-Profit and Loss → Export, target month) before Step 2 runs, even when the
-connector is connected. Say why in one line: *"Zoho Books doesn't expose
-reports through the connector, so I need the P&L export; everything else I
-can read directly."*
+Er is geen opvraging voor de winst-en-verliesrekening. Vraag om de export van
+de **Profit and Loss** (Reports, Profit and Loss, Export, de maand) voordat
+stap 2 draait, ook als de koppeling werkt. Zeg in één regel waarom: *"Zoho
+Books geeft geen rapporten via de koppeling, dus ik heb de export van de
+winst-en-verliesrekening nodig; de rest kan ik zelf lezen."*
 
-A stand-in when the owner cannot export: invoiced revenue from
-`list_invoices` (`date_start`/`date_end`, `response_option=3` for the summed
-`total`) minus recorded expenses from `list_expenses` for the same range.
-Label it *"invoiced minus recorded, not a P&L"* everywhere it appears.
+Een vervanging als de ondernemer niet kan exporteren: gefactureerde omzet uit
+`list_invoices` (`date_start`/`date_end`, `response_option=3` voor het
+opgetelde `total`) min geboekte uitgaven uit `list_expenses` over dezelfde
+periode. Noem het overal waar het staat *"gefactureerd min geboekt, geen
+winst-en-verliesrekening"*.
 
-### The register — three document lists
+### De mutaties: drie documentlijsten
 
-| Part | Tool | What it holds |
+| Deel | Tool | Wat erin staat |
 |---|---|---|
-| Invoices | `list_invoices` with `date_start` / `date_end`, `per_page` up to 200 | Customer invoices, all statuses; `status` filter for `paid`, `unpaid`, `overdue`, `draft`, `void` |
-| Expenses | `list_expenses` with `date_start` / `date_end` | Money spent, coded to an `account_name`, with `vendor_name` and `status` |
-| Purchase orders | `list_purchase_orders` for the month | Open commitments to vendors |
+| Verkoopfacturen | `list_invoices` met `date_start` / `date_end`, `per_page` tot 200 | Facturen aan klanten, elke status; filter `status` op `paid`, `unpaid`, `overdue`, `draft`, `void` |
+| Uitgaven | `list_expenses` met `date_start` / `date_end` | Uitgegeven geld, geboekt op een `account_name`, met `vendor_name` en `status` |
+| Inkooporders | `list_purchase_orders` voor de maand | Open verplichtingen aan leveranciers |
 
-Exclude `draft` and `void` documents from the close. Page until
-`page_context.has_more_page` is false; a single page is not the month.
+Laat documenten met `draft` en `void` buiten de afsluiting. Blader tot
+`page_context.has_more_page` false is; één pagina is niet de hele maand.
 
-Key fields:
+Belangrijke velden:
 
-| Field | Notes |
+| Veld | Toelichting |
 |---|---|
-| `date`, `due_date` | Document dates |
-| `status`, `current_sub_status` | `overdue` carries `due_days` as text ("Overdue by 323 days") |
-| `customer_name` / `vendor_name` | Counterparty |
-| `total`, `balance` | Document total and what is still unpaid |
-| `has_attachment` | Receipt or document attached |
-| `reminders_sent`, `last_reminder_sent_date` | Invoice chase history |
-| `currency_code`, `exchange_rate` | Per document; `bcy_*` fields are base currency |
+| `date`, `due_date` | Datums van het document |
+| `status`, `current_sub_status` | `overdue` geeft `due_days` als tekst ("Overdue by 323 days") |
+| `customer_name` / `vendor_name` | Tegenpartij |
+| `total`, `balance` | Totaal van het document en wat er nog openstaat |
+| `has_attachment` | Bon of document bijgevoegd |
+| `reminders_sent`, `last_reminder_sent_date` | Geschiedenis van herinneringen |
+| `currency_code`, `exchange_rate` | Per document; velden met `bcy_` zijn in de basisvaluta |
 
 ---
 
-## The "needs attention" signal: uncategorised transactions per account
+## Het signaal "heeft aandacht nodig": niet gecategoriseerde transacties per rekening
 
-`list_bank_accounts` (`filter_by=Status.Active`) returns each bank and cash
-account with `current_balance`, `bank_balance`, and
-`uncategorized_transactions`. That count is the attention signal — bank-feed
-lines the owner has not yet coded.
+`list_bank_accounts` (`filter_by=Status.Active`) geeft elke bank- en
+kasrekening met `current_balance`, `bank_balance` en
+`uncategorized_transactions`. Dat aantal is het signaal: regels uit de
+bankkoppeling die de ondernemer nog niet heeft geboekt.
 
-Step 2 for a Zoho Books ledger reports:
+Stap 2 meldt bij een Zoho Books-administratie:
 
 ```
-Uncategorised bank transactions:   9 across 2 accounts (Operating 7, Savings 2)
+Niet gecategoriseerde banktransacties:   9 over 2 rekeningen (Betaalrekening 7, Spaarrekening 2)
 ```
 
-The lines themselves cannot be listed through the connector. Tell the owner
-the count and the account, and that they are categorised in Zoho Books
-(Banking → account → Uncategorized) before the close advances. The Step 6
-summary block's "Needs attention" row carries this count.
+De regels zelf kunnen niet via de koppeling worden opgevraagd. Noem de
+ondernemer het aantal en de rekening, en zeg dat ze in Zoho Books worden
+gecategoriseerd (Banking, de rekening, Uncategorized) voordat de afsluiting
+verdergaat. De regel "Heeft aandacht nodig" in de samenvatting van stap 6
+bevat dit aantal.
 
-`Undeposited Funds` is a cash account in this list, not a bank. A large
-balance there at month end means customer payments received and not yet
-deposited — name it as an open item, not as cash on hand.
-
----
-
-## Duplicate detection: scan documents
-
-Same rule as Xero — a document keyed twice is two documents. Step 4 scans
-invoices and expenses separately:
-
-- Same `customer_name` (invoices) or `vendor_name` (expenses)
-- Same `total` (within 0.01 in the base currency)
-- Dated within 5 calendar days of each other
-- Both unpaid, or one paid inside the window
-
-Recurring expenses (`recurring_expense_id` set) and invoices created from a
-recurring invoice (`recurring_invoice_id` set) are the usual false positive;
-show the id so the owner sees why.
+`Undeposited Funds` is in deze lijst een kasrekening, geen bank. Een groot
+saldo daarop aan het einde van de maand betekent ontvangen klantbetalingen die
+nog niet op de bank zijn gezet; noem het als open punt, niet als geld in kas.
 
 ---
 
-## Receipts: check the document, then the folder
+## Dubbele zoeken: in documenten
 
-`has_attachment` on invoices and expenses says whether a file is attached.
-Above the attention threshold, read it first:
+Zelfde regel als bij Xero: een document dat twee keer is ingevoerd, is twee
+documenten. Stap 4 zoekt apart in verkoopfacturen en uitgaven:
 
-- `true` → "receipt on file (Zoho Books)"
-- `false` → fall back to the folder scan, then to asking the owner
+- Zelfde `customer_name` (verkoopfacturen) of `vendor_name` (uitgaven)
+- Zelfde `total` (binnen 0,01 in de basisvaluta)
+- Gedateerd binnen 5 kalenderdagen van elkaar
+- Beide onbetaald, of een betaald binnen de periode
 
----
-
-## Processor settlements: no bank feed, so the CSV match runs
-
-The connector has no bank-transaction list, so a payout cannot be found as a
-ledger line. Step 3 for a Zoho Books ledger goes straight to the CSV match in
-[paypal-settlements.md](paypal-settlements.md): the processor's settlement
-report against the **bank statement** the owner uploads. Ask for the
-statement in the same breath as the P&L export.
-
-Two things the connector does supply for this leg:
-
-- `list_customer_payments` for the month — payments recorded against
-  invoices, with `payment_mode` and `reference_number`. A processor payout
-  that was recorded as a customer payment shows here.
-- Invoices carry `payment_options.payment_gateways` — which gateways (Stripe,
-  PayPal) the invoice was set up to accept. That tells you which processor's
-  settlement to expect for it.
+Terugkerende uitgaven (`recurring_expense_id` gevuld) en facturen die uit een
+terugkerende factuur zijn gemaakt (`recurring_invoice_id` gevuld) zijn het
+gewone vals-positieve geval; toon het ID zodat de ondernemer ziet waarom.
 
 ---
 
-## Country, currency, and financial year
+## Bonnen: eerst het document, dan de map
 
-`get_organization` returns `country_code`, `currency_code`, and
-`fiscal_year_start_month` as a zero-based month index (`0` = January, so the
-year end is the last day of the month before the index). Read them at the
-start of the close if the business context does not carry them, and use them
-for every amount, the thresholds, and whether Step 9 offers `/tax-prep`. The
-rule is `../../../shared/currency-and-locale.md`.
+`has_attachment` bij verkoopfacturen en uitgaven zegt of er een bestand is
+bijgevoegd. Lees het eerst, boven de aandachtsgrens:
 
----
-
-## Graceful degradation — Zoho Books not connected
-
-Take this path only when no Zoho Books entry works. An unauthorized
-`small-business:zoho-books` beside the owner's own live Zoho Books is connected —
-call the owner's entry instead (`../../../shared/connector-neutrality.md`, "One
-connector, two registrations").
-
-Ask for **three exports**: the **Profit and Loss** report, the **Account
-Transactions** report (all accounts, the month), and the **bank statement**.
-The uncategorised count comes from the Banking screen; ask for it as a fourth
-item or say in the packet that it was not available.
+- `true`: "bon aanwezig (Zoho Books)"
+- `false`: val terug op de map, en daarna op de ondernemer vragen
 
 ---
 
-## Pagination and limits
+## Uitbetalingen van providers: geen bankkoppeling, dus de CSV-vergelijking
 
-`per_page` goes to 200 on invoices; the default is 10. Set it, and page on
-`has_more_page`. Sums come cheaper from `response_option=3` (count and
-totals only) than from listing every document.
+De koppeling heeft geen lijst met bankmutaties, dus een uitbetaling is niet
+als regel in de administratie te vinden. Stap 3 gaat bij Zoho Books meteen naar
+de CSV-vergelijking in [paypal-settlements.md](paypal-settlements.md): het
+uitbetalingsrapport van de provider tegen het **rekeningafschrift van de bank**
+dat de ondernemer uploadt. Vraag om het afschrift in hetzelfde verzoek als de
+export van de winst-en-verliesrekening.
+
+Twee dingen die de koppeling voor deze stap wel levert:
+
+- `list_customer_payments` voor de maand: betalingen die op facturen zijn
+  geboekt, met `payment_mode` en `reference_number`. Een uitbetaling van een
+  provider die als klantbetaling is geboekt, staat hier.
+- Verkoopfacturen hebben `payment_options.payment_gateways`: welke
+  betaaldiensten (Stripe, PayPal) de factuur accepteerde. Daaraan zie je van
+  welke provider je de uitbetaling mag verwachten.
+
+---
+
+## Land, valuta en boekjaar
+
+`get_organization` geeft `country_code`, `currency_code` en
+`fiscal_year_start_month` als maandindex vanaf nul (`0` is januari, dus het
+boekjaar eindigt op de laatste dag van de maand vóór die index). Lees ze aan het
+begin van de afsluiting als de bedrijfscontext ze niet heeft, en gebruik ze
+voor elk bedrag, de drempels, en of stap 9 `/tax-prep` aanbiedt. De regel staat
+in `../../../shared/currency-and-locale.md`.
+
+---
+
+## Als Zoho Books niet gekoppeld is
+
+Neem deze route alleen als geen enkele Zoho Books-ingang werkt. Een niet
+geautoriseerde `mkb:zoho-books` naast een werkende eigen Zoho Books-koppeling
+van de ondernemer betekent dat Zoho Books gekoppeld is: roep de ingang van de
+ondernemer aan (`../../../shared/connector-neutrality.md`, "Eén koppeling, twee
+registraties").
+
+Vraag om **drie exports**: het rapport **Profit and Loss**, het rapport
+**Account Transactions** (alle rekeningen, de maand) en het
+**rekeningafschrift** van de bank. Het aantal niet gecategoriseerde regels komt
+uit het scherm Banking; vraag het als vierde punt of zeg in het pakket dat het
+niet beschikbaar was.
+
+---
+
+## Pagina's en grenzen
+
+`per_page` gaat bij verkoopfacturen tot 200; de standaard is 10. Stel het in,
+en blader op `has_more_page`. Totalen haal je goedkoper op met
+`response_option=3` (alleen aantal en totalen) dan door elk document op te
+vragen.

@@ -1,127 +1,140 @@
-# Close Packet Format Reference
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-The close packet is two files: an xlsx workbook and a one-page PDF summary.
+# Opmaak van het afsluitpakket
 
-## File naming
+Het afsluitpakket bestaat uit twee bestanden: een xlsx-werkmap en een
+samenvatting van één pagina als pdf.
+
+## Bestandsnamen
 
 ```
-close-packet-2024-03.xlsx
-close-packet-2024-03-summary.pdf
+close-packet-2026-03.xlsx
+close-packet-2026-03-summary.pdf
 ```
 
-Use ISO 8601 year-month (`YYYY-MM`) in the filename. Default save location is the
-Desktop; use the user's preferred path if specified.
+Gebruik jaar en maand volgens ISO 8601 (`JJJJ-MM`) in de bestandsnaam. Standaard
+wordt opgeslagen op het bureaublad; gebruik het pad dat de ondernemer opgeeft
+als hij dat doet.
 
 ---
 
-## xlsx workbook — three sheets
+## xlsx-werkmap: drie tabbladen
 
-### Sheet 1: P&L
+### Tabblad 1: Winst en verlies
 
-A formatted copy of the ledger's P&L for the target month. Two-column layout:
-**Category** and **Amount**.
+Een opgemaakte kopie van de winst-en-verliesrekening uit het pakket voor de
+maand. Twee kolommen: **Categorie** en **Bedrag**.
 
-Required rows (in order):
-1. Revenue subtotal
-2. COGS subtotal
-3. **Gross Profit** (bold)
-4. **Gross Margin %** (bold, formatted as %)
-5. Operating expenses by category (each on its own row)
-6. Total Operating Expenses
-7. **Net Income** (bold)
+Verplichte regels (in deze volgorde):
+1. Subtotaal omzet
+2. Subtotaal inkoopwaarde van de omzet
+3. **Brutowinst** (vet)
+4. **Brutomarge %** (vet, opgemaakt als percentage)
+5. Bedrijfskosten per categorie (elk op een eigen regel)
+6. Totaal bedrijfskosten
+7. **Nettoresultaat** (vet)
 
-Include a MoM comparison column if prior-month data is available. Format amounts as
-currency using the business's ISO code, never a bare symbol: `"AUD "#,##0.00`,
-`"GBP "#,##0.00`, `"USD "#,##0.00` (`../../../shared/currency-and-locale.md`).
-Negative values in red.
+Voeg een kolom met de vergelijking met vorige maand toe als die gegevens er
+zijn. Maak bedragen op als valuta van het bedrijf: `€ #.##0,00` bij euro (of
+de landinstelling `nl-NL`); een andere valuta met de ISO-code
+(`../../../shared/currency-and-locale.md`). Negatieve bedragen in rood.
 
-### Sheet 2: Reconciliation
+### Tabblad 2: Aansluiting
 
-Side-by-side comparison of ledger deposits vs. processor settlements.
+Bijschrijvingen in de administratie naast uitbetalingen van de providers.
 
-Columns:
-| Column | Source |
+Kolommen:
+| Kolom | Bron |
 |---|---|
-| Date (Ledger) | Ledger deposit date |
-| Amount (Ledger) | Ledger deposit amount |
-| Processor | PayPal / Shopify / Square / Stripe |
-| Date (Processor) | Processor arrival date |
-| Amount (Processor) | Processor net payout |
-| Delta | Ledger amount minus processor amount |
+| Datum (administratie) | Datum van de bijschrijving in de administratie |
+| Bedrag (administratie) | Bedrag van de bijschrijving |
+| Provider | PayPal / Shopify / Stripe / andere (export) |
+| Datum (provider) | Datum waarop de uitbetaling op de bank kwam |
+| Bedrag (provider) | Netto uitbetaling van de provider |
+| Verschil | Bedrag in de administratie min bedrag van de provider |
 | Status | RECONCILED / MISSING_IN_LEDGER / UNMATCHED_DEPOSIT / DATE_MISMATCH / UNRECONCILED_IN_LEDGER |
 
-`UNRECONCILED_IN_LEDGER` is the bank-feed case: the payout is a ledger line that has
-not yet been matched to a document (the usual Xero shape).
+De statuscodes blijven in het Engels, zodat ze overeenkomen met de logica in
+[paypal-settlements.md](paypal-settlements.md). Zet er voor de lezer een
+legenda onder: aangesloten, ontbreekt in de administratie, bijschrijving
+zonder uitbetaling, datum wijkt af, nog niet verwerkt in de administratie.
 
-Color-code the Status column:
-- RECONCILED → green fill
-- DATE_MISMATCH or UNRECONCILED_IN_LEDGER → yellow fill
-- MISSING_IN_LEDGER or UNMATCHED_DEPOSIT → red fill
+`UNRECONCILED_IN_LEDGER` is het geval van ingelezen bankmutaties: de
+uitbetaling is een regel in de administratie die nog niet aan een document is
+gekoppeld (de gewone situatie in Xero).
 
-### Sheet 3: Action Items
+Kleur de kolom Status:
+- RECONCILED: groene vulling
+- DATE_MISMATCH of UNRECONCILED_IN_LEDGER: gele vulling
+- MISSING_IN_LEDGER of UNMATCHED_DEPOSIT: rode vulling
 
-Any open flags from the checklist. Columns:
-| Column | Notes |
+### Tabblad 3: Acties
+
+Alle open meldingen uit de afvinklijst. Kolommen:
+| Kolom | Toelichting |
 |---|---|
-| Category | Needs Attention (uncategorized or unreconciled) / Missing Receipt / Duplicate / Reconciliation Flag |
-| Date | Transaction date |
-| Amount | Amount, in the business's currency |
-| Vendor / Customer | Name |
-| Description | What's wrong and what to do |
+| Categorie | Heeft aandacht nodig (niet gecategoriseerd of niet verwerkt) / Bon ontbreekt / Dubbel / Aansluitmelding |
+| Datum | Transactiedatum (`dd-mm-jjjj`) |
+| Bedrag | Bedrag, in de valuta van het bedrijf |
+| Leverancier / klant | Naam |
+| Omschrijving | Wat er mis is en wat er moet gebeuren |
 
-If there are no open items, show a single row: "No open action items — books are clean."
+Zijn er geen open punten, toon dan één regel: "Geen open acties, de boeken zijn
+schoon."
 
-### Sheet 4: Payroll (only when a payroll connector is connected)
+### Tabblad 4: Lonen (alleen als er loongegevens zijn)
 
-The Step 5a totals beside what the ledger recorded. One row per payroll run
-plus a contractor row and a total row. Columns:
+De totalen uit stap 5a naast wat de administratie heeft geboekt. Eén regel per
+loonrun plus een totaalregel. Kolommen:
 
-| Column | Source |
+| Kolom | Bron |
 |---|---|
-| Run | Check date, or "Contractors" for the contractor-payments row |
-| Gross pay | Payroll connector `totals.gross_pay` |
-| Employer taxes | `totals.employer_taxes` |
-| Employee taxes | `totals.employee_taxes` |
-| Net pay | `totals.net_pay`; contractor row uses `total.wages` |
-| Ledger payroll expense | The month's payroll expense lines from the ledger, matched by date |
-| Delta | Ledger minus (net pay + employer taxes), flagged above 0.50 |
+| Loonrun | Datum van de run |
+| Brutoloon | Totaal uit de loonjournaalpost of export |
+| Af te dragen loonheffingen | Totaal uit dezelfde bron |
+| Werkgeverslasten | Totaal uit dezelfde bron |
+| Nettoloon | Totaal uit dezelfde bron |
+| Loonkosten in de administratie | De loonkostenregels van de maand uit het pakket, gekoppeld op datum |
+| Verschil | Administratie min de loonkosten uit de bron, gemeld boven 0,50 |
 
-Totals only. No employee names or per-person amounts on this sheet — the run
-count and the month totals are what an accountant needs. Footnote when Gusto
-supplied the contractor row: "Contractor payments cover US contractors only."
+Alleen totalen. Geen namen van medewerkers of bedragen per persoon op dit
+tabblad: het aantal loonruns en de totalen van de maand zijn wat een
+accountant nodig heeft. Neem de bedragen over zoals ze in de bron staan;
+bereken niets.
 
 ---
 
-## PDF summary — one page
+## Samenvatting als pdf: één pagina
 
-Layout (top to bottom):
+Opbouw (van boven naar beneden):
 
 ```
-[Business Name]                    Close Packet — [Month Year]
+[Bedrijfsnaam]                     Afsluitpakket, [maand jaar]
 ────────────────────────────────────────────────────────────
 
-KEY FIGURES
-Revenue        AUD XX,XXX
-Gross Margin   XX%
-Net Income     AUD XX,XXX
-Payroll        AUD XX,XXX (X runs)     [only when a payroll connector is connected]
+KERNCIJFERS
+Omzet           € XX.XXX
+Brutomarge      XX%
+Nettoresultaat  € XX.XXX
+Lonen           € XX.XXX (X runs)     [alleen als er loongegevens zijn]
 
-P&L SUMMARY
-[150–250 word plain-English narrative from Step 7]
+TOELICHTING
+[toelichting van 150 tot 250 woorden in gewone taal uit stap 7]
 
-ACTION ITEMS
-X items needing attention · X missing receipts · X open flags
-[or "Books are clean — no open items." if all clear]
+ACTIES
+X posten met aandacht nodig · X ontbrekende bonnen · X open meldingen
+[of "De boeken zijn schoon, geen open punten." als alles klopt]
 
 ────────────────────────────────────────────────────────────
-Prepared [Date] · Powered by Claude
+Gemaakt op [dd-mm-jjjj] · Gemaakt met Claude
 ```
 
-Use a clean sans-serif font (Helvetica or equivalent). No logo required. Keep
-margins ≥ 0.75 in on all sides so it prints cleanly. The currency code in the key
-figures is the business's own (`AUD` above is an example).
+Gebruik een rustig schreefloos lettertype (Helvetica of vergelijkbaar). Geen
+logo nodig. Houd de marges aan alle kanten op minstens 2 cm, zodat het netjes
+afdrukt. De valuta in de kerncijfers is die van het bedrijf.
 
-**Generating the PDF:** Use the `xlsxwriter` or `reportlab` Python library if running
-a script, or instruct Claude to render the content and export via the Desktop
-connector's print-to-PDF capability. The user can also print the PDF from the xlsx
-P&L sheet if a script isn't available.
+**De pdf maken:** gebruik de Python-bibliotheek `xlsxwriter` of `reportlab` als
+je een script draait, of laat Claude de inhoud opmaken en exporteren via de
+afdrukfunctie (afdrukken als pdf) van de koppeling met de computer. De
+ondernemer kan de pdf ook afdrukken vanaf het tabblad Winst en verlies als er
+geen script beschikbaar is.

@@ -1,62 +1,71 @@
-# Gotchas — cash-flow-snapshot
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Known edge cases and connector failure modes.
+# Valkuilen bij de kasprognose
 
----
-
-## 1. QuickBooks AR aging includes invoices already collected
-
-**Bad:** Including fully-paid invoices from the AR aging report inflates inflow
-projections. QuickBooks sometimes shows USD 0-balance invoices in aging exports.
-
-**Good:** Filter AR rows to `balance_due > 0` before computing inflows. If the
-connector doesn't expose balance_due, subtract known PayPal/Stripe settlements
-from the invoice total before including it.
+Bekende randgevallen en manieren waarop koppelingen misgaan.
 
 ---
 
-## 2. PayPal settlement lag varies by transaction type
+## 1. De ouderdomsanalyse van debiteuren bevat al betaalde facturen
 
-**Bad:** Assuming all PayPal receipts settle in 1–2 business days. PayPal holds
-funds differently for disputes, new sellers, and high-value transactions — using
-a flat settlement assumption produces overconfident inflow timing.
+**Fout:** volledig betaalde facturen uit de ouderdomsanalyse meenemen maakt de
+verwachte ontvangsten te hoog. Sommige boekhoudpakketten tonen facturen met
+een openstaand bedrag van € 0 nog in een export van de ouderdomsanalyse.
 
-**Good:** Compute settlement lag from actual `transaction_date` → `completed_date`
-pairs in the PayPal transaction history. Use the computed mean and stddev per
-customer or transaction type.
-
----
-
-## 3. CSV column names are inconsistent across accounting exports
-
-**Bad:** Requiring exact column names like "Date", "Amount", "Type". QuickBooks
-CSV exports use "Transaction Date", "Amount", "Transaction Type". Wave uses
-"Date", "Amount", "Account Type". Rigid parsing fails silently.
-
-**Good:** Fuzzy-match column headers (date → transaction date → txn date;
-amount → debit/credit; type → category → account type). Show the header row
-to the user and confirm mapping before computing — one question beats a silent
-wrong forecast.
+**Goed:** filter de debiteurenregels op een openstaand bedrag groter dan nul
+(bijvoorbeeld `balance_due > 0`; de veldnaam verschilt per pakket) voordat je
+ontvangsten berekent. Geeft de koppeling geen openstaand bedrag, trek dan
+bekende uitbetalingen van PayPal of Stripe af van het factuurbedrag voordat je
+hem meeneemt.
 
 ---
 
-## 4. Fixed costs hidden in one-off AP entries
+## 2. De uitbetalingsvertraging van PayPal verschilt per soort transactie
 
-**Bad:** Only pulling recurring line items labeled as "recurring" in QuickBooks.
-Many SMBs don't tag fixed costs consistently — rent may appear as a one-off
-vendor bill each month.
+**Fout:** aannemen dat alle PayPal-ontvangsten binnen 1 tot 2 werkdagen
+worden uitbetaald. PayPal houdt geld anders vast bij geschillen, nieuwe
+verkopers en grote transacties; een vaste aanname geeft een te zeker beeld van
+wanneer het geld binnenkomt.
 
-**Good:** Look for AP entries that appear in 3+ consecutive months with the same
-vendor and similar amount (±10%). Treat these as recurring fixed costs in the
-forecast. Surface the list to the user: "I'm treating these as fixed monthly
-costs — does that look right?"
+**Goed:** bereken de vertraging uit de echte paren `transaction_date` en
+`completed_date` in de transactiegeschiedenis van PayPal. Gebruik het berekende
+gemiddelde en de standaardafwijking per klant of soort transactie.
 
 ---
 
-## 5. Confidence band formula breaks when mean payment lag is zero
+## 3. Kolomnamen in CSV-exports verschillen per boekhoudpakket
 
-**Bad:** Dividing stddev by a mean lag of 0 (e.g. immediate payment customers
-like Square POS) produces a divide-by-zero error or an infinite band.
+**Fout:** exacte kolomnamen eisen zoals "Datum", "Bedrag", "Soort". Elk pakket
+en elke bank exporteert met eigen namen ("Boekdatum", "Transactiedatum",
+"Bedrag (EUR)", "Af/Bij", "Debet" en "Credit" als aparte kolommen). Starre
+verwerking faalt zonder melding.
 
-**Good:** If mean lag ≤ 1 day, set band_pct to 5% (low variance, near-immediate
-settlement). Don't attempt the division.
+**Goed:** koppel kolomkoppen op gelijkenis (datum, boekdatum, transactiedatum;
+bedrag, debet/credit, af/bij; soort, categorie, rekeningsoort). Let op
+Nederlandse getallen met een komma als decimaalteken. Toon de kopregel aan de
+ondernemer en laat de koppeling bevestigen voordat je rekent: één vraag is
+beter dan een prognose die stilletjes fout is.
+
+---
+
+## 4. Vaste lasten verstopt in losse inkoopfacturen
+
+**Fout:** alleen regels meenemen die in het boekhoudpakket als "terugkerend"
+zijn gemarkeerd. Veel mkb-bedrijven markeren vaste lasten niet consequent; de
+huur kan elke maand als losse inkoopfactuur binnenkomen.
+
+**Goed:** zoek naar crediteurenposten die 3 of meer maanden achter elkaar
+voorkomen bij dezelfde leverancier met een vergelijkbaar bedrag (±10%).
+Behandel die als terugkerende vaste lasten in de prognose. Laat de lijst aan de
+ondernemer zien: "Deze behandel ik als vaste maandlasten; klopt dat?"
+
+---
+
+## 5. De formule voor de bandbreedte breekt als de gemiddelde vertraging nul is
+
+**Fout:** de standaardafwijking delen door een gemiddelde vertraging van 0
+(bijvoorbeeld bij pinbetalingen aan de kassa) geeft een deling door nul of een
+oneindige bandbreedte.
+
+**Goed:** is de gemiddelde vertraging 1 dag of minder, zet band_pct dan op 5%
+(weinig spreiding, vrijwel directe uitbetaling). Probeer de deling niet.

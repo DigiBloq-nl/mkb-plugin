@@ -1,333 +1,411 @@
 ---
 name: month-end-prep
 description: >
-  Reconciles the accounting ledger (MYOB, NetSuite, QuickBooks, Xero, or Zoho
-  Books) against PayPal, Shopify, Square, and Stripe settlements, flags
-  transactions that need attention, suspicious duplicates, and missing
-  receipts, then writes a plain-English P&L narrative and exports a close
-  packet (xlsx + one-page PDF). This is the first link of the /close-month
-  command; a request to close the month or the books routes there, and the
-  command runs this skill before refreshing the forecast and distributing
-  the packet. Use this skill directly only when the owner wants the
-  reconciliation alone, with no forecast refresh and no distribution: "just
-  reconcile, no packet," "what's missing from the books," "flag the
-  duplicates and missing receipts," or "write the P&L narrative for this
-  month."
+  Sluit de administratie (Digibloq, Moneybird, Xero of Zoho Books;
+  e-Boekhouden en Exact Online via een export of build-connector) aan met de
+  uitbetalingen van PayPal, Shopify en Stripe, meldt transacties die aandacht
+  nodig hebben, vermoedelijke dubbele boekingen en ontbrekende bonnen, schrijft
+  daarna een toelichting in gewone taal bij de winst-en-verliesrekening en
+  maakt een afsluitpakket (xlsx plus een pdf van één pagina). Dit is de eerste
+  schakel van de opdracht /close-month; een verzoek om de maand of de boeken af
+  te sluiten gaat daarheen, en die opdracht draait deze skill voordat hij de
+  prognose ververst en het pakket verspreidt. Gebruik deze skill alleen
+  rechtstreeks als de ondernemer alleen de aansluiting wil, zonder nieuwe
+  prognose en zonder verspreiding: "alleen aansluiten, geen pakket", "wat
+  ontbreekt er in de boeken", "zoek de dubbele boekingen en ontbrekende bonnen"
+  of "schrijf de toelichting bij de cijfers van deze maand".
 allowed-tools: Read, WebFetch
 ---
 
 > Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-# Month End Prep
+# Maandafsluiting voorbereiden
 
-## Quick start
+## Snel starten
 
-Connect your bookkeeping ledger and at least one payment processor, then say "let's
-close the month." Claude walks you through each step of the checklist, pausing for
-your input at each gate before moving forward.
+Koppel je boekhoudpakket en minstens één betaalprovider, en zeg "laten we de
+maand afsluiten". Claude loopt de afvinklijst stap voor stap met je door en
+wacht bij elk goedkeuringsmoment op jouw inbreng voordat hij verdergaat.
 
-Any connected ledger runs the close. Each has a reference file for its reads and
-its "needs attention" signal: [reference/quickbooks-reconcile.md](reference/quickbooks-reconcile.md),
-[reference/xero-reconcile.md](reference/xero-reconcile.md),
-[reference/zoho-books-reconcile.md](reference/zoho-books-reconcile.md); NetSuite and MYOB
-are in [reference/v2_sources.md](reference/v2_sources.md). Ledgers are peers
-(`../../shared/connector-neutrality.md`): if two are connected, ask which holds the
-books being closed, read the other only for what it uniquely holds, and never sum a
-figure across both.
+Elk gekoppeld boekhoudpakket kan de afsluiting draaien. Voor Xero en Zoho Books
+is er een referentiebestand met wat je leest en wat hun signaal "heeft
+aandacht nodig" is: [reference/xero-reconcile.md](reference/xero-reconcile.md)
+en [reference/zoho-books-reconcile.md](reference/zoho-books-reconcile.md).
+Digibloq en Moneybird volgen dezelfde stappen; neem toolnamen en velden over
+uit de toollijst van de gekoppelde server, niet uit je geheugen
+(`../../shared/connector-call-shapes.md`). e-Boekhouden, Exact Online en
+QuickBooks hebben geen koppeling in deze plugin; daarvoor geldt de exportroute
+onder "Als een koppeling ontbreekt" (QuickBooks:
+[reference/quickbooks-reconcile.md](reference/quickbooks-reconcile.md)).
+Boekhoudpakketten zijn gelijkwaardig (`../../shared/connector-neutrality.md`):
+zijn er twee gekoppeld, vraag dan in welk pakket de boeken staan die worden
+afgesloten, lees het andere alleen voor wat alleen daar staat, en tel nooit
+een getal uit beide bij elkaar op.
 
-Every amount is in the business's currency (`../../shared/currency-and-locale.md`).
-The thresholds below (0.50, 0.01, 25) are in that currency.
+Elk bedrag staat in de valuta van het bedrijf
+(`../../shared/currency-and-locale.md`). De drempels hieronder (0,50, 0,01 en
+25) zijn in die valuta.
 
-If a connector is missing, Claude falls back to asking for a CSV export — it won't
-silently skip a step.
+Ontbreekt een koppeling, dan vraagt Claude om een CSV-export; hij slaat geen
+stap stilletjes over.
 
-## Workflow
+## Werkwijze
 
-Work through these steps in order. Each step has a completion state; don't advance
-until the current step is settled.
+Werk deze stappen in volgorde af. Elke stap heeft een eindtoestand; ga niet
+door tot de huidige stap is afgerond.
 
-### Step 1 — Agree on the target month
+### Stap 1: spreek de maand af
 
-Ask the user which month to close. Default to the prior calendar month if they don't
-specify. Confirm before pulling any data.
+Vraag welke maand moet worden afgesloten. Neem de vorige kalendermaand als de
+ondernemer niets zegt. Bevestig voordat je gegevens ophaalt.
 
-### Step 2 — Pull the ledger's P&L and register
+### Stap 2: haal de winst-en-verliesrekening en de mutaties op
 
-Fetch:
-- Profit & Loss report for the target month (revenue, COGS, gross margin, operating
-  expenses, net income)
-- The register, as the ledger's reference file defines it. QuickBooks: the
-  transaction list, every income and expense line. Xero: bills, invoices, and the
-  bank-transaction queue, with that scope stated in the packet. Zoho Books: invoices,
-  expenses, and purchase orders, with the P&L itself coming from an export because the
-  connector has no report endpoint.
+Haal op:
+- De winst-en-verliesrekening voor de maand (omzet, inkoopwaarde van de omzet,
+  brutomarge, bedrijfskosten, nettoresultaat)
+- De mutaties, zoals het referentiebestand van het pakket ze definieert.
+  Xero: inkoopfacturen, verkoopfacturen en de wachtrij met bankmutaties, met
+  die afbakening vermeld in het pakket. Zoho Books: verkoopfacturen, uitgaven
+  en inkooporders, waarbij de winst-en-verliesrekening zelf uit een export
+  komt omdat de koppeling geen rapporten levert. Digibloq en Moneybird: de
+  boekingen, facturen en bankmutaties van de maand, voor zover de koppeling ze
+  aanbiedt; zeg in het pakket welke delen er zijn gebruikt.
 
-Flag immediately, using the ledger's own "needs attention" signal:
-- **QuickBooks** — uncategorized lines ("Uncategorized," blank, "Ask My Accountant")
-  and its Needs Review flag
-- **Xero** — bank lines still unreconciled at month end
-- **Zoho Books** — the `uncategorized_transactions` count on each bank account
+Meld meteen, met het eigen signaal "heeft aandacht nodig" van het pakket:
+- **Xero**: bankregels die aan het einde van de maand nog niet zijn
+  afgeletterd
+- **Zoho Books**: het getal `uncategorized_transactions` per bankrekening
+- **Digibloq, Moneybird en andere pakketten**: bankmutaties die nog niet zijn
+  verwerkt of gekoppeld, en boekingen op een tussenrekening of een rekening
+  als "Nog te verdelen" of "Vraagposten". Geeft de koppeling dat niet, vraag
+  de ondernemer dan om het aantal uit het bankscherm, of zeg in het pakket
+  dat het niet beschikbaar was
 
-Present the count ("14 transactions need attention") and list them for the user to
-resolve in the ledger before proceeding. Don't advance with open items unless the
-user explicitly says "skip for now."
+Noem het aantal ("14 transacties hebben aandacht nodig") en zet ze in een
+lijst die de ondernemer in het boekhoudpakket afhandelt voordat je verdergaat.
+Ga niet door met openstaande posten, tenzij de ondernemer uitdrukkelijk zegt
+"sla voorlopig over".
 
-See [reference/quickbooks-reconcile.md](reference/quickbooks-reconcile.md),
-[reference/xero-reconcile.md](reference/xero-reconcile.md), and
-[reference/zoho-books-reconcile.md](reference/zoho-books-reconcile.md) for field
-mappings and API notes.
+Zie [reference/xero-reconcile.md](reference/xero-reconcile.md) en
+[reference/zoho-books-reconcile.md](reference/zoho-books-reconcile.md) voor
+velden en API-opmerkingen.
 
-### Step 3 — Pull payment processor settlements
+### Stap 3: haal de uitbetalingen van betaalproviders op
 
-Fetch settlement reports from PayPal, Square, Stripe, or Shopify — whichever are
-connected — for the same calendar month.
+Haal uitbetalingsrapporten op van PayPal, Stripe of Shopify (wat er gekoppeld
+is) voor dezelfde kalendermaand. Mollie en andere providers hebben geen
+koppeling in deze plugin; vraag daarvoor een CSV-export van de uitbetalingen,
+met de kolom voor kosten.
 
-**Check the bank feed first.** When a processor pays out through a bank feed, the
-payout is already a ledger line and the question is whether it has been matched.
-Find unreconciled bank lines naming a processor and list them per processor as the
-action items before doing any CSV match. This applies to any ledger that carries a
-bank feed with a reconciled state — the usual case in Xero, and QuickBooks bank-feed
-lines when the connector exposes them. MYOB holds no bank side, and Zoho Books exposes
-balances but no bank-transaction list, so a MYOB or Zoho Books close goes straight to
-the CSV match below.
+**Kijk eerst naar de bankmutaties.** Als een betaalprovider uitbetaalt op de
+bankrekening en de bank in het pakket wordt ingelezen, is de uitbetaling al
+een regel in de administratie, en is de vraag of hij is gekoppeld. Zoek niet
+verwerkte bankregels met de naam van een betaalprovider en zet ze per
+provider in de lijst met acties, voordat je een CSV-vergelijking doet. Dat
+geldt voor elk pakket met ingelezen bankmutaties en een status
+"verwerkt" (bij Xero de gewone situatie; bij Digibloq en Moneybird als de
+koppeling de bankmutaties met status geeft). Zoho Books toont saldi maar geen
+lijst met bankmutaties, dus een afsluiting in Zoho Books gaat meteen naar de
+CSV-vergelijking hieronder.
 
-**Compare net to net, or every line looks broken.** The ledger records the net bank
-deposit; the processor's report shows the gross sale. Match those directly and every
-row shows a discrepancy the exact size of the fee. Use the processor's **net payout**
-(gross minus fees) — see [reference/gotchas.md](reference/gotchas.md).
+**Vergelijk netto met netto, anders lijkt elke regel fout.** De administratie
+boekt de netto storting op de bank; het rapport van de provider toont de
+bruto verkoop. Vergelijk je die rechtstreeks, dan toont elke regel een
+verschil ter grootte van de kosten. Gebruik de **netto uitbetaling** van de
+provider (bruto min kosten); zie [reference/gotchas.md](reference/gotchas.md).
 
-Match each settlement deposit against the ledger's bank deposit line:
-- **Match** — amount and date agree within 2 days → mark as reconciled
-- **Difference < 0.50** — rounding/fee; note but don't flag
-- **Difference ≥ 0.50** — flag with the delta amount
-- **Settlement exists, no ledger deposit** — flag as "missing in the ledger"
-- **Ledger deposit exists, no settlement** — flag as "deposit not in processor data"
+Leg elke uitbetaling naast de bijbehorende bijschrijving in de administratie:
+- **Klopt**: bedrag en datum komen overeen binnen 2 dagen, markeer als
+  aangesloten
+- **Verschil kleiner dan 0,50**: afronding of kosten; noteren, niet melden
+- **Verschil van 0,50 of meer**: melden met het verschil
+- **Uitbetaling bestaat, geen bijschrijving in de administratie**: melden als
+  "ontbreekt in de administratie"
+- **Bijschrijving in de administratie, geen uitbetaling**: melden als
+  "bijschrijving niet in gegevens van de provider"
 
-See [reference/paypal-settlements.md](reference/paypal-settlements.md) for settlement
-report field mappings (PayPal, Square, Stripe) and
-[reference/v2_sources.md](reference/v2_sources.md) for Shopify.
+Zie [reference/paypal-settlements.md](reference/paypal-settlements.md) voor de
+velden van uitbetalingsrapporten (PayPal, Stripe, andere providers via
+export) en [reference/v2_sources.md](reference/v2_sources.md) voor Shopify.
 
-### Step 4 — Detect suspicious duplicates
+### Stap 4: zoek vermoedelijke dubbele boekingen
 
-Scan the register for likely duplicate charges or deposits. Flag a transaction as a
-suspicious duplicate when **all three** match:
-- Same amount (within 0.01)
-- Same vendor or customer name
-- Posted within 5 calendar days of each other
+Zoek in de mutaties naar waarschijnlijk dubbele afschrijvingen of
+bijschrijvingen. Markeer een transactie als vermoedelijk dubbel als **alle
+drie** overeenkomen:
+- Hetzelfde bedrag (binnen 0,01)
+- Dezelfde leverancier of klant
+- Geboekt binnen 5 kalenderdagen van elkaar
 
-Scan what the ledger actually holds. In QuickBooks that is the transaction list,
-with split rows grouped by transaction id first. In Xero a bill keyed twice makes two
-unpaid documents and no bank line, so scan bills and invoices (same contact, same
-total, within 5 days, both unpaid or one paid inside the window) rather than bank
-lines — the mapping is in [reference/xero-reconcile.md](reference/xero-reconcile.md).
-Zoho Books is the same shape: scan invoices and expenses as documents
+Zoek in wat het pakket echt bevat. Bij een lijst met boekregels groepeer je
+eerst gesplitste regels per transactie. In Xero levert een inkoopfactuur die
+twee keer is ingevoerd twee onbetaalde documenten op en geen bankregel, dus
+zoek je in inkoop- en verkoopfacturen (zelfde contact, zelfde totaal, binnen 5
+dagen, beide onbetaald of een betaald binnen de periode) in plaats van in
+bankregels; de uitwerking staat in
+[reference/xero-reconcile.md](reference/xero-reconcile.md). Zoho Books werkt
+net zo: zoek in verkoopfacturen en uitgaven als documenten
 ([reference/zoho-books-reconcile.md](reference/zoho-books-reconcile.md)).
+Digibloq en Moneybird: zoek in de inkoop- en verkoopfacturen als documenten,
+en daarnaast in de bankmutaties.
 
-Present flagged pairs to the user. They decide whether each is legitimate (e.g., a
-recurring weekly subscription) or a real duplicate to void.
+Leg de gemarkeerde paren voor aan de ondernemer. Hij beslist of elk paar
+terecht is (bijvoorbeeld een wekelijks abonnement) of een echte dubbele die
+moet worden teruggedraaid.
 
-**The 5-day window is a filter, not a guarantee.** It catches the same charge keyed
-twice without drowning the owner in recurring weekly bills, but a real double payment
-three weeks apart slips through. Say what was scanned ("repeats within 5 days"), and
-widen the window for a vendor they're suspicious about rather than calling it clean.
+**De periode van 5 dagen is een filter, geen garantie.** Hij vangt dezelfde
+afschrijving die twee keer is ingevoerd, zonder de ondernemer te bedelven
+onder wekelijkse facturen, maar een echte dubbele betaling met drie weken
+ertussen glipt erdoor. Zeg waarop is gezocht ("herhalingen binnen 5 dagen"),
+en maak de periode breder voor een leverancier die de ondernemer niet
+vertrouwt, in plaats van te zeggen dat alles schoon is.
 
-See [reference/gotchas.md](reference/gotchas.md) for common false-positive patterns
-and how to distinguish them.
+Zie [reference/gotchas.md](reference/gotchas.md) voor gewone vals-positieve
+patronen en hoe je ze herkent.
 
-### Step 5 — Receipts check
+### Stap 5: bonnen controleren
 
-Check the ledger first: an attachment on the transaction counts as a receipt on file
-(`AttachmentCount` in QuickBooks; `has_attachments` in Xero, returned only with
-`include_line_items=true`; `has_attachment` on Zoho Books invoices and expenses). Then,
-if the Desktop connector is available, scan the
-receipts folder (ask the user for the path; default `~/Documents/Receipts`) for the
-target month.
+Kijk eerst in het boekhoudpakket: een bijlage bij de transactie telt als bon
+aanwezig (`has_attachments` in Xero, alleen teruggegeven met
+`include_line_items=true`; `has_attachment` bij verkoopfacturen en uitgaven in
+Zoho Books; bij Digibloq en Moneybird het veld dat de koppeling ervoor geeft).
+Is de koppeling met de computer (Desktop) beschikbaar, zoek dan daarna in de
+map met bonnen (vraag het pad; standaard `~/Documents/Bonnen`) naar de
+gekozen maand.
 
-For each expense transaction above 25 with no attached document:
-- Check for a matching receipt file (match by amount ± 0.50 and date within 3 days)
-- **Matched** → note as "receipt on file"
-- **Not matched** → flag as "missing receipt"
+Voor elke uitgave boven 25 zonder bijgevoegd document:
+- Zoek een passend bonbestand (bedrag ± 0,50 en datum binnen 3 dagen)
+- **Gevonden**: noteer als "bon aanwezig"
+- **Niet gevonden**: meld als "bon ontbreekt"
 
-List missing receipts. The user can supply the file or mark as "receipt not required"
-(e.g., a recurring auto-pay with no receipt).
+Zet de ontbrekende bonnen in een lijst. De ondernemer kan het bestand
+aanleveren of de post markeren als "geen bon nodig" (bijvoorbeeld een
+automatische incasso zonder bon). Bonnen en facturen horen bij de
+administratie die moet worden bewaard (`../../shared/nl-fiscaal-kader.md`).
 
-If Desktop connector is not available, ask the user to confirm which expenses they have
-receipts for — don't silently skip this step.
+Is de koppeling met de computer niet beschikbaar, vraag de ondernemer dan te
+bevestigen van welke uitgaven hij bonnen heeft; sla deze stap niet stilletjes
+over.
 
-### Step 5a — Payroll cross-check
+### Stap 5a: lonen controleren
 
-Runs only when a payroll connector is connected (Gusto or QuickBooks Payroll — peers,
-whichever is connected). Otherwise skip it and say the packet carries no payroll column.
+Draait alleen als er totalen uit de salarisadministratie zijn: een export of
+loonjournaalpost van het salarispakket (zoals Loket of Nmbrs, die geen
+koppeling in deze plugin hebben; via export of `build-connector`) of van de
+accountant. Anders sla je de stap over en zeg je dat het pakket geen
+looncontrole bevat.
 
-Pull what was actually paid in the month, totals only:
+Neem op wat er in de maand echt is verloond, alleen totalen, zoals ze in de
+export of de loonjournaalpost staan: brutoloon, de af te dragen loonheffingen,
+werkgeverslasten en nettoloon, en het aantal loonruns. Bereken geen loon en
+geen loonheffing zelf (`../../shared/nl-fiscaal-kader.md`).
 
-- **Gusto** — `list_payrolls` with `include=totals`, keeping the payrolls whose
-  `check_date` falls in the target month. From each `totals`: `gross_pay`,
-  `employer_taxes`, `employee_taxes`, `net_pay`. Then `list_contractor_payments` for
-  the same date range with `group_by_date=true`, taking `total.wages` and
-  `total.reimbursements`. Contractor totals cover US contractors only — say so in the
-  packet footnote.
-- **QuickBooks Payroll** — `qbo_payroll_get_company_last_payroll_run` for the most
-  recent run; earlier runs in the month come from the payroll summary export.
-  (Confirm before the first close.)
+Leg ze naast de administratie: de loonkosten in de export moeten terugkomen
+als de loonkostenregels van de maand. Een verschil boven 0,50 is een
+aansluitpost, meestal een loonrun die in de verkeerde maand is geboekt, of een
+loonjournaalpost die nog niet is geboekt.
 
-Cross-check against the ledger: net pay plus employer taxes plus contractor wages should
-appear as the month's payroll expense lines. A difference above 0.50 is a reconciliation
-item — usually a run posted to the wrong month, or a payroll journal not yet posted.
+**Alleen totalen, nooit personen.** Het pakket bevat de totalen van de maand
+en het aantal loonruns. Geen naam, uurloon of bedrag per medewerker gaat het
+pakket in; dat zijn loongegevens, en die horen bij `payroll-prep`. Zie
+[reference/v2_sources.md](reference/v2_sources.md) voor de velden.
 
-**Totals only, never people.** The packet carries the month's totals and the count of
-runs. No employee name, rate, or per-person amount leaves the connector — that is
-payroll data, and `payroll-prep` is where it belongs. See
-[reference/v2_sources.md](reference/v2_sources.md) for the field mapping.
+### Stap 6: goedkeuring van de ondernemer
 
-### Step 6 — Owner sign-off gate
-
-Present a summary before going further:
+Laat eerst een samenvatting zien:
 
 ```
-Needs attention (uncategorized or unreconciled):  X of X resolved
-Settlement discrepancies:                        X flagged, X resolved
-Suspicious duplicates:                           X flagged, X cleared
-Missing receipts:                                X outstanding
-Payroll cross-check:                             matched / X difference / no payroll connector
+Heeft aandacht nodig (niet gecategoriseerd of niet verwerkt):  X van X opgelost
+Verschillen bij uitbetalingen:                                 X gemeld, X opgelost
+Vermoedelijke dubbele:                                         X gemeld, X afgehandeld
+Ontbrekende bonnen:                                            X open
+Looncontrole:                                                  klopt / verschil X / geen loongegevens
 ```
 
-Ask: "Ready to write the P&L summary and export the close packet?"
+Vraag: "Zal ik de toelichting bij de cijfers schrijven en het afsluitpakket
+maken?"
 
-**Do not proceed to Steps 7–8 without explicit confirmation.**
+**Ga niet door naar stap 7 en 8 zonder uitdrukkelijke bevestiging.**
 
-### Step 7 — Write the P&L narrative
+### Stap 7: schrijf de toelichting bij de winst-en-verliesrekening
 
-Write a plain-English summary of the month — the kind an owner would share with their
-spouse or accountant, not a CFO memo. Aim for 150–250 words.
+Schrijf een samenvatting van de maand in gewone taal: het soort tekst dat een
+ondernemer met zijn partner of boekhouder deelt, geen memo voor een
+financieel directeur. Mik op 150 tot 250 woorden.
 
-Structure:
-1. **Headline** — one sentence: "March came in at AUD 12,400 net, up 6% from February." Currency code, never a bare symbol.
-2. **Revenue** — what drove the number; name products, services, or customers if
-   the data shows concentration.
-3. **Gross margin** — whether it held, rose, or compressed, and the main reason why.
-4. **Key expenses** — any line that moved more than 10% MoM or is outside the normal
-   range; one sentence each.
-5. **Bottom line** — net income vs. prior month; ask if they have a target to compare.
-6. **Watch list** — 1–3 things to monitor next month.
+Opbouw:
+1. **Kop**: één zin. "Maart sloot af op € 12.400 netto, 6% hoger dan
+   februari."
+2. **Omzet**: wat het getal dreef; noem producten, diensten of klanten als de
+   gegevens een concentratie laten zien.
+3. **Brutomarge**: of die gelijk bleef, steeg of daalde, en de belangrijkste
+   reden.
+4. **Belangrijkste kosten**: elke regel die meer dan 10% veranderde ten
+   opzichte van vorige maand of buiten de normale bandbreedte valt; één zin
+   per regel.
+5. **Onderste regel**: nettoresultaat tegenover vorige maand; vraag of er een
+   doel is om mee te vergelijken.
+6. **Om op te letten**: 1 tot 3 dingen om volgende maand in de gaten te houden.
 
-Avoid jargon; define anything that isn't plain English ("MoM" = month over month).
+Vermijd vakjargon; leg alles uit wat geen gewone taal is.
 
-See [reference/examples/pl-narrative.md](reference/examples/pl-narrative.md) for a
-worked example.
+Zie [reference/examples/pl-narrative.md](reference/examples/pl-narrative.md)
+voor een uitgewerkt voorbeeld.
 
-### Step 8 — Export the close packet
+### Stap 8: maak het afsluitpakket
 
-Produce two files:
+Maak twee bestanden:
 
-**`close-packet-[YYYY-MM].xlsx`** — three sheets, four when a payroll connector is connected:
-- `P&L` — the ledger's P&L data, formatted
-- `Reconciliation` — matched and flagged transactions side by side
-- `Action Items` — any outstanding flags (uncategorized, missing receipts, etc.)
-- `Payroll` — the Step 5a totals beside the ledger's payroll expense, with the delta
+**`close-packet-[JJJJ-MM].xlsx`**: drie tabbladen, vier als er
+loongegevens zijn:
+- `Winst en verlies`: de winst-en-verliesrekening uit het pakket, opgemaakt
+- `Aansluiting`: aangesloten en gemelde transacties naast elkaar
+- `Acties`: alle openstaande meldingen (niet gecategoriseerd, ontbrekende
+  bonnen, enzovoort)
+- `Lonen`: de totalen uit stap 5a naast de loonkosten in de administratie, met
+  het verschil
 
-**`close-packet-[YYYY-MM]-summary.pdf`** — one page:
-- Month and business name at the top
-- Key figures (revenue, gross margin %, net income)
-- The P&L narrative from Step 7
-- Count of open action items, if any
+**`close-packet-[JJJJ-MM]-summary.pdf`**: één pagina:
+- Maand en bedrijfsnaam bovenaan
+- Kerncijfers (omzet, brutomarge in %, nettoresultaat)
+- De toelichting uit stap 7
+- Aantal openstaande acties, als die er zijn
 
-Save both to the Desktop (or a path the user specifies). Confirm the file locations.
+Sla beide op het bureaublad op (of in een pad dat de ondernemer opgeeft).
+Bevestig waar de bestanden staan.
 
-See [reference/close-packet-format.md](reference/close-packet-format.md) for column
-specs and PDF layout details.
+Zie [reference/close-packet-format.md](reference/close-packet-format.md) voor
+kolommen en de opmaak van de pdf.
 
-Also deliver the close as a page, per the owner's stored output preference —
-never default to a markdown file. Check the `## Business context` block's
-`Output preference` (shared style guide rule, `../../shared/artifact-style.md`):
+Lever de afsluiting ook als pagina, in de vorm die de ondernemer heeft
+vastgelegd; maak nooit standaard een markdownbestand. Kijk naar
+`Output preference` in het blok `## Business context` (gedeelde stijlregel,
+`../../shared/artifact-style.md`):
 
-- **Visual artifact (the default):** render the close as an HTML page in the
-  house style — additive to the chat summary and the files, never a
-  replacement. Revenue, gross margin percent, and net income are stat tiles
-  with their month-over-month change as context lines; the reconciliation
-  results are a table with tabular-nums amounts; each flag carries a status
-  pill — good for reconciled, warn for missing receipts and uncategorized
-  items, critical for unresolved settlement gaps and duplicates; the P&L
-  narrative and the open-items checklist each get a panel.
-- **docx / md / notion / canva preference:** deliver the same content in that
-  form — a DOCX or markdown file, a Notion page created via the connector
-  (named destination, never overwriting), or a Canva Doc created via the Canva
-  connector (a new design each run, named with the date; tables become
-  lists); fall back to the visual artifact if Notion or Canva is not
-  connected — and say that is why. The packet xlsx and PDF keep their
-  formats.
-- **Best for skill:** use the visual artifact — the close is reviewed on
-  screen before the packet goes to the accountant.
+- **Visuele pagina (standaard):** toon de afsluiting als HTML-pagina in de
+  huisstijl, als aanvulling op de samenvatting in de chat en de bestanden,
+  nooit als vervanging. Omzet, brutomarge in procenten en nettoresultaat zijn
+  kerncijfers met de verandering ten opzichte van vorige maand als
+  toelichting; de uitkomsten van de aansluiting staan in een tabel met
+  tabelcijfers; elke melding krijgt een statuslabel (goed bij aangesloten,
+  waarschuwing bij ontbrekende bonnen en niet gecategoriseerde posten, kritiek
+  bij niet opgeloste gaten bij uitbetalingen en dubbele boekingen); de
+  toelichting en de afvinklijst met open punten krijgen elk een eigen blok.
+- **Voorkeur docx, md, notion of canva:** lever dezelfde inhoud in die vorm:
+  een DOCX- of markdownbestand, een Notion-pagina via de koppeling (met een
+  genoemde bestemming, nooit iets overschrijven), of een Canva-document via de
+  Canva-koppeling (elke run een nieuw ontwerp, met de datum in de naam;
+  tabellen worden lijsten). Val terug op de visuele pagina als Notion of Canva
+  niet gekoppeld is, en zeg dat dat de reden is. De xlsx en de pdf van het
+  pakket houden hun vorm.
+- **Beste voor de skill:** gebruik de visuele pagina. De afsluiting wordt op
+  het scherm bekeken voordat het pakket naar de boekhouder of accountant gaat.
 
-### Step 9 — After the close
+### Stap 9: na de afsluiting
 
-Say in one line what closed and what is still open. Then offer the single most
-relevant next step, plus at most two others nearby:
+Zeg in één regel wat er is afgesloten en wat er nog openstaat. Bied daarna de
+meest relevante volgende stap aan, plus hooguit twee andere in de buurt:
 
-- "Cash forecast" runs `cash-flow-snapshot` off the freshly closed numbers.
-- "Build me a report" runs `report-builder` to publish and distribute the packet.
-- "Taxes" runs `/tax-prep` when quarter or year end is near — offered only when the
-  business context says Country is US, since that chain's tax math is US federal.
+- "Kasprognose" draait `cash-flow-snapshot` op de net afgesloten cijfers.
+- "Maak een rapport" draait `report-builder` om het pakket te publiceren en te
+  verspreiden.
+- "Btw of belastingen" draait `/tax-prep` als het einde van een btw-tijdvak of
+  van het boekjaar in de buurt is. Alleen aanbieden als de bedrijfscontext
+  `Country` NL zegt, omdat die keten is gebouwd voor de Nederlandse btw en de
+  voorbereiding van IB of VPB.
 
-Max three offers. Never repeat an offer the owner declined this session.
+Hooguit drie aanbiedingen. Herhaal nooit een aanbod dat de ondernemer deze
+sessie al heeft afgeslagen.
 
-## Approval gates
+## Goedkeuringsmomenten
 
-- **Never run reconciliation on a month that has been filed.** Confirm the books are
-  still open before pulling data.
-- **Never void or modify a ledger transaction directly.** Surface flags; the owner
-  makes changes in the ledger.
-- **Always pause at Step 6** before producing outputs. Unresolved flags must be
-  acknowledged or explicitly skipped.
-- **Never reproduce per-person pay, SSNs, or bank numbers** in the close package
-  beyond the journal totals (`../../shared/personal-data.md`).
+- **Sluit nooit een maand aan waarvoor al aangifte is gedaan of die al is
+  afgesloten in het pakket.** Bevestig dat de boeken nog open zijn voordat je
+  gegevens ophaalt.
+- **Draai nooit zelf een transactie terug en wijzig er nooit een in het
+  boekhoudpakket.** Toon de meldingen; de ondernemer voert de wijzigingen in
+  het pakket door.
+- **Stop altijd bij stap 6** voordat je uitvoer maakt. Niet opgeloste
+  meldingen moeten zijn erkend of uitdrukkelijk overgeslagen.
+- **Neem nooit loon per persoon, BSN's of rekeningnummers op** in het
+  afsluitpakket, verder dan de totalen van de loonjournaalpost
+  (`../../shared/personal-data.md`).
 
-## Graceful degradation
+## Als een koppeling ontbreekt
 
-| Missing connector | Fallback |
+| Ontbrekende koppeling | Terugval |
 |---|---|
-| QuickBooks | Ask for **two separate exports** — the Profit & Loss report, and the Transaction Detail by Account report. One file will not carry both; asking for "a QB export" gets you one of them and a second round trip |
-| Xero | Ask for **two exports** — the Profit and Loss report, and the Account Transactions report with all accounts selected — plus the unreconciled line count from the bank reconciliation screen, which no export carries |
-| NetSuite or MYOB | Ask for the P&L and the transaction detail for the month as two exports; MYOB holds no bank balances, so the bank side comes from a statement |
-| Zoho Books | Even when connected, ask for the **Profit and Loss** export (no report endpoint) and a **bank statement** (no bank-transaction feed); the register and the uncategorised count come from the connector. Not connected: add the Account Transactions export |
-| Payment processor | Ask for a settlement CSV from the processor's website. It must include the fee column, not just the gross amount, or the net-to-net match in Step 3 can't be done |
-| Payment processor connected but returns zero payouts for the period | Treat as a data gap, not a clean zero. Say the connector returned nothing for the month, ask for the same settlement CSV (fee column included), and name the gap in the report rather than reconciling against an empty set |
-| Payroll connector (Gusto, QuickBooks Payroll) | Skip Step 5a. The packet has no Payroll sheet and the summary says "no payroll connector"; the ledger's payroll expense lines still appear in the P&L unchecked |
-| Desktop (receipts) | Ask the user to confirm receipt status for each flagged expense |
+| Digibloq of Moneybird | Vraag om **twee aparte exports**: de winst-en-verliesrekening en een overzicht van alle mutaties per grootboekrekening over de maand. Eén bestand bevat niet allebei. Vraag er het aantal niet verwerkte bankmutaties bij, of zeg in het pakket dat het niet beschikbaar was |
+| e-Boekhouden of Exact Online | Geen koppeling in deze plugin. Vraag om **twee exports**: de winst-en-verliesrekening en de mutaties per grootboekrekening over de maand, plus het aantal nog niet verwerkte bankmutaties. Of bied `build-connector` aan |
+| QuickBooks | Geen koppeling in deze plugin. Vraag om **twee aparte exports**: het rapport Profit and Loss en het rapport Transaction Detail by Account ([reference/quickbooks-reconcile.md](reference/quickbooks-reconcile.md)) |
+| Xero | Vraag om **twee exports**: het rapport Profit and Loss en het rapport Account Transactions met alle rekeningen geselecteerd, plus het aantal niet afgeletterde regels uit het scherm voor bankaansluiting, dat in geen enkele export staat |
+| Zoho Books | Ook als hij gekoppeld is: vraag de export van de **Profit and Loss** (geen rapporten via de koppeling) en een **rekeningafschrift van de bank** (geen bankmutaties via de koppeling); de mutaties en het aantal niet gecategoriseerde regels komen uit de koppeling. Niet gekoppeld: vraag er de export Account Transactions bij |
+| Betaalprovider | Vraag om een CSV met uitbetalingen van de website van de provider. Die moet de kolom met kosten bevatten, niet alleen het bruto bedrag, anders kan de netto-met-netto-vergelijking in stap 3 niet |
+| Betaalprovider gekoppeld maar geeft nul uitbetalingen voor de periode | Behandel het als een gat in de gegevens, niet als een schone nul. Zeg dat de koppeling niets teruggaf voor de maand, vraag om dezelfde CSV met uitbetalingen (met de kolom kosten), en noem het gat in het rapport in plaats van aan te sluiten tegen een lege set |
+| Loongegevens (salarisadministratie) | Sla stap 5a over. Het pakket heeft geen tabblad Lonen en de samenvatting zegt "geen loongegevens"; de loonkostenregels uit de administratie staan nog steeds ongecontroleerd in de winst-en-verliesrekening |
+| Desktop (bonnen) | Vraag de ondernemer per gemelde uitgave te bevestigen of er een bon is |
 
-## More sources
+## Meer bronnen
 
-Read `reference/v2_sources.md` for the mapping:
+Lees `reference/v2_sources.md` voor het overzicht:
 
-- **Shopify** — settlement reconciliation as a first-class leg. Orders, payouts, and fees each land differently, and it's a common source of unexplained gaps
-- **NetSuite** — a ledger of record, common at the larger end of the segment; reports and SuiteQL supply the P&L and register
-- **Xero** — a ledger of record with its own register shape (bills, invoices, bank queue) and its own attention signal (unreconciled bank lines); mapped in `reference/xero-reconcile.md`
-- **MYOB** — P&L and AR/AP balances; no bank balances, so the bank side of the close comes from a statement
-- **Zoho Books** — a ledger of record with a document register (invoices, expenses, purchase orders), bank balances with an uncategorised count as the attention signal, and no report or bank-feed endpoints, so the P&L and the payout match come from exports; mapped in `reference/zoho-books-reconcile.md`
-- **Ramp, Expensify** — card and expense detail, which closes the gap between what was spent and what was coded
-- **Gusto, QuickBooks Payroll** — payroll actually run: gross pay, employer taxes, net pay, and contractor payments as month totals, so Step 5a reconciles the ledger's payroll expense against what was paid rather than what was planned. Totals only; no per-person data enters the packet
+- **Shopify**: aansluiting van uitbetalingen als volwaardige schakel.
+  Bestellingen, uitbetalingen en kosten komen elk anders binnen, en het is een
+  gewone bron van onverklaarde verschillen
+- **Digibloq en Moneybird**: het boekhoudpakket als bron van waarheid, met
+  facturen, boekingen en bankmutaties voor zover de koppeling ze aanbiedt
+- **Xero**: een boekhoudpakket met een eigen vorm van mutaties (inkoopfacturen,
+  verkoopfacturen, bankwachtrij) en een eigen signaal (niet afgeletterde
+  bankregels); uitgewerkt in `reference/xero-reconcile.md`
+- **Zoho Books**: een boekhoudpakket met documenten als mutaties
+  (verkoopfacturen, uitgaven, inkooporders), banksaldi met een aantal niet
+  gecategoriseerde regels als signaal, en geen rapporten of bankmutaties, dus
+  de winst-en-verliesrekening en de vergelijking van uitbetalingen komen uit
+  exports; uitgewerkt in `reference/zoho-books-reconcile.md`
+- **e-Boekhouden en Exact Online**: via exports of `build-connector`
+- **Kaart- en declaratiegegevens**: uit het creditcardafschrift of een
+  declaratiesysteem via export of `build-connector`; dat dicht het gat tussen
+  wat er is uitgegeven en wat er is geboekt
+- **Salarisadministratie**: de loonruns die echt zijn gedraaid, als totalen
+  per maand uit een export of loonjournaalpost, zodat stap 5a de loonkosten
+  in de administratie vergelijkt met wat er is betaald in plaats van wat er
+  was gepland. Alleen totalen; geen gegevens per persoon in het pakket
 
-Same close sequence, same packet. More sources reconciled.
+Dezelfde volgorde, hetzelfde pakket. Meer bronnen aangesloten.
 
-**QuickBooks summary fields lie.** Read `../../shared/boekhoudpakket-valkuilen.md` before quoting any total from a QuickBooks summary object: the AP aging summary nets vendor credits into its buckets and can show a negative overdue figure, and the P&L summary can report expenses as zero against real rows. Total the rows, or use the detail call.
+**Samenvattingsvelden van een boekhoudpakket kunnen liegen.** Lees
+`../../shared/boekhoudpakket-valkuilen.md` voordat je een totaal uit een
+samenvatting noemt: een crediteurensamenvatting kan creditnota's in de
+kolommen verrekenen en een negatief vervallen bedrag tonen, en een samenvatting
+van de winst-en-verliesrekening kan nul kosten melden terwijl de regels echte
+kosten bevatten. Tel de regels zelf op, of gebruik de detailopvraging.
 
-## Reference files
+## Referentiebestanden
 
-- [reference/quickbooks-reconcile.md](reference/quickbooks-reconcile.md) — QB field
-  mappings, API pagination, common data issues
-- [reference/xero-reconcile.md](reference/xero-reconcile.md) — Xero register
-  definition, unreconciled-line signal, document-level duplicate scan, attachments
-- [reference/zoho-books-reconcile.md](reference/zoho-books-reconcile.md) — Zoho Books
-  register definition, uncategorised-count signal, what needs an export
-- [reference/paypal-settlements.md](reference/paypal-settlements.md) — settlement
-  report structure for PayPal, Square, and Stripe
-- [reference/close-packet-format.md](reference/close-packet-format.md) — xlsx column
-  specs, PDF layout, file naming convention
-- [reference/gotchas.md](reference/gotchas.md) — duplicate false positives, split
-  transactions, partial-month edge cases
-- [reference/examples/pl-narrative.md](reference/examples/pl-narrative.md) — worked
-  P&L narrative example
+- [reference/xero-reconcile.md](reference/xero-reconcile.md): wat de mutaties
+  in Xero zijn, het signaal van niet afgeletterde regels, zoeken naar dubbele
+  documenten, bijlagen
+- [reference/zoho-books-reconcile.md](reference/zoho-books-reconcile.md): wat
+  de mutaties in Zoho Books zijn, het signaal van niet gecategoriseerde
+  regels, wat een export nodig heeft
+- [reference/quickbooks-reconcile.md](reference/quickbooks-reconcile.md):
+  QuickBooks via export of `build-connector` (geen koppeling in deze plugin)
+- [reference/paypal-settlements.md](reference/paypal-settlements.md): opbouw
+  van uitbetalingsrapporten voor PayPal, Stripe en andere providers via export
+- [reference/close-packet-format.md](reference/close-packet-format.md):
+  kolommen in de xlsx, opmaak van de pdf, bestandsnamen
+- [reference/gotchas.md](reference/gotchas.md): vals-positieve dubbele,
+  gesplitste transacties, randgevallen bij een halve maand
+- [reference/examples/pl-narrative.md](reference/examples/pl-narrative.md):
+  uitgewerkt voorbeeld van een toelichting
 
-## Using a tool that isn't listed
+## Een tool gebruiken die hier niet staat
 
-The connectors named in this skill are the tested paths, not a wall. If the owner wants this flow to use a tool that isn't connected or listed, offer `build-connector` — it checks the connector directory first and connects through Zapier otherwise, never hand-building against a raw API. Once the connection exists, the tool joins this skill like any other optional connector, under the same approval gates.
+De koppelingen in deze skill zijn de geteste routes, geen muur. Wil de
+ondernemer deze stroom laten lopen via een tool die niet gekoppeld is of hier
+niet staat (bijvoorbeeld e-Boekhouden, Exact Online, Mollie of een
+salarispakket), bied dan `build-connector` aan. Die kijkt eerst in de
+koppelingenlijst en koppelt anders via Zapier, nooit met zelfgebouwde code
+tegen een kale API. Zodra de koppeling er is, doet de tool mee als elke andere
+optionele koppeling, achter dezelfde goedkeuringsmomenten.

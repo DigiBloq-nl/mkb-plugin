@@ -1,71 +1,86 @@
-# QuickBooks — Reconciliation Reference
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-## Reports to pull
+# QuickBooks: naslag voor de aansluiting
 
-### Profit & Loss (P&L)
+**QuickBooks heeft geen koppeling in deze plugin.** Dit bestand blijft staan
+voor een ondernemer die QuickBooks gebruikt en de gegevens aanlevert als
+export, of die een koppeling heeft gemaakt via `build-connector`. Veldnamen
+hieronder zijn die van de QuickBooks-API en -exports; controleer ze tegen wat
+de ondernemer echt aanlevert. De rapportnamen staan in het Engels, zoals ze in
+QuickBooks heten.
 
-Use the **Profit and Loss** report via the QuickBooks connector:
-- Date range: first day to last day of target month
-- Accounting method: **Accrual** unless the user has told you they run cash-basis
-- Include all accounts
+## Rapporten om op te halen
 
-Key fields used downstream:
-| Field | Notes |
+### Winst-en-verliesrekening (Profit and Loss)
+
+Gebruik het rapport **Profit and Loss**:
+- Periode: eerste tot en met laatste dag van de maand
+- Methode: **Accrual** (op factuurbasis), tenzij de ondernemer zegt dat hij op
+  kasbasis werkt
+- Alle rekeningen meenemen
+
+Velden die verderop worden gebruikt:
+| Veld | Toelichting |
 |---|---|
-| `TotalRevenue` | Top-line revenue |
-| `GrossProfit` | Revenue minus COGS |
-| `GrossProfitMargin` | Compute as GrossProfit / TotalRevenue |
-| `NetIncome` | Bottom line |
-| `TotalExpenses` | Operating expenses subtotal |
+| `TotalRevenue` | Omzet |
+| `GrossProfit` | Omzet min inkoopwaarde van de omzet |
+| `GrossProfitMargin` | Bereken als GrossProfit / TotalRevenue |
+| `NetIncome` | Nettoresultaat |
+| `TotalExpenses` | Subtotaal bedrijfskosten |
 
-### Transaction Register
+### Mutaties
 
-Pull the **Transaction List by Date** report or equivalent for the target month.
-This is the line-item detail used for uncategorized flagging and duplicate detection.
+Haal het rapport **Transaction List by Date** of iets vergelijkbaars op voor
+de maand. Dit zijn de regels waarmee je niet gecategoriseerde posten meldt en
+dubbele boekingen zoekt.
 
-Key fields:
-| Field | Notes |
+Velden:
+| Veld | Toelichting |
 |---|---|
-| `TxnDate` | Transaction date (not posting date) |
-| `TxnType` | Invoice, Payment, Expense, Deposit, etc. |
-| `Amount` | Positive = income, negative = expense in most QB exports |
-| `AccountRef.name` | The GL account category |
-| `EntityRef.name` | Vendor or customer name |
-| `Memo` | Free-text description |
-| `AttachmentCount` | > 0 means a receipt is attached in QB |
+| `TxnDate` | Transactiedatum (niet de boekdatum) |
+| `TxnType` | Invoice, Payment, Expense, Deposit, enzovoort |
+| `Amount` | Positief is inkomsten, negatief is uitgaven in de meeste exports |
+| `AccountRef.name` | De grootboekrekening |
+| `EntityRef.name` | Naam van leverancier of klant |
+| `Memo` | Vrije omschrijving |
+| `AttachmentCount` | Groter dan 0 betekent dat er een bon is bijgevoegd |
 
-## Identifying uncategorized transactions
+## Niet gecategoriseerde transacties herkennen
 
-Flag a transaction as uncategorized if `AccountRef.name` is any of:
+Markeer een transactie als niet gecategoriseerd als `AccountRef.name` een van
+deze is:
 - "Uncategorized Income"
 - "Uncategorized Expense"
 - "Uncategorized Asset"
-- blank / null
-- "Ask My Accountant" (QB's built-in "I don't know" category)
+- leeg
+- "Ask My Accountant" (de ingebouwde "weet ik niet"-categorie van QuickBooks)
 
-## Pagination
+## Pagina's
 
-The QB API returns a maximum of 1,000 rows per request. For businesses with high
-transaction volumes, paginate using `startPosition` and `maxResults` parameters.
-Request in 500-row batches to stay safely under the limit.
+De API geeft maximaal 1.000 regels per aanvraag. Bij veel transacties blader
+je met de parameters `startPosition` en `maxResults`. Vraag per 500 regels op
+om ruim onder de grens te blijven.
 
-## Common data issues
+## Gewone problemen in de gegevens
 
-**Split transactions** — a single purchase split across multiple categories appears as
-multiple rows with the same date and vendor but different amounts. These are NOT
-duplicates. Before flagging duplicates, group rows by `TxnID` — rows sharing an ID
-are splits of one transaction.
+**Gesplitste transacties**: één aankoop die over meerdere categorieën is
+verdeeld, verschijnt als meerdere regels met dezelfde datum en leverancier en
+verschillende bedragen. Dat zijn GEEN dubbele. Groepeer regels op `TxnID`
+voordat je dubbele zoekt: regels met hetzelfde ID zijn delen van één
+transactie.
 
-**Bank feeds vs. manual entries** — bank-feed transactions have `PrivateNote` set to
-"bank feed" or similar. Manual entries often lack a memo. Neither is a signal of a
-problem on its own, but it helps explain why a transaction might lack a receipt.
+**Bankkoppeling tegenover handmatige boekingen**: transacties uit de
+bankkoppeling hebben vaak een notitie als "bank feed". Handmatige boekingen
+hebben vaak geen omschrijving. Geen van beide is op zich een probleem, maar
+het helpt verklaren waarom een transactie geen bon heeft.
 
-**PayPal transactions already in QB** — if the user has the PayPal-QB auto-sync
-enabled, PayPal transactions will already appear in the register. Don't double-count
-them during reconciliation (Step 3). Check whether the QB deposit lines have
-"PayPal" in the account or memo before matching.
+**PayPal-transacties al in QuickBooks**: heeft de ondernemer de automatische
+synchronisatie met PayPal aan staan, dan staan PayPal-transacties al in de
+mutaties. Tel ze bij de aansluiting (stap 3) niet dubbel. Kijk of de
+bijschrijvingen "PayPal" in de rekening of omschrijving hebben voordat je
+vergelijkt.
 
-**Retainer / deposit transactions** — a customer deposit is not revenue until the
-work is delivered. If the user is on cash-basis accounting this distinction matters
-less, but flag any large Deposit-type transactions without a matching Invoice for
-their awareness.
+**Aanbetalingen**: een aanbetaling van een klant is pas omzet als het werk is
+geleverd. Werkt de ondernemer op kasbasis, dan maakt het onderscheid minder
+uit, maar meld grote transacties van het type Deposit zonder bijbehorende
+factuur zodat hij ervan weet.

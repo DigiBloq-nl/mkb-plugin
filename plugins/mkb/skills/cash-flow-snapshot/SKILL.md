@@ -1,253 +1,318 @@
 ---
 name: cash-flow-snapshot
 description: >
-  Reads AR/AP, historical cash timing, and known fixed costs from the ledger
-  (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books) or from PayPal, Square, or Stripe — or
-  a CSV upload — and produces a 30/60/90-day cash flow forecast with
-  percentage-variance confidence bands and named risk flags. Delivers a chat
-  summary and a downloadable XLSX. Use when the user asks "forecast my cash
-  flow," "will I make payroll," mentions "runway," or says "cash crunch."
-  Falls back to CSV upload when no connector is live.
-compatibility: "Requires one or more of: a ledger MCP (MYOB, NetSuite, QuickBooks, Xero, Zoho Books), PayPal MCP, Shopify MCP, Square MCP, Stripe MCP, file upload (CSV fallback). Output uses xlsx skill."
+  Leest debiteuren en crediteuren, het betaalgedrag uit het verleden en de
+  bekende vaste lasten uit het boekhoudpakket (Digibloq, Moneybird, Xero of
+  Zoho Books; e-Boekhouden en Exact Online via een export of
+  build-connector), uit PayPal, Shopify of Stripe, of uit een geüploade CSV,
+  en maakt een kasprognose voor 30, 60 en 90 dagen met een bandbreedte in
+  procenten en risico's bij naam. Levert een korte samenvatting in de chat en
+  een XLSX om te downloaden. Gebruik dit als de ondernemer vraagt "hoe staat
+  mijn kas ervoor", "kan ik de lonen betalen", "hoe lang kan ik nog vooruit",
+  "maak een liquiditeitsprognose" of "ik kom krap te zitten". Valt terug op
+  een CSV-upload als er geen koppeling werkt.
+compatibility: "Vereist een of meer van: een boekhoudkoppeling (Digibloq, Moneybird, Xero, Zoho Books), PayPal, Shopify, Stripe, of een bestandsupload (CSV als terugval). Uitvoer gebruikt de xlsx-skill."
 allowed-tools: Read, WebFetch
 ---
 
 > Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-# Cash Flow Snapshot
+# Kasprognose
 
-Produces a 30/60/90-day cash flow forecast with percentage-variance confidence
-bands and named risk flags. Delivers a two-part output: a concise chat summary
-and a downloadable XLSX workbook.
+Maakt een kasprognose voor 30, 60 en 90 dagen met een bandbreedte in procenten
+en risico's bij naam. Levert twee delen: een beknopte samenvatting in de chat
+en een XLSX-werkmap om te downloaden.
 
-**Quick start**
+**Snel starten**
 
-> "Will I make payroll next month?"
+> "Kan ik volgende maand de lonen betalen?"
 
-Claude pulls the current bank balance, AR/AP, and fixed costs from connected
-sources, calculates expected inflows and outflows across 30, 60, and 90-day
-windows, applies confidence bands from each customer's payment variance, and
-flags specific risks by name.
+Claude haalt het huidige banksaldo, de debiteuren en crediteuren en de vaste
+lasten uit de gekoppelde bronnen, berekent de verwachte ontvangsten en
+uitgaven over 30, 60 en 90 dagen, legt er een bandbreedte omheen op basis van
+het wisselende betaalgedrag van elke klant, en noemt de risico's bij naam.
 
 ---
 
-## Workflow
+## Werkwijze
 
-### Step 1 — Identify available data sources
+### Stap 1: bepaal welke bronnen er zijn
 
-Check which connectors are live. Pull from every one that is, in one batch:
+Kijk welke koppelingen werken. Haal uit elke werkende koppeling op, in één
+keer:
 
-1. The ledger — MYOB, NetSuite, QuickBooks, Xero, or Zoho Books, whichever is connected — for AR aging, AP, fixed costs, and the cash balance. Ledgers are peers (`../../shared/connector-neutrality.md`); if two are connected, ask which is the source of record and take totals from that one only
-2. PayPal — transaction history and settlement timing
-3. Square — sales and payout history
-4. Stripe — charge and payout history
-5. Shopify — orders (`list-orders`) as the inflow, plus payout timing. Shopify on its own is enough to run: for a commerce business it is often the largest inflow. The payout read may fail because the connector's scopes exclude Shopify Payments — then ask the owner for their payout schedule and model from that; never infer a lag (`reference/v2_sources.md`)
-6. CSV upload — when no connector is connected
+1. Het boekhoudpakket (Digibloq, Moneybird, Xero of Zoho Books, wat er
+   gekoppeld is) voor de ouderdomsanalyse van debiteuren, de crediteuren, de
+   vaste lasten en het kassaldo. e-Boekhouden en Exact Online hebben geen
+   koppeling in deze plugin; die komen binnen als CSV-export of via
+   `build-connector`. Boekhoudpakketten zijn gelijkwaardig
+   (`../../shared/connector-neutrality.md`); zijn er twee gekoppeld, vraag
+   dan welke de bron van waarheid is en neem de totalen alleen daaruit
+2. PayPal: transactiegeschiedenis en het moment van uitbetaling
+3. Stripe: betalingen en uitbetalingen
+4. Shopify: bestellingen (`list-orders`) als ontvangsten, plus het moment van
+   uitbetaling. Shopify alleen is genoeg om te draaien: voor een webshop is
+   het vaak de grootste geldstroom. Het lezen van uitbetalingen kan mislukken
+   omdat de rechten van de koppeling Shopify Payments niet dekken. Vraag de
+   ondernemer dan naar zijn uitbetalingsschema en reken daarmee; leid nooit
+   zelf een vertraging af (`reference/v2_sources.md`)
+5. Andere betaalproviders (zoals Mollie) of de bank: via een CSV-export of
+   `build-connector`
+6. CSV-upload: als er geen koppeling is
 
-If no connector is live and no file is attached, ask the user to either connect
-a source or upload a CSV (income/expense tabular data, any reasonable format).
-Note which sources were used in the output — this affects confidence band width.
+Werkt er geen koppeling en is er geen bestand bijgevoegd, vraag de ondernemer
+dan een bron te koppelen of een CSV te uploaden (inkomsten en uitgaven in een
+tabel, elke redelijke vorm). Noteer in de uitvoer welke bronnen zijn gebruikt;
+dat bepaalt hoe breed de bandbreedte is.
 
-**Always establish the starting cash balance** — "will I make payroll" is a
-question about the balance, not the net. Pull it in Step 2, or ask: "What's in
-the business account right now, and as of what date?" **Never assume one.** If
-nobody knows, head the output "no opening balance — net change only" and drop
-cash-on-hand from the risk flags.
+**Stel altijd het beginsaldo vast.** "Kan ik de lonen betalen" is een vraag
+over het saldo, niet over het verschil. Haal het op in stap 2, of vraag:
+"Wat staat er nu op de zakelijke rekening, en per welke datum?" **Neem nooit
+een saldo aan.** Weet niemand het, zet dan boven de uitvoer "geen beginsaldo,
+alleen de verandering" en laat het saldo weg uit de risico's.
 
-### Step 2 — Pull the data
+### Stap 2: haal de gegevens op
 
-**From the ledger:**
-- Balance sheet: bank and cash balances with the as-of date — the opening balance
-  (MYOB holds none; see `reference/v2_sources.md`)
-- AR aging report: customer name, invoice amount, invoice date, due date, days outstanding
-- AP: vendor name, amount due, due date
-- Recurring fixed costs: rent, payroll, subscriptions (look for recurring transactions)
+**Uit het boekhoudpakket:**
+- Balans: saldi van bank en kas met de peildatum; dat is het beginsaldo
+- Ouderdomsanalyse debiteuren: klantnaam, factuurbedrag, factuurdatum,
+  vervaldatum, aantal dagen open
+- Crediteuren: leverancier, verschuldigd bedrag, vervaldatum
+- Terugkerende vaste lasten: huur, lonen, abonnementen (zoek naar terugkerende
+  boekingen)
+- Btw: het verwachte te betalen bedrag van het lopende btw-tijdvak, zoals het
+  in de administratie staat, met de datum waarop het betaald moet zijn. Reken
+  het niet zelf uit en noem geen datum die niet uit
+  `../../shared/nl-fiscaal-kader.md` of de administratie komt
 
-**From Gusto, when connected:**
-- The next payroll run's date and expected amount, and the regular pay-schedule
-  cadence — the real numbers for the biggest fixed cost, instead of inferring
-  payroll from recurring transactions. When Gusto and the ledger disagree on
-  payroll, trust Gusto for timing and amount and say so in the output
+**Lonen:**
+- Datum en verwacht bedrag van de volgende loonrun, en het vaste ritme. Een
+  salarispakket (zoals Loket of Nmbrs) heeft geen koppeling in deze plugin;
+  haal het uit een export van de salarisadministratie, via `build-connector`,
+  of vraag het de ondernemer. Dat zijn de echte cijfers voor de grootste vaste
+  last, in plaats van lonen af te leiden uit terugkerende boekingen. Spreken
+  salarisadministratie en boekhoudpakket elkaar tegen over de lonen, vertrouw
+  dan de salarisadministratie voor datum en bedrag en zeg dat in de uitvoer.
+  Reken nooit zelf loon of loonheffing uit
 
-**From PayPal / Stripe / Square:**
-- Settlement history: transaction date, amount, settlement date
-- Use settlement lag (transaction date → payout date) to compute each source's
-  average and variance payment delay
+**Uit PayPal, Shopify of Stripe:**
+- Uitbetalingsgeschiedenis: transactiedatum, bedrag, uitbetalingsdatum
+- Gebruik de vertraging tussen transactie en uitbetaling om per bron de
+  gemiddelde vertraging en de spreiding te berekenen
 
-**From CSV upload:**
-- Parse as income/expense tabular data
-- Required columns (flexible naming): date, amount, type (income or expense), description
-- If columns are ambiguous, show the header row and ask the user to confirm mapping
+**Uit een CSV-upload:**
+- Lees als tabel met inkomsten en uitgaven
+- Nodige kolommen (namen mogen afwijken): datum, bedrag, soort (inkomst of
+  uitgave), omschrijving
+- Zijn de kolommen niet eenduidig, toon dan de kopregel en vraag de
+  ondernemer de koppeling te bevestigen
 
-### Step 3 — Compute historical payment timing
+### Stap 3: bereken het betaalgedrag uit het verleden
 
-For each AR customer (or income source from CSV), calculate:
-- **Mean payment lag** — average days from invoice/transaction date to receipt
-- **Payment variance** — standard deviation of payment lag across last 6–12 payments
-- Use variance to set confidence band width (see Step 4)
+Bereken voor elke debiteur (of elke inkomstenbron in de CSV):
+- **Gemiddelde betaalvertraging**: gemiddeld aantal dagen van factuur- of
+  transactiedatum tot ontvangst
+- **Spreiding**: standaardafwijking van de betaalvertraging over de laatste 6
+  tot 12 betalingen
+- Gebruik de spreiding voor de breedte van de bandbreedte (zie stap 4)
 
-If fewer than 3 payments exist for a customer, use the population mean as the
-point estimate and apply a ±30% variance band as the default. When running on
-CSV data with sufficient history (≥3 payments per source), compute the band
-from the actual payment variance — do not assume ±30%.
+Zijn er minder dan 3 betalingen van een klant, gebruik dan het gemiddelde van
+alle klanten als puntschatting en standaard een bandbreedte van ±30%. Draai je
+op CSV-gegevens met genoeg geschiedenis (3 of meer betalingen per bron),
+bereken de bandbreedte dan uit de echte spreiding en neem geen ±30% aan.
 
-### Step 4 — Build the 30/60/90-day forecast
+### Stap 4: bouw de prognose voor 30, 60 en 90 dagen
 
-Produce three time windows: 0–30 days, 31–60 days, 61–90 days.
+Maak drie periodes: 0 tot 30 dagen, 31 tot 60 dagen, 61 tot 90 dagen.
 
-For each window, compute:
+Bereken per periode:
 
-| Line | Method |
+| Regel | Methode |
 |---|---|
-| Expected inflows | AR due in window, adjusted for mean payment lag |
-| Expected outflows | AP due in window + fixed costs falling in window |
-| Net cash position | Inflows − Outflows |
-| Confidence band | ± weighted average payment variance as a % of expected inflows |
+| Verwachte ontvangsten | Debiteuren die in de periode vervallen, verschoven met de gemiddelde betaalvertraging |
+| Verwachte uitgaven | Crediteuren die in de periode vervallen + vaste lasten in de periode + btw die in de periode betaald moet worden |
+| Netto kaspositie | Ontvangsten min uitgaven |
+| Bandbreedte | ± gewogen gemiddelde spreiding als percentage van de verwachte ontvangsten |
 
-Confidence band formula:
+Formule voor de bandbreedte:
 ```
 band_pct = weighted_avg_stddev_days / avg_payment_lag_days
 low  = net_cash × (1 − band_pct)
 high = net_cash × (1 + band_pct)
 ```
 
-Round band_pct to one decimal place. Cap at ±50% — higher variance means the
-data is too thin to model; flag it instead (see Step 5).
+Rond band_pct af op één decimaal. Maximaal ±50%: een grotere spreiding betekent
+dat de gegevens te dun zijn om mee te rekenen; meld dat dan als risico (zie
+stap 5).
 
-### Step 5 — Flag named risks
+### Stap 5: noem de risico's bij naam
 
-Scan for conditions that push the low-band estimate negative or create a
-liquidity crunch. For each risk found, produce a one-line flag:
+Zoek naar situaties die de lage schatting negatief maken of een kastekort
+veroorzaken. Geef per risico één regel:
 
-- **Late-payer risk:** "Customer X historically pays 18 days late; that shifts
-  their USD 8,400 invoice out of the 30-day window into day 48."
-- **Payroll crunch:** "Payroll (USD 22,000) hits April 15. Opening balance USD 31,000
-  on April 1, plus inflows, minus outflows, puts low-band cash on hand April 14
-  at USD 19,200. Shortfall risk: USD 2,800." Needs a sourced balance.
-- **Thin data warning:** "Only 2 payments on record for Customer Y — confidence
-  band set to default ±30%."
-- **No-connector warning:** "Running on CSV data only — no real-time AP or
-  recurring cost data. Confidence bands are wider than normal."
+- **Late betaler:** "Klant X betaalt gemiddeld 18 dagen te laat; daardoor
+  schuift zijn factuur van € 8.400 van de 30-dagenperiode naar dag 48."
+- **Krap bij de lonen:** "De lonen (€ 22.000) gaan eraf op 25 april.
+  Beginsaldo € 31.000 op 1 april, plus ontvangsten, min uitgaven, geeft in de
+  lage schatting € 19.200 op 24 april. Risico op tekort: € 2.800." Vereist
+  een saldo uit een bron.
+- **Dunne gegevens:** "Maar 2 betalingen bekend van klant Y; bandbreedte
+  standaard op ±30%."
+- **Geen koppeling:** "Alleen CSV-gegevens; geen actuele crediteuren of vaste
+  lasten. De bandbreedte is breder dan normaal."
 
-Limit to the top 5 risks by severity (largest dollar impact first).
+Beperk je tot de 5 zwaarste risico's (grootste bedrag eerst).
 
-### Step 6 — Deliver outputs
+### Stap 6: lever de uitvoer
 
-**Chat summary** (always). Use a markdown table for the forecast, not a fenced
-code block — the chat surface renders markdown tables; a fenced block shows up
-as raw monospace text. Shape:
+**Samenvatting in de chat** (altijd). Gebruik een markdowntabel voor de
+prognose, geen codeblok: de chat toont markdowntabellen netjes, een codeblok
+verschijnt als kale tekst in vaste breedte. Vorm:
 
-- Title line: Cash Flow Snapshot — <date range>
-- Source(s): <connectors used>
-- Opening balance: AUD X,XXX as of <date> (or: none on file — net change only)
+- Titelregel: Kasprognose, <periode>
+- Bron(nen): <gebruikte koppelingen>
+- Beginsaldo: € X.XXX per <datum> (of: niet bekend, alleen de verandering)
 
-Then the forecast as a markdown table, amounts carrying the business's currency
-code (`../../shared/currency-and-locale.md`), never a bare symbol:
+Daarna de prognose als markdowntabel, met bedragen in de valuta van het bedrijf
+en de Nederlandse notatie (`../../shared/currency-and-locale.md`):
 
-| Window | Expected | Low | High |
+| Periode | Verwacht | Laag | Hoog |
 |---|---|---|---|
-| 30-day net | AUD X,XXX | AUD X,XXX | AUD X,XXX |
-| 60-day net | AUD X,XXX | AUD X,XXX | AUD X,XXX |
-| 90-day net | AUD X,XXX | AUD X,XXX | AUD X,XXX |
+| Netto 30 dagen | € X.XXX | € X.XXX | € X.XXX |
+| Netto 60 dagen | € X.XXX | € X.XXX | € X.XXX |
+| Netto 90 dagen | € X.XXX | € X.XXX | € X.XXX |
 
-Then risks as a short bulleted list under "⚠ Risks flagged: <count>".
+Daarna de risico's als korte opsomming onder "Risico's gemeld: <aantal>".
 
-**XLSX workbook** (always): read `xlsx/SKILL.md` first, then produce three sheets:
+**XLSX-werkmap** (altijd): lees eerst `xlsx/SKILL.md` en maak dan drie
+tabbladen, met de getalnotatie `€ #.##0,00`:
 
-1. **Summary** — the 30/60/90 forecast table with confidence bands. Beneath
-   each window row, expand inline sub-rows showing the individual transactions
-   that make up its inflows (green) and outflows (red). This makes the estimates
-   auditable without leaving the Summary sheet.
+1. **Samenvatting**: de prognosetabel voor 30, 60 en 90 dagen met
+   bandbreedtes. Toon onder elke periode de losse transacties die de
+   ontvangsten (groen) en uitgaven (rood) vormen. Zo zijn de schattingen te
+   controleren zonder het tabblad te verlaten.
 
-2. **Detail** — all transactions grouped by window, sorted by date within each
-   group. Include a running net column (cumulative inflows minus outflows within
-   the window) and a subtotal row at the bottom of each window showing total
-   inflows, total outflows, and net. Grey out past transactions in a separate
-   section at the bottom for reference. Ensure all three windows have rows even
-   if one is empty — show a "No transactions in this window" placeholder row.
+2. **Detail**: alle transacties per periode, op datum gesorteerd binnen elke
+   groep. Neem een lopende nettokolom op (opgetelde ontvangsten min uitgaven
+   binnen de periode) en onderaan elke periode een subtotaal met totale
+   ontvangsten, totale uitgaven en netto. Zet transacties uit het verleden
+   grijs in een apart deel onderaan, ter naslag. Zorg dat alle drie de
+   periodes regels hebben, ook als er een leeg is: toon dan een regel "Geen
+   transacties in deze periode".
 
-3. **Risks** — the flagged risks with dollar impact and affected window.
+3. **Risico's**: de gemelde risico's met het bedrag en de periode waarin ze
+   vallen.
 
-Save as `cash-flow-snapshot-[YYYY-MM-DD].xlsx`.
+Sla op als `cash-flow-snapshot-[JJJJ-MM-DD].xlsx`.
 
-**The forecast page** (always, alongside the chat summary — never instead of
-it), delivered per the owner's stored output preference — never default to a
-markdown file. Check the `## Business context` block's `Output preference`
-(shared style guide rule, `../../shared/artifact-style.md`):
+**De prognosepagina** (altijd, naast de samenvatting in de chat, nooit in
+plaats daarvan), in de vorm die de ondernemer heeft vastgelegd; maak nooit
+standaard een markdownbestand. Kijk naar `Output preference` in het blok
+`## Business context` (gedeelde stijlregel, `../../shared/artifact-style.md`):
 
-- **Visual artifact (the default):** render the full forecast as an HTML page
-  in the house style. The 30/60/90-day nets are stat tiles with the confidence
-  range as each tile's context line; the transaction detail is a table with
-  right-aligned tabular-nums amounts; each risk flag carries a status pill —
-  critical for a projected shortfall, warn for late-payer and thin-data flags;
-  sources and opening balance sit in a small header panel.
-- **docx / md / notion / canva preference:** deliver the same content in that
-  form — a DOCX or markdown file, a Notion page created via the connector
-  (named destination, never overwriting), or a Canva Doc created via the Canva
-  connector (a new design each run, named with the date; tables become
-  lists); fall back to the visual artifact if Notion or Canva is not
-  connected — and say that is why. The XLSX still ships alongside.
-- **Best for skill:** use the visual artifact — a forecast is read at a glance
-  and re-run often.
-
----
-
-## After the run
-
-One line on what just happened: the forecast is built and the risks are named.
-Then offer the single most relevant next step, plus at most two others nearby:
-
-- If a payroll crunch was flagged: "can I make payroll" runs `/plan-payroll`.
-- "Who owes me money?" runs `invoice-chase` to pull collections forward.
-- "Close the month" runs `/close-month` so next forecast runs on clean books.
-
-Max three offers, and never repeat an offer the owner declined this session.
-
-## Approval gates
-
-This skill is read-only — no approval gate before generating the forecast.
-
-Remind the user after delivery:
-> "This forecast is based on [sources listed]. It is not a substitute for
-> accounting advice — verify with your bookkeeper before making financing decisions."
+- **Visuele pagina (standaard):** toon de volledige prognose als HTML-pagina
+  in de huisstijl. De nettobedragen voor 30, 60 en 90 dagen zijn kerncijfers
+  met de bandbreedte als toelichting; de transacties staan in een tabel met
+  rechts uitgelijnde tabelcijfers; elk risico krijgt een statuslabel (kritiek
+  bij een verwacht tekort, waarschuwing bij een late betaler of dunne
+  gegevens); bronnen en beginsaldo staan in een klein kopblok.
+- **Voorkeur docx, md, notion of canva:** lever dezelfde inhoud in die vorm:
+  een DOCX- of markdownbestand, een Notion-pagina via de koppeling (met een
+  genoemde bestemming, nooit iets overschrijven), of een Canva-document via de
+  Canva-koppeling (elke run een nieuw ontwerp, met de datum in de naam;
+  tabellen worden lijsten). Val terug op de visuele pagina als Notion of Canva
+  niet gekoppeld is, en zeg dat dat de reden is. De XLSX gaat altijd mee.
+- **Beste voor de skill:** gebruik de visuele pagina. Een prognose lees je in
+  één oogopslag en draai je vaak opnieuw.
 
 ---
 
-## More sources, and a schedule
+## Na de run
 
-Read `reference/v2_sources.md` for the full mapping:
+Eén regel over wat er net is gebeurd: de prognose staat en de risico's zijn
+benoemd. Bied daarna de meest relevante volgende stap aan, plus hooguit twee
+andere in de buurt:
 
-- **Shopify** — payments inflow timing, which is often the largest single inflow for a commerce business and settles on a delay worth modeling
-- **NetSuite** — a ledger of record, common at the larger end of the segment: AR, AP, fixed costs, and the cash balance via reports and SuiteQL
-- **Xero** — a ledger of record: aged receivables, bills, bank balances, and the organisation's currency and financial year
-- **Ramp** — card spend that hasn't hit the books yet, which is the most common reason a forecast is quietly optimistic
-- **Ramp balances** — real business and treasury account balances with history. When the owner banks with Ramp this is a sourced opening balance rather than a number they had to remember
-- **MYOB** — AR and AP legs for MYOB shops. Read-only, and it holds **no bank or cash balances at all** — never source an opening balance from it
+- Als het krap wordt bij de lonen: "kan ik de lonen betalen" draait
+  `/plan-payroll`.
+- "Wie moet mij nog betalen?" draait `invoice-chase` om ontvangsten naar
+  voren te halen.
+- "Sluit de maand af" draait `/close-month`, zodat de volgende prognose op
+  schone boeken draait.
 
-Nothing about the forecast logic changes. These are additional legs into the same model.
+Hooguit drie aanbiedingen, en herhaal nooit een aanbod dat de ondernemer deze
+sessie al heeft afgeslagen.
 
-### Running on a schedule
+## Goedkeuringsmomenten
 
-This skill is schedulable. The monthly preset is a cash heads-up before the month turns.
+Deze skill leest alleen; er is geen goedkeuringsmoment vóór het maken van de
+prognose.
 
-Offer it once, after a forecast the owner found useful:
+Herinner de ondernemer na het leveren:
+> "Deze prognose is gebaseerd op [genoemde bronnen]. Het is geen financieel of
+> fiscaal advies; controleer het met je boekhouder of accountant voordat je
+> beslissingen over financiering neemt."
+
+---
+
+## Meer bronnen, en een vast ritme
+
+Lees `reference/v2_sources.md` voor het volledige overzicht:
+
+- **Shopify**: het moment waarop betalingen binnenkomen, voor een webshop vaak
+  de grootste geldstroom, met een vertraging die het waard is om mee te
+  rekenen
+- **Digibloq, Moneybird, Xero en Zoho Books**: het boekhoudpakket als bron
+  van waarheid: openstaande debiteuren, crediteuren, banksaldi, en de valuta
+  en het boekjaar van de administratie
+- **e-Boekhouden en Exact Online**: dezelfde gegevens via een export of
+  `build-connector`
+- **Kaartuitgaven die nog niet zijn geboekt**: de meest voorkomende reden dat
+  een prognose stilletjes te rooskleurig is. Uit het creditcardafschrift of
+  een kaart- of declaratiesysteem via export of `build-connector`
+- **Het banksaldo zelf**: een rekeningafschrift of export van de bank geeft
+  een beginsaldo uit een bron in plaats van een getal dat de ondernemer moest
+  onthouden
+
+Aan de rekenwijze van de prognose verandert niets. Dit zijn extra bronnen in
+hetzelfde model.
+
+### Op een vast ritme
+
+Deze skill kan worden ingepland. De maandelijkse stand is een kaswaarschuwing
+vlak voor de maandwisseling.
+
+Bied het één keer aan, na een prognose waar de ondernemer iets aan had:
 
 ```
-Want this monthly, a few days before month end? That's when it's most useful,
-and it's the same forecast you just got.
+Wil je dit elke maand, een paar dagen voor het einde van de maand? Dan heb je
+er het meest aan, en het is dezelfde prognose die je net kreeg.
 ```
 
-Scheduling is a property of this skill. There is no separate command for it.
+Inplannen is een eigenschap van deze skill. Er is geen aparte opdracht voor.
 
-**QuickBooks summary fields lie.** Read `../../shared/boekhoudpakket-valkuilen.md` before quoting any total from a QuickBooks summary object: the AP aging summary nets vendor credits into its buckets and can show a negative overdue figure, and the P&L summary can report expenses as zero against real rows. Total the rows, or use the detail call.
+**Samenvattingsvelden van een boekhoudpakket kunnen liegen.** Lees
+`../../shared/boekhoudpakket-valkuilen.md` voordat je een totaal uit een
+samenvatting noemt: een crediteurensamenvatting kan creditnota's in de
+kolommen verrekenen en een negatief vervallen bedrag tonen, en een
+samenvatting van de winst-en-verliesrekening kan nul kosten melden terwijl de
+regels echte kosten bevatten. Tel de regels zelf op, of gebruik de
+detailopvraging.
 
-## Reference files
+## Referentiebestanden
 
-| File | Load when |
+| Bestand | Laden wanneer |
 |---|---|
-| `reference/gotchas.md` | When a connector returns unexpected data or variance is extreme |
-| `reference/examples/worked-example.md` | When modeling the output format for a new data shape |
+| `reference/gotchas.md` | Als een koppeling onverwachte gegevens teruggeeft of de spreiding extreem is |
+| `reference/v2_sources.md` | Bij meer dan één bron, of als een bron iets niet kan leveren |
+| `reference/examples/worked-example.md` | Als je de vorm van de uitvoer wilt naleggen voor een nieuw soort gegevens |
 
-## Using a tool that isn't listed
+## Een tool gebruiken die hier niet staat
 
-The connectors named in this skill are the tested paths, not a wall. If the owner wants this flow to use a tool that isn't connected or listed, offer `build-connector` — it checks the connector directory first and connects through Zapier otherwise, never hand-building against a raw API. Once the connection exists, the tool joins this skill like any other optional connector, under the same approval gates.
+De koppelingen in deze skill zijn de geteste routes, geen muur. Wil de
+ondernemer deze stroom laten lopen via een tool die niet gekoppeld is of hier
+niet staat (bijvoorbeeld e-Boekhouden, Exact Online, Mollie of de eigen bank),
+bied dan `build-connector` aan. Die kijkt eerst in de koppelingenlijst en
+koppelt anders via Zapier, nooit met zelfgebouwde code tegen een kale API.
+Zodra de koppeling er is, doet de tool mee als elke andere optionele
+koppeling, achter dezelfde goedkeuringsmomenten.

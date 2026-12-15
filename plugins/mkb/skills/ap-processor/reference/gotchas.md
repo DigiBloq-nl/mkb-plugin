@@ -1,131 +1,169 @@
-# Gotchas
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-The failure modes that pay a bill twice, pay the wrong one, or quietly wreck the books. Every one of these has a dollar value attached.
+# Valkuilen
 
----
+De fouten waardoor een factuur twee keer wordt betaald, de verkeerde wordt
+betaald, of de boeken ongemerkt in de war raken. Aan elk daarvan hangt een
+bedrag.
 
-## Gotcha: reading a total that isn't legible
-
-**Why it matters:** The extracted total flows into the coded entry, the payment run, and the cash forecast. A confident wrong number is worse than a blank, because nobody checks a number that looks fine.
-
-### Bad
-
-```
-Watsco, invoice 40218, total USD 1,847.00
-```
-(read from a glare-washed photo where only "1,84" was visible)
-
-### Good
-
-```
-Watsco, invoice 40218 — total unreadable, glare across the amount block.
-Vendor, date, and PO are clear. Send me the figure or a better photo and
-this one's ready.
-```
+*(Alle namen en bedragen hieronder zijn fictief en laten alleen de vorm zien.)*
 
 ---
 
-## Gotcha: the same invoice on the email and the statement
+## Valkuil: een totaal lezen dat niet leesbaar is
 
-**Why it matters:** Duplicate payment is the most expensive thing that goes wrong in AP, and it is quiet. The vendor rarely calls to say you overpaid.
+**Waarom het ertoe doet:** het uitgelezen totaal gaat door naar de boeking, de
+betaalrun en de kasprognose. Een zelfverzekerd fout getal is erger dan een leeg
+veld, want niemand controleert een getal dat er goed uitziet.
 
-### Bad
-
-Stage the emailed PDF as a bill. Later, stage the statement line as a second bill because it has a different reference. Pay both.
-
-### Good
-
-Match on vendor plus invoice number before coding anything. Flag the pair, name both sources, and let the owner confirm. Statements never create entries on their own.
-
----
-
-## Gotcha: treating approval of coding as approval to pay
-
-**Why it matters:** These are different decisions. An owner who agreed to file bills has not agreed to move USD 22,000. Getting this wrong once ends the trust relationship that makes the rest of the plugin useful.
-
-### Bad
+### Fout
 
 ```
-Staged 19 bills and scheduled the payment run for Thursday.
+Klimaatgroothandel Noord, factuur 40218, totaal € 1.847,00
 ```
+(gelezen van een foto met schittering waarop alleen "1.84" te zien was)
 
-### Good
+### Goed
 
 ```
-19 bills staged in QuickBooks, USD 41,208, all as unpaid.
-Separately: 11 of them are due or discountable this week, USD 22,140.
-Want me to build that payment run?
+Klimaatgroothandel Noord, factuur 40218: totaal onleesbaar, schittering over
+het bedragblok. Leverancier, datum en inkooporder zijn duidelijk. Stuur me het
+bedrag of een betere foto, dan is deze klaar.
 ```
 
 ---
 
-## Gotcha: auto-paying the recurring bill
+## Valkuil: dezelfde factuur in de mail en op het rekeningoverzicht
 
-**Why it matters:** Recurrence tells you the account code. It tells you nothing about whether the amount is right this month. Rate increases arrive inside recurring bills, and an auto-approved run is where they slip past.
+**Waarom het ertoe doet:** dubbel betalen is het duurste wat er bij
+crediteuren misgaat, en het gebeurt stil. De leverancier belt zelden om te
+zeggen dat je te veel hebt betaald.
 
-### Bad
+### Fout
 
-Insurance bill arrives, matches last month's vendor and account, goes straight into the run.
+Zet de gemailde pdf klaar als factuur. Zet later de regel van het
+rekeningoverzicht klaar als tweede factuur, omdat die een ander kenmerk heeft.
+Betaal beide.
 
-### Good
+### Goed
 
-Code it automatically, include it in the proposal, and flag that it moved from USD 1,410 to USD 1,690 — up 20%. The owner may have agreed to that. Often they did not.
-
----
-
-## Gotcha: splitting a job cost evenly because the split is unknown
-
-**Why it matters:** An invented allocation is indistinguishable from a real one three months later, when the owner is trying to work out why the Maple St job lost money.
-
-### Bad
-
-USD 3,400 supply invoice, three jobs open, code USD 1,133 to each.
-
-### Good
-
-Code the whole thing to the most likely job, flag it as unsplit, and ask. A flagged single coding gets fixed. A tidy fake split never does.
+Vergelijk leverancier plus factuurnummer voordat je iets boekt. Markeer het
+paar, noem beide bronnen en laat de ondernemer bevestigen. Een
+rekeningoverzicht maakt nooit zelf boekingen.
 
 ---
 
-## Gotcha: staging a Ramp or Expensify charge as a payable
+## Valkuil: goedkeuring van de boeking opvatten als goedkeuring om te betalen
 
-**Why it matters:** It is already paid. Staging it creates a liability that does not exist and sets up a genuine double payment.
+**Waarom het ertoe doet:** dit zijn verschillende beslissingen. Een ondernemer
+die ermee instemde facturen te verwerken, heeft niet ingestemd met het
+overmaken van € 22.000. Als dit één keer misgaat, is het vertrouwen weg waarop
+de rest van de plugin draait.
 
-### Bad
-
-Card feed and bill inbox both processed into the same payables list.
-
-### Good
-
-Card charges get coded, not staged for payment. Keep them in a separate bucket and say so in the summary.
-
----
-
-## Gotcha: dropping an excluded bill silently
-
-**Why it matters:** A bill held back for a good reason still has a vendor waiting on it. Silence turns a careful exclusion into a late payment.
-
-### Bad
-
-Present a clean run of 11 bills. Say nothing about the 3 that were held.
-
-### Good
+### Fout
 
 ```
-Held 3: Johnstone (billed 12, received 8), Grainger (no receiving record),
-Watsco (total unreadable). None of these are late yet. Two need the vendor.
+19 facturen klaargezet en de betaalrun ingepland voor donderdag.
+```
+
+### Goed
+
+```
+19 facturen klaargezet in Moneybird, € 41.208, allemaal als openstaand.
+Apart daarvan: 11 ervan vervallen deze week of geven korting, € 22.140.
+Zal ik die betaalrun opbouwen?
 ```
 
 ---
 
-## Gotcha: creating a vendor record from a bad name read
+## Valkuil: de terugkerende factuur automatisch betalen
 
-**Why it matters:** "ACME SUPPLY #4412" as a new vendor splits the history that makes future coding automatic, and it makes the AP aging report wrong.
+**Waarom het ertoe doet:** herhaling vertelt je de rekening. Ze zegt niets over
+of het bedrag deze maand klopt. Prijsverhogingen komen binnen in terugkerende
+facturen, en een automatisch goedgekeurde run is waar ze erdoorheen glippen.
 
-### Bad
+### Fout
 
-New vendor created for every branch number and formatting variant.
+De factuur van de verzekeraar komt binnen, past bij de leverancier en de
+rekening van vorige maand, en gaat zo de run in.
 
-### Good
+### Goed
 
-Fuzzy-match against existing vendors first, propose the match, and only create a record when the owner confirms it is genuinely new.
+Boek hem automatisch, neem hem op in het voorstel, en meld dat hij van
+€ 1.410 naar € 1.690 is gegaan: 20% hoger. Misschien heeft de ondernemer
+daarmee ingestemd. Vaak niet.
+
+---
+
+## Valkuil: projectkosten gelijk verdelen omdat de verdeling onbekend is
+
+**Waarom het ertoe doet:** een verzonnen toerekening is drie maanden later niet
+te onderscheiden van een echte, als de ondernemer probeert te achterhalen
+waarom het project Lindelaan verlies maakte.
+
+### Fout
+
+Factuur van € 3.400 van de groothandel, drie projecten open, € 1.133 op elk
+geboekt.
+
+### Goed
+
+Boek alles op het meest waarschijnlijke project, markeer het als niet
+gesplitst en vraag het. Een gemarkeerde enkele boeking wordt hersteld. Een
+nette nepsplitsing nooit.
+
+---
+
+## Valkuil: een kaartbetaling of declaratie klaarzetten als te betalen
+
+**Waarom het ertoe doet:** hij is al betaald. Hem klaarzetten maakt een schuld
+die niet bestaat en legt de basis voor een echte dubbele betaling.
+
+### Fout
+
+Kaartgegevens en de factuurmailbox allebei verwerkt in dezelfde lijst met te
+betalen posten.
+
+### Goed
+
+Kaartbetalingen en declaraties worden geboekt, niet klaargezet voor betaling.
+Houd ze in een aparte groep en zeg dat in de samenvatting.
+
+---
+
+## Valkuil: een uitgesloten factuur stilletjes laten vallen
+
+**Waarom het ertoe doet:** een factuur die om een goede reden is
+tegengehouden, heeft nog steeds een leverancier die wacht. Zwijgen maakt van
+een zorgvuldige uitsluiting een te late betaling.
+
+### Fout
+
+Een nette run van 11 facturen laten zien. Niets zeggen over de 3 die zijn
+tegengehouden.
+
+### Goed
+
+```
+3 tegengehouden: Jansen Filters (12 gefactureerd, 8 ontvangen), Van Leeuwen
+Gereedschap (geen ontvangstbon), Klimaatgroothandel Noord (totaal onleesbaar).
+Geen ervan is al te laat. Voor twee is de leverancier nodig.
+```
+
+---
+
+## Valkuil: een leverancier aanmaken uit een slecht gelezen naam
+
+**Waarom het ertoe doet:** "GROOTHANDEL BAKKER VESTIGING 12" als nieuwe
+leverancier splitst de geschiedenis die het boeken later automatisch maakt, en
+maakt de ouderdomsanalyse van de crediteuren fout.
+
+### Fout
+
+Een nieuwe leverancier voor elk vestigingsnummer en elke schrijfwijze.
+
+### Goed
+
+Zoek eerst op gelijkende namen bij de bestaande leveranciers, stel de match
+voor, en maak alleen een nieuwe relatie aan als de ondernemer bevestigt dat
+hij echt nieuw is.
