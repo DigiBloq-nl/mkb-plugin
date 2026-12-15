@@ -45,7 +45,7 @@ Gelezen vóór het schrijven:
 
 - **Retourbeleid:** retour en terugbetaling binnen 60 dagen na aankoop, ongebruikt of defect bij aankomst. Veertien maanden valt daar ruim buiten.
 - **Helpartikel "Garantie op apparaten":** keukenmachines hebben twee jaar fabrieksgarantie op motor en tandwielkast. Het bedrijf meldt de claim namens de klant; de fabrikant repareert of stuurt een vervangend apparaat.
-- **Wettelijke garantie:** een consument mag verwachten dat een product zo lang meegaat als redelijk is. Een keukenmachine die na veertien maanden stukgaat, valt daar waarschijnlijk onder; de verkoper is dan aanspreekpunt, en reparatie of vervanging zonder kosten is het gangbare eerste middel (`../../../../shared/nl-fiscaal-kader.md`). Dit is geen juridisch advies; de ondernemer beslist.
+- **Wettelijke garantie:** een consument mag verwachten dat een product zo lang meegaat als redelijk is. Een keukenmachine die na veertien maanden stukgaat, valt daar waarschijnlijk onder; de verkoper is dan aanspreekpunt, en reparatie of vervanging zonder kosten is het gangbare eerste middel (`../../../../shared/nl-fiscaal-kader.md`, onderdeel Consumentenkoop). Dit is geen juridisch advies; de ondernemer beslist.
 
 Dus: de terugbetaling die ze vraagt, biedt het beleid niet, maar een kosteloze reparatie of vervanging wel, en die regelt het bedrijf.
 

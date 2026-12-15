@@ -2,7 +2,7 @@
   "name": "mkb",
   "displayName": "MKB-assistent",
   "version": "0.1.0",
-  "description": "Kant-en-klare werkstromen voor het Nederlandse mkb: facturen, inkoop, btw-voorbereiding, debiteuren, offertes, marketing, klantenservice en werving. Werkt met de pakketten die je al gebruikt, zoals Moneybird en Digibloq. Jij keurt elke stap goed die geld of klanten raakt. Installeer en vraag Claude om je op weg te helpen.",
+  "description": "Kant-en-klare werkstromen voor het Nederlandse mkb: facturen, inkoop, btw-voorbereiding, debiteuren, offertes, marketing, klantenservice en werving. Werkt met de pakketten die je al gebruikt, zoals Moneybird, Xero en Zoho Books. Jij keurt elke stap goed die geld of klanten raakt. Installeer en vraag Claude om je op weg te helpen.",
   "author": {
     "name": "Pitije / DigiBloq",
     "url": "https://digibloq.nl"

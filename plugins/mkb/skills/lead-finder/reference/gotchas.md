@@ -78,7 +78,7 @@ De stap voor berichten daarna behandelt afgeleide adressen anders. Dat kan allee
 
 ## Valkuil: een eenmanszaak als zakelijke lead behandelen
 
-**Waarom het telt:** een eenmanszaak, vof of zzp'er is voor de Telecommunicatiewet een natuurlijk persoon. Koud mailen mag dan alleen met toestemming. Staat zo'n bedrijf zonder markering op de lijst, dan mailt de ondernemer straks in strijd met de regels.
+**Waarom het telt:** de ACM behandelt een eenmanszaak, vof of zzp'er als natuurlijk persoon `[te controleren]`, dus behandel ze als consument (opt-in): koud mailen alleen met toestemming. Zie `../../outreach-composer/reference/koude-acquisitie.md`. Staat zo'n bedrijf zonder markering op de lijst, dan mailt de ondernemer straks in strijd met de regels.
 
 ### Slecht
 

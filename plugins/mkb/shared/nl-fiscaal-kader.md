@@ -63,12 +63,17 @@ Regels voor skills die dit bestand gebruiken:
 
 ## Facturen
 
-Een factuur bevat onder meer: factuurdatum, een uniek opvolgend
-factuurnummer, naam en adres van leverancier en afnemer, het
-btw-identificatienummer van de leverancier, het **KvK-nummer**, een omschrijving
-en de datum van de levering of dienst, het bedrag exclusief btw, het
-btw-tarief en het btw-bedrag. In bijzondere gevallen gelden extra vermeldingen
-(zoals "btw verlegd"). Laat de volledige lijst controleren `[te controleren]`.
+**Btw-factuurvereisten.** Een factuur bevat onder meer: factuurdatum, een
+uniek opvolgend factuurnummer, naam en adres van leverancier en afnemer, het
+btw-identificatienummer van de leverancier, een omschrijving en de datum van
+de levering of dienst, het bedrag exclusief btw, het btw-tarief en het
+btw-bedrag. In bijzondere gevallen gelden extra vermeldingen (zoals "btw
+verlegd"). Laat de volledige lijst controleren `[te controleren]`.
+
+**Ook verplicht vanuit de KvK.** Het **KvK-nummer** hoort op facturen en
+andere zakelijke stukken vanuit de regels van het Handelsregister, niet vanuit
+de btw `[te controleren]`. Een ontbrekend KvK-nummer is een aandachtspunt voor
+de afzender, geen reden om aan de aftrek van voorbelasting te twijfelen.
 
 - **KvK-nummer**: 8 cijfers. **Btw-identificatienummer**: begint met `NL`.
   Vul ze nooit zelf in; lees ze uit de bedrijfscontext of het boekhoudpakket.
@@ -153,6 +158,26 @@ btw-tarief en het btw-bedrag. In bijzondere gevallen gelden extra vermeldingen
   noem de bron.
 - **Aanbestedingen**: overheidsopdrachten staan op **TenderNed**. Volg het
   indienformat en de termijnen uit de aanbestedingsstukken zelf.
+
+## Consumentenkoop
+
+Geldt als het bedrijf aan consumenten verkoopt. Geen juridisch advies; laat
+twijfelgevallen beoordelen.
+
+- **Herroepingsrecht**: bij koop op afstand (webwinkel, telefoon, mail) mag
+  een consument de koop in de regel binnen een bedenktijd zonder opgaaf van
+  reden ontbinden. Termijn, uitzonderingen en wie de retourkosten draagt
+  `[te controleren]`.
+- **Wettelijke garantie (conformiteit)**: een product moet doen wat de
+  consument redelijkerwijs mag verwachten, ook na afloop van een fabrieks- of
+  eigen garantie. De verkoper is het aanspreekpunt, niet de fabrikant.
+- **Eerst herstel of vervanging**: bij een gebrek heeft de consument in de
+  regel eerst recht op kosteloze reparatie of vervanging; terugbetaling of
+  prijsverlaging komt pas daarna in beeld. Termijnen en bewijslast
+  `[te controleren]`.
+- **Eigen beleid**: een eigen retour- of garantiebeleid mag de wettelijke
+  rechten van de consument niet beperken. Lijkt een antwoord daarmee in
+  strijd, leg het dan aan de ondernemer voor.
 
 ## Reviews en reputatie
 

@@ -25,8 +25,8 @@ Categorieën waarvoor dit geldt, met de koppelingen die de plugin nu meelevert
 
 | Categorie | Koppelingen in de plugin | Zonder eigen koppeling (via `build-connector` of CSV-export) |
 |---|---|---|
-| Boekhoudpakket | Digibloq, Moneybird, Xero, Zoho Books | e-Boekhouden, Exact Online |
-| CRM | HubSpot, Monday.com, Zoho CRM | |
+| Boekhoudpakket | Moneybird, Xero, Zoho Books | Digibloq (koppeling in voorbereiding), e-Boekhouden, Exact Online |
+| CRM | Monday.com, Zoho CRM | HubSpot (eigen koppeling in Claude, waar beschikbaar) |
 | Leaddata en verrijking | Apollo, Clay | |
 | Mail | Gmail | Microsoft 365 |
 | Agenda | Google Calendar | Microsoft 365 |

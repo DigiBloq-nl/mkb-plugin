@@ -59,7 +59,7 @@ Schrijf nooit een mail voor een contact zonder mailadres, en raad er nooit een o
 
 ## Valkuil: koud mailen naar wie dat niet mag
 
-**Waarom het telt:** een consument, eenmanszaak of zzp'er koud mailen zonder toestemming gaat tegen de Telecommunicatiewet in, en een contact dat zich heeft afgemeld opnieuw mailen ook. De ondernemer verwacht dat de skill dit afvangt, niet dat hij het zelf moet weten.
+**Waarom het telt:** een consument koud mailen zonder toestemming gaat tegen de Telecommunicatiewet in, en een contact dat zich heeft afgemeld opnieuw mailen ook. De ACM behandelt een eenmanszaak, vof of zzp'er als natuurlijk persoon `[te controleren]`, dus behandel ze als consument (opt-in); zie `koude-acquisitie.md`. De ondernemer verwacht dat de skill dit afvangt, niet dat hij het zelf moet weten.
 
 ### Slecht
 

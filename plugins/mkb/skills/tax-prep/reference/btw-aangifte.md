@@ -61,7 +61,8 @@ Elke melding met datum, relatie, factuurnummer en bedrag.
 | Controle | Waarom |
 |---|---|
 | Voorbelasting zonder factuur als bijlage | Aftrek van voorbelasting vraagt een factuur die aan de eisen voldoet |
-| Factuur zonder btw-identificatienummer of KvK-nummer van de leverancier waar dat verwacht wordt | Mogelijk onvolledige factuur (`nl-fiscaal-kader.md`, onderdeel Facturen) |
+| Factuur zonder btw-identificatienummer van de leverancier waar dat verwacht wordt | Mogelijk onvolledige factuur (`nl-fiscaal-kader.md`, onderdeel Facturen) |
+| Factuur zonder KvK-nummer van de leverancier (lichte melding) | Geen btw-factuurvereiste en geen risico voor de aftrek; alleen ter informatie (`nl-fiscaal-kader.md`, onderdeel Facturen) |
 | Verkoop zonder tarief of met een afwijkend tarief | Het tarief hoort bij het product of de dienst, niet bij de klant; afwijking navragen |
 | "Btw verlegd" zonder btw-nummer van de afnemer | Bij verlegging hoort het nummer op de factuur |
 | Buitenlandse zakelijke klant met Nederlandse btw | Mogelijk had het verlegd of 0% moeten zijn, of juist niet; laat beoordelen |

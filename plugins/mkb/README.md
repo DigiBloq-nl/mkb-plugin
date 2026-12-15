@@ -13,15 +13,15 @@ claude plugin marketplace add DigiBloq-nl/mkb-plugin
 claude plugin install mkb@digibloq
 ```
 
-Of in één stap (Claude Code 2.1.275 of nieuwer):
+Of in één stap:
 
 ```bash
-/plugin install mkb --marketplace DigiBloq-nl/mkb-plugin
+claude plugin install mkb --marketplace DigiBloq-nl/mkb-plugin
 ```
 
 Zeg daarna **"help me op weg"**.
 
 Deze plugin geeft geen fiscaal, juridisch of HR-advies; zie
 `shared/nl-fiscaal-kader.md`. Volledige uitleg, de lijst met skills, de
-koppeling met Digibloq en de herkomst staan in de README in de hoofdmap van de
+koppelingen en de herkomst staan in de README in de hoofdmap van de
 repository: https://github.com/DigiBloq-nl/mkb-plugin

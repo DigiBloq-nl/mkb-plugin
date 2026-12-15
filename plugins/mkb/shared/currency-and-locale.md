@@ -127,7 +127,6 @@ anders is:
 ## Voorbeeldbedragen in referentiebestanden
 
 De referentiebestanden van de plugin bevatten veel voorbeeldbedragen. Het zijn
-voorbeelden van vorm en toon, geen uitvoer. Bestanden die nog niet zijn
-vertaald, kunnen nog `USD`-bedragen hebben; dat zijn voorbeelden, geen
-standaard. De regel hierboven bepaalt wat een skill voor een echt bedrijf
+voorbeelden van vorm en toon, geen uitvoer. Voorbeeldbedragen staan in euro.
+De regel hierboven bepaalt wat een skill voor een echt bedrijf
 geeft, niet wat een referentiebestand als illustratie laat zien.

@@ -183,8 +183,8 @@ administratie geen kostprijsuitsplitsing heeft in plaats van een marge van
 inkoopfacturen, leveranciers of uitgaven aanmaken. Bied nooit aan iets in het
 pakket te boeken voordat je in de toollijst van de gekoppelde server hebt
 gezien dat die schrijfactie bestaat; anders lees je alleen en zet je het werk
-klaar om in te voeren. De Digibloq-koppeling is in de eerste versie alleen
-lezen.
+klaar om in te voeren. Een koppeling met Digibloq is in voorbereiding en
+wordt in de eerste versie alleen lezen.
 
 **Btw-rapporten zijn ook rapporten.** Dezelfde discipline geldt voor een
 btw-overzicht: controleer dat het tijdvak klopt, dat de rubrieken optellen tot

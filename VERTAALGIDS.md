@@ -125,16 +125,38 @@ in plaats van ze in elke skill te herhalen.
 ## 6. Pakketten en koppelingen
 
 - **Boekhouding**: Moneybird, e-Boekhouden, Exact Online, **Digibloq** (eigen
-  pakket van Pitije, via koppeling `digibloq`). Xero en Zoho Books blijven
-  bestaan als koppeling.
+  pakket van Pitije; de koppeling `digibloq` is in voorbereiding en staat nog
+  niet in `.mcp.json`). Xero en Zoho Books blijven bestaan als koppeling.
 - **Betalen**: Mollie, Stripe, PayPal, de eigen bank (iDEAL, SEPA).
 - **Salaris**: Nmbrs, Loket, of via de accountant.
 - **Regel**: noem een koppeling als werkende koppeling **alleen als hij in
   `plugins/mkb/.mcp.json` staat**. Op dit moment zijn dat: apollo-io,
-  atlassian, canva, clay, digibloq, docusign, emergent, gmail,
-  google-calendar, google-drive, hubspot, monday-com, moneybird, notion,
-  paypal, shopify, slack, stripe, trello, wix, xero, zapier, zoho-books,
-  zoho-crm, zoho-desk, zoho-projects.
+  atlassian, canva, clay, emergent, gmail, google-calendar, google-drive,
+  monday-com, moneybird, notion, paypal, shopify, stripe, trello, wix, xero,
+  zapier, zoho-books, zoho-crm, zoho-desk, zoho-projects.
+- **Toets voor een server in `.mcp.json`** (gemeten 15-12-2026): de URL
+  antwoordt op een MCP-`initialize` met 200, of met 401 plus OAuth-metadata
+  waarin een `registration_endpoint` (dynamische registratie) of
+  `client_id_metadata_document_supported` staat. Dan kan elke gebruiker zich
+  aanmelden zonder een client-id van een ander. Uitkomst per server:
+  - Dynamische registratie: apollo-io, atlassian, canva, clay, emergent,
+    monday-com, notion, paypal, stripe, trello, wix, zapier, zoho-books,
+    zoho-crm, zoho-desk, zoho-projects. De Zoho-adressen zijn de
+    Claude-ingangen van Zoho zelf, met eigen registratie.
+  - Client-id-metadatadocument: moneybird, xero.
+  - Zonder aanmelding bereikbaar (200): gmail, google-calendar,
+    google-drive, shopify.
+  - Verwijderd: hubspot (partnerpad `/anthropic`, geen registratie),
+    docusign (geen registratie), slack (geen registratie; vroeg het
+    client-id van de Slack-app van Anthropic). Terug alleen met een eigen
+    geregistreerde app of een openbaar endpoint dat de toets haalt.
+- **Herintroductie `digibloq`** (na T6, live en goedgekeurd): in dezelfde
+  commit de README-paragraaf "Koppeling met Digibloq" terugzetten en het token
+  via `userConfig` in `plugin.json` laten vragen, gemarkeerd als gevoelig, met
+  in `.mcp.json` een verwijzing naar die waarde in plaats van een
+  omgevingsvariabele. Geen instructie meer om het token in een shellprofiel
+  te zetten. De precieze veldnamen controleren in de documentatie van Claude
+  Code `[te controleren]`.
 - Alles wat er niet in staat (e-Boekhouden, Exact Online, Mollie, Nmbrs,
   Loket, Mailchimp, QuickBooks, Gusto) loopt **via `build-connector` of via
   een CSV-export**. Schrijf dat zo op, beloof geen directe koppeling.

@@ -17,10 +17,8 @@ gepubliceerd zonder jouw goedkeuring.
 > stappen controleren door je accountant of adviseur. Zie
 > `plugins/mkb/shared/nl-fiscaal-kader.md`.
 
-**Status: versie 0.1.0 (skelet).** De gedeelde regels zijn Nederlands; de
-skills zelf worden in fasen vertaald en omgezet naar Nederlandse maatstaven.
-Tot dat klaar is, kunnen skills nog Engelse tekst en Amerikaanse voorbeelden
-bevatten.
+**Status: versie 0.1.0.** Alle 44 skills zijn Nederlands; meld fouten via
+GitHub Issues.
 
 ---
 
@@ -43,10 +41,15 @@ uitgebreider, nooit verplicht.
 
 ## Koppelingen
 
-De plugin levert koppelingen mee voor onder meer Moneybird, Digibloq, Xero,
-Zoho, Shopify, Stripe, PayPal, Gmail, Google Agenda, Google Drive, HubSpot,
-Notion, Slack, Canva en Zapier. Bij de eerste keer log je in bij het pakket
-zelf; de plugin krijgt nooit je wachtwoord.
+De plugin levert koppelingen mee voor onder meer Moneybird, Xero, Zoho,
+Shopify, Stripe, PayPal, Gmail, Google Agenda, Google Drive, Notion, Canva en
+Zapier. Bij de eerste keer log je in bij het pakket zelf; de plugin krijgt
+nooit je wachtwoord.
+
+HubSpot, Slack en DocuSign zitten er niet standaard in, omdat ze voor elke
+app een eigen geregistreerde aanmelding vragen. Gebruik je ze, voeg ze dan
+zelf toe als koppeling in Claude (waar beschikbaar) of via de skill `build-connector`; de skills
+gebruiken ze zodra ze gekoppeld zijn.
 
 Pakketten zonder eigen koppeling (zoals e-Boekhouden, Exact Online, Mollie,
 Loket of Nmbrs) kun je aansluiten met de skill `build-connector` of via een
@@ -55,26 +58,7 @@ gebruikt.
 
 ### Koppeling met Digibloq
 
-Gebruik je Digibloq voor je administratie, dan kan Claude je klanten,
-facturen en openstaande posten lezen.
-
-1. Zorg dat de module **MCP-koppeling** in je Digibloq-abonnement actief is.
-2. Maak in Digibloq onder **Instellingen** bij **MCP-koppeling** een token
-   aan. Je ziet het token één keer; bewaar het in je wachtwoordkluis.
-3. Zet het token in de omgevingsvariabele `DIGIBLOQ_TOKEN` op je eigen
-   computer, bijvoorbeeld in je shellprofiel:
-
-   ```bash
-   export DIGIBLOQ_TOKEN='<je token>'
-   ```
-
-   Zet het token nooit in een bestand dat je deelt of in een repository.
-4. Start Claude opnieuw. De koppeling `digibloq` gebruikt het token
-   automatisch.
-
-Zonder `DIGIBLOQ_TOKEN` meldt Claude dat de koppeling `digibloq` niet kan
-verbinden; de rest van de plugin werkt gewoon. Een token intrekken doe je in
-Digibloq op dezelfde plek.
+Een koppeling met Digibloq is in voorbereiding.
 
 ---
 
