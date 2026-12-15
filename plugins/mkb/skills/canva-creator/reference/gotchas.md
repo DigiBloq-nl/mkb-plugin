@@ -1,380 +1,384 @@
-# Gotchas
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Common failure modes for the canva-creator skill.
+# Valkuilen
 
----
-
-## Gotcha: Generating ANY Canva design for an email row
-
-**Why it matters:** Canva is out of scope for the email path entirely.
-Canva email-template autofill produces placeholder graphics (stock
-landscapes, blank rectangles) in service-grid tiles, and variation
-thumbnails fail to render in chat. Emails are text-only
-from this skill, period. Generating a Canva email design — even one —
-breaks that rule.
-
-### ✗ Bad
-
-```
-Calendar has 6 social rows + 2 email rows.
-→ Stage 2 generates 6 social designs + 2 email designs.
-→ Email designs ship with placeholder service tiles.
-```
-
-Or any variation: "I'll generate the email template just to give you a
-visual reference," "I found an email template that might work, want to
-preview it?", "Here's a Canva design for the Jun 5 email…" — all
-forbidden.
-
-### ✓ Good
-
-```
-Stage 1: Calendar built with Path column.
-  - 6 rows tagged Canva (social)
-  - 2 rows tagged Text-only (no Canva)
-Stage 2: Generates exactly 6 Canva designs. Email rows are not passed
-         to any Canva endpoint.
-Stage 3: Drafts 6 social captions + 2 full emails (subject + preheader +
-         body) as plain text.
-Stage 4: Stages 6 social posts in HubSpot. Surfaces 2 emails inline for
-         owner to copy into their email tool.
-```
-
-If the owner explicitly asks for a Canva email design ("can you make me
-a Canva version of the Jun 5 email?"), redirect: "This skill keeps emails
-as text-only because the Canva email path produces placeholder graphics.
-If you want a Canva-designed email, build it directly in Canva and I can
-help you write the copy here."
+Veelvoorkomende fouten bij de skill canva-creator.
 
 ---
 
-## Gotcha: Generating without a budget plan
+## Valkuil: ook maar één Canva-ontwerp maken voor een mailregel
 
-**Why it matters:** Canva caps API usage at 100 requests/minute per token,
-and each design costs ~5 calls (autofill + export + polling). A 10-row
-campaign with 4 candidates per row generates 40 designs and ~200 API
-calls — and the math gets worse with parallelism. Without a pre-flight
-budget, the owner hits quota mid-campaign with no clear recovery path
-and four already-generated posts sitting unused.
+**Waarom het telt:** Canva valt helemaal buiten de mailroute. Automatisch
+invullen van Canva-mailsjablonen geeft opvulbeelden (stocklandschappen, lege
+rechthoeken) in de tegels van een dienstenraster, en miniaturen van varianten
+laden niet in de chat. Mails zijn in deze skill alleen tekst, punt. Een
+Canva-mailontwerp maken, ook maar één, breekt die regel.
 
-### ✗ Bad
-
-```
-Calendar approved → immediately fire 4 candidates × 8 rows in parallel
-→ ~160 API calls in 90 seconds → RATE_LIMIT_EXCEEDED on post 5 → loop
-on retry → owner blocked.
-```
-
-### ✓ Good
+### ✗ Fout
 
 ```
-Pre-flight: "8 Canva rows × 3 candidates = 24 designs, ~120 API calls.
-Proceed at default 3 candidates per row?"
+Planning heeft 6 socialmediaregels + 2 mailregels.
+→ Fase 2 maakt 6 socialmediaontwerpen + 2 mailontwerpen.
+→ Mailontwerpen gaan de deur uit met opvultegels.
+```
 
-Stage 3: row 1's 3 candidates fire in parallel → 30s pause → row 2 →
-30s pause → row 3 → … finishes at ~12 designs/minute, well under the
-quota.
+Of een variant daarop: "Ik maak het mailsjabloon even, als visueel
+voorbeeld", "Ik vond een mailsjabloon dat zou kunnen werken, wil je het zien?",
+"Hier is een Canva-ontwerp voor de mail van 05-06…": allemaal verboden.
 
-If quota does hit anyway: stop, surface progress, ask the owner
-whether to drop to single candidates, pause an hour, or move to
-captions with what's done.
+### ✓ Goed
+
+```
+Fase 1: planning gebouwd met een kolom Route.
+  - 6 regels gelabeld Canva (social)
+  - 2 regels gelabeld Alleen tekst (geen Canva)
+Fase 2: maakt precies 6 Canva-ontwerpen. Mailregels gaan naar geen enkel
+        Canva-eindpunt.
+Fase 3: schrijft 6 bijschriften + 2 volledige mails (onderwerp +
+        voorvertoning + inhoud) als platte tekst.
+Fase 4: zet 6 socialmediaberichten klaar in HubSpot. Toont 2 mails in de
+        chat, zodat de ondernemer ze in zijn mailtool plakt.
+```
+
+Vraagt de ondernemer uitdrukkelijk om een Canva-mailontwerp ("kun je een
+Canva-versie maken van de mail van 05-06?"), verwijs dan door: "Deze skill
+houdt mails bij alleen tekst, omdat de Canva-mailroute opvulbeelden oplevert.
+Wil je een in Canva ontworpen mail, bouw hem dan rechtstreeks in Canva, dan
+help ik je hier met de tekst."
+
+---
+
+## Valkuil: ontwerpen zonder budgetplan
+
+**Waarom het telt:** Canva begrenst het API-gebruik op 100 verzoeken per
+minuut per token, en elk ontwerp kost ongeveer 5 aanroepen (invullen + export
++ opvragen). Een campagne van 10 regels met 4 kandidaten per regel geeft 40
+ontwerpen en ongeveer 200 API-aanroepen, en met parallel werken wordt de som
+nog ongunstiger. Zonder budget vooraf raakt de ondernemer halverwege de
+campagne zijn quotum, zonder duidelijke uitweg en met vier al gemaakte
+berichten die ongebruikt blijven liggen.
+
+### ✗ Fout
+
+```
+Planning goedgekeurd → direct 4 kandidaten × 8 regels tegelijk starten
+→ ~160 API-aanroepen in 90 seconden → RATE_LIMIT_EXCEEDED bij bericht 5 →
+in een lus opnieuw proberen → ondernemer zit vast.
+```
+
+### ✓ Goed
+
+```
+Voorbereiding: "8 Canva-regels × 3 kandidaten = 24 ontwerpen, ~120
+API-aanroepen. Doorgaan met de standaard van 3 kandidaten per regel?"
+
+Fase 3: de 3 kandidaten van regel 1 gaan tegelijk → 30 s pauze → regel 2 →
+30 s pauze → regel 3 → … klaar met ongeveer 12 ontwerpen per minuut, ruim
+onder het quotum.
+
+Wordt het quotum toch geraakt: stop, toon de voortgang en vraag de
+ondernemer of hij naar één kandidaat wil, een uur wil pauzeren of met wat
+klaar is door wil naar de bijschriften.
 ```
 
 ---
 
-## Gotcha: Skipping Checkpoint 1 (calendar approval) before generating assets
+## Valkuil: controlepunt 1 (planning goedkeuren) overslaan vóór het maken van beeld
 
-**Why it matters:** Generating 10+ Canva designs takes API calls, time, and
-user attention. If the calendar has the wrong dates, wrong channels, or the
-owner changes their mind about a theme, all that work is discarded. The
-calendar checkpoint is the cheapest place to catch misalignment.
+**Waarom het telt:** 10 of meer Canva-ontwerpen maken kost API-aanroepen, tijd
+en aandacht van de gebruiker. Staan er in de planning verkeerde data of
+kanalen, of bedenkt de ondernemer zich over een thema, dan is al dat werk
+weggegooid. Het planningscontrolepunt is de goedkoopste plek om een
+misverstand te vinden.
 
-### ✗ Bad
+### ✗ Fout
 
-Receive the brief → immediately start calling `POST /autofills` for all 12
-posts → present designs before the owner has agreed on the schedule.
+Briefing ontvangen → direct `POST /autofills` aanroepen voor alle 12
+berichten → ontwerpen tonen voordat de ondernemer het eens is met de planning.
 
-Owner: "Oh wait, I didn't want any posts the week of the 15th, I'm traveling."
+Ondernemer: "O wacht, ik wilde geen berichten in de week van de 15e, dan ben ik weg."
 
-### ✓ Good
+### ✓ Goed
 
-Present the calendar table first. Wait for explicit "looks good" before opening
-a single Canva API call.
-
----
-
-## Gotcha: Template has more image slots than the brief provides photos for
-
-**Why it matters:** Multi-image social templates (Instagram carousels,
-product grids) can have 3+ image slots. When the brief gives you 1 photo
-and the template demands 3, the unfilled slots silently render Canva's
-stock landscape graphic — generic clouds and green hills where product
-photos should be. The design looks "complete" until the owner opens it.
-
-(Note: email rows skip Canva entirely in this skill — see SKILL.md Stage 3.
-This gotcha applies only to social templates with multiple image slots.)
-
-### ✗ Bad
-
-Build manifest with one row per design ("Carousel — needs Hero_Image").
-Upload the one photo. Generate. Carousel ships with slide 1 populated
-and slides 2-3 both showing identical generic landscapes.
-
-### ✓ Good
-
-Build manifest slot-by-slot. Surface the gap explicitly:
-
-```
-The "3-product carousel" template has 3 image slots. The brief gave me
-1 photo. How should I fill the other 2?
-
-1. Reuse the same photo across all 3 slots
-2. I'll send you 2 more photos
-3. Pick a single-image template
-```
-
-Wait for the owner's choice before generating. Don't let placeholder
-graphics ship.
+Toon eerst de planningstabel. Wacht op een uitdrukkelijk "ziet er goed uit"
+voordat je ook maar één Canva-API-aanroep doet.
 
 ---
 
-## Gotcha: Trusting `status: success` without exporting and visually verifying
+## Valkuil: het sjabloon heeft meer beeldvakken dan de briefing foto's levert
 
-**Why it matters:** A successful autofill job means Canva accepted the
-request and produced a design — not that the design contains the right
-images. If an `asset_id` was empty, stale, or wrong-typed, the job still
-returns `status: success` and the design renders with default placeholder
-graphics. The only way to know is to look at the rendered output.
+**Waarom het telt:** Socialmediasjablonen met meerdere afbeeldingen
+(Instagram-carrousels, productrasters) kunnen 3 of meer beeldvakken hebben.
+Geeft de briefing 1 foto en vraagt het sjabloon er 3, dan tonen de lege vakken
+zonder foutmelding het standaard landschapsplaatje van Canva: algemene wolken
+en groene heuvels waar productfoto's horen. Het ontwerp lijkt "af" tot de
+ondernemer het opent.
 
-### ✗ Bad
+(Let op: mailregels slaan Canva in deze skill helemaal over; zie SKILL.md
+fase 3. Deze valkuil geldt alleen voor socialmediasjablonen met meerdere
+beeldvakken.)
+
+### ✗ Fout
+
+Overzicht bouwen met één regel per ontwerp ("Carrousel: heeft Hero_Image
+nodig"). De ene foto uploaden. Ontwerpen. De carrousel gaat de deur uit met
+dia 1 gevuld en dia 2 en 3 met hetzelfde algemene landschap.
+
+### ✓ Goed
+
+Bouw het overzicht per vak. Benoem het tekort uitdrukkelijk:
 
 ```
-Job status: success ✓
-result.design.id: present ✓
-→ Present to owner
+Het sjabloon "Carrousel 3 producten" heeft 3 beeldvakken. De briefing gaf
+me 1 foto. Hoe vul ik de andere 2?
+
+1. Dezelfde foto in alle 3 vakken gebruiken
+2. Ik stuur je nog 2 foto's
+3. Een sjabloon met één afbeelding kiezen
 ```
 
-Result: owner opens the carousel and sees stock landscape graphics in 3 of
-4 designs.
-
-### ✓ Good
-
-After the job succeeds, export each design to a permanent PNG via
-`POST /exports` (or `export-design` MCP). Look at each PNG and confirm it
-contains real assets — not Canva's default landscape, not gray rectangles,
-not lorem-ipsum text. Only present to the owner after visual verification
-passes.
+Wacht op de keuze van de ondernemer voordat je ontwerpt. Laat geen
+opvulbeelden de deur uit gaan.
 
 ---
 
-## Gotcha: One design in a batch fails to render
+## Valkuil: `status: success` vertrouwen zonder te exporteren en te kijken
 
-**Why it matters:** When 1 of 4 designs in a batch fails (job error, expired
-preview URL, placeholder rendered) and you present the partial carousel
-anyway, the owner sees three real designs and one "Show Image" gray
-rectangle. They lose trust in the rest of the carousel even though it's
-fine.
+**Waarom het telt:** Een geslaagde invuljob betekent dat Canva het verzoek
+accepteerde en een ontwerp maakte, niet dat het ontwerp de juiste afbeeldingen
+bevat. Was een `asset_id` leeg, verouderd of van het verkeerde type, dan geeft
+de job nog steeds `status: success` en wordt het ontwerp opgebouwd met
+standaard opvulbeelden. De enige manier om het te weten is naar het resultaat
+te kijken.
 
-### ✗ Bad
-
-```
-Week 1 designs are ready:
-[Option A — real preview]
-[Option B — real preview]
-[Option C — real preview]
-[Option D — Show Image placeholder]
-Which one should I use?
-```
-
-### ✓ Good
-
-When you detect the broken design at Step 6 verification, regenerate just
-that one design with the correct asset_id. Re-export, re-verify. Only
-present once all four designs in the batch have permanent, verified
-previews. If the second attempt also fails, ask the owner whether to skip,
-swap template, or try a different photo.
-
----
-
-## Gotcha: Generating assets without confirming all autofill fields have values
-
-**Why it matters:** Canva autofill silently renders empty placeholders when a
-field value is missing or the referenced `asset_id` doesn't exist. The result
-is a professional-looking template with blank white rectangles where the
-product photo and headline should be.
-
-### ✗ Bad
-
-Build calendar → immediately fire all `POST /autofills` in parallel → half
-the designs come back with empty image placeholders because product photos
-weren't uploaded first.
-
-### ✓ Good
-
-Build calendar → inventory every autofill field slot-by-slot → upload missing
-product images → confirm all field values with owner → then generate designs
-in parallel, with every field pre-populated.
-
----
-
-## Gotcha: Passing invalid values to image autofill fields
-
-**Why it matters:** When an autofill image field receives an empty string, a
-file path, a URL, or a stale/invalid `asset_id`, Canva does not error — it
-silently renders the template's default placeholder graphic (e.g., a generic
-landscape with clouds and hills). The design looks "finished" but the hero
-image is stock art, not the owner's product photo.
-
-### ✗ Bad
-
-Upload product photo → don't wait for the upload job to complete → pass the
-`job_id` (not the `asset.id`) into the autofill data → design renders with
-a placeholder landscape instead of the product photo.
-
-### ✓ Good
-
-Upload product photo via `POST /v1/asset-uploads` → poll
-`GET /v1/asset-uploads/{job_id}` until `status == "success"` → extract
-`asset.id` from the response → pass that exact ID into the autofill image
-field. Verify every image field has a confirmed `asset.id` before calling
-`POST /autofills`.
-
----
-
-## Gotcha: Embedding Canva CDN thumbnail URLs in markdown
-
-**Why it matters:** Canva's autofill response returns short-lived,
-authenticated CDN URLs from `design.canva.ai`. These expire within minutes.
-If Claude embeds them as markdown images (`![](design.canva.ai/...)`), they
-render as broken "Show Image" placeholders by the time the message is shown.
-
-### ✗ Bad
-
-Generate 8 designs → manually embed each CDN thumbnail URL in the response
-as `![Hero 1](https://design.canva.ai/xxx)` → all images show as broken
-gray placeholders because the URLs expired before render.
-
-### ✓ Good
-
-Either let the native Cowork carousel render the tool result automatically,
-or export each design via `POST /exports` and embed the **permanent** export
-URL. As a final fallback, link to the design's permanent edit URL
-(`https://www.canva.com/d/{design_id}`). Never re-embed `design.canva.ai`
-URLs.
-
----
-
-## Gotcha: Listing designs one-by-one as individual image blocks
-
-**Why it matters:** When Claude lists each design as a separate block
-("Hero 1 / [image] / Hero 2 / [image]"), the images render as broken
-gray "Show Image" placeholders. Presenting all designs together in a
-single grouped batch triggers Cowork's side-by-side carousel, which
-renders correctly.
-
-### ✗ Bad
+### ✗ Fout
 
 ```
-Hero 1 — Multi-property portfolio
+Jobstatus: success ✓
+result.design.id: aanwezig ✓
+→ Tonen aan ondernemer
+```
+
+Gevolg: de ondernemer opent de carrousel en ziet stocklandschappen in 3 van
+de 4 ontwerpen.
+
+### ✓ Goed
+
+Exporteer na een geslaagde job elk ontwerp naar een vaste PNG via
+`POST /exports` (of de MCP-tool `export-design`). Bekijk elke PNG en bevestig
+dat er echt beeld in staat: niet het standaard landschap van Canva, geen grijze
+rechthoeken, geen lorem ipsum. Toon het pas aan de ondernemer als de visuele
+controle geslaagd is.
+
+---
+
+## Valkuil: één ontwerp in een reeks laadt niet
+
+**Waarom het telt:** Mislukt 1 van de 4 ontwerpen in een reeks (jobfout,
+verlopen voorbeeld-URL, opvulbeeld) en toon je de halve carrousel toch, dan
+ziet de ondernemer drie echte ontwerpen en één grijze "Show Image"-rechthoek.
+Hij verliest vertrouwen in de rest van de carrousel, ook al is die in orde.
+
+### ✗ Fout
+
+```
+De ontwerpen voor week 1 staan klaar:
+[Optie A: echt voorbeeld]
+[Optie B: echt voorbeeld]
+[Optie C: echt voorbeeld]
+[Optie D: Show Image-plek]
+Welke gebruik ik?
+```
+
+### ✓ Goed
+
+Zie je bij de controle in stap 6 het kapotte ontwerp, maak dan alleen dat
+ontwerp opnieuw met het juiste asset_id. Opnieuw exporteren, opnieuw
+controleren. Toon pas als alle vier de ontwerpen in de reeks vaste,
+gecontroleerde voorbeelden hebben. Mislukt ook de tweede poging, vraag de
+ondernemer dan of hij wil overslaan, een ander sjabloon wil of een andere foto
+wil proberen.
+
+---
+
+## Valkuil: beeld maken zonder te controleren of alle invulvelden een waarde hebben
+
+**Waarom het telt:** Automatisch invullen in Canva toont zonder foutmelding
+lege plekken als een veldwaarde ontbreekt of het genoemde `asset_id` niet
+bestaat. Het resultaat is een professioneel ogend sjabloon met lege witte
+rechthoeken waar de productfoto en de kop horen.
+
+### ✗ Fout
+
+Planning bouwen → direct alle `POST /autofills` tegelijk starten → de helft
+van de ontwerpen komt terug met lege beeldvakken, omdat de productfoto's niet
+eerst waren geüpload.
+
+### ✓ Goed
+
+Planning bouwen → elk invulveld per vak inventariseren → ontbrekende
+productfoto's uploaden → alle veldwaarden met de ondernemer bevestigen → dan
+pas tegelijk ontwerpen, met elk veld vooraf gevuld.
+
+---
+
+## Valkuil: ongeldige waarden doorgeven aan beeldvelden bij automatisch invullen
+
+**Waarom het telt:** Krijgt een beeldveld een lege tekst, een bestandspad, een
+URL of een verouderd of ongeldig `asset_id`, dan geeft Canva geen fout maar
+toont het zonder melding het standaard opvulbeeld van het sjabloon (bijvoorbeeld
+een algemeen landschap met wolken en heuvels). Het ontwerp lijkt "af", maar de
+hoofdafbeelding is stockbeeld in plaats van de productfoto van de ondernemer.
+
+### ✗ Fout
+
+Productfoto uploaden → niet wachten tot de uploadjob klaar is → het `job_id`
+(niet het `asset.id`) in de invulgegevens zetten → het ontwerp toont een
+opvullandschap in plaats van de productfoto.
+
+### ✓ Goed
+
+Productfoto uploaden via `POST /v1/asset-uploads` → `GET /v1/asset-uploads/{job_id}`
+opvragen tot `status == "success"` → `asset.id` uit het antwoord halen → precies
+dat ID in het beeldveld zetten. Controleer vóór `POST /autofills` dat elk
+beeldveld een bevestigd `asset.id` heeft.
+
+---
+
+## Valkuil: Canva-CDN-miniatuur-URL's in markdown invoegen
+
+**Waarom het telt:** Het invulantwoord van Canva geeft kortlevende,
+geauthenticeerde CDN-URL's van `design.canva.ai`. Die verlopen binnen minuten.
+Voegt Claude ze in als markdown-afbeelding (`![](design.canva.ai/...)`), dan
+zijn het kapotte "Show Image"-plekken tegen de tijd dat het bericht getoond
+wordt.
+
+### ✗ Fout
+
+8 ontwerpen maken → elke CDN-miniatuur-URL met de hand in het antwoord zetten
+als `![Hero 1](https://design.canva.ai/xxx)` → alle afbeeldingen zijn kapotte
+grijze plekken, omdat de URL's verliepen voordat ze werden getoond.
+
+### ✓ Goed
+
+Laat de ingebouwde Cowork-carrousel het toolresultaat zelf tonen, of
+exporteer elk ontwerp via `POST /exports` en voeg de **vaste** export-URL in.
+Laatste uitweg: link naar de vaste bewerk-URL van het ontwerp
+(`https://www.canva.com/d/{design_id}`). Voeg nooit opnieuw
+`design.canva.ai`-URL's in.
+
+---
+
+## Valkuil: ontwerpen één voor één als losse afbeeldingsblokken tonen
+
+**Waarom het telt:** Zet Claude elk ontwerp in een apart blok
+("Hero 1 / [afbeelding] / Hero 2 / [afbeelding]"), dan worden de afbeeldingen
+kapotte grijze "Show Image"-plekken. Alle ontwerpen samen in één gegroepeerde
+reeks tonen activeert de carrousel van Cowork, die wel goed laadt.
+
+### ✗ Fout
+
+```
+Hero 1: portfolio met meerdere panden
 [Show Image]
-View in Canva: https://canva.com/d/xxx
+Bekijk in Canva: https://canva.com/d/xxx
 
-Hero 2 — Coastal market case study
+Hero 2: casus kustmarkt
 [Show Image]
-View in Canva: https://canva.com/d/yyy
+Bekijk in Canva: https://canva.com/d/yyy
 ```
 
-### ✓ Good
+### ✓ Goed
 
-Present all designs in one grouped response so they render as a
-side-by-side carousel. Below the carousel, add a single prompt:
-
-```
-Here are 4 hero designs for Week 1. Scroll through the carousel
-above and let me know which one to keep.
-```
-
----
-
-## Gotcha: Generating designs sequentially instead of in parallel
-
-**Why it matters:** Generating designs one at a time means the owner waits
-through N round trips instead of one. Fire all generation requests within a
-batch at once and present selection after all jobs complete.
-
-### ✗ Bad
-
-Generate design 1 → wait → show it → generate design 2 → wait → show it →
-… × 8 designs. Owner watches a slow drip for 10 minutes.
-
-### ✓ Good
-
-Fire all designs in the current batch at once → poll all jobs concurrently →
-once all complete, export each → verify visually → then present.
-
----
-
-## Gotcha: Auto-selecting a brand template for Pro/Teams users
-
-**Why it matters:** Pro/Teams users have no brand-template API access. If
-Claude guesses a template by name and generates with the wrong one, the owner
-gets designs in the wrong colors/fonts and has to redo the work in Canva
-manually.
-
-### ✗ Bad
+Toon alle ontwerpen in één gegroepeerd antwoord, zodat ze als carrousel naast
+elkaar verschijnen. Zet onder de carrousel één vraag:
 
 ```
-Found template "Square Post - Blue". Using this for all feed posts.
-```
-…followed by 8 designs in blue when the brand is green.
-
-### ✓ Good
-
-```
-I found 3 templates in your Canva library that could work for feed posts:
-1. Square Post - Blue  (last edited March 2026)
-2. Summer Promo - Green  (last edited April 2026)
-3. Product Feature Card  (last edited Jan 2026)
-
-Which one should I use?
+Hier zijn 4 hoofdontwerpen voor week 1. Blader door de carrousel
+hierboven en laat me weten welke je houdt.
 ```
 
 ---
 
-## Gotcha: Caption voice drift across a long calendar
+## Valkuil: ontwerpen na elkaar maken in plaats van tegelijk
 
-**Why it matters:** When drafting 12–20 captions in one pass, the tone tends
-to drift — early captions follow the brief's voice markers, later ones slip
-into generic marketing copy. Owners notice immediately.
+**Waarom het telt:** Ontwerpen één voor één maken betekent dat de ondernemer N
+rondes wacht in plaats van één. Start alle ontwerpverzoeken binnen een reeks
+tegelijk en toon de keuze als alle jobs klaar zijn.
 
-### ✗ Bad
+### ✗ Fout
 
-Post 1: "Our handmade candles are the perfect summer gift 🌿" (matches brief: "warm, conversational")  
-Post 10: "Elevate your ambiance with our artisanal fragrance collection." (corporate drift)
+Ontwerp 1 maken → wachten → tonen → ontwerp 2 maken → wachten → tonen →
+… × 8 ontwerpen. De ondernemer kijkt 10 minuten naar een langzaam druppelende kraan.
 
-### ✓ Good
+### ✓ Goed
 
-Before drafting, anchor on 2–3 voice markers from the brief (e.g., "casual,
-friendly, uses light humor"). Re-read the first draft caption before writing
-each new one. If the owner flags a voice mismatch on any caption, re-read that
-caption and flag it as the recalibration point for the remaining drafts.
+Start alle ontwerpen in de huidige reeks tegelijk → vraag alle jobs tegelijk
+op → exporteer ze als alles klaar is → controleer met het oog → toon dan pas.
 
 ---
 
-## Gotcha: Staging HubSpot posts without verifying `scheduledAt` is in the future
+## Valkuil: zelf een merksjabloon kiezen voor Pro/Teams-gebruikers
 
-**Why it matters:** HubSpot rejects posts with `scheduledAt` in the past with
-a validation error. If the calendar was built on an earlier date and the
-owner is only now staging, some dates may have passed.
+**Waarom het telt:** Pro/Teams-gebruikers hebben geen API-toegang tot
+merksjablonen. Raadt Claude een sjabloon op naam en ontwerpt hij met het
+verkeerde, dan krijgt de ondernemer ontwerpen in de verkeerde kleuren en
+lettertypen en moet hij het werk met de hand in Canva overdoen.
 
-### ✗ Bad
+### ✗ Fout
 
-Build calendar on April 1st for June posts → owner approves May 15th → try to
-stage without checking → post for "April 30th 10:00 AM" returns 400.
+```
+Sjabloon "Square Post - Blue" gevonden. Ik gebruik dit voor alle tijdlijnberichten.
+```
+…gevolgd door 8 blauwe ontwerpen terwijl het merk groen is.
 
-### ✓ Good
+### ✓ Goed
 
-Before calling `POST /social/posts`, compare each `scheduledAt` against the
-current UTC time. If any post date has passed, surface it: "The post scheduled
-for April 30th has already passed. Should I skip it, or reschedule it to next
-week?"
+```
+Ik vond 3 sjablonen in je Canva-bibliotheek die voor tijdlijnberichten kunnen werken:
+1. Square Post - Blue  (laatst bewerkt maart 2026)
+2. Summer Promo - Green  (laatst bewerkt april 2026)
+3. Product Feature Card  (laatst bewerkt januari 2026)
+
+Welke gebruik ik?
+```
+
+---
+
+## Valkuil: de stem van bijschriften verschuift over een lange planning
+
+**Waarom het telt:** Schrijf je 12 tot 20 bijschriften in één keer, dan
+verschuift de toon vaak: de eerste volgen de toonaanwijzingen van de briefing,
+latere glijden af naar algemene marketingtaal. Ondernemers zien dat meteen.
+
+### ✗ Fout
+
+Bericht 1: "Onze handgemaakte kaarsen zijn het perfecte zomercadeau 🌿" (past bij de briefing: "warm, als een gesprek")  
+Bericht 10: "Til je sfeer naar een hoger niveau met onze ambachtelijke geurcollectie." (afgegleden naar kantoortaal)
+
+### ✓ Goed
+
+Veranker je vóór het schrijven op 2 à 3 toonaanwijzingen uit de briefing
+(bijvoorbeeld "luchtig, vriendelijk, met een beetje humor"). Lees het eerste
+bijschrift opnieuw voordat je een nieuw schrijft. Wijst de ondernemer bij een
+bijschrift op een toon die niet klopt, lees dat bijschrift dan opnieuw en
+gebruik het als ijkpunt voor de rest.
+
+---
+
+## Valkuil: HubSpot-berichten klaarzetten zonder te controleren of `scheduledAt` in de toekomst ligt
+
+**Waarom het telt:** HubSpot weigert berichten met een `scheduledAt` in het
+verleden met een validatiefout. Is de planning op een eerdere datum gebouwd en
+zet de ondernemer pas nu klaar, dan kunnen sommige data al voorbij zijn.
+
+### ✗ Fout
+
+Planning op 1 april gebouwd voor berichten in juni → ondernemer keurt op 15 mei
+goed → klaarzetten zonder controle → bericht voor "30 april 10:00" geeft 400.
+
+### ✓ Goed
+
+Vergelijk vóór `POST /social/posts` elk `scheduledAt` met de huidige UTC-tijd.
+Is een datum voorbij, meld het dan: "Het bericht voor 30 april is al voorbij.
+Zal ik het overslaan of naar volgende week verplaatsen?"

@@ -1,145 +1,148 @@
 ---
 name: growth-pulse
 description: >
-  Answers one question for an SMB owner — is the growth engine actually working?
-  Pulls sales trend by channel, funnel conversion, campaign return, best and
-  worst performing products, and customer sentiment from whatever is connected,
-  then ends with the three growth actions worth taking this week. The growth-side
-  twin of business-pulse, which covers the finance side. Use this whenever the
-  owner asks how marketing or sales is performing, whether a campaign paid off,
-  where leads are coming from, why the pipeline is stalling, which products are
-  moving, or says anything like "is my marketing working," "growth check,"
-  "how's the funnel," or "where should I put my money next month." Reach for it
-  even when the owner names a single channel rather than growth overall.
+  Beantwoordt één vraag voor een mkb-ondernemer: werkt de groeimotor echt?
+  Haalt uit wat er gekoppeld is de omzetlijn per kanaal, de conversie door de
+  verkooptrechter, het rendement van campagnes, de best en slechtst lopende
+  producten en wat klanten vinden, en sluit af met de drie groeiacties die deze
+  week de moeite waard zijn. De groeitegenhanger van business-pulse, die de
+  financiële kant dekt. Gebruik dit zodra de ondernemer vraagt hoe marketing of
+  verkoop presteert, of een campagne iets opleverde, waar leads vandaan komen,
+  waarom de pijplijn stokt of welke producten lopen, of iets zegt als "werkt mijn
+  marketing", "groeicheck", "hoe staat de trechter ervoor", "hoeveel leads
+  kwamen er binnen" of "waar moet ik volgende maand mijn geld in steken". Gebruik
+  het ook als de ondernemer één kanaal noemt in plaats van groei in het algemeen.
 allowed-tools: Read, WebFetch
 ---
 
 > Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-# Growth Pulse
+# Groeipuls
 
-One page that answers whether the growth engine is working, and what to do about it this week.
+Eén pagina die zegt of de groeimotor werkt, en wat je er deze week aan doet.
 
-Owners describe pulling numbers from three dashboards and trying to find the story themselves. The story is the deliverable here — not the dashboards.
+Ondernemers vertellen dat ze getallen uit drie overzichten halen en dan zelf het verhaal moeten zoeken. Dat verhaal is hier het product, niet de overzichten.
 
-## Step 1 — Pull everything in parallel
+## Stap 1: haal alles tegelijk op
 
-Dispatch all connector calls in a single batch. See `reference/data_sources.md` for the metric-to-tool mapping. Serial pulls turn this into a wait nobody sits through twice.
+Doe alle aanroepen naar koppelingen in één ronde. Zie `reference/data_sources.md` voor welke maatstaf uit welke tool komt. Na elkaar ophalen maakt hiervan een wachttijd waar niemand twee keer op wacht.
 
-- **HubSpot** — deals by stage, new contacts, lead source, win rate, cycle time, stalled deals
-- **PayPal, Stripe, Square** — revenue trend, transaction counts, refunds
-- **Shopify** — orders, SKU-level revenue, repeat purchase rate
-- **QuickBooks** — realized revenue, the number the books agree with
-- **TikTok Ads** — last week's spend, impressions, clicks, results, and cost per result per campaign, from the native connector (`report_integrated_get`, last 7 days against the prior 7), so paid spend sits beside the sales it claims to drive
-- **Mailchimp** — campaign, e-commerce, and audience-growth analytics, with revenue attribution on campaigns
-- **Gmail or Microsoft 365** — inbound inquiry volume and response times
-- **Public reviews** — recent ratings and review text, via web research
+- **HubSpot**: deals per fase, nieuwe contacten, leadbron, winratio, doorlooptijd, vastgelopen deals
+- **PayPal, Stripe**: omzetlijn, aantal transacties, terugbetalingen
+- **Shopify**: bestellingen, omzet per SKU, percentage herhaalaankopen
+- **Boekhoudpakket** (Digibloq, Moneybird, Xero, Zoho Books; Exact Online via `build-connector`, e-Boekhouden via een export): gefactureerde omzet, het getal waar de administratie mee instemt
+- **Advertentieplatforms** (Meta, Google Ads, TikTok): uitgaven, vertoningen, klikken, resultaten en kosten per resultaat per campagne over de laatste 7 dagen tegenover de 7 dagen daarvoor, via een Zapier-koppeling die met `build-connector` is gebouwd, of uit een CSV-export, zodat betaalde uitgaven naast de verkoop staan die ze zeggen op te leveren
+- **Mailprogramma voor nieuwsbrieven** (Mailchimp, Laposta en dergelijke; via `build-connector` of een export): resultaten per campagne, webwinkelresultaten en groei van het adressenbestand, met omzettoeschrijving per campagne waar het programma die geeft
+- **Gmail** (Outlook of Microsoft 365 via `build-connector`): aantal binnenkomende aanvragen en reactietijden
+- **Openbare reviews** (Google, Kiyoh, Trustpilot en andere): recente scores en reviewteksten, via onderzoek op het web
 
-If a source errors or is missing, record it and move on. This skill is designed to say something useful on one connector and something excellent on six.
+Geeft een bron een fout of ontbreekt hij, noteer dat en ga door. Deze skill is gemaakt om met één koppeling iets nuttigs te zeggen en met zes iets uitstekends.
 
-**Zero connectors is a supported path.** Ask for exports — a CRM deal export, a sales report, an ads performance CSV — and build the same pulse from files. Say it plainly rather than stalling.
+**Nul koppelingen is een volwaardige route.** Vraag om exports (een export van CRM-deals, een omzetrapport, een CSV met advertentieresultaten) en bouw dezelfde puls uit bestanden. Zeg het eerlijk in plaats van te blijven hangen.
 
-## Step 2 — Compute the five views
+## Stap 2: bereken de vijf weergaven
 
-Read `reference/thresholds.md` for the cutoffs. Compute each view and assign it a status.
+Lees `reference/thresholds.md` voor de grenswaarden. Bereken elke weergave en geef haar een status.
 
-1. **Channel trend** — revenue by channel this period versus last, and versus the same period last year where available
-2. **Funnel conversion** — leads in, qualified, opportunities, won; the conversion rate between each step and where the biggest drop-off sits
-3. **Campaign return** — spend versus attributed revenue per campaign, and cost per lead
-4. **Product performance** — top three and bottom three by revenue and by growth rate
-5. **Customer sentiment** — recent review scores, review themes, disputes, churn signals
+1. **Kanaallijn**: omzet per kanaal deze periode tegenover de vorige, en tegenover dezelfde periode vorig jaar als die er is
+2. **Trechterconversie**: leads binnen, gekwalificeerd, kansen, gewonnen; de conversie tussen elke stap en waar de grootste uitval zit
+3. **Campagnerendement**: uitgaven tegenover toegeschreven omzet per campagne, en kosten per lead
+4. **Productresultaten**: top drie en onderste drie op omzet en op groei
+5. **Klantgevoel**: recente reviewscores, terugkerende thema's in reviews, geschillen, signalen dat klanten weglopen
 
-A view with no data gets marked "n/a" and named in the appendix. It does not silently vanish.
+Een weergave zonder gegevens krijgt "n.v.t." en wordt in de bijlage genoemd. Ze verdwijnt niet stilletjes.
 
-## Step 3 — Find the actual story
+## Stap 3: vind het echte verhaal
 
-This is where the skill earns its keep. Five views on their own are still a dashboard. The job is to connect them.
+Hier verdient de skill zijn plek. Vijf weergaven op zich zijn nog steeds een overzicht. Het werk is ze met elkaar te verbinden.
 
-The connections that matter most:
+De verbanden die het meest tellen:
 
-- **Spend rising while cost per lead rises** means the channel is saturating, not scaling
-- **Strong lead volume with falling win rate** points at lead quality or response speed, not at marketing
-- **One product carrying the whole trend** means the growth is more fragile than the total suggests
-- **Sentiment dropping while revenue holds** is the early warning that shows up in revenue two months later
-- **A stage where the funnel drops off sharply** is usually worth more than any new campaign
+- **Uitgaven stijgen terwijl de kosten per lead stijgen**: het kanaal raakt verzadigd, het groeit niet
+- **Veel leads met een dalende winratio**: wijst naar de kwaliteit van leads of de reactiesnelheid, niet naar marketing
+- **Eén product draagt de hele lijn**: de groei is kwetsbaarder dan het totaal doet vermoeden
+- **Klantgevoel daalt terwijl de omzet gelijk blijft**: de vroege waarschuwing die twee maanden later in de omzet zichtbaar wordt
+- **Een fase waar de trechter scherp uitvalt**: is meestal meer waard dan welke nieuwe campagne ook
 
-Look for the single sentence that explains the period. Lead with it.
+Zoek de ene zin die de periode verklaart. Begin daarmee.
 
-## Step 4 — Write the three actions
+## Stap 4: schrijf de drie acties
 
-Every pulse ends with exactly three actions. Not five, not a list of everything noticed.
+Elke puls eindigt met precies drie acties. Geen vijf, geen lijst van alles wat opviel.
 
-Each action needs three things or it isn't an action:
+Elke actie heeft drie dingen nodig, anders is het geen actie:
 
-- **What to do** — specific enough to start today
-- **Why** — the number from this pulse that justifies it
-- **What it's worth** — the rough size of the opportunity or the risk
+- **Wat te doen**: specifiek genoeg om vandaag te beginnen
+- **Waarom**: het getal uit deze puls dat het rechtvaardigt
+- **Wat het waard is**: de ruwe omvang van de kans of het risico, in euro's
 
-Rank them by size of impact, not by ease. Owners can decide what's easy; only this pulse can tell them what's big.
+Rangschik ze op de grootte van het effect, niet op gemak. Wat makkelijk is, kan de ondernemer zelf beslissen; wat groot is, kan alleen deze puls hem vertellen.
 
-If the honest answer is that nothing needs to change, say that. A pulse that manufactures three actions every week trains the owner to ignore them.
+Is het eerlijke antwoord dat er niets hoeft te veranderen, zeg dat dan. Een puls die elke week drie acties verzint, leert de ondernemer ze te negeren.
 
-## Step 5 — Compose
+## Stap 5: opstellen
 
-Use the exact structure in `reference/output_template.md`. Include only sections with real data.
+Gebruik precies de opbouw in `reference/output_template.md`. Neem alleen onderdelen op met echte gegevens.
 
-Writing rules:
+Schrijfregels:
 
-- Numbers lead, words follow. Not "paid social performed well" — "paid social drove 41 leads at USD 18 each, down from USD 31 last month."
-- Every number carries its comparison. A figure with no baseline is a missed insight.
-- Name the specific campaign, product, channel, or customer. "Some campaigns underperformed" is unusable.
-- No marketing vocabulary the owner doesn't use. Not "top of funnel velocity" — "how many new leads came in and how fast."
-- If a section has nothing worth saying, write "No material change" and move on.
+- Getallen voorop, woorden erachter. Niet "betaalde social deed het goed" maar "betaalde social leverde 41 leads op voor € 18 per stuk, vorige maand € 31".
+- Elk getal heeft zijn vergelijking. Een getal zonder ijkpunt is een gemiste les.
+- Noem de specifieke campagne, het product, het kanaal of de klant. "Sommige campagnes bleven achter" is onbruikbaar.
+- Geen marketingjargon dat de ondernemer zelf niet gebruikt. Niet "snelheid bovenin de trechter" maar "hoeveel nieuwe leads er binnenkwamen en hoe snel".
+- Heeft een onderdeel niets wat het zeggen waard is, schrijf dan "Geen wezenlijke verandering" en ga door.
+- Bedragen in euro, Nederlandse notatie (`€ 1.234,56`), datums als dd-mm-jjjj.
 
-## Step 6 — Deliver the pulse page
+## Stap 6: lever de pulspagina
 
-Alongside the chat pulse — additive, never a replacement — deliver the full pulse per the owner's stored output preference — never default to a markdown file. Check the `## Business context` block's `Output preference` (shared style guide rule, `../../shared/artifact-style.md`):
+Lever naast de puls in de chat (aanvullend, nooit ter vervanging) de volledige puls in de vorm die de ondernemer heeft vastgelegd, nooit standaard als markdownbestand. Kijk naar `Output preference` in het blok `## Business context` (regel uit de gedeelde stijlgids, `../../shared/artifact-style.md`):
 
-- **Visual artifact (the default):** render the pulse as an HTML page in the house style. Each of the five views gets a panel; revenue trend, cost per lead, and win rate are stat tiles with their comparison as the context line; campaign return and product performance are tables with tabular-nums spend and revenue columns; each view's status becomes a status pill (good, warn, critical, or n/a in plain text); the three actions close the page in their own panel, ranked.
-- **docx / md / notion / canva preference:** deliver the same content in that form — a DOCX or markdown file, a Notion page created via the connector (named destination, never overwriting), or a Canva Doc created via the Canva connector (a new design each run, named with the date; tables become lists); fall back to the visual artifact if Notion or Canva is not connected — and say that is why.
-- **Best for skill:** use the visual artifact — five views compare best side by side on one screen.
+- **Visueel artifact (de standaard):** toon de puls als HTML-pagina in de huisstijl. Elk van de vijf weergaven krijgt een paneel; omzetlijn, kosten per lead en winratio zijn tegels met hun vergelijking als contextregel; campagnerendement en productresultaten zijn tabellen met uitgaven- en omzetkolommen in tabular-nums; de status van elke weergave wordt een statuslabel (goed, letop, kritiek, of n.v.t. als platte tekst); de drie acties sluiten de pagina af in een eigen paneel, gerangschikt.
+- **Voorkeur docx / md / notion / canva:** lever dezelfde inhoud in die vorm: een DOCX- of markdownbestand, een Notion-pagina via de koppeling (benoemde bestemming, nooit iets overschrijven), of een Canva Doc via de Canva-koppeling (elke keer een nieuw ontwerp, met de datum in de naam; tabellen worden lijsten). Is Notion of Canva niet gekoppeld, val dan terug op het visuele artifact en zeg dat dat de reden is.
+- **Beste voor de skill:** gebruik het visuele artifact; vijf weergaven zijn het best te vergelijken naast elkaar op één scherm.
 
-## Step 7 — Offer to save, once
+## Stap 7: één keer aanbieden om op te slaan
 
-After presenting, offer once to save the pulse as a file or post it to Slack. Posting to Slack is an outward write, so it only happens on that explicit yes — the offer is the approval gate. If yes, do it. If no or no response, move on. Do not ask twice.
+Bied na het tonen één keer aan de puls als bestand op te slaan of in Slack te zetten. Posten in Slack is een schrijfactie naar buiten, dus dat gebeurt alleen na dat uitdrukkelijke ja; het aanbod is het goedkeuringsmoment. Zegt hij ja, doe het. Zegt hij nee of reageert hij niet, ga door. Vraag het geen tweede keer.
 
-Then close with what the pulse found in one line, plus the single most relevant next step and at most two others nearby:
+Sluit af met wat de puls vond in één regel, plus de ene meest relevante volgende stap en hooguit twee andere in de buurt:
 
-- If the actions point at content or promotion: "what should I promote" runs `content-strategy`.
-- If the funnel is the problem: "fill my funnel" runs `/grow-pipeline`.
-- For the finance-side twin: "how's the business doing" runs `business-pulse`.
+- Wijzen de acties naar content of promotie: "wat moet ik promoten" start `content-strategy`.
+- Is de trechter het probleem: "vul mijn trechter" start `/grow-pipeline`.
+- Voor de financiële tegenhanger: "hoe gaat het met de zaak" start `business-pulse`.
 
-Max three offers. Never repeat an offer the owner declined this session.
+Maximaal drie aanbiedingen. Bied nooit opnieuw iets aan wat de ondernemer in deze sessie heeft afgeslagen.
 
-## Scope variants
+## Varianten in reikwijdte
 
-Owners often want a slice rather than the whole pulse:
+Ondernemers willen vaak een deel in plaats van de hele puls:
 
-- **"How did the campaign do"** — campaign return only, plus the sentiment check
-- **"How's the pipeline"** — funnel conversion and stalled deals only
-- **"What's selling"** — product performance only
-- **"Are we getting reviews"** — sentiment only
-- **"Where should I spend next month"** — channel trend and campaign return, with the three actions weighted toward budget
+- **"Hoe deed de campagne het"**: alleen campagnerendement, plus de check op klantgevoel
+- **"Hoe staat de pijplijn ervoor"**: alleen trechterconversie en vastgelopen deals
+- **"Wat verkoopt er"**: alleen productresultaten
+- **"Krijgen we reviews"**: alleen klantgevoel
+- **"Waar moet ik volgende maand mijn geld in steken"**: kanaallijn en campagnerendement, met de drie acties gericht op budget
 
-Give them the slice they asked for. Don't force the full pulse on a narrow question.
+Geef het deel waar om gevraagd is. Duw geen volledige puls op een smalle vraag.
 
-## What not to do
+## Wat je niet doet
 
-- **Do not ask permission before pulling data.** The skill was invoked. Run it.
-- **Do not invent attribution.** If a campaign's revenue can't be traced, say the attribution is unavailable rather than assigning revenue on a guess. Fake attribution has moved real budgets.
-- **Do not report CRM forecast value as revenue.** Deal values are hopes; invoices are facts. Label which is which.
-- **Do not double-count across sources.** A Shopify order settled in Stripe is one sale. Pick one revenue source and name it.
-- **Do not double-count inside one source.** The sales-by-customer summary returns both a parent summary row and a separate total row for the same customer. Filter rows marked as totals before you rank customers or compute concentration, or the same customer lands in the list twice and the concentration figure comes out too high.
-- **Do not manufacture urgency.** If growth is steady, the pulse should read as steady.
-- **Do not read expenses or margin from the QuickBooks P&L summary.** Total the rows (`../../shared/boekhoudpakket-valkuilen.md`, Trap 2).
+- **Vraag geen toestemming voordat je gegevens ophaalt.** De skill is aangeroepen. Voer hem uit.
+- **Verzin geen toeschrijving.** Is de omzet van een campagne niet te herleiden, zeg dan dat de toeschrijving niet beschikbaar is, in plaats van op de gok omzet toe te kennen. Nepgetallen over toeschrijving hebben echte budgetten verschoven.
+- **Meld de verwachte waarde uit het CRM niet als omzet.** Dealwaarden zijn hoop; facturen zijn feiten. Zeg welke welke is.
+- **Tel niet dubbel over bronnen heen.** Een Shopify-bestelling die via Stripe is afgerekend, is één verkoop. Kies één omzetbron en noem hem.
+- **Tel niet dubbel binnen één bron.** Een omzetoverzicht per klant kan voor dezelfde klant zowel een samenvattingsregel als een aparte totaalregel geven. Filter regels die als totaal zijn gemarkeerd voordat je klanten rangschikt of de concentratie berekent, anders staat dezelfde klant twee keer in de lijst en komt het concentratiecijfer te hoog uit.
+- **Maak geen urgentie aan.** Is de groei stabiel, dan leest de puls als stabiel.
+- **Lees kosten of marge niet uit de samenvatting van de winst-en-verliesrekening in het boekhoudpakket.** Tel de regels op (`../../shared/boekhoudpakket-valkuilen.md`, valkuil 2).
+- **Omzet is exclusief btw.** Vergelijk omzet uit verschillende bronnen alleen als ze allebei in- of exclusief btw zijn, en zeg welke het is.
 
-## Reference files
+## Referentiebestanden
 
-- `reference/data_sources.md` — connector to metric mapping, with fallbacks
-- `reference/thresholds.md` — status cutoffs for each of the five views
-- `reference/output_template.md` — exact output structure
-- `reference/gotchas.md` — the failure modes that produce confidently wrong growth advice
+- `reference/data_sources.md`: welke maatstaf uit welke koppeling komt, met uitwegen
+- `reference/thresholds.md`: statusgrenzen voor elk van de vijf weergaven
+- `reference/output_template.md`: precieze opbouw van de uitvoer
+- `reference/gotchas.md`: de valkuilen die zelfverzekerd fout groeiadvies opleveren
 
-## Using a tool that isn't listed
+## Een tool gebruiken die hier niet staat
 
-The connectors named in this skill are the tested paths, not a wall. If the owner wants this flow to use a tool that isn't connected or listed, offer `build-connector` — it checks the connector directory first and connects through Zapier otherwise, never hand-building against a raw API. Once the connection exists, the tool joins this skill like any other optional connector, under the same approval gates.
+De koppelingen in deze skill zijn de geteste routes, geen muur. Wil de ondernemer dat deze werkwijze een tool gebruikt die niet gekoppeld of genoemd is, bied dan `build-connector` aan: dat kijkt eerst in de koppelingenlijst en koppelt anders via Zapier, nooit met zelfgebouwde code tegen een kale API. Bestaat de koppeling eenmaal, dan doet de tool mee zoals elke andere optionele koppeling, onder dezelfde goedkeuringsmomenten.

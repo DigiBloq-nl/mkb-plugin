@@ -1,123 +1,135 @@
-# Review responses
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Every response is drafted for approval and posted only after the owner reads
-it. A public response cannot be taken back.
+# Antwoorden op reviews
 
-Read `../../../shared/voice-profile.md` before drafting. These go out under the
-owner's name, in public, permanently. A guessed voice is worse here than
-anywhere else in the plugin.
+Elk antwoord wordt geschreven ter goedkeuring en pas geplaatst nadat de
+ondernemer het heeft gelezen. Een openbaar antwoord is niet terug te nemen.
 
-**Under 60 words.** A long reply reads as arguing, whatever it says.
+Lees `../../../shared/voice-profile.md` voordat je schrijft. Deze antwoorden gaan
+onder de naam van de ondernemer de wereld in, openbaar en blijvend. Een geraden
+stem is hier erger dan waar ook in de plugin.
 
----
+**Onder de 60 woorden.** Een lang antwoord leest als discussiëren, wat er ook in staat.
 
-## Negative review
+**Je of u.** Volg het stemprofiel. Spreekt de ondernemer zijn klanten met "u" aan,
+doe dat dan ook in de antwoorden; is er geen voorkeur bekend, vraag het één keer.
 
-Four parts, in order:
-
-1. **Name the specific thing.** Not "we're sorry for your experience."
-   "You waited nine days for a part" — the reviewer needs to see they were
-   read.
-2. **Say what changed,** if anything genuinely did. If nothing has, skip this
-   rather than inventing a policy.
-3. **Move it offline with a real route.** A name and a number, not "please
-   contact us."
-4. **Stop.** No policy explanation, no context about how busy the season was.
-
-### ✗ Bad
-
-> We're sorry you feel this way. Our records show the technician arrived
-> within the scheduled window and our policy clearly states that parts
-> orders can take 5-7 business days. We pride ourselves on customer service
-> and hope you'll give us another chance.
-
-Defensive, cites policy at someone who is upset, and reads as a rebuttal to
-every future customer who finds it.
-
-### ✓ Good
-
-> Nine days for a blower motor is too long, and you shouldn't have had to
-> chase us for updates. We've changed how we order parts so this doesn't
-> repeat. Call me directly at 555-0142 and I'll make the wait right.
-> — Ray
+**Contactgegevens.** Gebruik alleen het telefoonnummer of mailadres dat de
+ondernemer voor dit doel opgeeft. In de voorbeelden hieronder staat
+`<telefoonnummer>`; vul daar nooit zelf een nummer in.
 
 ---
 
-## Positive review
+## Negatieve review
 
-Short, specific, and clearly written by a person. Thank them for the thing
-they actually mentioned. A copy-pasted "Thanks for the 5 stars!" under
-fourteen reviews in a row tells every reader the responses are automated.
+Vier delen, in deze volgorde:
 
-### ✓ Good
+1. **Noem het specifieke.** Niet "het spijt ons van uw ervaring", maar "u heeft
+   negen dagen op een onderdeel gewacht": de reviewer moet zien dat hij gelezen is.
+2. **Zeg wat er veranderd is,** als er echt iets veranderd is. Is dat niet zo,
+   sla dit dan over in plaats van een beleid te verzinnen.
+3. **Haal het uit het openbaar met een echte route.** Een naam en een nummer,
+   niet "neem contact met ons op".
+4. **Stop.** Geen uitleg over beleid, geen verhaal over hoe druk het seizoen was.
 
-> Thanks Dana. Marcus said the crawlspace was a tight one — glad it's running
-> right. Give us a shout when it's time for the fall check.
-> — Ray
+### ✗ Fout
 
----
+> Jammer dat u het zo ervaart. Volgens onze gegevens was de monteur binnen het
+> afgesproken tijdvak aanwezig, en onze voorwaarden vermelden duidelijk dat het
+> bestellen van onderdelen 5 tot 7 werkdagen kan duren. Wij zijn trots op onze
+> klantenservice en hopen dat u ons nog een kans geeft.
 
-## Mixed review
+Verdedigend, haalt voorwaarden aan tegenover iemand die boos is, en leest als een
+weerlegging voor elke toekomstige klant die het vindt.
 
-Answer both halves honestly. Owners tend to reply only to the compliment,
-which reads as ducking the complaint.
+### ✓ Goed
 
-### ✓ Good
-
-> Thanks for the kind words about the install. You're right about the
-> scheduling — we double-booked that Thursday and you paid for it. We've
-> moved to same-day confirmation calls since. — Ray
-
----
-
-## Unfair or false review
-
-Stay calm, correct the one factual point, and stop. The audience is not the
-reviewer; it is the next customer reading the exchange, and they are watching
-how the business behaves under provocation.
-
-### ✓ Good
-
-> We don't have a record of a service call at this address, so this may be a
-> mix-up with another company. If we did work for you, call me at 555-0142
-> and I'll sort it out. — Ray
-
-**Escalation.** Removal is worth requesting only when a review clearly breaks
-the platform's rules — wrong business, no actual transaction, personal
-attacks, or an obvious conflict of interest. Explain to the owner what the
-platform's bar actually is, that most requests are declined, and that a calm
-public reply usually does more good than a removal fight. Never tell the owner
-a review will be removed; the platform decides.
+> Negen dagen voor een ventilatormotor is te lang, en u had ons niet achter de
+> broek moeten zitten voor updates. We hebben het bestellen van onderdelen
+> aangepast zodat dit niet weer gebeurt. Bel me direct op <telefoonnummer>, dan
+> maak ik het goed.
+> Ray
 
 ---
 
-## Approval flow
+## Positieve review
 
-Present each draft with the review it answers, so the owner judges them
-together:
+Kort, specifiek en duidelijk door een mens geschreven. Bedank voor het concrete
+wat ze noemden. Een gekopieerd "Bedankt voor de 5 sterren!" onder veertien
+reviews op rij vertelt elke lezer dat de antwoorden automatisch zijn.
+
+### ✓ Goed
+
+> Dank je, Dana. Marcus zei al dat de kruipruimte krap was, fijn dat alles weer
+> goed draait. Laat het weten als de najaarsbeurt eraan komt.
+> Ray
+
+---
+
+## Gemengde review
+
+Beantwoord beide helften eerlijk. Ondernemers reageren vaak alleen op het
+compliment, en dat leest als de klacht ontwijken.
+
+### ✓ Goed
+
+> Dank voor de mooie woorden over de installatie. Over de planning heeft u gelijk:
+> we hadden die donderdag dubbel geboekt en u was de dupe. Sindsdien bellen we
+> elke afspraak op de dag zelf ter bevestiging. Ray
+
+---
+
+## Onterechte of onware review
+
+Blijf rustig, corrigeer het ene feitelijke punt en stop. Het publiek is niet de
+reviewer; het is de volgende klant die de wisseling leest, en die kijkt hoe het
+bedrijf zich gedraagt als het wordt uitgedaagd.
+
+### ✓ Goed
+
+> We kunnen geen afspraak op dit adres terugvinden, dus misschien is dit een
+> verwarring met een ander bedrijf. Hebben we wel voor u gewerkt, bel me dan op
+> <telefoonnummer>, dan zoek ik het uit. Ray
+
+**Escalatie.** Vragen om verwijdering heeft alleen zin als een review duidelijk de
+regels van het platform overtreedt: verkeerd bedrijf, geen echte transactie,
+persoonlijke aanvallen, of een duidelijk belangenconflict. Leg de ondernemer uit
+waar de grens van het platform echt ligt, dat de meeste verzoeken worden
+afgewezen, en dat een rustig openbaar antwoord meestal meer goed doet dan een
+strijd om verwijdering. Bevat een review smaad of onware feiten die echt schade
+doen, dan is dat een zaak voor een jurist, niet voor deze skill. Zeg de ondernemer
+nooit dat een review verwijderd wordt; dat beslist het platform.
+
+---
+
+## Goedkeuringsstroom
+
+Toon elk concept samen met de review die het beantwoordt, zodat de ondernemer ze
+samen beoordeelt:
 
 ```
-★☆☆☆☆  Google · Jul 12 · Dana R.
-"Waited nine days for a part and had to call three times to get an update."
+★☆☆☆☆  Google · 12-07 · Dana R.
+"Negen dagen gewacht op een onderdeel en drie keer moeten bellen voor een update."
 
-Draft reply:
-  Nine days for a blower motor is too long, and you shouldn't have had to
-  chase us for updates. We've changed how we order parts so this doesn't
-  repeat. Call me directly at 555-0142 and I'll make the wait right. — Ray
+Concept-antwoord:
+  Negen dagen voor een ventilatormotor is te lang, en u had ons niet achter de
+  broek moeten zitten voor updates. We hebben het bestellen van onderdelen
+  aangepast zodat dit niet weer gebeurt. Bel me direct op <telefoonnummer>, dan
+  maak ik het goed. Ray
 
-Post this, edit it, or skip it?
+Plaatsen, aanpassen of overslaan?
 ```
 
-Approve one at a time. A batch approval on eight public responses is how a
-wrong one goes live.
+Keur één voor één goed. Een goedkeuring in één keer voor acht openbare antwoorden
+is hoe er een verkeerde live gaat.
 
 ---
 
 ## Timing
 
-Respond to negative reviews within a couple of days. A complaint answered
-promptly reads as a business paying attention; the same words a month later
-read as damage control.
+Reageer binnen een paar dagen op negatieve reviews. Een klacht die snel is
+beantwoord, leest als een bedrijf dat oplet; dezelfde woorden een maand later
+lezen als schadebeperking.
 
-Do not respond to a review the owner has already answered. Check for an
-existing owner response before drafting anything.
+Reageer niet op een review die de ondernemer al heeft beantwoord. Kijk of er al
+een antwoord van de ondernemer staat voordat je iets schrijft.

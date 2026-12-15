@@ -1,122 +1,126 @@
-# Output Template
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-One page. The story first, the numbers underneath, three actions at the end.
+# Uitvoersjabloon
 
----
-
-## Structure
-
-```
-## Growth pulse — <period>
-
-<One sentence: what this period actually says about the growth engine.>
-
-### The numbers
-
-**Revenue** — <value>, <delta> · <channel breakdown in one line>
-**Leads** — <count>, <delta> · <top source>
-**Win rate** — <percent>, <delta>
-**Ad return** — <multiple> on <spend> · <cost per lead, with trend>
-**Sentiment** — <score>, <delta> · <dispute or churn signal>
-
-### What's working
-
-- <Specific, with the number>
-
-### What isn't
-
-- <Specific, with the number and the likely cause>
-
-### Do these three things
-
-1. **<Action>** — <why, citing the number> · <what it's worth>
-2. **<Action>** — <why> · <what it's worth>
-3. **<Action>** — <why> · <what it's worth>
-
-<Appendix: sources unavailable this run, if any.>
-```
-
-Omit any section with no data. Never print an empty header.
+Eén pagina. Eerst het verhaal, de getallen eronder, drie acties aan het eind.
 
 ---
 
-## Worked example
+## Opbouw
 
 ```
-## Growth pulse — July
+## Groeipuls: <periode>
 
-Lead volume is the best it's been all year, and the funnel is losing them at
-the quote stage.
+<Eén zin: wat deze periode echt zegt over de groeimotor.>
 
-### The numbers
+### De getallen
 
-**Revenue** — USD 86,400, up 4% vs. June · 61% direct, 24% paid social, 15% referral
-**Leads** — 112, up 38% vs. June · paid social is the top source at 47
-**Win rate** — 11%, down from 19%
-**Ad return** — 2.1x on USD 3,200 · cost per lead USD 18, down from USD 31
-**Sentiment** — 4.4 stars, flat · 1 dispute, no change
+**Omzet**: <waarde>, <verschil> · <verdeling per kanaal in één regel>
+**Leads**: <aantal>, <verschil> · <belangrijkste bron>
+**Winratio**: <percentage>, <verschil>
+**Advertentierendement**: <factor> op <uitgaven> · <kosten per lead, met lijn>
+**Klantgevoel**: <score>, <verschil> · <geschil of signaal van weglopen>
 
-### What's working
+### Wat werkt
 
-- Paid social is the best it has ever performed. Cost per lead fell 42% to USD 18 and
-  volume nearly doubled. The creative refresh on Jun 12 is the likely cause.
-- Referral revenue is up 22% with no spend behind it.
+- <Specifiek, met het getal>
 
-### What isn't
+### Wat niet werkt
 
-- 38% more leads produced 4% more revenue. The funnel is losing them: 68 leads
-  reached quote stage and 12 closed. That single step is where the growth went.
-- Median first response is 31 hours. Paid-social leads arrive at all hours and sit
-  overnight.
+- <Specifiek, met het getal en de waarschijnlijke oorzaak>
 
-### Do these three things
+### Doe deze drie dingen
 
-1. **Fix quote-stage follow-up.** 56 quoted deals went nowhere last month. At
-   the current average deal of USD 740, recovering even a quarter of them is
-   ~USD 10,000. This is the largest number on the page.
-2. **Answer inbound faster.** 31 hours to first response on leads that cost USD 18
-   each. Same-day replies would likely move win rate more than any new campaign.
-3. **Hold paid-social spend where it is.** It is performing, but do not scale yet —
-   one more month of data will show whether USD 18 per lead holds at higher volume.
+1. **<Actie>**: <waarom, met het getal> · <wat het waard is>
+2. **<Actie>**: <waarom> · <wat het waard is>
+3. **<Actie>**: <waarom> · <wat het waard is>
 
-Sources unavailable this run: Google Ads (not connected here — export a CSV and
-I'll add it next time).
+<Bijlage: bronnen die deze keer niet beschikbaar waren, als dat zo is.>
 ```
 
-Notice the shape. The headline names the problem. The actions are ranked by money, not by ease. The third action is a deliberate "don't do anything yet," which is a real recommendation.
+Laat elk onderdeel zonder gegevens weg. Toon nooit een lege kop.
 
 ---
 
-## When the honest answer is "steady"
-
-Do not manufacture drama. A calm month should read calm:
+## Uitgewerkt voorbeeld
 
 ```
-## Growth pulse — July
+## Groeipuls: juli
 
-Nothing moved much. Revenue, leads, and win rate are all within a few points
-of June, and sentiment is unchanged.
+Het aantal leads is het hoogste van het jaar, en de trechter verliest ze bij
+de offerte.
+
+### De getallen
+
+**Omzet**: € 86.400, 4% hoger dan juni · 61% direct, 24% betaalde social, 15% via aanbevelingen
+**Leads**: 112, 38% hoger dan juni · betaalde social is de grootste bron met 47
+**Winratio**: 11%, was 19%
+**Advertentierendement**: 2,1x op € 3.200 · kosten per lead € 18, was € 31
+**Klantgevoel**: 4,4 sterren, gelijk · 1 geschil, geen verandering
+
+### Wat werkt
+
+- Betaalde social presteert beter dan ooit. De kosten per lead daalden 42% naar € 18
+  en het aantal verdubbelde bijna. De vernieuwde creatie van 12-06 is de waarschijnlijke oorzaak.
+- De omzet uit aanbevelingen steeg 22% zonder uitgaven erachter.
+
+### Wat niet werkt
+
+- 38% meer leads leverde 4% meer omzet op. De trechter verliest ze: 68 leads
+  kregen een offerte en 12 werden gewonnen. In die ene stap is de groei gebleven.
+- De mediane eerste reactie is 31 uur. Leads uit betaalde social komen op alle
+  uren binnen en blijven 's nachts liggen.
+
+### Doe deze drie dingen
+
+1. **Volg offertes beter op.** 56 offertes leidden vorige maand nergens toe. Bij
+   de huidige gemiddelde deal van € 740 levert zelfs een kwart daarvan terugwinnen
+   ongeveer € 10.000 op. Dit is het grootste getal op de pagina.
+2. **Reageer sneller op aanvragen.** 31 uur tot de eerste reactie op leads die € 18
+   per stuk kosten. Antwoorden op dezelfde dag verschuift de winratio waarschijnlijk
+   meer dan welke nieuwe campagne ook.
+3. **Houd de uitgaven aan betaalde social gelijk.** Het presteert, maar schaal nog
+   niet op: nog een maand gegevens laat zien of € 18 per lead standhoudt bij meer volume.
+
+Bronnen die deze keer niet beschikbaar waren: Google Ads (hier niet gekoppeld;
+exporteer een CSV, dan neem ik hem de volgende keer mee).
+```
+
+Let op de vorm. De kop noemt het probleem. De acties zijn gerangschikt op geld, niet op gemak. De derde actie is een bewust "doe nog niets", en dat is een echt advies.
+
+---
+
+## Als het eerlijke antwoord "stabiel" is
+
+Maak geen drama. Een rustige maand leest rustig:
+
+```
+## Groeipuls: juli
+
+Er bewoog weinig. Omzet, leads en winratio liggen allemaal binnen een paar
+punten van juni, en het klantgevoel is onveranderd.
 
 ...
 
-### Do these three things
+### Doe deze drie dingen
 
-1. **Nothing urgent this week.** The engine is steady. The one thing worth
-   watching is referral share, which has grown three months running with no
-   effort behind it — worth a deliberate test next month.
+1. **Deze week niets dringends.** De motor draait stabiel. Het enige wat het
+   volgen waard is, is het aandeel aanbevelingen, dat drie maanden op rij groeide
+   zonder inspanning erachter: volgende maand de moeite waard voor een bewuste test.
 ```
 
-A pulse that invents three urgent actions every week trains the owner to stop reading it.
+Een puls die elke week drie dringende acties verzint, leert de ondernemer hem niet meer te lezen.
 
 ---
 
-## When data is missing
+## Als er gegevens ontbreken
 
-Name it once, at the bottom, and say what would fix it:
+Noem het één keer, onderaan, en zeg wat het zou oplossen:
 
 ```
-Sources unavailable this run: HubSpot (auth expired — reconnect and funnel
-conversion returns), Google Ads (not connected here — export the campaign CSV).
+Bronnen die deze keer niet beschikbaar waren: HubSpot (inlog verlopen; koppel
+opnieuw, dan komt de trechterconversie terug), Google Ads (hier niet gekoppeld;
+exporteer de campagne-CSV).
 ```
 
-Never surface a connector error mid-brief, and never let a missing source silently remove a section without a word.
+Toon nooit een koppelingsfout midden in de puls, en laat een ontbrekende bron nooit zonder een woord een onderdeel verwijderen.

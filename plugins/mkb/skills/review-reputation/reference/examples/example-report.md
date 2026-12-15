@@ -1,150 +1,154 @@
-# Worked example — Okonkwo Mechanical
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Ray Okonkwo asks: *"What are people saying about us? Our Google rating dropped
-and I don't know why."*
+# Uitgewerkt voorbeeld: Okonkwo Installatietechniek (fictief)
 
-HubSpot and PayPal are connected. Gmail is connected. No Shopify.
-Google reviews came from an export Ray downloaded; Yelp was read from the web.
+Ray Okonkwo vraagt: *"Wat zeggen mensen over ons? Onze Google-score is gedaald en
+ik weet niet waarom."*
 
----
-
-## Review and Reputation — Apr 28 to Jul 27, 2026
-
-**Google rating: 4.3 (34 reviews), down from 4.6 in the prior 90 days.**
-Yelp shows 4.0 across 11 visible reviews. These are separate populations and
-are not averaged together.
-
-### Sources pulled
-
-```
-Google reviews (export)      14 in window
-Yelp (web, partial)           6   — page shows most recent only
-PayPal disputes               2
-HubSpot tickets               9
-Gmail threads                11
-Shopify orders                —   not connected
-```
-
-Yelp is partial: the public page paginates and older reviews were not
-readable. The Google export is complete for the window.
+HubSpot en PayPal zijn gekoppeld. Gmail is gekoppeld. Geen Shopify.
+De Google-reviews komen uit een export die Ray downloadde; Kiyoh is van het web gelezen.
 
 ---
 
-### Themes
+## Reviews en reputatie: 28-04-2026 t/m 27-07-2026
 
-**1. Parts waits with no updates (11 signals)**
+**Google-score: 4,3 (34 reviews), in de 90 dagen daarvoor 4,6.**
+Kiyoh toont 7,9 over 11 zichtbare reviews. Dat zijn aparte groepen reviewers met
+een andere schaal, en ze worden niet gemiddeld.
 
-> "Waited nine days for a part and had to call three times to get an update."
-> — [Google, 1★, Jul 12]
+### Opgehaalde bronnen
 
-> "Nobody told us the part was backordered. We found out when we called."
-> — [HubSpot ticket, Jun 30]
+```
+Google-reviews (export)       14 in de periode
+Kiyoh (web, gedeeltelijk)      6   pagina toont alleen de meest recente
+PayPal-geschillen              2
+HubSpot-tickets                9
+Gmail-wisselingen             11
+Shopify-bestellingen           (niet gekoppeld)
+```
 
-> "Still no word on the blower. Third week." — [Gmail, Jul 3]
-
-**2. Scheduling double-bookings (6 signals)**
-
-> "They booked us Thursday, then called Thursday morning to move it."
-> — [Google, 3★, Jun 18]
-
-> "Great install, terrible scheduling. Two reschedules." — [Yelp, 3★, Jul 2]
-
-**3. The techs themselves, consistently praised (9 signals)**
-
-> "Marcus went into a crawlspace I wouldn't send anyone into. Runs perfect."
-> — [Google, 5★, Jul 20]
-
-> "Whoever came out actually explained what was wrong. Rare." — [Gmail, Jun 12]
-
-The rating drop is not about the work. Every low review in the window is about
-waiting or scheduling; the work itself is what people compliment.
+Kiyoh is gedeeltelijk: de openbare pagina pagineert en oudere reviews waren niet
+leesbaar. De Google-export is volledig voor de periode.
 
 ---
 
-### Reviews needing a response
+### Thema's
 
-Three unanswered, oldest first.
+**1. Wachten op onderdelen zonder updates (11 signalen)**
 
-```
-★★★☆☆  Google · Jun 18 · T. Whitfield
-"They booked us Thursday, then called Thursday morning to move it."
+> "Negen dagen gewacht op een onderdeel en drie keer moeten bellen voor een update."
+> [Google, 1★, 12-07]
 
-Draft reply:
-  Moving a Thursday job on Thursday morning isn't good enough, and that
-  one's on us. We've gone to confirmation calls the day before so it
-  doesn't happen again. Thanks for the honest note. — Ray
+> "Niemand zei dat het onderdeel in nabestelling stond. We hoorden het pas toen we belden."
+> [HubSpot-ticket, 30-06]
 
-Post this, edit it, or skip it?
-```
+> "Nog steeds niets gehoord over de ventilator. Derde week." [Gmail, 03-07]
 
-```
-★☆☆☆☆  Google · Jul 12 · Dana R.
-"Waited nine days for a part and had to call three times to get an update."
+**2. Dubbele boekingen in de planning (6 signalen)**
 
-Draft reply:
-  Nine days for a blower motor is too long, and you shouldn't have had to
-  chase us for updates. We've changed how we order parts so this doesn't
-  repeat. Call me at 555-0142 and I'll make the wait right. — Ray
+> "Ze planden ons op donderdag en belden donderdagochtend om het te verzetten."
+> [Google, 3★, 18-06]
 
-Post this, edit it, or skip it?
-```
+> "Prima installatie, belabberde planning. Twee keer verzet." [Kiyoh, 6/10, 02-07]
 
-```
-★★★★★  Google · Jul 20 · L. Okafor
-"Marcus went into a crawlspace I wouldn't send anyone into. Runs perfect."
+**3. De monteurs zelf, steeds geprezen (9 signalen)**
 
-Draft reply:
-  Thanks — I'll pass that to Marcus. He mentioned that crawlspace. Give us
-  a shout when it's time for the fall check. — Ray
+> "Marcus kroop een kruipruimte in waar ik niemand in zou sturen. Draait perfect."
+> [Google, 5★, 20-07]
 
-Post this, edit it, or skip it?
-```
+> "Wie er ook kwam, hij legde echt uit wat er mis was. Zeldzaam." [Gmail, 12-06]
 
-Ray approves all three, one at a time. The Jul 12 reply is edited first: he
-changes "we've changed how we order parts" to "we now order the part before
-the tech leaves," because that is what actually changed. That correction goes
-into the voice profile notes.
+De daling van de score gaat niet over het werk. Elke lage review in de periode gaat
+over wachten of plannen; het werk zelf krijgt complimenten.
 
 ---
 
-### Quiet customers
+### Reviews die een antwoord nodig hebben
 
-Ranked by lifetime spend. Rhythm is each customer's own median gap between
-jobs, so annual customers are not on this list.
+Drie onbeantwoord, oudste eerst.
 
-| Customer | Normal | Current gap | Lifetime | Note |
+```
+★★★☆☆  Google · 18-06 · T. Witvliet
+"Ze planden ons op donderdag en belden donderdagochtend om het te verzetten."
+
+Concept-antwoord:
+  Een klus op donderdagochtend verzetten voor diezelfde donderdag is niet goed
+  genoeg, en dat ligt bij ons. We bellen nu de dag ervoor ter bevestiging, zodat
+  het niet weer gebeurt. Dank voor de eerlijke reactie. Ray
+
+Plaatsen, aanpassen of overslaan?
+```
+
+```
+★☆☆☆☆  Google · 12-07 · Dana R.
+"Negen dagen gewacht op een onderdeel en drie keer moeten bellen voor een update."
+
+Concept-antwoord:
+  Negen dagen voor een ventilatormotor is te lang, en u had ons niet achter de
+  broek moeten zitten voor updates. We hebben het bestellen van onderdelen
+  aangepast zodat dit niet weer gebeurt. Bel me op <telefoonnummer>, dan maak ik
+  het goed. Ray
+
+Plaatsen, aanpassen of overslaan?
+```
+
+```
+★★★★★  Google · 20-07 · L. Okafor
+"Marcus kroop een kruipruimte in waar ik niemand in zou sturen. Draait perfect."
+
+Concept-antwoord:
+  Dank je, dat geef ik door aan Marcus. Hij had het al over die kruipruimte.
+  Laat het weten als de najaarsbeurt eraan komt. Ray
+
+Plaatsen, aanpassen of overslaan?
+```
+
+Ray keurt alle drie goed, één voor één. Het antwoord van 12-07 past hij eerst aan:
+hij verandert "we hebben het bestellen van onderdelen aangepast" in "we bestellen
+het onderdeel nu voordat de monteur vertrekt", omdat dat is wat er echt veranderde.
+Die correctie gaat naar de aantekeningen in het stemprofiel. Het telefoonnummer
+vult Ray zelf in.
+
+---
+
+### Stille klanten
+
+Gerangschikt op totale besteding. Het ritme is de eigen mediane tussenpoos van elke
+klant tussen opdrachten, dus jaarklanten staan niet op deze lijst.
+
+| Klant | Normaal | Huidige tussenpoos | Totaal | Opmerking |
 |---|---|---|---|---|
-| Dana R. | 3 months | 7 months | USD 9,140 | Left the Jul 12 one-star |
-| M. Alvarez | 6 weeks | 5 months | USD 4,300 | Last job was a reschedule |
-| Bellhaven Apts | 4 months | 9 months | USD 3,880 | No complaint on file |
+| Dana R. | 3 maanden | 7 maanden | € 9.140 | Gaf op 12-07 één ster |
+| M. Alvarez | 6 weken | 5 maanden | € 4.300 | Laatste opdracht werd verzet |
+| VvE Bellhaven | 4 maanden | 9 maanden | € 3.880 | Geen klacht bekend |
 
-Dana is first regardless of value: she told the business what was wrong and
-then stopped. That pairing is the clearest churn signal in the data.
+Dana staat bovenaan, ongeacht de waarde: ze vertelde het bedrijf wat er mis was en
+stopte daarna. Die combinatie is het duidelijkste signaal van klantverlies in de gegevens.
 
-Before drafting anything:
+Voordat er iets geschreven wordt:
 
 ```
-What's on the table for a win-back?
+Wat ligt er op tafel om klanten terug te winnen?
 
-  Something like a discount or a free check-up
-  A straight personal note with no offer
-  A call from you
+  Iets als een korting of een gratis controle
+  Een eerlijk persoonlijk berichtje zonder aanbod
+  Een telefoontje van jou
 
-For Dana I'd suggest the call rather than an email. She spent USD 9,000 with
-you and just left a one-star — an email reads as a mailing list.
+Voor Dana zou ik bellen in plaats van mailen. Ze gaf € 9.000 bij je uit en
+gaf net één ster: een mail leest als een mailinglijst.
 ```
 
-Ray picks the call for Dana, a note for the other two, and authorizes a free
-fall check-up for Bellhaven. Nothing is drafted until he says so, and nothing
-sends until he approves each message.
+Ray kiest het telefoontje voor Dana, een berichtje voor de andere twee, en geeft
+toestemming voor een gratis najaarscontrole voor VvE Bellhaven. Er wordt niets
+geschreven tot hij dat zegt, en niets verstuurd tot hij elk bericht goedkeurt.
 
 ---
 
-### Do these three things this week
+### Doe deze drie dingen deze week
 
-1. **Call Dana R.** She is the highest-value quiet customer and the parts wait
-   is why. Her review is also the one dragging the Google average.
-2. **Order parts before the tech leaves.** Eleven signals across three sources
-   trace to the same gap, and it is the whole reason the rating moved.
-3. **Confirm every job the day before.** Six scheduling signals, all
-   preventable with one phone call per job.
+1. **Bel Dana R.** Ze is de waardevolste stille klant en het wachten op onderdelen
+   is de reden. Haar review is ook degene die het Google-gemiddelde omlaag trekt.
+2. **Bestel onderdelen voordat de monteur vertrekt.** Elf signalen uit drie bronnen
+   leiden naar hetzelfde gat, en dat is de hele reden dat de score bewoog.
+3. **Bevestig elke klus de dag ervoor.** Zes signalen over de planning, allemaal te
+   voorkomen met één telefoontje per klus.

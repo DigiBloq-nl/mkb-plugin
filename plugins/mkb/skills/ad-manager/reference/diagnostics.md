@@ -1,89 +1,91 @@
-# Diagnostics
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-How to read an ad account without fooling yourself. Cutoffs, minimum volumes, and what each signal actually means.
+# Diagnose
+
+Hoe je een advertentieaccount leest zonder jezelf voor de gek te houden. Grenswaarden, minimale aantallen en wat elk signaal werkelijk betekent.
 
 ---
 
-## Minimum data before you draw a conclusion
+## Minimale gegevens voordat je een conclusie trekt
 
-Small accounts produce noisy numbers. Most bad ad advice is a two-week swing read as a trend.
+Kleine accounts geven onrustige getallen. Het meeste slechte advertentieadvies is een schommeling van twee weken die als trend wordt gelezen.
 
-| Decision | Minimum before you call it |
+| Besluit | Minimum voordat je het durft te zeggen |
 |---|---|
-| Pause a campaign | 30 days, or 50 results, whichever comes first |
-| Declare a creative a winner | 1,000 impressions and 15 results per variant |
-| Call a cost-per-result trend real | 3 consecutive weeks in the same direction |
-| Judge a brand-new campaign | 7 days minimum — platforms need a learning period |
-| Shift budget between campaigns | 30 days of both running |
+| Een campagne pauzeren | 30 dagen of 50 resultaten, wat het eerst komt |
+| Een creatie tot winnaar uitroepen | 1.000 vertoningen en 15 resultaten per variant |
+| Een trend in kosten per resultaat echt noemen | 3 weken achter elkaar dezelfde kant op |
+| Een gloednieuwe campagne beoordelen | Minimaal 7 dagen: platforms hebben een leerperiode nodig |
+| Budget tussen campagnes verschuiven | 30 dagen waarin beide liepen |
 
-Below these, say so: "Two weeks and 9 leads is not enough to call this. Here's what it looks like so far, and what I'd want before changing anything."
+Zit je daaronder, zeg dat dan: "Twee weken en 9 leads is te weinig om hier iets over te zeggen. Zo ziet het er tot nu toe uit, en dit wil ik zien voordat we iets veranderen."
 
-Seasonality matters more than owners expect. An HVAC account in a July heat wave is not the same account in October. Compare to the same weeks last year when the data exists, and say when it does not.
+Seizoen telt zwaarder dan ondernemers verwachten. Het account van een airco-installateur tijdens een hittegolf in juli is niet hetzelfde account in oktober. Vergelijk met dezelfde weken vorig jaar als die gegevens er zijn, en zeg het als ze er niet zijn.
 
 ---
 
-## The metrics, and what they actually tell you
+## De maatstaven en wat ze echt zeggen
 
-| Metric | What it answers | Where it misleads |
+| Maatstaf | Wat het beantwoordt | Waar het misleidt |
 |---|---|---|
-| Spend | What it cost | Nothing on its own |
-| Impressions | How many times it showed | Rewards cheap, worthless audiences |
-| Frequency | Times the average person saw it | Above 3-4 in a month means the audience is exhausted |
-| CTR | Whether the creative earns attention | A great CTR to a bad landing page still produces nothing |
-| Cost per click | Cost of attention | Says nothing about quality |
-| Cost per result | The working number | Only meaningful if the result is defined the same way across campaigns |
-| Cost per closed job | The number that matters | Needs CRM data; often unavailable |
-| Return on spend | Revenue divided by spend | Only for commerce with reliable purchase tracking |
+| Uitgaven | Wat het kostte | Op zichzelf niets |
+| Vertoningen | Hoe vaak de advertentie werd getoond | Beloont goedkope, waardeloze doelgroepen |
+| Frequentie | Hoe vaak de gemiddelde persoon haar zag | Boven 3 à 4 in een maand is de doelgroep uitgeput |
+| CTR (klikratio) | Of de creatie aandacht verdient | Een prima CTR naar een slechte landingspagina levert nog steeds niets op |
+| Kosten per klik | Prijs van aandacht | Zegt niets over kwaliteit |
+| Kosten per resultaat | Het werkgetal | Alleen zinvol als het resultaat in alle campagnes hetzelfde is gedefinieerd |
+| Kosten per binnengehaalde opdracht | Het getal dat telt | Vraagt CRM-gegevens; vaak niet beschikbaar |
+| Opbrengst per uitgegeven euro (ROAS) | Omzet gedeeld door uitgaven | Alleen voor webshops met betrouwbare aankoopmeting |
 
-Lead with cost per result when tracking exists. Lead with cost per closed job when the CRM can supply it. Never lead with impressions.
+Begin met kosten per resultaat als er gemeten wordt. Begin met kosten per binnengehaalde opdracht als het CRM die kan leveren. Begin nooit met vertoningen.
 
 ---
 
-## Status cutoffs
+## Statusgrenzen
 
-Relative to the account's own trailing 90-day average, not to an industry benchmark. Benchmarks from the internet do not know this owner's market.
+Ten opzichte van het eigen gemiddelde van het account over de afgelopen 90 dagen, niet ten opzichte van een branchegemiddelde. Gemiddelden van internet kennen de markt van deze ondernemer niet.
 
-| Status | Rule |
+| Status | Regel |
 |---|---|
-| Working | Cost per result within 15% of the trailing average or better, volume steady or rising |
-| Watch | Cost per result 15-40% worse, or frequency above 3, or volume falling two weeks running |
-| Problem | Cost per result more than 40% worse, or spending with zero results for 14+ days |
-| No verdict | No conversion tracking, or below the minimum volume above |
+| Werkt | Kosten per resultaat binnen 15% van het gemiddelde of beter, aantal gelijk of stijgend |
+| Let op | Kosten per resultaat 15 tot 40% slechter, of frequentie boven 3, of aantal twee weken op rij dalend |
+| Probleem | Kosten per resultaat meer dan 40% slechter, of 14 dagen of langer uitgaven zonder resultaat |
+| Geen oordeel | Geen conversiemeting, of onder het minimum hierboven |
 
-**No verdict is a real status.** Use it. It is far better than a confident judgment on nothing.
-
----
-
-## The signals that carry real meaning
-
-**Rising spend with rising cost per result.** The audience is running out. More budget buys worse results, not more of the same. This is the most common misread in the whole discipline.
-
-**Frequency climbing while CTR falls.** Creative fatigue. The same people are seeing the same ad repeatedly and have stopped noticing. The fix is new creative, not more money.
-
-**Strong CTR with weak conversion.** The ad is doing its job; the landing page or the offer is not. Do not touch the ad.
-
-**One campaign carrying the account.** Check what share of results comes from the top campaign. Above 70% means the account is fragile — one policy flag or audience burnout takes the whole thing down.
-
-**Results steady, cost per result rising slowly.** Usually auction pressure — competitors bidding more — not a broken campaign. Says the channel is getting more expensive, which is a pricing conversation, not an optimization one.
-
-**Everything looks fine but the phone is quiet.** Trust the phone. Check whether the lead form is broken, whether leads are going to a mailbox nobody reads, and whether the tracking is double-counting.
+**Geen oordeel is een echte status.** Gebruik hem. Hij is veel beter dan een zelfverzekerd oordeel over niets.
 
 ---
 
-## Worked read
+## De signalen die echt iets betekenen
 
-Okonkwo Mechanical, 30 days, paid social:
+**Stijgende uitgaven met stijgende kosten per resultaat.** De doelgroep raakt op. Meer budget koopt slechtere resultaten, niet meer van hetzelfde. Dit is de meest voorkomende misinterpretatie in het hele vak.
+
+**Frequentie stijgt terwijl CTR daalt.** Advertentiemoeheid. Dezelfde mensen zien steeds dezelfde advertentie en merken haar niet meer op. De oplossing is nieuwe creatie, niet meer geld.
+
+**Sterke CTR met zwakke conversie.** De advertentie doet haar werk; de landingspagina of het aanbod niet. Kom niet aan de advertentie.
+
+**Eén campagne draagt het hele account.** Kijk welk deel van de resultaten uit de beste campagne komt. Boven 70% is het account kwetsbaar: één afgekeurde advertentie of een uitgeputte doelgroep en alles ligt stil.
+
+**Resultaten gelijk, kosten per resultaat lopen langzaam op.** Meestal druk in de veiling (concurrenten bieden meer), geen kapotte campagne. Het kanaal wordt duurder, en dat is een gesprek over prijzen, niet over bijsturen.
+
+**Alles ziet er goed uit maar de telefoon blijft stil.** Vertrouw de telefoon. Kijk of het leadformulier kapot is, of leads naar een mailbox gaan die niemand leest en of de meting dubbel telt.
+
+---
+
+## Uitgewerkte lezing
+
+Okonkwo Installatietechniek (fictief), 30 dagen, betaalde social:
 
 ```
-Account            USD 3,100 spent, 41 leads, USD 76 each
-                   Trailing 90-day average: USD 58 each. 31% worse. Watch.
+Account              € 3.100 uitgegeven, 41 leads, € 76 per stuk
+                     Gemiddelde afgelopen 90 dagen: € 58 per stuk. 31% slechter. Let op.
 
-Spring Tune-Up     USD 1,840, 34 leads, USD 54 each. Frequency 2.1. Working.
-Emergency Repair   $   860,  7 leads, USD 123 each. Frequency 4.6. Problem.
-                   Frequency says this audience is used up, not that the
-                   offer is wrong.
-Brand Awareness    $   400,  0 leads. No conversion event on this campaign.
-                   No verdict — it was never set up to be measured.
+Voorjaarsonderhoud   € 1.840, 34 leads, € 54 per stuk. Frequentie 2,1. Werkt.
+Spoedreparatie       €   860,  7 leads, € 123 per stuk. Frequentie 4,6. Probleem.
+                     De frequentie zegt dat deze doelgroep op is, niet dat
+                     het aanbod niet klopt.
+Naamsbekendheid      €   400,  0 leads. Geen conversiegebeurtenis op deze campagne.
+                     Geen oordeel: ze is nooit ingericht om gemeten te worden.
 ```
 
-The story in one sentence: the account looks 31% worse than usual, and almost all of that is one saturated campaign plus USD 400 a month going somewhere nobody is measuring.
+Het verhaal in één zin: het account ziet er 31% slechter uit dan normaal, en bijna alles daarvan is één verzadigde campagne plus € 400 per maand die ergens heen gaat waar niemand meet.

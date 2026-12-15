@@ -1,40 +1,41 @@
-# More sources
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-More signal behind the brief. The brief itself is unchanged in shape.
+# Meer bronnen
+
+Meer signaal achter de briefing. De vorm van de briefing zelf blijft gelijk.
 
 ---
 
-## Shopify — product-level detail
+## Shopify: details per product
 
-The best source for anything the brief says about specific products.
+De beste bron voor alles wat de briefing over specifieke producten zegt.
 
-| Pull | Use |
+| Ophalen | Gebruik |
 |---|---|
-| Per-SKU revenue and units | Top performers and slow movers, which is the spine of the brief |
-| Variant performance | Which size, colour, or option is actually moving |
-| Inventory on hand | Never push a product that's about to stock out |
-| Product images and descriptions | Flow straight into asset generation downstream |
+| Omzet en aantallen per SKU | Bestsellers en blijvers, de ruggengraat van de briefing |
+| Resultaten per variant | Welke maat, kleur of uitvoering echt loopt |
+| Voorraad | Push nooit een product dat bijna op is |
+| Productfoto's en -omschrijvingen | Stromen direct door naar het maken van beeld |
 
-**The inventory check matters more than it looks.** A brief that recommends pushing a product with eleven units left creates a campaign that sells out in two days and disappoints everyone it reached. Cross-check stock before anything goes on the push list.
+**De voorraadcontrole telt zwaarder dan het lijkt.** Een briefing die adviseert een product te pushen waarvan nog elf stuks zijn, levert een campagne op die in twee dagen uitverkocht is en iedereen die ze bereikte teleurstelt. Controleer de voorraad voordat iets op de pushlijst komt.
 
 ---
-
 
 ## Stripe
 
-Subscription and recurring revenue, where the business has any. Useful for spotting a product whose one-time sales are flat but whose recurring base is growing, which changes what to promote and how.
+Abonnementen en terugkerende omzet, als het bedrijf die heeft. Handig om een product te zien waarvan de losse verkoop vlak is maar het aantal terugkerende klanten groeit; dat verandert wat je promoot en hoe.
 
 ---
 
-## What doesn't change
+## Wat niet verandert
 
-- The brief is still strategic output only — what to push, what to offer, what to hold. No calendars, no assets. Those live in `social-content-engine`
-- Still built from actual sales data, never from category assumptions
-- Still names specific products with specific numbers
-- The sales-CSV path still produces the same brief
+- De briefing blijft alleen strategie: wat je pusht, wat je aanbiedt, wat je laat rusten. Geen planning, geen beeld. Die horen bij `social-content-engine`
+- Nog steeds gebouwd uit echte verkoopgegevens, nooit uit aannames over de branche
+- Noemt nog steeds specifieke producten met specifieke getallen
+- De route met een verkoop-CSV levert nog steeds dezelfde briefing op
 
 ---
 
-## Direct invocation
+## Direct aanroepen
 
-If the owner asks for a sales brief, run this and return the brief. Don't route them anywhere else.
+Vraagt de ondernemer om een verkoopbriefing, voer dit dan uit en geef de briefing terug. Stuur hem nergens anders heen.

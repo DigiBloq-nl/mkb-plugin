@@ -1,110 +1,112 @@
-# Thresholds
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Status cutoffs for each view. These are SMB defaults — they should be tuned to the owner's actual targets.
+# Grenswaarden
 
-Any threshold still marked "confirm with owner" should produce a one-line note at the top of the first pulse so the owner knows to correct it.
+Statusgrenzen per weergave. Dit zijn standaardwaarden voor het mkb; stem ze af op de echte doelen van de ondernemer.
 
----
-
-## Channel trend
-
-**Revenue versus prior period**
-- Green: flat or growing
-- Yellow: down 0% to 10%
-- Red: down more than 10%
-
-**Revenue versus same period last year**
-- Green: up 10% or more
-- Yellow: down 5% to up 10%
-- Red: down more than 5%
-
-**Channel concentration**
-- Green: no single channel above 60% of revenue
-- Yellow: one channel at 60% to 80%
-- Red: one channel above 80% — this is a fragility flag even when the trend is up
+Elke grenswaarde die nog als "bevestigen met de ondernemer" staat, geeft bovenaan de eerste puls een notitie van één regel, zodat de ondernemer weet dat hij haar kan corrigeren.
 
 ---
 
-## Funnel conversion
+## Kanaallijn
 
-**Lead volume versus prior period**
-- Green: flat or growing
-- Yellow: down 0% to 20%
-- Red: down more than 20%
+**Omzet tegenover de vorige periode**
+- Groen: gelijk of groeiend
+- Geel: 0% tot 10% lager
+- Rood: meer dan 10% lager
 
-**Win rate**
-- Green: 20% or higher — confirm with owner, this varies enormously by industry
-- Yellow: 10% to 20%
-- Red: below 10%
+**Omzet tegenover dezelfde periode vorig jaar**
+- Groen: 10% of meer hoger
+- Geel: van 5% lager tot 10% hoger
+- Rood: meer dan 5% lager
 
-**Stage drop-off**
-- Green: no single stage loses more than 50% of what enters it
-- Yellow: one stage loses 50% to 70%
-- Red: one stage loses more than 70% — this is almost always the highest-value finding in the pulse
-
-**Response speed**
-- Green: median first response under 1 hour
-- Yellow: 1 to 24 hours
-- Red: over 24 hours
-
-Response speed deserves attention out of proportion to its size. Inbound leads go cold fast, and it is the cheapest thing on this list to fix.
+**Concentratie per kanaal**
+- Groen: geen enkel kanaal boven 60% van de omzet
+- Geel: één kanaal op 60% tot 80%
+- Rood: één kanaal boven 80%; dit is een signaal van kwetsbaarheid, ook als de lijn omhoog gaat
 
 ---
 
-## Campaign return
+## Trechterconversie
 
-**Return on ad spend**
-- Green: 3x or better
-- Yellow: 1.5x to 3x
-- Red: below 1.5x
+**Aantal leads tegenover de vorige periode**
+- Groen: gelijk of groeiend
+- Geel: 0% tot 20% lager
+- Rood: meer dan 20% lager
 
-**Cost per lead, trend**
-- Green: flat or falling
-- Yellow: rising 0% to 25%
-- Red: rising more than 25%
+**Winratio**
+- Groen: 20% of hoger; bevestigen met de ondernemer, dit verschilt enorm per branche
+- Geel: 10% tot 20%
+- Rood: onder 10%
 
-A rising cost per lead alongside rising spend means the channel is saturating. More budget will not fix it, and recommending more budget there is the most common way this pulse gives bad advice.
+**Uitval per fase**
+- Groen: geen enkele fase verliest meer dan 50% van wat erin komt
+- Geel: één fase verliest 50% tot 70%
+- Rood: één fase verliest meer dan 70%; dit is bijna altijd de waardevolste bevinding in de puls
 
----
+**Reactiesnelheid**
+- Groen: mediane eerste reactie binnen 1 uur
+- Geel: 1 tot 24 uur
+- Rood: meer dan 24 uur
 
-## Product performance
-
-**Top and bottom**
-- Always name the top 3 and bottom 3 by revenue
-- Flag any product whose revenue moved more than 25% either direction
-
-**Concentration**
-- Green: top product under 30% of revenue
-- Yellow: 30% to 50%
-- Red: above 50% — name it, because the whole trend is really that one product
+Reactiesnelheid verdient meer aandacht dan haar omvang doet vermoeden. Binnenkomende leads koelen snel af, en dit is het goedkoopste punt op deze lijst om op te lossen.
 
 ---
 
-## Customer sentiment
+## Campagnerendement
 
-**Average review score, trailing 90 days**
-- Green: 4.3 or higher
-- Yellow: 3.8 to 4.3
-- Red: below 3.8
+**Opbrengst per uitgegeven advertentie-euro (ROAS)**
+- Groen: 3x of beter
+- Geel: 1,5x tot 3x
+- Rood: onder 1,5x
 
-**Review score trend**
-- Green: flat or improving
-- Yellow: down up to 0.3
-- Red: down more than 0.3
+**Kosten per lead, lijn**
+- Groen: gelijk of dalend
+- Geel: 0% tot 25% stijgend
+- Rood: meer dan 25% stijgend
 
-**Disputes and chargebacks**
-- Green: under 0.5% of transactions
-- Yellow: 0.5% to 1%
-- Red: above 1%
-
-**Repeat purchase rate**
-- Green: flat or improving
-- Red: down more than 10% versus prior period
+Stijgende kosten per lead bij stijgende uitgaven betekenen dat het kanaal verzadigd raakt. Meer budget lost dat niet op, en daar meer budget adviseren is de meest voorkomende manier waarop deze puls slecht advies geeft.
 
 ---
 
-## A note on applying these
+## Productresultaten
 
-Thresholds set the status color. They do not write the finding.
+**Boven- en onderkant**
+- Noem altijd de top 3 en onderste 3 op omzet
+- Markeer elk product waarvan de omzet meer dan 25% de ene of andere kant op bewoog
 
-"Win rate is yellow" is not useful. "Win rate fell to 14% from 22%, and the drop is entirely in leads from the trade show list" is. Use the cutoffs to decide what deserves attention, then go look at why.
+**Concentratie**
+- Groen: grootste product onder 30% van de omzet
+- Geel: 30% tot 50%
+- Rood: boven 50%; noem het, want de hele lijn is dan eigenlijk dat ene product
+
+---
+
+## Klantgevoel
+
+**Gemiddelde reviewscore, afgelopen 90 dagen** (op een schaal van 5; bij platforms met een schaal van 10, zoals Kiyoh, eerst omrekenen of de grenzen met de ondernemer afstemmen)
+- Groen: 4,3 of hoger
+- Geel: 3,8 tot 4,3
+- Rood: onder 3,8
+
+**Lijn van de reviewscore**
+- Groen: gelijk of verbeterend
+- Geel: tot 0,3 lager
+- Rood: meer dan 0,3 lager
+
+**Geschillen en terugboekingen**
+- Groen: onder 0,5% van de transacties
+- Geel: 0,5% tot 1%
+- Rood: boven 1%
+
+**Percentage herhaalaankopen**
+- Groen: gelijk of verbeterend
+- Rood: meer dan 10% lager dan de vorige periode
+
+---
+
+## Hoe je ze toepast
+
+Grenswaarden bepalen de statuskleur. Ze schrijven de bevinding niet.
+
+"De winratio is geel" helpt niemand. "De winratio daalde naar 14% van 22%, en de daling zit volledig in leads van de beurslijst" wel. Gebruik de grenzen om te bepalen wat aandacht verdient, en ga dan kijken waarom.

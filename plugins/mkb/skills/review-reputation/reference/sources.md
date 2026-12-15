@@ -1,116 +1,122 @@
-# Sources
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-One required backbone, everything else deepens it. The skill works on day one
-with nothing connected at all.
+# Bronnen
 
-| Source | Status | What it gives |
+Eén verplichte ruggengraat; al het andere verdiept haar. De skill werkt op dag
+één, ook als er helemaal niets gekoppeld is.
+
+| Bron | Status | Wat het geeft |
 |---|---|---|
-| A CRM (HubSpot, Monday.com, Salesforce, Zoho CRM), a payments connector (PayPal, Square, Stripe), **or** a storefront (Shopify, Square) | Required — one of any of the three categories | Tickets and feedback; disputes and refunds; or order history (who bought what and when) plus fulfillment and refund patterns |
-| Support desk (Zoho Desk) | Optional | Tickets by customer, priority, and status — complaints in the customer's own words |
-| Gmail | Optional | Complaint and praise language in threads |
-| Web research | Always available | Publicly visible reviews on Google, Yelp, Facebook |
-| Pasted or exported reviews | Always available | The best source there is, with dates and ratings |
+| Een CRM (HubSpot, Monday.com, Zoho CRM; Salesforce via `build-connector`), een betaalkoppeling (PayPal, Stripe) **of** een webwinkel (Shopify, Wix) | Verplicht: één uit een van de drie groepen | Tickets en feedback; geschillen en terugbetalingen; of bestelhistorie (wie kocht wat en wanneer) plus lever- en terugbetaalpatronen |
+| Helpdesk (Zoho Desk) | Optioneel | Tickets per klant, prioriteit en status: klachten in de eigen woorden van de klant |
+| Gmail | Optioneel | Klacht- en lovende taal in mailwisselingen |
+| Onderzoek op het web | Altijd beschikbaar | Openbaar zichtbare reviews op Google, Kiyoh, Trustpilot, Facebook |
+| Geplakte of geëxporteerde reviews | Altijd beschikbaar | De beste bron die er is, met datums en scores |
 
 ---
 
-## Public reviews
+## Openbare reviews
 
-**Preferred: an export.** Google Business Profile and Yelp both let the owner
-download their reviews. An export carries the rating, date, reviewer name, and
-full text, and it includes reviews the public page paginates away. Ask for one
-the first time this skill runs; it takes the owner two minutes and improves
-every run afterward.
+**Voorkeur: een export.** Een aantal reviewplatforms laat de ondernemer zijn
+reviews downloaden (voor Google Bedrijfsprofiel kan dat bijvoorbeeld via Google
+Takeout; bij Kiyoh en Trustpilot kijk je in het dashboard van het bedrijf of het
+abonnement een export heeft). Een export bevat score, datum, naam van de reviewer
+en de volledige tekst, en ook reviews die de openbare pagina wegpagineert. Vraag
+er de eerste keer dat deze skill draait om; het kost de ondernemer een paar
+minuten en maakt elke volgende run beter.
 
-**Fallback: what is visible on the web.** Fetch the business's public review
-pages and read what renders. This is genuinely useful and genuinely partial —
-pages truncate, paginate, and reorder. Say so in the Sources section rather
-than presenting a partial pull as a complete one.
+**Uitweg: wat zichtbaar is op het web.** Haal de openbare reviewpagina's van het
+bedrijf op en lees wat er verschijnt. Dat is echt nuttig en echt onvolledig:
+pagina's kappen af, pagineren en wisselen de volgorde. Zeg dat in het onderdeel
+Bronnen, in plaats van een gedeeltelijke ophaling als volledig te presenteren.
 
-**Also fine: pasted text.** The owner drops reviews into the chat. Tag them
-`[Review]` like any other source and use them.
+**Ook goed: geplakte tekst.** De ondernemer plakt reviews in de chat. Label ze
+`[Review]` zoals elke andere bron en gebruik ze.
 
-When counting, never total a rating average across sources. Google's average
-and Yelp's average are different numbers about different populations, and an
-owner who repeats a blended figure to a customer will be wrong.
-
----
-
-## Disputes and tickets
-
-**PayPal disputes.** Fetch disputes opened in the window. PayPal throttles
-aggressively on wide date windows. On the first rate-limit error, stop, record
-`PayPal: rate-limited — not included` in Sources, and continue. Do not retry
-silently; suggest a narrower window instead.
-
-**Stripe disputes and refunds.** `GET /v1/disputes` created in the window
-(via `stripe_api_read`), with `reason` and `status`; `GET /v1/refunds` for
-the same window, since a run of refunds against one product is a theme
-before it is a review. A dispute's `evidence_details.due_by` is a deadline —
-surface any open one in the "do these three things" list.
-
-**Square disputes.** The disputes endpoint through `make_api_request` for the
-window. Same treatment as Stripe.
-
-**HubSpot tickets and feedback.** Fetch open and recently closed tickets, plus
-any feedback submissions. Zero tickets is a legitimate state for a new or
-small portal — record `HubSpot tickets: 0` and move on. Only flag a connector
-problem when authentication itself fails.
-
-**Zoho Desk tickets.** `getTickets` for the window (`receivedInDays` 30 or
-90 to match it; sort by `recentThread`), then `getThreads` on the ones whose
-subject reads as a complaint, for the verbatim. `getTicketsMetrics` gives the
-open, overdue, and on-hold counts for the header. Open tickets with priority
-High belong in the Disputes and tickets count, not only in the theme list.
-`getTickets` rejects an `include` parameter — ask for extra fields with
-`fields`.
+Tel bij het tellen nooit een gemiddelde over bronnen heen op. Het gemiddelde op
+Google en het gemiddelde op Kiyoh zijn verschillende getallen over verschillende
+groepen, en Kiyoh gebruikt een schaal van 10 waar Google er een van 5 gebruikt.
+Een ondernemer die een vermengd getal tegen een klant herhaalt, zit ernaast.
 
 ---
 
-## Email
+## Geschillen en tickets
 
-Search the window for threads containing complaint and praise language. Seed
-list, deliberately wide:
+**Geschillen in PayPal.** Haal geschillen op die in de periode zijn geopend.
+PayPal remt flink af bij brede periodes. Stop bij de eerste limietfout, noteer
+`PayPal: afgeremd, niet meegenomen` bij Bronnen en ga door. Probeer het niet
+stilletjes opnieuw; stel in plaats daarvan een smallere periode voor.
+
+**Geschillen en terugbetalingen in Stripe.** `GET /v1/disputes` aangemaakt in de
+periode (via `stripe_api_read`), met `reason` en `status`; `GET /v1/refunds` voor
+dezelfde periode, want een reeks terugbetalingen bij één product is een thema
+voordat het een review is. De `evidence_details.due_by` van een geschil is een
+uiterste datum: zet elk openstaand geschil in de lijst "doe deze drie dingen".
+
+**Tickets en feedback in HubSpot.** Haal openstaande en recent gesloten tickets
+op, plus eventuele ingezonden feedback. Nul tickets is een normale toestand voor
+een nieuw of klein portaal: noteer `HubSpot-tickets: 0` en ga door. Meld alleen
+een probleem met de koppeling als de authenticatie zelf mislukt.
+
+**Tickets in Zoho Desk.** `getTickets` voor de periode (`receivedInDays` 30 of
+90, passend bij de periode; sorteer op `recentThread`), daarna `getThreads` op de
+tickets waarvan het onderwerp als klacht leest, voor het letterlijke citaat.
+`getTicketsMetrics` geeft de aantallen open, te laat en in de wacht voor de kop.
+Openstaande tickets met prioriteit High horen in de telling van geschillen en
+tickets, niet alleen in de lijst met thema's. `getTickets` weigert een parameter
+`include`; vraag extra velden op met `fields`.
+
+---
+
+## Mail
+
+Doorzoek de periode op mailwisselingen met klacht- en lovende taal. Beginlijst,
+bewust breed, in het Nederlands en het Engels omdat klanten beide gebruiken:
 
 ```
-refund  cancel  unhappy  issue  problem  disappointed  frustrated  broken
-late  slow  wrong  missing  never again  took forever  thank you  lifesaver
-recommend  great job
+terugbetalen  geld terug  annuleren  opzeggen  ontevreden  probleem  teleurgesteld
+kapot  te laat  traag  verkeerd  ontbreekt  nooit meer  duurde eeuwen  klacht
+bedankt  top  aanrader  super geholpen
+refund  cancel  unhappy  problem  disappointed  never again  thank you  recommend
 ```
 
-Customers rarely use the word "disappointed." They write "took forever" and
-"never again." Over-inclusion is cheap here because theme extraction filters
-the noise; a narrow keyword list silently loses whole themes.
+Klanten gebruiken zelden het woord "teleurgesteld". Ze schrijven "duurde eeuwen"
+en "nooit meer". Te veel meenemen kost hier weinig, omdat het eruit halen van
+thema's de ruis filtert; een smalle lijst trefwoorden verliest zonder melding
+hele thema's.
 
-Pull the subject line and one or two sentences of the customer's own words —
-enough to quote verbatim later.
+Neem de onderwerpregel en één of twee zinnen in de eigen woorden van de klant
+over: genoeg om later letterlijk te citeren. Neem geen adres, telefoonnummer of
+rekeningnummer over (`../../../shared/personal-data.md`).
 
 ---
 
 ## Shopify
 
-Covered in `churn-signals.md`. In short: orders, fulfillment times, and
-refunds, read as behavior rather than opinion.
+Behandeld in `churn-signals.md`. Kort gezegd: bestellingen, levertijden en
+terugbetalingen, gelezen als gedrag in plaats van mening.
 
 ---
 
-## Reporting what you got
+## Melden wat je kreeg
 
-Every run ends with an honest Sources block. Counts, and named failures:
+Elke run eindigt met een eerlijk blok Bronnen. Aantallen, en mislukkingen bij naam:
 
 ```
-Sources pulled — Apr 28 to Jul 27
+Opgehaalde bronnen: 28-04 t/m 27-07
 
-  Google reviews (export)      14
-  Yelp (web, partial)           6   — page shows most recent only
-  Stripe disputes               3
-  Stripe refunds                7
-  HubSpot tickets               0
-  Zoho Desk tickets            12   — 2 open, priority High
-  Gmail threads                11
-  Shopify orders              182
+  Google-reviews (export)       14
+  Kiyoh (web, gedeeltelijk)      6   pagina toont alleen de meest recente
+  Stripe-geschillen              3
+  Stripe-terugbetalingen         7
+  HubSpot-tickets                0
+  Zoho Desk-tickets             12   waarvan 2 open, prioriteit High
+  Gmail-wisselingen             11
+  Shopify-bestellingen         182
 ```
 
-Name the connector that was actually read on each line (the example above is
-a Stripe and Zoho Desk shop; a PayPal and HubSpot shop lists those). The dash
-matters as much as the numbers. A source that is missing looks exactly like a
-source with nothing bad in it unless it is named.
+Noem op elke regel de koppeling die echt is gelezen (het voorbeeld hierboven is
+een bedrijf met Stripe en Zoho Desk; een bedrijf met PayPal en HubSpot noemt die).
+De toelichting achter een regel telt even zwaar als de getallen. Een bron die
+ontbreekt, ziet er precies zo uit als een bron zonder slecht nieuws, tenzij hij
+bij naam genoemd wordt.

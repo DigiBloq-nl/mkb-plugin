@@ -1,77 +1,86 @@
-# Shopify product data into content
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-When Shopify is connected, product photos, titles, descriptions, and prices
-flow straight into design fields and captions. That removes the two steps
-owners abandon on: hunting for a photo, and retyping a price they then get
-wrong.
+# Shopify-productgegevens in content
+
+Is Shopify gekoppeld, dan stromen productfoto's, titels, omschrijvingen en
+prijzen direct in ontwerpvelden en bijschriften. Dat haalt de twee stappen weg
+waarop ondernemers afhaken: een foto zoeken, en een prijs overtypen die ze dan
+verkeerd hebben.
 
 ---
 
-## What to pull
+## Wat je ophaalt
 
-Read products and their variants. The fields that matter:
+Lees producten en hun varianten. De velden die tellen:
 
-| Shopify field | Used for |
+| Shopify-veld | Gebruikt voor |
 |---|---|
-| `title` | Headline slot, caption subject |
-| `body_html` | Source for the benefit line — strip tags, never paste raw HTML |
-| `images[].src` | Design image slots |
-| `variants[].price` | Price in the caption or a price slot |
-| `variants[].compare_at_price` | Only source for a "was / now" claim |
-| `variants[].inventory_quantity` | Whether to feature it at all |
-| `tags`, `product_type` | Grouping products into a theme |
+| `title` | Kopvak, onderwerp van het bijschrift |
+| `body_html` | Bron voor de voordeelregel; haal de tags weg, plak nooit kale HTML |
+| `images[].src` | Beeldvakken in het ontwerp |
+| `variants[].price` | Prijs in het bijschrift of een prijsvak |
+| `variants[].compare_at_price` | Enige bron voor een bewering "van / voor" |
+| `variants[].inventory_quantity` | Of je het überhaupt uitlicht |
+| `tags`, `product_type` | Producten groeperen in een thema |
 
 ---
 
-## Turning a product into a post
+## Van product naar bericht
 
-1. **Pick products worth posting.** Skip anything out of stock or with
-   inventory too thin to survive the post working. A sold-out product
-   featured on a Tuesday is a customer complaint on Wednesday.
-2. **Get the image into Canva.** Upload from the Shopify image URL, poll the
-   upload job to success, and record the returned asset ID. That ID is the
-   only value an autofill image field accepts.
-3. **Write the benefit line from the description, not with it.** Product
-   descriptions are written for a product page, not a feed. Pull the one
-   concrete thing and drop the rest.
-4. **Carry the price through unchanged.** Copy the number from the API
-   response. Do not round it, convert it, or infer a sale price.
-
----
-
-## Price and claim rules
-
-A wrong price in a public post is the most expensive error this skill can
-make. The owner cannot quietly fix it after a hundred people have seen it.
-
-- Only state a price the connector actually returned.
-- Only say "was X, now Y" when `compare_at_price` exists and is higher than
-  `price`. Never compute a discount percentage that Shopify did not imply.
-- Never write "limited stock" or "almost gone" unless the inventory number
-  supports it.
-- If a price is missing, say so and ask. Do not fall back to the last price
-  seen in an earlier session — prices change and the calendar is long-lived.
+1. **Kies producten die het posten waard zijn.** Sla alles over wat niet op
+   voorraad is of waarvan de voorraad te klein is om een geslaagd bericht te
+   overleven. Een uitverkocht product dat op dinsdag wordt uitgelicht, is op
+   woensdag een klacht.
+2. **Krijg de afbeelding in Canva.** Upload vanaf de afbeeldings-URL van Shopify,
+   vraag de uploadjob op tot hij geslaagd is en leg het teruggegeven asset-ID
+   vast. Dat ID is de enige waarde die een beeldveld bij automatisch invullen accepteert.
+3. **Schrijf de voordeelregel vanuit de omschrijving, niet met de omschrijving.**
+   Productomschrijvingen zijn geschreven voor een productpagina, niet voor een
+   tijdlijn. Haal het ene concrete punt eruit en laat de rest weg.
+4. **Neem de prijs ongewijzigd over.** Kopieer het getal uit het API-antwoord.
+   Rond het niet af, reken het niet om en leid geen actieprijs af. Toon het in
+   Nederlandse notatie (`€ 1.234,56`) zonder de waarde te veranderen, en zeg
+   tegen consumenten de prijs inclusief btw zoals de winkel hem toont.
 
 ---
 
-## Multiple products in one design
+## Regels voor prijzen en beweringen
 
-Product grids and carousels have one image slot per product. Enumerate them
-individually and map each to a specific product before generating:
+Een verkeerde prijs in een openbaar bericht is de duurste fout die deze skill
+kan maken. De ondernemer kan hem niet stilletjes herstellen nadat honderd mensen
+hem gezien hebben.
+
+- Noem alleen een prijs die de koppeling echt teruggaf.
+- Zeg alleen "van X, nu Y" als `compare_at_price` bestaat en hoger is dan
+  `price`. Bereken nooit een kortingspercentage dat Shopify niet aangaf. Let
+  op: voor kortingsaanduidingen gelden in Nederland regels over welke prijs als
+  "van"-prijs mag gelden (in het algemeen de laagste prijs in een periode vóór
+  de korting) [te controleren]; laat de ondernemer bevestigen dat de "van"-prijs
+  daaraan voldoet.
+- Schrijf nooit "beperkte voorraad" of "bijna op" tenzij het voorraadaantal dat ondersteunt.
+- Ontbreekt een prijs, zeg dat dan en vraag het. Val niet terug op de laatste
+  prijs uit een eerdere sessie: prijzen veranderen en de planning leeft lang.
+
+---
+
+## Meerdere producten in één ontwerp
+
+Productrasters en carrousels hebben één beeldvak per product. Noem ze afzonderlijk
+en koppel elk aan een specifiek product voordat je ontwerpt:
 
 ```
-Slot Product1_Image → "18k BTU Mini-Split"  → asset_id confirmed
-Slot Product2_Image → "Smart Thermostat"    → asset_id confirmed
-Slot Product3_Image → —                     → MISSING, ask the owner
+Vak Product1_Image → "Split-airco 5 kW"       → asset_id bevestigd
+Vak Product2_Image → "Slimme thermostaat"     → asset_id bevestigd
+Vak Product3_Image → (niets)                  → ONTBREEKT, vraag de ondernemer
 ```
 
-Never fill a slot with a repeated photo without asking. Three identical tiles
-in a "three products" grid reads as a mistake, because it is one.
+Vul nooit een vak met een herhaalde foto zonder het te vragen. Drie gelijke
+tegels in een raster "drie producten" leest als een vergissing, omdat het er een is.
 
 ---
 
-## Without Shopify
+## Zonder Shopify
 
-The fallback is the owner's photo folder plus whatever the brief states. It is
-a complete path — it just costs an upload and a typed price, and the price
-then needs confirming out loud before anything publishes.
+De uitweg is de fotomap van de ondernemer plus wat er in de briefing staat. Het is
+een volledige route; het kost alleen een upload en een getypte prijs, en die prijs
+moet dan hardop bevestigd worden voordat er iets gepubliceerd wordt.

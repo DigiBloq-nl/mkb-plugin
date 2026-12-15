@@ -1,152 +1,158 @@
 ---
 name: content-strategy
 description: >
-  Analyzes sales data from PayPal and QuickBooks to find top performers and
-  slow movers, layers in seasonality, and produces a prioritized 30-day
-  content brief: what to push, what offers to run, what to hold. Strategic
-  output only — no calendars or assets. Use when the user asks what to post,
-  wants a content plan, asks what's selling, or what to promote this month.
+  Analyseert verkoopgegevens uit het boekhoudpakket (Digibloq, Moneybird, Xero,
+  Zoho Books; Exact Online via build-connector, e-Boekhouden via CSV), PayPal,
+  Shopify of Stripe om de bestsellers en de blijvers te vinden, legt het seizoen
+  eroverheen en maakt een geprioriteerde contentbriefing voor 30 dagen: wat je
+  pusht, welke aanbiedingen je doet, wat je laat rusten. Alleen strategie, geen
+  planning en geen beeld. Gebruik dit als de gebruiker vraagt "wat moet ik
+  posten", "maak een contentplan", "wat verkoopt er goed", "wat moet ik deze
+  maand promoten" of "waar moet ik het deze maand over hebben".
 allowed-tools: Read, WebFetch
 ---
 
-# Content Strategy
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-## Quick start
+# Contentstrategie
 
-When an SMB owner asks "what should I post this month?" or "what's my content plan?", this skill:
+## Snel aan de slag
 
-1. **Pulls sales data** from QuickBooks or PayPal (transaction history, product/service revenue by date)
-2. **Identifies patterns** — top-selling products, slow movers, seasonal trends
-3. **Layers in context** — seasonality (user-provided or industry benchmarks), past performance
-4. **Produces a 30-day brief** — ranked recommendations of what to push, what to hold, what offers to consider
-5. **Gets owner approval** before the brief feeds into `social-content-engine` for asset generation
+Vraagt een mkb-ondernemer "wat moet ik deze maand posten?" of "wat is mijn contentplan?", dan doet deze skill het volgende:
 
-The output is strategic only — no calendar scheduling, no creative assets.
+1. **Haalt verkoopgegevens op** uit het boekhoudpakket, PayPal, Shopify of Stripe (transacties, omzet per product of dienst per datum)
+2. **Zoekt patronen**: bestverkopende producten, blijvers, seizoenslijnen
+3. **Legt context erover**: seizoen (opgegeven door de ondernemer of algemene seizoenspatronen van de branche), eerdere resultaten
+4. **Maakt een briefing voor 30 dagen**: gerangschikte adviezen over wat je pusht, wat je laat rusten en welke aanbiedingen het overwegen waard zijn
+5. **Vraagt goedkeuring van de ondernemer** voordat de briefing naar `social-content-engine` gaat om beeld te maken
 
----
-
-## Workflow
-
-### Step 1: Pre-flight check (QuickBooks only)
-
-If using QuickBooks, verify the business profile is set up:
-
-1. Call `company-info` to check if `Industry` is populated
-2. If missing or "Unknown":
-   - Ask: "I need your business category to pull the right seasonality benchmarks. What industry are you in?" (e.g., retail, services, SaaS)
-   - Call `quickbooks-profile-info-update` with the user's industry
-   - Confirm: "Profile updated. Ready to pull your sales data."
-3. If profile is set, proceed to Step 2
-
-**Note:** PayPal and Square do not require profile setup.
-
-### Step 2: Clarify priorities & metrics
-
-When triggered, ask the user:
-
-- **"How do you want me to measure 'top performers'?"**
-  - By total revenue?
-  - By profit margin?
-  - By sales velocity (how fast they're selling)?
-  - Combination of the above?
-
-- **"Do you have seasonality patterns in mind?"**
-  - If yes: "Tell me about them" (capture user's known seasonality)
-  - If no: "I'll use industry benchmarks for your category"
-
-### Step 3: Pull and analyze sales data
-
-Fetch data from the authenticated connector (QuickBooks, PayPal, or Square, user's choice):
-
-- **Date range:** Last 90 days (or full history if <90 days available)
-- **Extract:** Product/service name, date sold, revenue, quantity
-
-**Connector-specific notes:**
-
-- **QuickBooks:** Fetch invoice line items via `profit_loss_quickbooks_account` (pre-flight sets industry context). Read the rows or `monthlyBreakdown`; the response's `totalExpenses` reports 0 against real rows, so never read the summary fields
-- **PayPal:** Fetch merchant transactions via `list_transactions`. *Rate-limiting:* If you hit rate limits, pause 30 seconds and retry once. If still blocked, gracefully offer: "PayPal is rate-limited. Would you like to switch to QuickBooks or Square instead, or I can continue with historical data I already pulled?"
-- **Square:** Requires location ID first. Call `make_api_request(service="locations", method="list")` to discover available locations, then fetch orders for each location.
-
-**No connectors at all?** This still runs, and it is a supported path — not a degraded one. Ask the owner to export their sales history and upload it. Name the export by the label they will actually see in the app:
-
-- **QuickBooks** — Reports, then the "Sales by Product/Service Detail" report, set to the last 90 days, exported to Excel or CSV
-- **PayPal** — Activity, then Download, set to the last 90 days, "Completed transactions" as CSV
-- **Square** — Reports, then Item Sales, set to the last 90 days, exported as CSV
-
-Any one of those carries product name, date, revenue, and usually quantity, which is everything Step 3 needs. A pasted list of what sold and roughly when also works — say plainly that the read is rougher, and run it.
-
-**Fallback:** If <3 months of data, use industry seasonality benchmarks for the SMB's category (e.g., retail, services, e-commerce)
-
-Identify:
-- **Top 3–5 performers** (by user's chosen metric)
-- **Bottom 3–5 slow movers** (consider holding or repositioning)
-- **Trending up** (gaining momentum in last 30 days)
-- **Trending down** (losing momentum)
-
-### Step 4: Layer in seasonality
-
-- **User-provided:** If they shared seasonal patterns, weight recommendations against them
-- **Industry benchmarks:** For categories without strong user data (e.g., "Q1 is strong for tax services")
-- **Timing:** Flag products that should ramp up/down in the next 30 days based on seasonal patterns
-
-### Step 5: Build the 30-day brief
-
-Structure:
-- **Executive summary** (1–2 sentences: "Your best sellers are X and Y. Seasonal shift to Z is starting.")
-- **Push hard** (Top 2–3 products + recommended content angle, e.g., "Case study on ROI", "How-to video")
-- **Hold steady** (Middle performers; maintain visibility but no heavy lift)
-- **Reposition or pause** (Slow movers; consider discounting, bundling, or pausing)
-- **Seasonal opportunities** (What's coming next month that you should position for now)
-- **Recommended offers** (Bundle, discount, or free-trial strategy based on data)
-
-Example length: **200–400 words** (brief and actionable, not essay-length).
-
-### Step 6: Owner approval & iteration
-
-Present the brief to the owner. Ask:
-- "Does this match your gut?"
-- "Anything to adjust?"
-- "Ready to feed this to social-content-engine for asset generation?"
-
-Iterate if needed; once approved, return the final brief as structured JSON (ready for downstream tools).
+De uitvoer is alleen strategie: geen planning, geen creatief materiaal.
 
 ---
 
-## More sources, and direct invocation
+## Werkwijze
 
-Read `reference/v2_sources.md` for the mapping:
+### Stap 1: voorbereiding (branche bekend?)
 
-- **Shopify** — per-SKU velocity, variant performance, and product images that flow straight into asset generation downstream
-- **Stripe** — subscription and recurring revenue, where relevant
+Controleer of de branche van het bedrijf bekend is:
 
-### Direct invocation
+1. Kijk in het blok `## Business context` of in het bedrijfsprofiel van het gekoppelde boekhoudpakket of de branche is ingevuld
+2. Ontbreekt die of staat er "onbekend":
+   - Vraag: "Ik heb je branche nodig om de juiste seizoenspatronen te gebruiken. In welke branche zit je?" (bijvoorbeeld detailhandel, dienstverlening, SaaS)
+   - Wijzig het profiel in het boekhoudpakket niet zelf; gebruik het antwoord alleen voor deze briefing, of laat de ondernemer het zelf in zijn profiel zetten
+3. Is de branche bekend, ga dan door naar stap 2
 
-If the owner asks for a sales brief, run this and return the brief. Don't route them anywhere.
+### Stap 2: prioriteiten en maatstaven helder krijgen
 
-## Gotchas & edge cases
+Vraag bij de start:
 
-See [`reference/gotchas.md`](reference/gotchas.md) for common pitfalls.
+- **"Hoe wil je dat ik 'bestsellers' meet?"**
+  - Op totale omzet?
+  - Op brutomarge?
+  - Op verkoopsnelheid (hoe snel het verkoopt)?
+  - Een combinatie?
+
+- **"Heb je seizoenspatronen in je hoofd?"**
+  - Zo ja: "Vertel erover" (leg de bekende seizoenen van de ondernemer vast)
+  - Zo nee: "Dan gebruik ik algemene seizoenspatronen voor je branche, en ik zeg erbij dat het een aanname is"
+
+### Stap 3: verkoopgegevens ophalen en analyseren
+
+Haal gegevens op uit de gekoppelde bron (keuze van de ondernemer):
+
+- **Periode:** de laatste 90 dagen (of de hele historie als er minder dan 90 dagen is)
+- **Ophalen:** naam product of dienst, verkoopdatum, omzet (in euro, exclusief btw waar dat te onderscheiden is), aantal
+
+**Aandachtspunten per koppeling:**
+
+- **Boekhoudpakket** (Digibloq, Moneybird, Xero, Zoho Books; Exact Online via `build-connector`): haal factuurregels of omzet per product of dienst op. Tel de regels zelf op en vertrouw geen samenvattingsvelden; zie [`../../shared/boekhoudpakket-valkuilen.md`](../../shared/boekhoudpakket-valkuilen.md), en [`../../shared/connector-call-shapes.md`](../../shared/connector-call-shapes.md) voor de aanroepvorm per koppeling
+- **PayPal:** haal transacties van de verkoper op via `list_transactions`. *Limieten:* loop je tegen een limiet aan, wacht dan 30 seconden en probeer het één keer opnieuw. Blijft het geblokkeerd, bied dan rustig aan: "PayPal remt af. Wil je overstappen op je boekhoudpakket of Shopify, of zal ik doorgaan met de gegevens die ik al heb opgehaald?"
+- **Shopify of Stripe:** zie `reference/v2_sources.md`
+
+**Helemaal geen koppeling?** Dan werkt het nog steeds, en dat is een volwaardige route, geen noodoplossing. Vraag de ondernemer zijn verkoophistorie te exporteren en te uploaden. Noem de export bij de naam die hij in zijn programma ziet, en zeg erbij dat menunamen kunnen verschillen:
+
+- **Boekhoudpakket** (Digibloq, e-Boekhouden, Exact Online, Moneybird en andere): een omzetrapport per product, artikel of omzetcategorie over de laatste 90 dagen, of een export van de verkoopfacturen met factuurregels, als Excel of CSV
+- **PayPal:** Activiteit, dan Downloaden, laatste 90 dagen, "Voltooide transacties" als CSV
+- **Webwinkel** (Shopify, Wix of een andere): een export van bestellingen of verkopen per product over de laatste 90 dagen, als CSV
+
+Elk daarvan bevat productnaam, datum, omzet en meestal aantal, en dat is alles wat stap 3 nodig heeft. Een geplakte lijst van wat er ongeveer wanneer verkocht is, werkt ook: zeg eerlijk dat de lezing grover is, en voer hem uit.
+
+**Uitweg:** is er minder dan 3 maanden aan gegevens, gebruik dan algemene seizoenspatronen voor de branche van het bedrijf (bijvoorbeeld detailhandel, dienstverlening, webwinkel) en zeg dat het een aanname is, geen meting.
+
+Bepaal:
+- **Top 3 tot 5 bestsellers** (volgens de maatstaf van de ondernemer)
+- **Onderste 3 tot 5 blijvers** (overweeg laten rusten of anders positioneren)
+- **In opkomst** (wint terrein in de laatste 30 dagen)
+- **In verval** (verliest terrein)
+
+Een product dat niet in de gegevens voorkomt, heeft geen verkoop "nul" gehad: misschien ontbreekt het in de export. Zie [`../../shared/absent-is-not-zero.md`](../../shared/absent-is-not-zero.md).
+
+### Stap 4: het seizoen erover leggen
+
+- **Opgegeven door de ondernemer:** heeft hij seizoenspatronen gedeeld, weeg de adviezen daartegen
+- **Algemene branchepatronen:** voor branches zonder sterke eigen gegevens (bijvoorbeeld "rond de aangiftetermijn voor de inkomstenbelasting hebben administratiekantoren het druk")
+- **Timing:** markeer producten die op basis van het seizoen in de komende 30 dagen op- of afgeschaald moeten worden; denk ook aan Nederlandse momenten als Koningsdag, de zomervakantie per regio, Sinterklaas, Black Friday en de feestdagen
+
+### Stap 5: de briefing voor 30 dagen bouwen
+
+Opbouw:
+- **Samenvatting** (1 à 2 zinnen: "Je bestsellers zijn X en Y. De verschuiving naar Z begint.")
+- **Volop inzetten** (top 2 à 3 producten + aanbevolen invalshoek, bijvoorbeeld "klantverhaal over wat het oplevert", "uitlegvideo")
+- **Gelijk houden** (middenmoters; zichtbaar houden, geen grote inspanning)
+- **Anders positioneren of pauzeren** (blijvers; overweeg korting, bundelen of pauzeren)
+- **Seizoenskansen** (wat er volgende maand aankomt waar je nu al op moet voorsorteren)
+- **Aanbevolen aanbiedingen** (bundel, korting of proefperiode, op basis van de gegevens)
+
+Richtlengte: **200 tot 400 woorden** (kort en bruikbaar, geen opstel).
+
+Noem in de briefing alleen prijzen, kortingen en voorwaarden die de ondernemer zelf hanteert of die uit de gegevens komen. Een voorgestelde aanbieding is een voorstel, geen vaststaand aanbod.
+
+### Stap 6: goedkeuring van de ondernemer en bijstellen
+
+Leg de briefing aan de ondernemer voor. Vraag:
+- "Klopt dit met je gevoel?"
+- "Iets aanpassen?"
+- "Zal ik dit doorgeven aan social-content-engine om de content te maken?"
+
+Stel bij als dat nodig is; is hij goedgekeurd, geef de definitieve briefing dan terug als gestructureerde JSON (klaar voor de volgende tools).
 
 ---
 
-## Examples
+## Meer bronnen, en direct aanroepen
 
-See [`reference/examples/`](reference/examples/) for worked examples (SaaS, retail, services).
+Lees `reference/v2_sources.md` voor de indeling:
+
+- **Shopify:** verkoopsnelheid per SKU, resultaten per variant en productfoto's die direct doorstromen naar het maken van beeld
+- **Stripe:** abonnementen en terugkerende omzet, waar dat van toepassing is
+
+### Direct aanroepen
+
+Vraagt de ondernemer om een verkoopbriefing, voer dit dan uit en geef de briefing terug. Stuur hem nergens anders heen.
+
+## Valkuilen en randgevallen
+
+Zie [`reference/gotchas.md`](reference/gotchas.md) voor veelvoorkomende valkuilen.
 
 ---
 
-## Output
+## Voorbeelden
 
-**Deliver the 30-day brief per the owner's stored output preference — never default to a markdown file.** Check the `## Business context` block's `Output preference` (shared style guide rule, `../../shared/artifact-style.md`):
+Zie [`reference/examples/`](reference/examples/) voor uitgewerkte voorbeelden.
 
-- **Visual artifact (the default):** render the brief as an HTML page in the house style — what to promote as the lead, the why behind each pick with its numbers in tabular-nums, and the channel call per push. The structured JSON for downstream tools rides along unchanged; it is an input to other skills, not a second deliverable.
-- **docx / md / notion / canva preference:** deliver the same content in that form — a DOCX or markdown file, a Notion page created via the connector (named destination, never overwriting), or a Canva Doc created via the Canva connector (a new design each run, named with the date; tables become lists); fall back to the visual artifact if Notion or Canva is not connected — and say that is why.
-- **Best for skill:** use the visual artifact — this output is a decision page, not prose.
+---
 
-## After the brief
+## Uitvoer
 
-The 30-day brief is approved and ready to act on. The natural next step is "make the content" — `social-content-engine` turns the brief into the standing calendar and the posts. Also nearby: "run this brief" (`canva-creator`) for a one-shot campaign build from this exact brief, and "is my marketing working" (`growth-pulse`) to check whether last month's push paid off. Offer at most three, and skip any offer the owner already declined this session.
+**Lever de briefing voor 30 dagen in de vorm die de ondernemer heeft vastgelegd, nooit standaard als markdownbestand.** Kijk naar `Output preference` in het blok `## Business context` (regel uit de gedeelde stijlgids, `../../shared/artifact-style.md`):
 
-## Using a tool that isn't listed
+- **Visueel artifact (de standaard):** toon de briefing als HTML-pagina in de huisstijl: wat je vooraan promoot, het waarom achter elke keuze met de getallen in tabular-nums, en het kanaaladvies per push. De gestructureerde JSON voor de volgende tools gaat ongewijzigd mee; die is invoer voor andere skills, geen tweede product.
+- **Voorkeur docx / md / notion / canva:** lever dezelfde inhoud in die vorm: een DOCX- of markdownbestand, een Notion-pagina via de koppeling (benoemde bestemming, nooit iets overschrijven), of een Canva Doc via de Canva-koppeling (elke keer een nieuw ontwerp, met de datum in de naam; tabellen worden lijsten). Is Notion of Canva niet gekoppeld, val dan terug op het visuele artifact en zeg dat dat de reden is.
+- **Beste voor de skill:** gebruik het visuele artifact; deze uitvoer is een beslispagina, geen lopende tekst.
 
-The connectors named in this skill are the tested paths, not a wall. If the owner wants this flow to use a tool that isn't connected or listed, offer `build-connector` — it checks the connector directory first and connects through Zapier otherwise, never hand-building against a raw API. Once the connection exists, the tool joins this skill like any other optional connector, under the same approval gates.
+## Na de briefing
+
+De briefing voor 30 dagen is goedgekeurd en klaar om mee aan de slag te gaan. De logische volgende stap is "maak de content": `social-content-engine` maakt van de briefing de vaste planning en de berichten. Ook dichtbij: "voer deze briefing uit" (`canva-creator`) voor een campagne in één keer vanuit precies deze briefing, en "werkt mijn marketing" (`growth-pulse`) om te zien of de push van vorige maand iets opleverde. Bied er hooguit drie aan, en sla alles over wat de ondernemer in deze sessie al heeft afgeslagen.
+
+## Een tool gebruiken die hier niet staat
+
+De koppelingen in deze skill zijn de geteste routes, geen muur. Wil de ondernemer dat deze werkwijze een tool gebruikt die niet gekoppeld of genoemd is, bied dan `build-connector` aan: dat kijkt eerst in de koppelingenlijst en koppelt anders via Zapier, nooit met zelfgebouwde code tegen een kale API. Bestaat de koppeling eenmaal, dan doet de tool mee zoals elke andere optionele koppeling, onder dezelfde goedkeuringsmomenten.

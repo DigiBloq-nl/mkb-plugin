@@ -1,448 +1,464 @@
 ---
 name: canva-creator
 description: >
-  Takes an approved content brief and executes a campaign end-to-end: builds
-  the posting calendar, generates Canva designs for social posts, drafts
-  caption and email copy, and stages social sends in HubSpot. Canva is used
-  for social posts only (Instagram, Facebook, X, LinkedIn) — email content
-  is drafted as plain text and surfaced inline for the owner to send from
-  their own tool. Every step requires explicit owner approval. This is the
-  one-shot campaign executor: a finished brief goes in, a complete campaign
-  comes out. Use when the owner hands off an approved brief or points at one
-  — "run this brief," "execute the campaign," "turn this brief into posts,"
-  "build the campaign from the plan we approved." For day-to-day posting with
-  no brief — "I need to post more," "what should we post" — use
-  social-content-engine instead; it owns the standing calendar.
+  Neemt een goedgekeurde contentbriefing en voert een campagne van begin tot
+  eind uit: bouwt de postplanning, maakt Canva-ontwerpen voor socialmediaberichten,
+  schrijft bijschriften en mailteksten en zet socialmediaberichten klaar in
+  HubSpot. Canva wordt alleen gebruikt voor socialmediaberichten (Instagram,
+  Facebook, X, LinkedIn); mailinhoud wordt als platte tekst geschreven en in de
+  chat getoond, zodat de ondernemer hem vanuit zijn eigen mailtool verstuurt.
+  Elke stap vraagt een uitdrukkelijke goedkeuring van de ondernemer. Dit is de
+  campagne-uitvoerder in één keer: er gaat een afgeronde briefing in en er komt
+  een volledige campagne uit. Gebruik dit als de ondernemer een goedgekeurde
+  briefing overdraagt of ernaar wijst: "voer deze briefing uit", "zet de
+  campagne in gang", "maak berichten van deze briefing", "bouw de campagne uit
+  het plan dat we goedkeurden". Voor dagelijks posten zonder briefing ("ik moet
+  vaker posten", "wat zullen we posten") gebruik je social-content-engine; die
+  beheert de vaste planning.
 allowed-tools: Read, WebFetch
 ---
 
-# Canva Creator
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-## Scope
+# Canva-campagnemaker
 
-This skill handles a campaign in five sequential stages, each gated by owner
-approval:
+## Reikwijdte
+
+Deze skill voert een campagne uit in vijf opeenvolgende fasen, elk met een
+goedkeuringsmoment van de ondernemer:
 
 ```
-brief → calendar → asset inventory → Canva designs → copy → HubSpot staging
+briefing → planning → beeldinventaris → Canva-ontwerpen → teksten → klaarzetten in HubSpot
 ```
 
-| Path | Channels | What this skill produces |
+| Route | Kanalen | Wat deze skill oplevert |
 |------|----------|--------------------------|
-| Canva (social) | Instagram, Facebook, X/Twitter, LinkedIn | Canva design + caption + scheduled HubSpot post |
-| Text-only | Email (newsletter, marketing, drip) | Subject + preheader + body, surfaced inline for the owner to send |
+| Canva (social) | Instagram, Facebook, X, LinkedIn | Canva-ontwerp + bijschrift + ingepland HubSpot-bericht |
+| Alleen tekst | Mail (nieuwsbrief, marketingmail, reeks) | Onderwerp + voorvertoningstekst + inhoud, in de chat getoond zodat de ondernemer verstuurt |
 
-**Canva is not used for email rows under any circumstance** — no templates,
-no autofill, no design copies, no asset uploads, no exports. Email
-graphics are out of scope for this skill because email-template
-autofill produces placeholder graphics when image slots exceed available
-photos, and variation thumbnails fail to render in chat previews. If the
-owner asks for a Canva email design, see `reference/gotchas.md` for the
-redirect language.
+**Canva wordt in geen enkel geval gebruikt voor mailregels**: geen sjablonen,
+geen automatisch invullen, geen ontwerpkopieën, geen uploads, geen exports.
+Mailbeelden vallen buiten deze skill, omdat automatisch invullen van
+mailsjablonen opvulbeelden oplevert als er meer beeldvakken zijn dan foto's,
+en omdat voorbeeldminiaturen van varianten in de chat niet laden. Vraagt de
+ondernemer om een Canva-mailontwerp, zie dan `reference/gotchas.md` voor de
+tekst waarmee je hem doorverwijst.
 
 ---
 
-## Pre-flight
+## Voorbereiding
 
-Before Stage 1, confirm:
+Controleer vóór fase 1:
 
-1. **Brief.** The user has referenced or pasted an approved brief. If not:
-   "I'll need the content brief before I can build the campaign. Do you
-   have one from the content-strategy skill, or would you like to write
-   one now?"
+1. **Briefing.** De gebruiker heeft naar een goedgekeurde briefing verwezen of
+   haar geplakt. Zo niet: "Ik heb de contentbriefing nodig voordat ik de
+   campagne kan bouwen. Heb je er een uit de skill content-strategy, of wil je
+   er nu een schrijven?"
 
-2. **Canva tier.** Pro/Teams require manual template selection from the
-   user's library (no autofill API). Enterprise can autofill from brand
-   templates.
+2. **Canva-abonnement.** Pro/Teams vraagt dat de gebruiker het sjabloon met
+   de hand uit zijn bibliotheek kiest (geen API voor automatisch invullen).
+   Enterprise kan automatisch invullen vanuit merksjablonen.
 
-3. **HubSpot tier.** Social staging requires Marketing Hub Professional.
-   Starter or Free → skip Stage 5 and export a CSV instead
-   (see [reference/hubspot-staging.md](reference/hubspot-staging.md)).
+3. **HubSpot-abonnement.** Socialmediaberichten klaarzetten vraagt Marketing
+   Hub Professional. Bij Starter of Free sla je fase 5 over en exporteer je
+   een CSV (zie [reference/hubspot-staging.md](reference/hubspot-staging.md)).
 
-4. **Brand assets.** If a storefront is connected (Shopify or Square —
-   peers, `../../shared/connector-neutrality.md`), read the product list
-   first: titles, image URLs, and prices for every product the brief names.
-   Read only — nothing is uploaded to Canva until Stage 2 step 5, and then
-   only the images the approved calendar's slots need. That list is the
-   starting photo inventory; ask only about products the store has no
-   image for. The pull rules — which fields, the price-claim rule — are in
+4. **Merkmateriaal.** Is een webwinkel gekoppeld (Shopify of Wix, gelijkwaardig,
+   `../../shared/connector-neutrality.md`), lees dan eerst de productlijst:
+   titels, afbeeldings-URL's en prijzen van elk product dat in de briefing staat.
+   Alleen lezen: er wordt niets naar Canva geüpload tot fase 2 stap 5, en dan
+   alleen de afbeeldingen die de vakken van de goedgekeurde planning nodig hebben.
+   Die lijst is de beginvoorraad aan foto's; vraag alleen naar producten waarvan
+   de winkel geen afbeelding heeft. De ophaalregels (welke velden, de regel voor
+   prijsclaims) staan in
    [../social-content-engine/reference/shopify-assets.md](../social-content-engine/reference/shopify-assets.md)
-   (written for Shopify; Square's catalog images follow the same steps
-   from the tool inventory). With no storefront,
-   confirm the path to product photos on disk or that the brand kit is
-   live in Canva.
+   (geschreven voor Shopify; productafbeeldingen uit Wix volgen dezelfde stappen
+   vanuit de toollijst). Zonder webwinkel controleer je het pad naar
+   productfoto's op schijf, of dat de merkset in Canva actief is.
 
-5. **Generation budget.** Estimate the campaign's Canva volume and surface
-   it before Stage 1 begins. Default is 3 candidates per Canva-bound row;
-   each design costs ~5 API calls (autofill + export + polling).
+5. **Ontwerpbudget.** Schat het Canva-volume van de campagne en toon het
+   voordat fase 1 begint. Standaard zijn er 3 kandidaten per Canva-regel;
+   elk ontwerp kost ongeveer 5 API-aanroepen (invullen + export + opvragen).
 
    ```
-   Generation budget for this campaign:
-     Canva (social) rows: 8
-     Candidates per row:  3   (default — say "single candidate" to use 1)
-     Total designs:       24
-     API calls (approx):  ~120  (autofill + export + polling)
+   Ontwerpbudget voor deze campagne:
+     Canva-regels (social): 8
+     Kandidaten per regel:  3   (standaard; zeg "één kandidaat" voor 1)
+     Totaal ontwerpen:      24
+     API-aanroepen (ca.):   ~120  (invullen + export + opvragen)
 
-   Canva limit: 100 requests/minute. This will take ~2-3 minutes of
-   generation, well within your tier limits. Proceed?
+   Canva-limiet: 100 verzoeken per minuut. Dit kost ongeveer 2 à 3 minuten
+   ontwerpen, ruim binnen de limiet van je abonnement. Doorgaan?
    ```
 
-   If the projected total designs exceeds 30, recommend single-candidate
-   mode upfront — large campaigns run out of headroom fast. The owner can
-   override the default to 1, 2, or 3 candidates per row before Stage 1
-   starts. Lock the chosen value for the entire session.
+   Komt het verwachte totaal boven de 30 ontwerpen, adviseer dan vooraf de
+   modus met één kandidaat: grote campagnes raken hun ruimte snel kwijt. De
+   ondernemer kan de standaard vóór fase 1 op 1, 2 of 3 kandidaten per regel
+   zetten. Leg de gekozen waarde vast voor de hele sessie.
 
 ---
 
-## Workflow
+## Werkwijze
 
-### Stage 1 — Posting calendar
+### Fase 1: postplanning
 
-Pull from the brief: content themes, channels, cadence, hard dates
-(launches, sales, holidays).
+Haal uit de briefing: inhoudelijke thema's, kanalen, ritme, vaste data
+(lanceringen, acties, feestdagen).
 
-Build a calendar table with a `Path` column that routes every row to either
-Canva or text-only drafting:
+Bouw een planningstabel met een kolom `Route` die elke regel naar Canva of
+naar alleen tekst stuurt:
 
-| Date | Channel | Path | Theme | Asset type | Caption/Subject angle |
+| Datum | Kanaal | Route | Thema | Soort beeld | Invalshoek bijschrift/onderwerp |
 |------|---------|------|-------|------------|-----------------------|
-| Jun 2 | Instagram feed | Canva (social) | Linen launch | Square post | "finally, a dress…" |
-| Jun 5 | Email | Text-only | Linen launch | Email body | "Linen that actually breathes" |
+| 02-06 | Instagram-tijdlijn | Canva (social) | Lancering linnen | Vierkant bericht | "eindelijk een jurk die…" |
+| 05-06 | Mail | Alleen tekst | Lancering linnen | Mailtekst | "Linnen dat echt ademt" |
 
-Tag every email-channel row as `Text-only` before presenting. Cap at 30
-days unless the brief specifies otherwise. Flag scheduling conflicts (two
-posts same day for the same product) up front.
+Label elke mailregel als `Alleen tekst` voordat je de planning toont. Houd
+het bij maximaal 30 dagen, tenzij de briefing iets anders zegt. Meld
+planningsconflicten (twee berichten op dezelfde dag over hetzelfde product)
+meteen.
 
-**Checkpoint 1.** Present the calendar. Ask: "Does this match the plan?
-Any dates to shift, channels to add, or themes to swap?" Iterate until
-approved, then restate the split out loud — "N rows go through Canva, M
-rows go through text-only drafting" — before moving on. Catching a
-miscategorization here is free; catching it after generating designs
-isn't.
+**Controlepunt 1.** Toon de planning. Vraag: "Klopt dit met het plan? Data
+verschuiven, kanalen toevoegen of thema's omwisselen?" Herhaal tot hij is
+goedgekeurd en zeg de verdeling daarna hardop ("N regels gaan via Canva, M
+regels via alleen tekst") voordat je verdergaat. Een verkeerde indeling hier
+vinden kost niets; haar vinden na het maken van ontwerpen wel.
 
 ---
 
-### Stage 2 — Asset inventory (Canva rows only)
+### Fase 2: beeldinventaris (alleen Canva-regels)
 
-Email rows skip this stage entirely. For each `Canva (social)` row, build
-a manifest of what the template needs and what's already available.
+Mailregels slaan deze fase helemaal over. Bouw voor elke regel `Canva (social)`
+een overzicht van wat het sjabloon nodig heeft en wat er al is.
 
-1. **Enumerate every image slot by name.** Square Instagram posts usually
-   have 1-2 image slots; carousels and product grids can have 5+. List
-   them individually (`Header_Image`, `Product1_Image`, `Product2_Image`,
-   …) — never roll them up as "product images."
-   - Enterprise: read field names from `dataset[].label` on the brand
-     template (`GET /v1/brand-templates/{id}`).
-   - Pro/Teams: count every distinct image rectangle in the template.
+1. **Noem elk beeldvak bij naam.** Vierkante Instagramberichten hebben meestal
+   1 à 2 beeldvakken; carrousels en productrasters kunnen er 5 of meer hebben.
+   Noem ze afzonderlijk (`Header_Image`, `Product1_Image`, `Product2_Image`,
+   …), nooit samengevat als "productfoto's".
+   - Enterprise: lees de veldnamen uit `dataset[].label` van het merksjabloon
+     (`GET /v1/brand-templates/{id}`).
+   - Pro/Teams: tel elke afzonderlijke beeldrechthoek in het sjabloon.
 
-2. **Inventory available assets.** Text content from the brief (product
-   names, offer copy, taglines, pricing), product image URLs read from the
-   connected storefront at pre-flight (uploaded in step 5, only for the
-   slots the gap table needs, and recorded by `asset.id` then), product
-   photos already uploaded to Canva (`GET /v1/assets`) or on the owner's
-   disk, brand kit colors and fonts (Enterprise). A price in a caption
-   comes from the storefront's returned value or the brief, never from
-   memory.
+2. **Inventariseer wat er is.** Tekst uit de briefing (productnamen,
+   aanbiedingstekst, slogans, prijzen), product-URL's die bij de voorbereiding
+   uit de gekoppelde webwinkel zijn gelezen (geüpload in stap 5, alleen voor de
+   vakken die de tabel met ontbrekende onderdelen nodig heeft, en dan vastgelegd
+   met hun `asset.id`), productfoto's die al in Canva staan (`GET /v1/assets`)
+   of op de schijf van de ondernemer, kleuren en lettertypen van de merkset
+   (Enterprise). Een prijs in een bijschrift komt uit de waarde die de webwinkel
+   teruggaf of uit de briefing, nooit uit je geheugen.
 
-3. **Build the slot-by-slot gap table.** One row per slot per design — not
-   per design.
+3. **Bouw de tabel per vak.** Eén regel per vak per ontwerp, niet per ontwerp.
 
-   | Date | Slot name | Slot kind | Available asset | Status |
+   | Datum | Vaknaam | Soort vak | Beschikbaar | Status |
    |------|-----------|-----------|-----------------|--------|
-   | Jun 2 | Hero_Image | image | bloom_summer.jpg → asset_id pending | upload |
-   | Jun 2 | Headline | text | "Summer linen, finally" | ready |
-   | Jun 9 | Product1_Image | image | — | **MISSING** |
+   | 02-06 | Hero_Image | beeld | bloom_summer.jpg → asset_id volgt | uploaden |
+   | 02-06 | Headline | tekst | "Zomerlinnen, eindelijk" | klaar |
+   | 09-06 | Product1_Image | beeld | (niets) | **ONTBREEKT** |
 
-4. **Resolve slot/asset mismatches with the owner.** If the template has
-   more image slots than the brief provides photos, pause and ask:
+4. **Los verschillen tussen vakken en beeld op met de ondernemer.** Heeft het
+   sjabloon meer beeldvakken dan de briefing foto's levert, stop dan en vraag:
 
    ```
-   The "Summer Carousel" template has 5 image slots. The brief gave me 1
-   photo (bloom_summer.jpg). How should I fill the other 4?
+   Het sjabloon "Zomercarrousel" heeft 5 beeldvakken. De briefing gaf me 1
+   foto (bloom_summer.jpg). Hoe vul ik de andere 4?
 
-     1. Reuse the same photo across all 5 slots
-     2. You send me 4 more photos (file paths)
-     3. Pick a simpler template with fewer slots
+     1. Dezelfde foto in alle 5 vakken gebruiken
+     2. Je stuurt me nog 4 foto's (bestandspaden)
+     3. Een eenvoudiger sjabloon met minder vakken kiezen
    ```
 
-   No generation calls until the owner picks. Generating with empty slots
-   produces designs full of Canva's default landscape placeholders.
+   Geen ontwerpaanroepen tot de ondernemer kiest. Ontwerpen met lege vakken
+   geeft ontwerpen vol standaard landschapsplaatjes van Canva.
 
-5. **Upload missing photos and capture verified asset IDs.** Upload via
-   `POST /v1/asset-uploads`, then poll `GET /v1/asset-uploads/{job_id}`
-   until `status == "success"`. Record `asset.id` from the response — this
-   is the only value that works in an autofill image field. Passing an
-   empty string, a URL, a file path, or a stale ID silently renders
-   Canva's stock landscape graphic instead of the photo.
+5. **Upload ontbrekende foto's en leg gecontroleerde asset-ID's vast.** Upload
+   via `POST /v1/asset-uploads` en vraag daarna `GET /v1/asset-uploads/{job_id}`
+   op tot `status == "success"`. Leg `asset.id` uit het antwoord vast: dat is
+   de enige waarde die in een beeldveld voor automatisch invullen werkt. Een
+   lege tekst, een URL, een bestandspad of een verouderd ID geeft zonder
+   foutmelding het standaard landschapsplaatje van Canva in plaats van de foto.
 
-6. **Confirm the manifest.** Show the owner the completed slot-by-slot
-   table with every slot resolved and every image `asset.id` confirmed.
-   This is the last stop before Canva API calls.
+6. **Laat het overzicht bevestigen.** Toon de ondernemer de volledige tabel per
+   vak, met elk vak opgelost en elk beeld-`asset.id` bevestigd. Dit is de
+   laatste stop voor de Canva-API-aanroepen.
 
 ---
 
-### Stage 3 — Canva design generation
+### Fase 3: Canva-ontwerpen maken
 
-Before any Canva API call, re-read the calendar and drop any row whose
-`Path` is not `Canva (social)`. Email rows do not pass through this
-stage.
+Lees vóór elke Canva-API-aanroep de planning opnieuw en laat elke regel vallen
+waarvan de `Route` niet `Canva (social)` is. Mailregels gaan niet door deze
+fase.
 
-Generate designs **one calendar row at a time**, with 3 candidates per row
-(or the value chosen at pre-flight). Each row follows the same loop:
-generate candidates → verify → export → visually check → retry failures
-→ present → wait for owner pick → next row. Pause 30 seconds between
-rows. This caps the burst at 3 generations + 3 exports per ~30s — well
-under Canva's 100 req/min rate limit. Do not parallelize multiple rows;
-one row at a time is the protection that keeps the owner from hitting
-quota mid-campaign.
+Maak ontwerpen **één planningsregel per keer**, met 3 kandidaten per regel (of
+de waarde uit de voorbereiding). Elke regel volgt dezelfde lus: kandidaten
+maken → controleren → exporteren → visueel controleren → mislukte opnieuw →
+tonen → wachten op de keuze van de ondernemer → volgende regel. Wacht 30
+seconden tussen regels. Zo blijft de piek op 3 ontwerpen + 3 exports per
+ongeveer 30 seconden, ruim onder de limiet van 100 verzoeken per minuut van
+Canva. Werk niet meerdere regels tegelijk af; één regel per keer is de
+bescherming die voorkomt dat de ondernemer halverwege de campagne zijn quotum
+raakt.
 
-**Polling cadence.** Poll job status every 3-5 seconds, not faster.
-Tighter intervals burn quota without speeding up completion.
+**Opvraagritme.** Vraag de jobstatus elke 3 à 5 seconden op, niet vaker.
+Kortere tussenpozen verbruiken quotum zonder dat het sneller klaar is.
 
-**Preview URLs — only one type is safe to embed.** Autofill responses
-return `design.canva.ai` thumbnails that expire within minutes; embedding
-them as markdown images produces broken "Show Image" placeholders.
-Permanent export URLs (`export-download.canva.com` or the `export-design`
-MCP tool) do not expire. Native Cowork carousels render the autofill
-result directly using the connector's authenticated session — let them
-render on their own, don't re-embed.
+**Voorbeeld-URL's: maar één soort is veilig om in te voegen.** Antwoorden op
+automatisch invullen geven `design.canva.ai`-miniaturen terug die binnen
+minuten verlopen; ze als markdown-afbeelding invoegen geeft kapotte
+"Show Image"-plekken. Vaste export-URL's (`export-download.canva.com` of de
+MCP-tool `export-design`) verlopen niet. De ingebouwde Cowork-carrousels tonen
+het invulresultaat rechtstreeks via de geauthenticeerde sessie van de
+koppeling: laat ze zelf laden en voeg ze niet opnieuw in.
 
-#### Row loop
+#### Lus per regel
 
-1. **Resolve template.** (Once per session — same template across rows
-   unless the calendar mixes asset types.)
-   - Enterprise: `GET /v1/brand-templates` filtered by asset type.
-   - Pro/Teams: `GET /v1/designs?ownership=any&query={template name}`,
-     surface top 3 to the owner, confirm one before generating.
+1. **Bepaal het sjabloon.** (Eén keer per sessie: hetzelfde sjabloon voor alle
+   regels, tenzij de planning verschillende soorten beeld mengt.)
+   - Enterprise: `GET /v1/brand-templates`, gefilterd op soort beeld.
+   - Pro/Teams: `GET /v1/designs?ownership=any&query={template name}`, toon de
+     beste 3 aan de ondernemer en laat er één bevestigen vóór het ontwerpen.
 
-2. **Generate the row's candidates in parallel.** Fire the row's 3
-   candidates simultaneously (or N from pre-flight).
-   - Enterprise: `POST /v1/autofills` per candidate with the template ID
-     and field values. Poll all jobs concurrently.
-   - Pro/Teams: `POST /v1/designs` to create copies. Describe the text and
-     image edits the owner applies in Canva; collect design IDs back.
+2. **Maak de kandidaten van de regel tegelijk.** Start de 3 kandidaten van de
+   regel tegelijk (of N uit de voorbereiding).
+   - Enterprise: `POST /v1/autofills` per kandidaat met het sjabloon-ID en de
+     veldwaarden. Vraag alle jobs tegelijk op.
+   - Pro/Teams: `POST /v1/designs` om kopieën te maken. Beschrijf de tekst- en
+     beeldaanpassingen die de ondernemer in Canva doet; verzamel de ontwerp-ID's.
 
-3. **Verify job status.** For each candidate, confirm
-   `GET /autofills/{job_id}` returned `status == "success"` and
-   `result.design.id` is present. Handle errors per-design:
-   - `JOB_FAILED` → read `job.error.message`, fix the field values or
-     asset IDs, retry once.
-   - `RATE_LIMIT_EXCEEDED` (first hit this session) → wait 60s, retry
-     that one candidate once. This handles transient spikes.
-   - `RATE_LIMIT_EXCEEDED` (second hit this session) **or** any
-     `quota_exceeded` / daily-cap error → stop generation immediately.
-     Do not retry. Surface progress and ask:
+3. **Controleer de jobstatus.** Bevestig per kandidaat dat
+   `GET /autofills/{job_id}` `status == "success"` gaf en dat
+   `result.design.id` aanwezig is. Behandel fouten per ontwerp:
+   - `JOB_FAILED` → lees `job.error.message`, herstel de veldwaarden of
+     asset-ID's en probeer het één keer opnieuw.
+   - `RATE_LIMIT_EXCEEDED` (eerste keer deze sessie) → wacht 60 seconden en
+     probeer die ene kandidaat één keer opnieuw. Dat vangt korte pieken op.
+   - `RATE_LIMIT_EXCEEDED` (tweede keer deze sessie) **of** een fout
+     `quota_exceeded` of daglimiet → stop direct met ontwerpen. Niet opnieuw
+     proberen. Toon de voortgang en vraag:
 
      ```
-     Canva is rate-limiting the campaign. Status so far:
-       ✓ Generated:  Posts 1-4 (12 designs)
-       ⏸ Remaining:  Posts 5-8 (12 designs not yet generated)
+     Canva remt de campagne af. Stand tot nu toe:
+       ✓ Gemaakt:   Berichten 1 t/m 4 (12 ontwerpen)
+       ⏸ Over:      Berichten 5 t/m 8 (12 ontwerpen nog niet gemaakt)
 
-     How should I proceed?
-       1. Switch to 1 candidate per remaining row (4 designs total) — finishes now
-       2. Pause campaign — resume in 60 minutes when quota refills
-       3. Stop generation — work with what we have, move to captions
+     Hoe gaan we verder?
+       1. Overstappen op 1 kandidaat per resterende regel (4 ontwerpen): nu klaar
+       2. Campagne pauzeren: over 60 minuten verder als het quotum weer aangevuld is
+       3. Stoppen met ontwerpen: verder met wat er is, door naar de bijschriften
      ```
 
-     Wait for the owner's choice. Do not loop on retry.
+     Wacht op de keuze van de ondernemer. Niet in een lus opnieuw proberen.
 
-4. **Export each successful candidate to a permanent PNG.** Fire the
-   row's exports in parallel.
-   - REST: `POST /v1/exports` with `format.type: "png"`, poll
-     `GET /v1/exports/{job_id}` until success, capture `urls[0]`.
-   - Canva MCP: `export-design` with the design ID.
+4. **Exporteer elke geslaagde kandidaat naar een vaste PNG.** Start de exports
+   van de regel tegelijk.
+   - REST: `POST /v1/exports` met `format.type: "png"`, vraag
+     `GET /v1/exports/{job_id}` op tot het gelukt is, leg `urls[0]` vast.
+   - Canva MCP: `export-design` met het ontwerp-ID.
 
-   These permanent URLs are what get embedded in previews and attached to
-   the HubSpot post later. The autofill response thumbnail is never used
-   downstream.
+   Deze vaste URL's worden in voorbeelden ingevoegd en later aan het
+   HubSpot-bericht gehangen. De miniatuur uit het invulantwoord wordt verderop
+   nooit gebruikt.
 
-5. **Visually verify each export.** Look at the image and reject any of
-   these — they all indicate an unfilled slot or wrong asset:
-   - Generic landscape with clouds and green hills (Canva's default
-     placeholder)
-   - Solid gray rectangles where a photo should be
-   - Lorem-ipsum or template-default text
-   - Subject that doesn't match the brief (wrong product, wrong brand)
+5. **Controleer elke export met het oog.** Bekijk de afbeelding en keur af als
+   je een van deze ziet; ze wijzen allemaal op een leeg vak of verkeerd beeld:
+   - Algemeen landschap met wolken en groene heuvels (het standaard
+     opvulbeeld van Canva)
+   - Effen grijze rechthoeken waar een foto hoort
+   - Lorem ipsum of standaardtekst van het sjabloon
+   - Een onderwerp dat niet bij de briefing past (verkeerd product, verkeerd merk)
 
-   If a candidate fails verification: re-check the manifest for the
-   affected slot, fix the `asset.id`, regenerate that single candidate,
-   re-export, re-verify.
+   Valt een kandidaat af: controleer het overzicht voor het betreffende vak,
+   herstel het `asset.id`, maak alleen die kandidaat opnieuw, exporteer en
+   controleer opnieuw.
 
-6. **Retry per-candidate on partial failure.** If 1 of N candidates in
-   the row failed at Step 3 or 5, regenerate just that one — don't redo
-   the whole row and don't present a partial broken carousel. If the
-   second attempt also fails:
-
-   ```
-   The third candidate for the Jun 9 post keeps failing — Canva returned
-   [error / rendered placeholder]. How should I proceed?
-
-     1. Skip it — present the other 2 and move on
-     2. Swap to a simpler template for just this candidate
-     3. Try once more with a different photo
-   ```
-
-7. **Present the row's candidates.** Let the native Cowork carousel
-   render the autofill tool result. Below it, add a text prompt:
+6. **Probeer per kandidaat opnieuw bij een gedeeltelijke mislukking.** Mislukte
+   1 van de N kandidaten in de regel bij stap 3 of 5, maak dan alleen die
+   opnieuw: doe niet de hele regel over en toon geen half kapotte carrousel.
+   Mislukt ook de tweede poging:
 
    ```
-   Jun 9 candidates are ready — scroll through the carousel above.
-   Which one should I use for the Jun 9 post?
+   De derde kandidaat voor het bericht van 09-06 blijft mislukken: Canva gaf
+   [fout / opvulbeeld]. Hoe gaan we verder?
+
+     1. Overslaan: de andere 2 tonen en door
+     2. Voor alleen deze kandidaat een eenvoudiger sjabloon nemen
+     3. Nog één keer proberen met een andere foto
    ```
 
-   If the carousel doesn't render or one position is broken, embed the
-   permanent export PNG URLs from Step 4 instead. Final fallback: link to
-   the design's Canva edit URL (`https://www.canva.com/d/{design_id}`).
-   Never re-embed `design.canva.ai` URLs.
+7. **Toon de kandidaten van de regel.** Laat de ingebouwde Cowork-carrousel
+   het invulresultaat tonen. Zet er een tekstvraag onder:
 
-8. **Pause 30 seconds, then move to the next row.**
+   ```
+   De kandidaten voor 09-06 staan klaar: blader door de carrousel hierboven.
+   Welke gebruik ik voor het bericht van 09-06?
+   ```
 
-**Checkpoint 2.** Satisfied once the owner has picked one design per
-calendar row. If they want a regenerate, regenerate only that one
-candidate.
+   Laadt de carrousel niet of is één positie kapot, voeg dan de vaste
+   export-PNG-URL's uit stap 4 in. Laatste uitweg: link naar de bewerk-URL
+   van het ontwerp in Canva (`https://www.canva.com/d/{design_id}`). Voeg
+   nooit opnieuw `design.canva.ai`-URL's in.
+
+8. **Wacht 30 seconden en ga dan naar de volgende regel.**
+
+**Controlepunt 2.** Gehaald zodra de ondernemer per planningsregel één ontwerp
+heeft gekozen. Wil hij een nieuwe versie, maak dan alleen die ene kandidaat
+opnieuw.
 
 ---
 
-### Stage 4 — Copy drafting
+### Fase 4: teksten schrijven
 
-For each calendar row, draft the copy. Social rows get a caption; email
-rows get a full email.
+Schrijf voor elke planningsregel de tekst. Socialmediaregels krijgen een
+bijschrift; mailregels een volledige mail.
 
-**Social captions** — Instagram, Facebook, X, LinkedIn:
+**Bijschriften voor social** (Instagram, Facebook, X, LinkedIn):
 
-- Length: channel-appropriate (Instagram ≤ 2,200 chars; Facebook ≤ 500
-  recommended; X ≤ 280).
-- Structure: hook → one product benefit → CTA → 3-5 hashtags (not 30).
-- Voice: match the brief's tone markers. If the brief says "casual and
-  friendly," don't write corporate copy.
-- No filler. No "Exciting news!" or "We're thrilled to announce." Open
-  with the value.
+- Lengte: passend bij het kanaal (Instagram ≤ 2.200 tekens; Facebook ≤ 500
+  aanbevolen; X ≤ 280).
+- Opbouw: haakje → één voordeel van het product → oproep tot actie → 3 à 5
+  hashtags (geen 30).
+- Stem: volg de toonaanwijzingen van de briefing. Zegt de briefing "luchtig en
+  vriendelijk", schrijf dan geen kantoortaal.
+- Geen opvulling. Geen "Spannend nieuws!" of "We zijn trots om aan te
+  kondigen". Begin met de waarde.
 
-**Email content** — Claude writes the entire email; no Canva:
+**Mailinhoud** (Claude schrijft de hele mail; geen Canva):
 
-- Subject: ≤ 50 chars, specific, no clickbait. "Spring projects are
-  booking up" beats "Don't miss out!"
-- Preheader: ≤ 90 chars, complements the subject without repeating it.
-- Body: plain prose, 100-250 words. Opening line that earns the read →
-  1-2 paragraphs of substance → single clear CTA → sign-off.
-- Voice: same tone markers as social. Owners want their emails to sound
-  like them, not like a templated newsletter.
-- No image references. Don't write "see image above." If the owner wants
-  visuals, they add them in their email tool.
-- One CTA per email. Pick the most important action and lead with it.
+- Onderwerp: ≤ 50 tekens, specifiek, geen klikaas. "De voorjaarsklussen lopen
+  vol" is beter dan "Mis dit niet!"
+- Voorvertoningstekst: ≤ 90 tekens, vult het onderwerp aan zonder het te
+  herhalen.
+- Inhoud: gewone tekst, 100 tot 250 woorden. Openingszin die het lezen
+  verdient → 1 à 2 alinea's inhoud → één duidelijke oproep tot actie →
+  afsluiting.
+- Stem: dezelfde toonaanwijzingen als bij social. Ondernemers willen dat hun
+  mails klinken als zijzelf, niet als een sjabloonnieuwsbrief.
+- Geen verwijzingen naar beeld. Schrijf niet "zie de afbeelding hierboven".
+  Wil de ondernemer beeld, dan voegt hij dat toe in zijn mailtool.
+- Eén oproep tot actie per mail. Kies de belangrijkste handeling en begin
+  ermee.
+- Marketingmail gaat alleen naar mensen die daar toestemming voor gaven of
+  bestaande klanten volgens de regels voor direct marketing; dat regelt de
+  ondernemer in zijn mailtool. Zet altijd een afmeldmogelijkheid in de
+  afsluiting.
 
-Present captions inline below each social row. Present full emails
-inline below each email row:
+Toon bijschriften in de chat onder elke socialmediaregel. Toon volledige
+mails in de chat onder elke mailregel:
 
 ```
-Subject: <subject line>
-Preheader: <preheader text>
+Onderwerp: <onderwerpregel>
+Voorvertoning: <voorvertoningstekst>
 
-<body text>
+<inhoud>
 ```
 
-For worked examples, see
+Uitgewerkte voorbeelden staan in
 [reference/examples/boutique-brief-campaign.md](reference/examples/boutique-brief-campaign.md).
 
-**Checkpoint 3.** "Any captions or emails to rewrite? Flag the date and
-what to change." Iterate until approved.
+**Controlepunt 3.** "Bijschriften of mails die anders moeten? Noem de datum en
+wat er moet veranderen." Herhaal tot alles is goedgekeurd.
 
 ---
 
-### Stage 5 — HubSpot staging + email handoff
+### Fase 5: klaarzetten in HubSpot + mail overdragen
 
-Stage social posts in HubSpot. Email content is not staged — it's
-surfaced inline for the owner to copy into their email tool. For API
-field reference, see
+Zet de socialmediaberichten klaar in HubSpot. Mailinhoud wordt niet
+klaargezet: die toon je in de chat, zodat de ondernemer haar in zijn mailtool
+plakt. De API-velden staan in
 [reference/hubspot-staging.md](reference/hubspot-staging.md).
 
-1. **Create the campaign.** `POST /marketing/v3/campaigns` with the
-   campaign name and start/end dates from the calendar.
+1. **Maak de campagne aan.** `POST /marketing/v3/campaigns` met de
+   campagnenaam en de begin- en einddatum uit de planning.
 
-2. **Stage each social post.** `POST` to the HubSpot Social API per
-   `Canva (social)` row:
-   - `channel`: map calendar channel to HubSpot account ID
-   - `scheduledAt`: ISO 8601 datetime — confirm it's in the future before
-     calling
-   - `content.body`: approved caption
-   - `attachments`: permanent Canva export PNG URL from Stage 3
-   - `status`: `SCHEDULED` (never `PUBLISHED`)
+2. **Zet elk socialmediabericht klaar.** `POST` naar de HubSpot Social API per
+   regel `Canva (social)`:
+   - `channel`: koppel het kanaal uit de planning aan het HubSpot-account-ID
+   - `scheduledAt`: ISO 8601-tijdstip; controleer vóór de aanroep dat het in
+     de toekomst ligt (tijdzone Europe/Amsterdam, tenzij de ondernemer iets
+     anders opgeeft)
+   - `content.body`: goedgekeurd bijschrift
+   - `attachments`: vaste Canva-export-PNG-URL uit fase 3
+   - `status`: `SCHEDULED` (nooit `PUBLISHED`)
 
-3. **Confirm the queue.** Call
-   `GET /marketing/v3/social/posts?status=SCHEDULED`, surface the list,
-   provide a direct link to the HubSpot campaign view.
+3. **Bevestig de wachtrij.** Roep
+   `GET /marketing/v3/social/posts?status=SCHEDULED` aan, toon de lijst en geef
+   een directe link naar de campagneweergave in HubSpot.
 
-4. **Surface email content for handoff.** For each email row, present the
-   approved subject + preheader + body inline, grouped by send date. The
-   owner copies these into their email tool (HubSpot Marketing Email,
-   Mailchimp, Gmail or M365).
+4. **Draag de mailinhoud over.** Toon per mailregel het goedgekeurde onderwerp
+   + de voorvertoningstekst + de inhoud in de chat, gegroepeerd per
+   verzenddatum. De ondernemer plakt ze in zijn mailtool (HubSpot Marketing
+   Email, Gmail, Microsoft 365, of een ander mailprogramma; Mailchimp en
+   vergelijkbare diensten via `build-connector` of door te plakken).
 
-**Final checkpoint.**
+**Laatste controlepunt.**
 
 ```
-Your social posts are scheduled in HubSpot: [link]
-They'll go out as scheduled — you can cancel or edit any post in HubSpot.
+Je socialmediaberichten staan ingepland in HubSpot: [link]
+Ze gaan op het geplande moment uit; je kunt elk bericht in HubSpot annuleren of aanpassen.
 
-Email content is drafted below — copy each into your email tool when
-you're ready to send:
+De mailteksten staan hieronder: plak ze in je mailtool als je klaar bent
+om te versturen:
 
-  Jun 5 — "Spring projects are booking up"
-  Jul 15 — "Summer maintenance windows are filling"
+  05-06: "De voorjaarsklussen lopen vol"
+  15-07: "De onderhoudsmomenten voor de zomer raken vol"
 
-Anything to change before we're done?
+Nog iets aanpassen voordat we klaar zijn?
 ```
 
-Alongside that summary — never replacing it — render the campaign as an
-HTML artifact per the house style (`../../shared/artifact-style.md`): the
-posting calendar as a table, a per-channel status pill on each row
-(scheduled / drafted / handoff), and a staged-post panel per row with the
-approved caption or email copy and its export PNG link.
+Toon naast die samenvatting (nooit in plaats ervan) de campagne als
+HTML-artifact in de huisstijl (`../../shared/artifact-style.md`): de
+postplanning als tabel, per regel een statuslabel per kanaal (ingepland /
+geschreven / overgedragen), en per regel een paneel met het goedgekeurde
+bijschrift of de mailtekst en de link naar de export-PNG.
 
-**Closing offer.** One line on what the campaign now contains, then the
-single most relevant next step with its trigger phrase — usually "is my
-marketing working?" (`growth-pulse`) once posts start going out. Up to
-two others: "make the content" (`social-content-engine`) for the standing
-calendar, or "my ads" (`ad-manager`). Max three; never re-offer something
-the owner declined this session.
+**Afsluitend aanbod.** Eén regel over wat de campagne nu bevat, daarna de ene
+meest relevante volgende stap met de zin waarmee je hem start: meestal "werkt
+mijn marketing?" (`growth-pulse`) zodra de berichten uitgaan. Hooguit twee
+andere: "maak de content" (`social-content-engine`) voor de vaste planning, of
+"mijn advertenties" (`ad-manager`). Maximaal drie; bied nooit opnieuw iets aan
+wat de ondernemer in deze sessie heeft afgeslagen.
 
 ---
 
-## Approval gates
+## Goedkeuringsmomenten
 
-- **No Canva calls for email rows.** Re-check the `Path` column before
-  every API call.
-- **No publishing.** Every HubSpot post is staged as `SCHEDULED`; the
-  owner controls go-live.
-- **Always surface the generation budget at pre-flight.** Owner sees the
-  total design count and approves before Stage 1 begins.
-- **One row at a time in Stage 3.** Candidates within a row fire in
-  parallel, but rows are sequential with a 30s gap — this is the quota
-  protection.
-- **On the second quota error, pause and ask.** Never loop on retry.
-- **Always export to a permanent PNG before presenting.** Job success
-  doesn't mean the design rendered correctly.
-- **Never embed `design.canva.ai` URLs in messages.** They expire.
-- **Never regenerate the whole row when one candidate fails.**
-  Per-candidate retry only.
-- **Never auto-select a template for Pro/Teams users.** Always confirm.
-- **Never skip slot-by-slot inventory.** Multi-slot templates render
-  placeholder landscapes when any slot is empty.
-- **Never skip Checkpoint 1.** Generating before the calendar is approved
-  is the largest source of wasted work in this skill.
+- **Geen Canva-aanroepen voor mailregels.** Controleer de kolom `Route` vóór
+  elke API-aanroep.
+- **Niet publiceren.** Elk HubSpot-bericht wordt klaargezet als `SCHEDULED`; de
+  ondernemer bepaalt wanneer het live gaat.
+- **Toon het ontwerpbudget altijd bij de voorbereiding.** De ondernemer ziet
+  het totale aantal ontwerpen en keurt het goed voordat fase 1 begint.
+- **Eén regel per keer in fase 3.** Kandidaten binnen een regel gaan
+  tegelijk, maar regels gaan na elkaar met 30 seconden ertussen: dat is de
+  bescherming van het quotum.
+- **Bij de tweede quotumfout: stoppen en vragen.** Nooit in een lus opnieuw
+  proberen.
+- **Exporteer altijd naar een vaste PNG voordat je iets toont.** Een geslaagde
+  job betekent niet dat het ontwerp goed is opgebouwd.
+- **Voeg nooit `design.canva.ai`-URL's in berichten in.** Ze verlopen.
+- **Maak nooit de hele regel opnieuw als één kandidaat mislukt.** Alleen per
+  kandidaat opnieuw.
+- **Kies nooit zelf een sjabloon voor Pro/Teams-gebruikers.** Altijd laten
+  bevestigen.
+- **Sla de inventaris per vak nooit over.** Sjablonen met meerdere vakken tonen
+  opvullandschappen zodra een vak leeg is.
+- **Sla controlepunt 1 nooit over.** Ontwerpen voordat de planning is
+  goedgekeurd, is de grootste bron van verspild werk in deze skill.
 
 ---
 
-## Reference
+## Referentie
 
-- [reference/canva-api.md](reference/canva-api.md) — Canva Connect API
-  endpoints, asset upload, export formats, MCP equivalents
-- [reference/hubspot-staging.md](reference/hubspot-staging.md) — HubSpot
-  Social API and CSV fallback for non-Pro tiers
-- [reference/gotchas.md](reference/gotchas.md) — Good / Bad patterns for
-  common failure modes
-- [reference/examples/boutique-brief-campaign.md](reference/examples/boutique-brief-campaign.md)
-  — full worked examples (single-slot social, multi-slot template)
+- [reference/canva-api.md](reference/canva-api.md): eindpunten van de Canva
+  Connect API, uploaden, exportformaten, MCP-tegenhangers
+- [reference/hubspot-staging.md](reference/hubspot-staging.md): HubSpot
+  Social API en de CSV-uitweg voor abonnementen zonder Professional
+- [reference/gotchas.md](reference/gotchas.md): goede en foute patronen bij
+  veelvoorkomende fouten
+- [reference/examples/boutique-brief-campaign.md](reference/examples/boutique-brief-campaign.md):
+  volledig uitgewerkte voorbeelden (social met één vak, sjabloon met meerdere vakken)
 
-## Using a tool that isn't listed
+## Een tool gebruiken die hier niet staat
 
-The connectors named in this skill are the tested paths, not a wall. If the owner wants this flow to use a tool that isn't connected or listed, offer `build-connector` — it checks the connector directory first and connects through Zapier otherwise, never hand-building against a raw API. Once the connection exists, the tool joins this skill like any other optional connector, under the same approval gates.
+De koppelingen in deze skill zijn de geteste routes, geen muur. Wil de ondernemer dat deze werkwijze een tool gebruikt die niet gekoppeld of genoemd is, bied dan `build-connector` aan: dat kijkt eerst in de koppelingenlijst en koppelt anders via Zapier, nooit met zelfgebouwde code tegen een kale API. Bestaat de koppeling eenmaal, dan doet de tool mee zoals elke andere optionele koppeling, onder dezelfde goedkeuringsmomenten.

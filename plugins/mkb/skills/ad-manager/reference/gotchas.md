@@ -1,181 +1,186 @@
-# Gotchas
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Failure modes that waste an owner's ad budget. Every one of these has a dollar figure attached in the real world, which is why this skill gates execution so tightly.
+# Valkuilen
 
----
-
-## Gotcha: executing a percentage change without stating the dollars
-
-**Why it matters:** "Cut it by 30%" is a number the owner cannot feel. They approve it, then see the bill and realize they agreed to something they never pictured. Every executed change must state the absolute monthly dollars before and after.
-
-### Bad
-
-```
-Recommend reducing the retargeting budget by 30%. Proceed?
-```
-
-### Good
-
-```
-Change:      Reduce "Retargeting — All Visitors" daily budget
-Costs today: USD 1,200 a month (USD 40/day)
-After:       USD 840 a month (USD 28/day)
-Net:         Saves USD 360 a month. Expect roughly 4 fewer leads a month.
-Reversible:  Yes, immediately
-Proceed?
-```
-
-The percentage can stay. It just cannot travel alone.
+Valkuilen die het advertentiebudget van een ondernemer verspillen. Elk ervan kost in de praktijk echt geld, en daarom heeft deze skill zulke strakke goedkeuringsmomenten.
 
 ---
 
-## Gotcha: bundling changes behind one approval
+## Valkuil: een procentuele wijziging doorvoeren zonder de euro's te noemen
 
-**Why it matters:** An owner who says yes to "the plan" has not said yes to five separate money decisions. Bundling is how a USD 400 adjustment turns into a USD 2,000 one that nobody remembers agreeing to.
+**Waarom het telt:** "Verlaag het met 30%" is een getal dat de ondernemer niet voelt. Hij keurt het goed, ziet daarna de rekening en beseft dat hij instemde met iets wat hij zich nooit had voorgesteld. Elke doorgevoerde wijziging noemt de absolute euro's per maand ervoor en erna.
 
-### Bad
+### Fout
 
 ```
-Here's the plan: pause Emergency Repair, raise Spring Tune-Up to USD 75/day,
-narrow the geography, and publish two new ads. Sound good?
+Advies: verlaag het retargetingbudget met 30%. Doorgaan?
 ```
 
-### Good
+### Goed
 
-Four separate blocks, four separate yeses, in priority order. Start with the one that saves money, since it is the easiest to approve and it funds the rest.
+```
+Wijziging:   Dagbudget van "Retargeting: alle bezoekers" verlagen
+Kost nu:     € 1.200 per maand (€ 40 per dag)
+Daarna:      € 840 per maand (€ 28 per dag)
+Netto:       Bespaart € 360 per maand. Verwacht ongeveer 4 leads per maand minder.
+Terug te draaien: Ja, direct
+Doorgaan?
+```
 
-If the owner says "just do all of it," restate the total dollar impact in one line and get a yes on that number specifically — "that's USD 860 saved and USD 460 added, net saving USD 400 a month, four changes. Confirm?"
+Het percentage mag blijven. Het mag alleen niet alleen reizen.
 
 ---
 
-## Gotcha: reporting one ROI number as fact
+## Valkuil: wijzigingen bundelen achter één goedkeuring
 
-**Why it matters:** Owners ask for "the exact ROI of every campaign." The honest answer is that no such number exists — the platform and the CRM measure different things and always disagree. A single confident figure is fiction, and owners take these numbers to lenders and partners.
+**Waarom het telt:** Een ondernemer die ja zegt tegen "het plan", heeft geen ja gezegd tegen vijf losse geldbesluiten. Zo wordt een aanpassing van € 400 er een van € 2.000 waarvan niemand zich herinnert dat hij ermee instemde.
 
-### Bad
-
-```
-Paid social ROI: 4.2x
-```
-
-### Good
+### Fout
 
 ```
-Paid social — Spring Tune-Up, USD 1,840 spent
-  Platform reports 34 conversions
-  CRM shows       19 leads tagged to it, 6 closed, USD 9,400 in jobs
-  By the CRM      5.1x return, USD 307 per closed job
-  By its count    It would look better, because the platform counts people who saw
-                  the ad and called later without clicking.
-  Steer by        The CRM number. It's the conservative one and it's the
-                  one tied to money you actually collected.
+Dit is het plan: Spoedreparatie pauzeren, Voorjaarsonderhoud naar € 75 per dag,
+het gebied verkleinen en twee nieuwe advertenties publiceren. Goed zo?
 ```
+
+### Goed
+
+Vier losse blokken, vier losse ja's, in volgorde van belang. Begin met de wijziging die geld bespaart: die is het makkelijkst goed te keuren en ze betaalt de rest.
+
+Zegt de ondernemer "doe het allemaal maar", vat het totale effect in euro's dan in één regel samen en vraag een ja op precies dat getal: "dat is € 860 bespaard en € 460 erbij, netto € 400 per maand minder, vier wijzigingen. Akkoord?"
 
 ---
 
-## Gotcha: recommending more spend on a channel that is saturating
+## Valkuil: één rendementscijfer als feit melden
 
-**Why it matters:** Rising spend with rising cost per result means the audience is running out. "It's working, spend more" is the most expensive wrong call in paid ads.
+**Waarom het telt:** Ondernemers vragen om "het precieze rendement van elke campagne". Het eerlijke antwoord is dat zo'n getal niet bestaat: het platform en het CRM meten verschillende dingen en zijn het nooit eens. Eén zelfverzekerd cijfer is verzinsel, en ondernemers nemen deze getallen mee naar financiers en compagnons.
 
-### Bad
-
-```
-Spring Tune-Up drove 34 leads, up from 21. Recommend doubling the budget.
-```
-
-Spend went from USD 900 to USD 1,840 and cost per lead went from USD 43 to USD 54.
-
-### Good
+### Fout
 
 ```
-Volume is up because spend is up. Cost per lead went from USD 43 to USD 54 over the
-same period, so each extra dollar is buying less. Raise it 20% at most, to
-USD 2,200 a month, and watch cost per lead for two weeks. If it holds under USD 60,
-raise again. If it crosses USD 65, the audience is done and new creative beats
-new budget.
+Rendement betaalde social: 4,2x
+```
+
+### Goed
+
+```
+Betaalde social: Voorjaarsonderhoud, € 1.840 uitgegeven
+  Platform meldt     34 conversies
+  CRM toont          19 leads eraan gekoppeld, 6 gewonnen, € 9.400 aan opdrachten
+  Volgens het CRM    5,1x opbrengst, € 307 per binnengehaalde opdracht
+  Volgens platform   Het zou er beter uitzien, omdat het platform mensen telt die
+                     de advertentie zagen en later belden zonder te klikken.
+  Stuur op           Het CRM-getal. Dat is het voorzichtige getal, en het hangt
+                     aan geld dat je echt hebt ontvangen.
 ```
 
 ---
 
-## Gotcha: judging a campaign that was never set up to be measured
+## Valkuil: meer budget adviseren voor een kanaal dat verzadigt
 
-**Why it matters:** Plenty of campaigns run with no conversion event. Grading them on clicks produces a confident verdict about nothing, and budget moves off it.
+**Waarom het telt:** Stijgende uitgaven met stijgende kosten per resultaat betekenen dat de doelgroep opraakt. "Het werkt, geef meer uit" is de duurste foute keuze in betaald adverteren.
 
-### Bad
-
-```
-Brand Awareness: 2,400 clicks at USD 0.17. Best performing campaign — scale it.
-```
-
-### Good
+### Fout
 
 ```
-Brand Awareness: USD 400 spent, 2,400 clicks, zero conversion tracking. No
-verdict — this campaign was never set up to report results, so nobody can
-say what it produced. Cheapest clicks in the account, which usually means
-the cheapest attention. First recommendation is to add a conversion event,
-then give it 30 days.
+Voorjaarsonderhoud leverde 34 leads op, eerst 21. Advies: verdubbel het budget.
 ```
 
----
+De uitgaven gingen van € 900 naar € 1.840 en de kosten per lead van € 43 naar € 54.
 
-## Gotcha: publishing an ad with a claim the owner never made
-
-**Why it matters:** Ad copy is a public promise the owner is legally responsible for. An invented guarantee or price is a liability, not a creative flourish.
-
-### Bad
+### Goed
 
 ```
-Headline: 100% Satisfaction Guaranteed — Same-Day Service, Always
-```
-
-Neither the guarantee nor the same-day promise exists anywhere in what the owner said.
-
-### Good
-
-```
-Headline: USD 89 AC Tune-Up Before the First Hot Week
-```
-
-Only what the owner actually offers. If a stronger claim would help, ask whether it is true rather than writing it and hoping.
-
----
-
-## Gotcha: reading two weeks as a trend
-
-**Why it matters:** Small accounts swing hard week to week. Half of all "the ads stopped working" panics are normal variance, and reacting to them destroys the platform's learning and makes results genuinely worse.
-
-### Bad
-
-```
-Cost per lead jumped from USD 54 to USD 89 this week. Pause the campaign.
-```
-
-### Good
-
-```
-Cost per lead was USD 89 this week against a USD 54 average — but that's 6 leads on
-a rainy week, which is inside normal swing for this account. Nothing to do
-yet. If it stays above USD 70 for three straight weeks, that's real and we act.
+Het aantal is gestegen omdat de uitgaven zijn gestegen. De kosten per lead gingen in
+dezelfde periode van € 43 naar € 54, dus elke extra euro koopt minder. Verhoog
+hooguit 20%, naar € 2.200 per maand, en houd de kosten per lead twee weken in de
+gaten. Blijven ze onder € 60, verhoog dan opnieuw. Gaan ze boven € 65, dan is de
+doelgroep op en wint nieuwe creatie het van nieuw budget.
 ```
 
 ---
 
-## Gotcha: treating the CSV path as a downgrade
+## Valkuil: een campagne beoordelen die nooit is ingericht om gemeten te worden
 
-**Why it matters:** Most owners will not have an ad connector. If the export path feels like an apology, the skill is broken for the majority of the people using it.
+**Waarom het telt:** Veel campagnes draaien zonder conversiegebeurtenis. Ze op klikken beoordelen geeft een zelfverzekerd oordeel over niets, en het budget gaat er dan van af.
 
-### Bad
-
-```
-I can't access your ad account, so I can only do a limited review.
-```
-
-### Good
+### Fout
 
 ```
-No ad connector on this account, so we'll work from your export — same
-analysis either way. In your ads platform: export the last 30 days as a CSV,
-broken down by campaign. Send me that file and I'll have the read and the
-recommended changes back to you, with the exact clicks to make each one.
+Naamsbekendheid: 2.400 klikken voor € 0,17. Best presterende campagne, opschalen.
+```
+
+### Goed
+
+```
+Naamsbekendheid: € 400 uitgegeven, 2.400 klikken, geen conversiemeting. Geen
+oordeel: deze campagne is nooit ingericht om resultaten te melden, dus niemand
+kan zeggen wat ze opleverde. De goedkoopste klikken in het account, en dat is
+meestal ook de goedkoopste aandacht. Eerste advies: voeg een conversiegebeurtenis
+toe en geef haar daarna 30 dagen.
+```
+
+Een meetpixel of conversietag plaatsen vraagt in Nederland in de regel toestemming van de bezoeker via de cookiemelding. Laat de ondernemer dat met zijn websitebouwer regelen en noem het als voorwaarde, niet als bijzaak.
+
+---
+
+## Valkuil: een advertentie publiceren met een bewering die de ondernemer nooit deed
+
+**Waarom het telt:** Advertentietekst is een openbare belofte waar de ondernemer wettelijk voor verantwoordelijk is. Een verzonnen garantie of prijs is een aansprakelijkheid, geen creatieve vondst.
+
+### Fout
+
+```
+Kop: 100% tevredenheidsgarantie, altijd dezelfde dag geholpen
+```
+
+Noch de garantie noch de belofte van dezelfde dag komt ergens voor in wat de ondernemer zei.
+
+### Goed
+
+```
+Kop: Airco-onderhoud voor € 89, vóór de eerste warme week
+```
+
+Alleen wat de ondernemer echt aanbiedt. Zou een sterkere bewering helpen, vraag dan of die klopt in plaats van haar op te schrijven en te hopen.
+
+---
+
+## Valkuil: twee weken als trend lezen
+
+**Waarom het telt:** Kleine accounts schommelen per week flink. De helft van alle paniek over "de advertenties werken niet meer" is gewone schommeling, en erop reageren vernietigt het leerproces van het platform en maakt de resultaten echt slechter.
+
+### Fout
+
+```
+Kosten per lead sprongen deze week van € 54 naar € 89. Pauzeer de campagne.
+```
+
+### Goed
+
+```
+De kosten per lead waren deze week € 89 tegenover een gemiddelde van € 54, maar dat
+zijn 6 leads in een regenachtige week, en dat valt binnen de normale schommeling
+van dit account. Nog niets doen. Blijft het drie weken achter elkaar boven € 70,
+dan is het echt en grijpen we in.
+```
+
+---
+
+## Valkuil: het CSV-pad als achteruitgang behandelen
+
+**Waarom het telt:** De meeste ondernemers hebben geen advertentiekoppeling. Voelt het exportpad als een excuus, dan werkt de skill niet voor de meerderheid van de mensen die hem gebruiken.
+
+### Fout
+
+```
+Ik kan niet bij je advertentieaccount, dus ik kan alleen een beperkte beoordeling doen.
+```
+
+### Goed
+
+```
+Geen advertentiekoppeling op dit account, dus we werken vanuit je export: dezelfde
+analyse. Exporteer in je advertentieplatform de laatste 30 dagen als CSV,
+uitgesplitst per campagne. Stuur me dat bestand en je krijgt de lezing en de
+voorgestelde wijzigingen terug, met de precieze klikken voor elke wijziging.
 ```

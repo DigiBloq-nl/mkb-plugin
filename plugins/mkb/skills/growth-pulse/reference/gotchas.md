@@ -1,175 +1,178 @@
-# Gotchas
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Failure modes that produce confidently wrong growth advice. Owners move real budget off this pulse, so a plausible-sounding mistake here costs money.
+# Valkuilen
 
----
-
-## Gotcha: recommending more spend on a saturating channel
-
-**Why it matters:** Rising spend with rising cost per lead means the channel is running out of audience, not scaling. "It's working, spend more" is the single most expensive wrong call this skill can make.
-
-### Bad
-
-```
-Paid social drove 47 leads, up from 29. Recommend increasing budget 50%.
-```
-
-Spend went from USD 900 to USD 3,200 and cost per lead went from USD 31 to USD 68. Volume rose because spend rose. Efficiency collapsed.
-
-### Good
-
-```
-Paid-social volume is up but cost per lead rose from USD 31 to USD 68 as spend tripled.
-That's saturation, not scale. Hold budget flat and fix creative before adding
-more — another 50% of budget likely buys leads at USD 90.
-```
-
-Always check cost per lead against spend before recommending budget in either direction.
+Valkuilen die zelfverzekerd fout groeiadvies opleveren. Ondernemers verschuiven echt budget op basis van deze puls, dus een aannemelijk klinkende fout kost hier geld.
 
 ---
 
-## Gotcha: reporting CRM deal value as revenue
+## Valkuil: meer budget adviseren voor een kanaal dat verzadigt
 
-**Why it matters:** Weighted pipeline is a forecast. Presenting it next to real revenue, in the same format, makes it read as money in the bank.
+**Waarom het telt:** Stijgende uitgaven met stijgende kosten per lead betekenen dat het kanaal door zijn publiek heen raakt, niet dat het groeit. "Het werkt, geef meer uit" is de duurste foute keuze die deze skill kan maken.
 
-### Bad
-
-```
-Revenue — USD 214,000
-```
-
-Where USD 86,000 is invoices and USD 128,000 is open pipeline.
-
-### Good
+### Fout
 
 ```
-Revenue — USD 86,400 (invoiced)
-Pipeline — USD 128,000 open, weighted USD 41,000 (forecast, not booked)
+Betaalde social leverde 47 leads op, eerst 29. Advies: budget 50% verhogen.
 ```
 
-Label the forecast every time. Owners plan hiring off these numbers.
+De uitgaven gingen van € 900 naar € 3.200 en de kosten per lead van € 31 naar € 68. Het aantal steeg omdat de uitgaven stegen. De efficiëntie stortte in.
+
+### Goed
+
+```
+Het aantal leads uit betaalde social is gestegen, maar de kosten per lead gingen van
+€ 31 naar € 68 terwijl de uitgaven verdrievoudigden. Dat is verzadiging, geen groei.
+Houd het budget gelijk en verbeter eerst de creatie voordat je meer toevoegt: nog
+eens 50% budget koopt waarschijnlijk leads van € 90.
+```
+
+Vergelijk altijd de kosten per lead met de uitgaven voordat je budget in welke richting ook adviseert.
 
 ---
 
-## Gotcha: inventing attribution
+## Valkuil: dealwaarde uit het CRM als omzet melden
 
-**Why it matters:** When a campaign's revenue can't be traced, assigning it on a guess produces a return figure that looks authoritative and is fiction. Budgets move on these numbers.
+**Waarom het telt:** Een gewogen pijplijn is een verwachting. Presenteer je die naast echte omzet, in dezelfde vorm, dan leest het als geld op de bank.
 
-### Bad
-
-```
-Paid social return: 3.4x
-```
-
-Derived by assuming every new customer that month came from paid social.
-
-### Good
+### Fout
 
 ```
-Paid social: USD 3,200 spend, 47 leads at USD 18 each. Revenue attribution unavailable —
-the CRM isn't capturing source on closed deals. Cost per lead is solid; whether
-those leads convert is the open question. Turning on source tracking would
-answer it next month.
+Omzet: € 214.000
 ```
 
-An honest gap with a fix is more useful than a confident fake number.
+Waarvan € 86.000 facturen is en € 128.000 openstaande pijplijn.
+
+### Goed
+
+```
+Omzet: € 86.400 (gefactureerd)
+Pijplijn: € 128.000 open, gewogen € 41.000 (verwachting, niet geboekt)
+```
+
+Benoem de verwachting elke keer. Ondernemers plannen personeel op deze getallen.
 
 ---
 
-## Gotcha: the platform's numbers and the CRM's numbers disagree
+## Valkuil: toeschrijving verzinnen
 
-**Why it matters:** The ad platform will claim 60 conversions while the CRM shows 41 leads. This is normal — different attribution windows, different definitions. Picking whichever is flattering misleads.
+**Waarom het telt:** Is de omzet van een campagne niet te herleiden, dan geeft toekennen op de gok een rendementscijfer dat gezaghebbend oogt en verzonnen is. Budgetten verschuiven op deze getallen.
 
-### Bad
-
-Report 60, because it's the bigger number and it came from the ad platform.
-
-### Good
+### Fout
 
 ```
-The ad platform reports 60 conversions; the CRM received 41 leads with it as the source.
-The 19-lead gap is normal attribution difference. Using the CRM number, since
-that's what your team actually worked.
+Rendement betaalde social: 3,4x
 ```
 
-Report both, name the gap, and say which you used and why.
+Afgeleid door aan te nemen dat elke nieuwe klant die maand uit betaalde social kwam.
+
+### Goed
+
+```
+Betaalde social: € 3.200 uitgegeven, 47 leads voor € 18 per stuk. Omzettoeschrijving
+niet beschikbaar: het CRM legt de bron bij gewonnen deals niet vast. De kosten per
+lead zijn goed; of die leads klant worden, is de open vraag. Bronregistratie
+aanzetten beantwoordt dat volgende maand.
+```
+
+Een eerlijk gat met een oplossing is nuttiger dan een zelfverzekerd nepgetal.
 
 ---
 
-## Gotcha: one product carrying the entire trend
+## Valkuil: de getallen van het platform en van het CRM verschillen
 
-**Why it matters:** "Revenue up 12%" reads as broad health. If one SKU accounts for all of it and the other nine are flat or down, the business is more fragile than the headline suggests.
+**Waarom het telt:** Het advertentieplatform claimt 60 conversies terwijl het CRM 41 leads toont. Dat is normaal: andere toeschrijvingsvensters, andere definities. Het vleiendste getal kiezen misleidt.
 
-### Bad
+### Fout
 
-```
-Revenue up 12%. Growth engine is healthy.
-```
+60 melden, omdat dat het grootste getal is en het van het advertentieplatform kwam.
 
-### Good
+### Goed
 
 ```
-Revenue up 12%, but entirely from one product — the summer bundle, up USD 9,800.
-Every other product is flat or down. The headline is real; the breadth isn't.
+Het advertentieplatform meldt 60 conversies; het CRM ontving 41 leads met dat platform
+als bron. Het verschil van 19 leads is een normaal toeschrijvingsverschil. Ik gebruik
+het CRM-getal, want daarmee heeft je team echt gewerkt.
 ```
 
-Always check whether the trend survives removing the top mover.
+Meld beide, benoem het verschil en zeg welk je gebruikte en waarom.
 
 ---
 
-## Gotcha: burying the funnel drop-off
+## Valkuil: één product draagt de hele lijn
 
-**Why it matters:** The stage where the funnel loses the most is usually the highest-value finding available, and it is almost always cheaper to fix than any new campaign. It gets buried because it isn't a headline number.
+**Waarom het telt:** "Omzet 12% hoger" leest als brede gezondheid. Komt het allemaal uit één SKU en zijn de andere negen gelijk of lager, dan is het bedrijf kwetsbaarder dan de kop doet vermoeden.
 
-### Bad
+### Fout
 
-Lead with revenue and channel mix. Mention stage conversion in a bullet halfway down.
+```
+Omzet 12% hoger. De groeimotor is gezond.
+```
 
-### Good
+### Goed
 
-If one stage is losing more than 70% of what enters it, that is the headline sentence of the whole pulse, regardless of what revenue did.
+```
+Omzet 12% hoger, maar volledig uit één product: de zomerbundel, € 9.800 hoger.
+Elk ander product is gelijk of lager. De kop klopt; de breedte niet.
+```
+
+Kijk altijd of de lijn overeind blijft als je de grootste stijger weglaat.
 
 ---
 
-## Gotcha: manufacturing three actions on a quiet month
+## Valkuil: de uitval in de trechter wegstoppen
 
-**Why it matters:** If every pulse produces three urgent actions, the owner learns the actions are filler and stops reading them. The credibility of the recommendation is the asset.
+**Waarom het telt:** De fase waar de trechter het meest verliest, is meestal de waardevolste bevinding die er is, en bijna altijd goedkoper op te lossen dan welke nieuwe campagne ook. Ze raakt ondergesneeuwd omdat het geen kopgetal is.
 
-### Bad
+### Fout
+
+Beginnen met omzet en kanaalverdeling. De conversie per fase noemen in een opsommingsteken halverwege.
+
+### Goed
+
+Verliest één fase meer dan 70% van wat erin komt, dan is dat de openingszin van de hele puls, wat de omzet ook deed.
+
+---
+
+## Valkuil: drie acties verzinnen in een rustige maand
+
+**Waarom het telt:** Levert elke puls drie dringende acties op, dan leert de ondernemer dat de acties opvulling zijn en leest hij ze niet meer. De geloofwaardigheid van het advies is het kapitaal.
+
+### Fout
 
 ```
-1. Consider testing a new ad channel.
-2. Review your pricing.
-3. Think about a referral program.
+1. Overweeg een nieuw advertentiekanaal te testen.
+2. Kijk nog eens naar je prijzen.
+3. Denk na over een aanbevelingsprogramma.
 ```
 
-Generic, unprompted by any number in the pulse.
+Algemeen, door geen enkel getal in de puls ingegeven.
 
-### Good
+### Goed
 
 ```
-1. Nothing urgent this week. The engine is steady.
-   The one thing worth watching: referral share has grown three months running
-   with no effort behind it. Worth a deliberate test next month.
+1. Deze week niets dringends. De motor draait stabiel.
+   Het enige wat het volgen waard is: het aandeel aanbevelingen groeide drie maanden
+   op rij zonder inspanning erachter. Volgende maand de moeite waard voor een bewuste test.
 ```
 
 ---
 
-## Gotcha: marketing vocabulary the owner doesn't use
+## Valkuil: marketingjargon dat de ondernemer niet gebruikt
 
-**Why it matters:** This audience is owner-operators, often the entire marketing department. Funnel-speak makes the pulse feel like it was written for someone else.
+**Waarom het telt:** Deze doelgroep bestaat uit ondernemers die vaak zelf de hele marketingafdeling zijn. Trechtertaal laat de puls voelen alsof hij voor iemand anders geschreven is.
 
-### Bad
-
-```
-Top-of-funnel velocity improved while MQL-to-SQL conversion degraded.
-```
-
-### Good
+### Fout
 
 ```
-More new leads came in than last month, but fewer of them turned into real
-opportunities.
+De snelheid bovenin de trechter verbeterde terwijl de MQL-naar-SQL-conversie verslechterde.
 ```
 
-Same finding. One of them gets acted on.
+### Goed
+
+```
+Er kwamen meer nieuwe leads binnen dan vorige maand, maar minder daarvan werden een
+echte kans.
+```
+
+Dezelfde bevinding. Met één ervan gaat de ondernemer aan de slag.

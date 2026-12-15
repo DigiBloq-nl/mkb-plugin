@@ -1,61 +1,63 @@
-# HubSpot Campaign Staging Reference
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Requires: **HubSpot Marketing Hub Professional** (or higher).  
-Base URL: `https://api.hubapi.com`  
-Auth: Bearer token (OAuth 2.0 or private app token).
+# Naslag campagnes klaarzetten in HubSpot
 
----
-
-## Table of contents
-
-1. [Tier check](#tier-check)
-2. [Create a campaign](#create-a-campaign)
-3. [Create a social post](#create-a-social-post)
-4. [Verify the scheduled queue](#verify-the-scheduled-queue)
-5. [CSV fallback (non-Professional users)](#csv-fallback-non-professional-users)
-6. [Field reference](#field-reference)
+Vereist: **HubSpot Marketing Hub Professional** (of hoger).  
+Basis-URL: `https://api.hubapi.com`  
+Authenticatie: Bearer-token (OAuth 2.0 of token van een private app).
 
 ---
 
-## Tier check
+## Inhoud
 
-If you're unsure whether the user has Marketing Hub Professional:
+1. [Abonnement controleren](#abonnement-controleren)
+2. [Een campagne aanmaken](#een-campagne-aanmaken)
+3. [Een socialmediabericht aanmaken](#een-socialmediabericht-aanmaken)
+4. [De ingeplande wachtrij controleren](#de-ingeplande-wachtrij-controleren)
+5. [CSV-uitweg (zonder Professional)](#csv-uitweg-zonder-professional)
+6. [Veldenoverzicht](#veldenoverzicht)
+
+---
+
+## Abonnement controleren
+
+Weet je niet zeker of de gebruiker Marketing Hub Professional heeft:
 
 ```
 GET /crm/v3/objects/companies?limit=1
 ```
 
-Check the `subscriptionType` on the account. If the API returns a 403 on
-social endpoints, tell the user: "HubSpot campaign staging requires Marketing
-Hub Professional. Your current plan doesn't include it. I can export a
-scheduling CSV instead — would that work?"
+Kijk naar het `subscriptionType` van het account. Geeft de API een 403 op de
+social-eindpunten, zeg dan tegen de gebruiker: "Campagnes klaarzetten in HubSpot
+vraagt Marketing Hub Professional. Je huidige abonnement heeft dat niet. Ik kan
+in plaats daarvan een CSV met de planning maken. Is dat goed?"
 
 ---
 
-## Create a campaign
+## Een campagne aanmaken
 
 ```
 POST /marketing/v3/campaigns
 {
-  "name": "Summer Sale 2026 — Social",
+  "name": "Zomeractie 2026: social",
   "startDate": "2026-06-01",
   "endDate":   "2026-06-30",
-  "currencyCode": "<Currency from the Business context block, e.g. AUD>",
+  "currencyCode": "<valuta uit het blok met bedrijfsgegevens, bijvoorbeeld EUR>",
   "utm": {
     "source": "social",
     "medium": "owned",
-    "campaign": "summer-sale-2026"
+    "campaign": "zomeractie-2026"
   }
 }
 ```
 
-Response: `{ "id": "<campaign_id>", ... }` — save this for social post association.
+Antwoord: `{ "id": "<campaign_id>", ... }`; bewaar dit om socialmediaberichten aan te koppelen.
 
 ---
 
-## Create a social post
+## Een socialmediabericht aanmaken
 
-One call per calendar row. Stage as `SCHEDULED`, never `PUBLISHED`.
+Eén aanroep per planningsregel. Klaarzetten als `SCHEDULED`, nooit als `PUBLISHED`.
 
 ```
 POST /marketing/v3/social/posts
@@ -65,7 +67,7 @@ POST /marketing/v3/social/posts
   "content": {
     "body": "<approved caption text>"
   },
-  "scheduledAt": "2026-06-03T10:00:00Z",
+  "scheduledAt": "2026-06-03T10:00:00+02:00",
   "attachments": [
     {
       "url": "<canva_export_png_url>"
@@ -75,63 +77,65 @@ POST /marketing/v3/social/posts
 }
 ```
 
-**`channelId`** — the HubSpot Social account ID (not the platform name).
-Retrieve connected accounts:
+**`channelId`**: het HubSpot Social-account-ID (niet de naam van het platform).
+Gekoppelde accounts opvragen:
 ```
 GET /marketing/v3/social/channels
 ```
-Match by `type` (`INSTAGRAM`, `FACEBOOK`, `TWITTER`, `LINKEDIN`) and use the `id` field.
+Koppel op `type` (`INSTAGRAM`, `FACEBOOK`, `TWITTER`, `LINKEDIN`) en gebruik het veld `id`.
 
-**`scheduledAt`** — must be in the future (relative to the time of the API
-call). Use noon local time for the owner's timezone unless they specify
-otherwise.
+**`scheduledAt`**: moet in de toekomst liggen (ten opzichte van het moment van
+de API-aanroep). Gebruik 12:00 uur lokale tijd van de ondernemer (standaard
+Europe/Amsterdam) tenzij hij iets anders opgeeft, en neem de tijdzoneverschuiving
+op (zomertijd +02:00, wintertijd +01:00).
 
 ---
 
-## Verify the scheduled queue
+## De ingeplande wachtrij controleren
 
-After staging all posts:
+Na het klaarzetten van alle berichten:
 
 ```
 GET /marketing/v3/social/posts?status=SCHEDULED&campaignId=<campaign_id>
 ```
 
-Surface results in a table: date, channel, first 60 chars of caption, status.
-Provide the direct HubSpot campaign URL:
+Toon de resultaten in een tabel: datum, kanaal, eerste 60 tekens van het bijschrift, status.
+Geef de directe URL van de campagne in HubSpot:
 `https://app.hubspot.com/content/{portalId}/social/campaigns/{campaign_id}`
 
-Tell the user: "Posts are scheduled and will publish automatically. You can
-cancel or edit any post in HubSpot before the send time."
+Zeg tegen de gebruiker: "De berichten zijn ingepland en worden automatisch
+gepubliceerd. Je kunt elk bericht vóór het verzendmoment in HubSpot annuleren of aanpassen."
 
 ---
 
-## CSV fallback (non-Professional users)
+## CSV-uitweg (zonder Professional)
 
-When HubSpot staging is not available, export a CSV the user can import into
-Buffer, Later, or their scheduler of choice.
+Is klaarzetten in HubSpot niet beschikbaar, exporteer dan een CSV die de gebruiker
+kan importeren in Buffer, Later of de planner van zijn keuze.
 
-Column headers:
+Kolomkoppen:
 ```
 Date,Time,Channel,Caption,ImageURL,Status
 ```
 
-Example row:
+Voorbeeldregel:
 ```
-2026-06-03,10:00 AM CDT,Instagram,"Summer Sale: 30% off candles ☀️ ...",https://canva.com/export/...,Scheduled
+2026-06-03,10:00 CEST,Instagram,"Zomeractie: 30% korting op kaarsen ☀️ ...",https://canva.com/export/...,Scheduled
 ```
 
-Tell the user: "I've prepared a scheduling CSV since your HubSpot plan doesn't
-include social staging. You can import this into Buffer or Later. [file path]"
+Zeg tegen de gebruiker: "Ik heb een CSV met de planning gemaakt, omdat je
+HubSpot-abonnement geen klaarzetten van socialmediaberichten heeft. Je kunt hem
+importeren in Buffer of Later. [bestandspad]"
 
 ---
 
-## Field reference
+## Veldenoverzicht
 
-| Field | Type | Notes |
+| Veld | Type | Opmerkingen |
 |-------|------|-------|
-| `campaignId` | string | UUID from campaign creation |
-| `channelId` | string | From `GET /social/channels` |
-| `content.body` | string | Caption text; max 2,000 chars |
-| `scheduledAt` | ISO 8601 | Must be future time; include timezone offset |
-| `attachments[].url` | string | Public URL (Canva export URL works) |
-| `status` | enum | Always `"SCHEDULED"` — never `"PUBLISHED"` |
+| `campaignId` | string | UUID uit het aanmaken van de campagne |
+| `channelId` | string | Uit `GET /social/channels` |
+| `content.body` | string | Bijschrift; maximaal 2.000 tekens |
+| `scheduledAt` | ISO 8601 | Moet in de toekomst liggen; neem de tijdzoneverschuiving op |
+| `attachments[].url` | string | Openbare URL (een Canva-export-URL werkt) |
+| `status` | enum | Altijd `"SCHEDULED"`, nooit `"PUBLISHED"` |

@@ -1,164 +1,170 @@
-# Gotchas — review-reputation
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-## Gotcha: Posting a public response without approval
+# Valkuilen: review-reputation
 
-**Why it matters:** A review response is permanent, public, and attributed to
-the owner by name. It is read by every future customer who finds the review.
-There is no version of "we'll fix it next run" that undoes it.
+## Valkuil: een openbaar antwoord plaatsen zonder goedkeuring
 
-### ✗ Bad
+**Waarom het telt:** Een antwoord op een review is blijvend, openbaar en staat op
+naam van de ondernemer. Elke toekomstige klant die de review vindt, leest het.
+"We lossen het de volgende keer op" maakt het niet ongedaan.
 
-Draft eight responses, post them all, then show the owner what went out.
+### ✗ Fout
 
-### ✓ Good
+Acht antwoorden schrijven, ze allemaal plaatsen en de ondernemer daarna laten zien
+wat er uitging.
 
-Present each draft next to the review it answers and get a yes on that one
-before posting it. Approve one at a time — a batch approval on eight public
-responses is how the wrong one goes live.
+### ✓ Goed
 
----
-
-## Gotcha: Blending rating averages across platforms
-
-**Why it matters:** Google's 4.3 and Yelp's 4.0 describe different populations
-of reviewers. An average of the two is a number that exists nowhere, and the
-owner will repeat it to a customer or put it on a truck.
-
-### ✗ Bad
-
-> Your overall rating is 4.2 across 45 reviews.
-
-### ✓ Good
-
-> Google: 4.3 (34 reviews), down from 4.6 last quarter.
-> Yelp: 4.0 (11 visible). Different reviewer pools — not averaged.
+Toon elk concept naast de review die het beantwoordt en krijg een ja op dat ene
+voordat je het plaatst. Eén voor één goedkeuren: een goedkeuring in één keer voor
+acht openbare antwoorden is hoe de verkeerde live gaat.
 
 ---
 
-## Gotcha: Treating a partial web scrape as a complete pull
+## Valkuil: scores van verschillende platforms middelen
 
-**Why it matters:** Public review pages paginate, truncate, and reorder. A
-report built on the first page reads as the whole picture, so the owner
-concludes there are no new complaints when there are three on page two.
+**Waarom het telt:** Een 4,3 op Google en een 7,9 op Kiyoh beschrijven verschillende
+groepen reviewers, en Kiyoh gebruikt een schaal van 10. Een gemiddelde van de twee
+is een getal dat nergens bestaat, en de ondernemer herhaalt het tegen een klant of
+zet het op zijn bus.
 
-### ✗ Bad
+### ✗ Fout
 
-> Yelp reviews: 6
+> Je totale score is 4,2 over 45 reviews.
 
-### ✓ Good
+### ✓ Goed
 
-> Yelp (web, partial): 6 — page shows most recent only
-
-Then ask for an export once. It takes the owner two minutes and fixes every
-run afterward.
-
----
-
-## Gotcha: Ranking quiet customers by silence alone
-
-**Why it matters:** A list sorted by longest gap fills with annual customers
-who are perfectly happy and one-time buyers who were never coming back. The
-owner works the top of the list, finds it worthless, and stops using it.
-
-### ✗ Bad
-
-Sort every customer by days since last order and hand over 200 names.
-
-### ✓ Good
-
-Measure each customer against their own median interval, then rank by past
-value. Fifteen names the owner will actually call beats two hundred they
-won't. Put anyone who left a bad review and then went quiet at the top
-regardless of value — they said what was wrong and left anyway.
+> Google: 4,3 (34 reviews), vorig kwartaal 4,6.
+> Kiyoh: 7,9 (11 zichtbaar). Andere groepen reviewers en een andere schaal; niet gemiddeld.
 
 ---
 
-## Gotcha: Offering a discount the owner never authorized
+## Valkuil: een gedeeltelijke ophaling van het web als volledig behandelen
 
-**Why it matters:** A win-back message that promises 20% off is a commitment
-the owner has to honor once it lands. Drafting it before asking turns a churn
-problem into a margin problem, and the owner finds out when the customer
-redeems it.
+**Waarom het telt:** Openbare reviewpagina's pagineren, kappen af en wisselen de
+volgorde. Een rapport op basis van de eerste pagina leest als het hele beeld, dus
+de ondernemer concludeert dat er geen nieuwe klachten zijn terwijl er op pagina
+twee drie staan.
 
-### ✗ Bad
+### ✗ Fout
 
-> Hi Dana — we've missed you. Here's 20% off your next service.
+> Kiyoh-reviews: 6
 
-Nobody agreed to 20%.
+### ✓ Goed
 
-### ✓ Good
+> Kiyoh (web, gedeeltelijk): 6, pagina toont alleen de meest recente
 
-Ask what is on the table before drafting: an offer, a plain note, or a call
-from the owner. Draft only inside that answer, and say plainly when a call
-beats a coupon — an email to someone who spent USD 9,000 reads as a mailing list.
-
----
-
-## Gotcha: Arguing with a reviewer in public
-
-**Why it matters:** The audience is not the reviewer. It is the next customer
-reading the exchange, deciding how this business behaves when provoked. A
-correct, well-evidenced rebuttal still loses that reader.
-
-### ✗ Bad
-
-> Our records show the technician arrived within the scheduled window and our
-> policy clearly states parts orders take 5-7 business days.
-
-### ✓ Good
-
-Correct one factual point, offer a real contact route, and stop. Under 60
-words. If the review breaks platform rules, explain the removal path to the
-owner honestly — including that most requests are declined — rather than
-promising it will come down.
+Vraag daarna één keer om een export. Dat kost de ondernemer een paar minuten en
+verbetert elke volgende run.
 
 ---
 
-## Gotcha: PayPal rate limits on dispute queries
+## Valkuil: stille klanten alleen op stilte rangschikken
 
-**Why it matters:** PayPal's disputes API throttles aggressively on date windows with many disputes. Silent retries burn the user's time with no feedback.
+**Waarom het telt:** Een lijst gesorteerd op de langste tussenpoos loopt vol met
+jaarklanten die prima tevreden zijn en eenmalige kopers die nooit terug zouden
+komen. De ondernemer werkt de bovenkant af, vindt er niets aan en stopt ermee.
 
-### ✗ Bad
-Retry 3× automatically with no feedback. User sees a spinner for 30+ seconds before an error.
+### ✗ Fout
 
-### ✓ Good
-On the first rate-limit error, skip PayPal, add `PayPal: rate-limited — not included` to the Sources section, and continue with the remaining connectors. Mention that the user can try again with a narrower date window.
+Elke klant sorteren op dagen sinds de laatste bestelling en 200 namen overhandigen.
 
----
+### ✓ Goed
 
-## Gotcha: Verbatim quotes paraphrased or summarized
-
-**Why it matters:** The owner needs to see the actual customer words — not Claude's interpretation. Paraphrase destroys the credibility of the report.
-
-### ✗ Bad
-**Theme: Slow shipping** (8 signals)
-> Customers reported that deliveries arrived later than expected.
-
-### ✓ Good
-**Theme: Slow shipping** (8 signals)
-> "Ordered 2 weeks ago and still nothing — this is unacceptable." — [Gmail]
-> "Package was 10 days late and support never responded." — [Zoho Desk]
+Meet elke klant tegen zijn eigen mediane tussenpoos en rangschik daarna op eerdere
+waarde. Vijftien namen die de ondernemer echt belt, zijn beter dan tweehonderd die
+hij niet belt. Zet iedereen die een slechte review gaf en daarna stil werd bovenaan,
+ongeacht de waarde: ze zeiden wat er mis was en vertrokken toch.
 
 ---
 
-## Gotcha: HubSpot returning 0 tickets treated as an error
+## Valkuil: een korting aanbieden waar de ondernemer nooit toestemming voor gaf
 
-**Why it matters:** Test portals and new accounts legitimately have 0 tickets. Surfacing a warning creates noise and erodes trust.
+**Waarom het telt:** Een terugwinbericht dat 20% korting belooft, is een toezegging
+die de ondernemer moet nakomen zodra het binnen is. Het schrijven voordat je het
+vraagt, maakt van een probleem met klantverlies een probleem met marge, en de
+ondernemer merkt het pas als de klant de korting gebruikt.
 
-### ✗ Bad
-> ⚠️ HubSpot returned 0 tickets. Check your connection or permissions.
+### ✗ Fout
 
-### ✓ Good
-Record `HubSpot tickets: 0` in the Sources section and continue. Only flag a connector issue if authentication itself fails.
+> Hoi Dana, we hebben je gemist. Hier is 20% korting op je volgende beurt.
+
+Niemand heeft met 20% ingestemd.
+
+### ✓ Goed
+
+Vraag vóór het schrijven wat er op tafel ligt: een aanbod, een gewoon berichtje of
+een telefoontje van de ondernemer. Schrijf alleen binnen dat antwoord, en zeg
+eerlijk wanneer een telefoontje beter is dan een kortingscode: een mail aan iemand
+die € 9.000 heeft uitgegeven, leest als een mailinglijst.
 
 ---
 
-## Gotcha: Gmail keyword list too narrow
+## Valkuil: in het openbaar in discussie gaan met een reviewer
 
-**Why it matters:** Customers don't use standard complaint keywords. A 1-star experience often surfaces as "took forever" or "never again," not "disappointed."
+**Waarom het telt:** Het publiek is niet de reviewer. Het is de volgende klant die
+de wisseling leest en beoordeelt hoe dit bedrijf zich gedraagt als het wordt
+uitgedaagd. Een juiste, goed onderbouwde weerlegging verliest die lezer nog steeds.
 
-### ✗ Bad
-Search only for: `refund cancel unhappy`
+### ✗ Fout
 
-### ✓ Good
-Use the full seed list in `sources.md`, which includes phrasings like "took forever" and "never again." Let theme extraction filter signal from noise — over-inclusion is cheaper than a missed theme.
+> Volgens onze gegevens was de monteur binnen het afgesproken tijdvak aanwezig, en
+> onze voorwaarden vermelden duidelijk dat onderdelen 5 tot 7 werkdagen duren.
+
+### ✓ Goed
+
+Corrigeer één feitelijk punt, bied een echte contactroute en stop. Onder de 60
+woorden. Overtreedt de review de regels van het platform, leg de ondernemer dan
+eerlijk de route naar verwijdering uit, inclusief dat de meeste verzoeken worden
+afgewezen, in plaats van te beloven dat hij verdwijnt.
+
+---
+
+## Valkuil: limieten van PayPal bij het opvragen van geschillen
+
+**Waarom het telt:** De API voor geschillen van PayPal remt flink af bij periodes met veel geschillen. Stilletjes opnieuw proberen kost de gebruiker tijd zonder terugkoppeling.
+
+### ✗ Fout
+Automatisch 3× opnieuw proberen zonder terugkoppeling. De gebruiker ziet 30 seconden of langer een wachticoon voordat er een fout komt.
+
+### ✓ Goed
+Sla PayPal bij de eerste limietfout over, zet `PayPal: afgeremd, niet meegenomen` bij Bronnen en ga door met de andere koppelingen. Vermeld dat de gebruiker het opnieuw kan proberen met een smallere periode.
+
+---
+
+## Valkuil: letterlijke citaten geparafraseerd of samengevat
+
+**Waarom het telt:** De ondernemer moet de echte woorden van de klant zien, niet de interpretatie van Claude. Parafraseren vernietigt de geloofwaardigheid van het rapport.
+
+### ✗ Fout
+**Thema: trage levering** (8 signalen)
+> Klanten meldden dat bestellingen later binnenkwamen dan verwacht.
+
+### ✓ Goed
+**Thema: trage levering** (8 signalen)
+> "Twee weken geleden besteld en nog steeds niets, dit is onacceptabel." [Gmail]
+> "Pakket was 10 dagen te laat en de klantenservice reageerde nooit." [Zoho Desk]
+
+---
+
+## Valkuil: HubSpot met 0 tickets behandeld als fout
+
+**Waarom het telt:** Testportalen en nieuwe accounts hebben terecht 0 tickets. Een waarschuwing tonen geeft ruis en ondermijnt het vertrouwen.
+
+### ✗ Fout
+> ⚠️ HubSpot gaf 0 tickets. Controleer je koppeling of rechten.
+
+### ✓ Goed
+Noteer `HubSpot-tickets: 0` bij Bronnen en ga door. Meld alleen een probleem met de koppeling als de authenticatie zelf mislukt.
+
+---
+
+## Valkuil: te smalle lijst trefwoorden voor Gmail
+
+**Waarom het telt:** Klanten gebruiken geen standaard klachtwoorden. Een ervaring van één ster verschijnt vaak als "duurde eeuwen" of "nooit meer", niet als "teleurgesteld".
+
+### ✗ Fout
+Alleen zoeken op: `terugbetalen annuleren ontevreden`
+
+### ✓ Goed
+Gebruik de volledige beginlijst in `sources.md`, met formuleringen als "duurde eeuwen" en "nooit meer", in het Nederlands en het Engels. Laat het eruit halen van thema's het signaal van de ruis scheiden: te veel meenemen is goedkoper dan een gemist thema.

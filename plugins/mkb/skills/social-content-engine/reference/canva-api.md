@@ -1,125 +1,129 @@
-# Canva Connect API Reference
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Base URL: `https://api.canva.com/rest/v1`  
-Auth: Bearer token (OAuth 2.0). Scopes needed: `design:content:read`, `design:content:write`, `asset:read`, `asset:write`, `brandtemplate:content:read` (Enterprise only).
+# Naslag Canva Connect API
 
----
-
-## Table of contents
-
-1. [Tier requirements](#tier-requirements)
-2. [Brand templates (Enterprise)](#brand-templates-enterprise)
-3. [Autofill (Enterprise)](#autofill-enterprise)
-4. [Design copy (Pro/Teams)](#design-copy-proteams)
-5. [Asset upload](#asset-upload)
-6. [Export](#export)
-7. [Error codes](#error-codes)
+Basis-URL: `https://api.canva.com/rest/v1`  
+Authenticatie: Bearer-token (OAuth 2.0). Benodigde scopes: `design:content:read`, `design:content:write`, `asset:read`, `asset:write`, `brandtemplate:content:read` (alleen Enterprise).
 
 ---
 
-## Tier requirements
+## Inhoud
 
-| Feature | Free | Pro | Teams | Enterprise |
+1. [Vereisten per abonnement](#vereisten-per-abonnement)
+2. [Merksjablonen (Enterprise)](#merksjablonen-enterprise)
+3. [Automatisch invullen (Enterprise)](#automatisch-invullen-enterprise)
+4. [Ontwerp kopiëren (Pro/Teams)](#ontwerp-kopiëren-proteams)
+5. [Beeld uploaden](#beeld-uploaden)
+6. [Exporteren](#exporteren)
+7. [Foutcodes](#foutcodes)
+
+---
+
+## Vereisten per abonnement
+
+| Functie | Free | Pro | Teams | Enterprise |
 |---------|------|-----|-------|------------|
-| Create designs | ✓ | ✓ | ✓ | ✓ |
-| List own designs | ✓ | ✓ | ✓ | ✓ |
-| Brand templates (read) | — | — | — | ✓ |
-| Autofill brand templates | — | — | — | ✓ |
-| Asset upload (brand kit) | — | — | — | ✓ |
-| Asset upload (user) | — | ✓ | ✓ | ✓ |
+| Ontwerpen maken | ✓ | ✓ | ✓ | ✓ |
+| Eigen ontwerpen opvragen | ✓ | ✓ | ✓ | ✓ |
+| Merksjablonen (lezen) | nee | nee | nee | ✓ |
+| Merksjablonen automatisch invullen | nee | nee | nee | ✓ |
+| Beeld uploaden (merkset) | nee | nee | nee | ✓ |
+| Beeld uploaden (gebruiker) | nee | ✓ | ✓ | ✓ |
+
+Canva past abonnementen en functies soms aan; controleer bij twijfel wat het account van de ondernemer werkelijk toestaat.
 
 ---
 
-## Brand templates (Enterprise)
+## Merksjablonen (Enterprise)
 
-**List brand templates:**
+**Merksjablonen opvragen:**
 ```
 GET /brand-templates?query={keyword}&ownership=organization
 ```
-Response fields of interest:
-- `id` — pass this to autofill
-- `title` — human-readable name
-- `thumbnail.url` — preview image
-- `dataset[].label` — autofill field labels (e.g., "Headline", "ProductName")
+Relevante velden in het antwoord:
+- `id`: geef dit door aan het automatisch invullen
+- `title`: leesbare naam
+- `thumbnail.url`: voorbeeldafbeelding
+- `dataset[].label`: namen van de invulvelden (bijvoorbeeld "Headline", "ProductName")
 
-Filter by `title` contains the asset type keyword (e.g., "square post", "story", "email header").
+Filter op een `title` die het trefwoord voor de soort beeld bevat (bijvoorbeeld "square post", "story", "email header", of de Nederlandse naam die de ondernemer gebruikt).
 
 ---
 
-## Autofill (Enterprise)
+## Automatisch invullen (Enterprise)
 
-Populates a brand template's variable fields and creates a new design:
+Vult de variabele velden van een merksjabloon en maakt een nieuw ontwerp:
 
 ```
 POST /autofills
 {
   "brand_template_id": "<template_id>",
-  "title": "Summer Sale — Post 1",
+  "title": "Zomeractie: bericht 1",
   "data": {
-    "Headline": { "type": "text", "text": "Summer Sale: 30% off candles" },
+    "Headline": { "type": "text", "text": "Zomeractie: 30% korting op kaarsen" },
     "ProductImage": { "type": "image", "asset_id": "<uploaded_asset_id>" }
   }
 }
 ```
 
-Response: `{ "job": { "id": "<job_id>", "status": "queued" } }`
+Antwoord: `{ "job": { "id": "<job_id>", "status": "queued" } }`
 
-Poll `GET /autofills/{job_id}` until `status == "success"`. The response
-includes `result.design.id` — use this for export.
-
----
-
-## Design copy (Pro/Teams)
-
-There is no direct "copy template" endpoint for Pro/Teams users. Workflow:
-
-1. `GET /designs?ownership=any&query={template name}` — list designs by name
-2. Show top 3 to user; get confirmation
-3. `POST /designs` with `asset_type` to create a blank design of the right
-   dimensions, then describe what the user needs to update manually in Canva.
-
-Pro/Teams asset generation is semi-manual: Claude creates the design shell and
-populates what the API allows; the user applies brand-specific edits in Canva
-and returns the design ID for export.
+Vraag `GET /autofills/{job_id}` op tot `status == "success"`. Het antwoord
+bevat `result.design.id`; gebruik dat voor de export.
 
 ---
 
-## Asset upload
+## Ontwerp kopiëren (Pro/Teams)
 
-Use when the brief references product photos stored on the user's Desktop or
-file system.
+Er is voor Pro/Teams-gebruikers geen direct eindpunt "sjabloon kopiëren". Werkwijze:
 
-**Step 1 — Initialize upload:**
+1. `GET /designs?ownership=any&query={template name}`: ontwerpen op naam opvragen
+2. Toon de beste 3 aan de gebruiker; laat er één bevestigen
+3. `POST /designs` met `asset_type` om een leeg ontwerp van de juiste
+   afmetingen te maken, en beschrijf daarna wat de gebruiker met de hand in Canva moet aanpassen.
+
+Beeld maken bij Pro/Teams is half handwerk: Claude maakt het ontwerp aan en
+vult wat de API toestaat; de gebruiker doet de merkspecifieke aanpassingen in Canva
+en geeft het ontwerp-ID terug voor de export.
+
+---
+
+## Beeld uploaden
+
+Gebruik dit als de briefing verwijst naar productfoto's op het bureaublad of
+in het bestandssysteem van de gebruiker.
+
+**Stap 1: upload starten:**
 ```
 POST /asset-uploads
 { "name_base64": "<base64(filename)>", "types": ["image/jpeg"] }
 ```
-Response: `{ "job": { "id": "<job_id>" }, "upload_url": "<presigned_s3_url>" }` 
+Antwoord: `{ "job": { "id": "<job_id>" }, "upload_url": "<presigned_s3_url>" }` 
 
-**Step 2 — Upload file:**
+**Stap 2: bestand uploaden:**
 ```
 PUT <upload_url>
 Content-Type: image/jpeg
 Body: <raw file bytes>
 ```
 
-**Step 3 — Poll until ready:**
-`GET /asset-uploads/{job_id}` → wait for `status == "success"` → capture `asset.id`.
+**Stap 3: opvragen tot het klaar is:**
+`GET /asset-uploads/{job_id}` → wacht op `status == "success"` → leg `asset.id` vast.
 
-Maximum file size: 100 MB. Supported types: `image/jpeg`, `image/png`, `image/webp`.
+Maximale bestandsgrootte: 100 MB. Ondersteunde typen: `image/jpeg`, `image/png`, `image/webp`.
 
 ---
 
-## Export
+## Exporteren
 
-**Why export every design:** the autofill response thumbnail returned at
-`design.canva.ai/...` is a short-lived authenticated CDN URL — it expires
-within minutes and renders as a broken "Show Image" placeholder if embedded
-in a markdown image after expiry. The `POST /exports` output is a
-**permanent URL** that's safe to embed in chat previews, attach to HubSpot
-posts, and share with the owner.
+**Waarom elk ontwerp exporteren:** de miniatuur uit het invulantwoord op
+`design.canva.ai/...` is een kortlevende, geauthenticeerde CDN-URL: hij verloopt
+binnen minuten en wordt een kapotte "Show Image"-plek als hij na het verlopen
+als markdown-afbeelding is ingevoegd. De uitvoer van `POST /exports` is een
+**vaste URL** die veilig is om in voorbeelden in de chat te tonen, aan
+HubSpot-berichten te hangen en met de ondernemer te delen.
 
-Always export each design after generation, before showing previews.
+Exporteer elk ontwerp altijd na het maken, voordat je voorbeelden toont.
 
 ```
 POST /exports
@@ -133,76 +137,76 @@ POST /exports
 }
 ```
 
-Poll `GET /exports/{job_id}` until `status == "success"`. Response includes
-`urls[]` — use `urls[0]` as the preview link and HubSpot attachment URL.
+Vraag `GET /exports/{job_id}` op tot `status == "success"`. Het antwoord bevat
+`urls[]`; gebruik `urls[0]` als voorbeeldlink en als bijlage-URL voor HubSpot.
 
-**Canva MCP equivalents** (when using Cowork's Canva connector instead of
-direct REST):
+**Canva MCP-tegenhangers** (als je de Canva-koppeling van Cowork gebruikt in
+plaats van rechtstreeks REST):
 
-| Need | MCP tool | Returns |
+| Nodig | MCP-tool | Geeft terug |
 |------|---------|---------|
-| Permanent preview URL | `export-design` | Permanent download URL (safe to embed) |
-| Per-page thumbnail (more stable than autofill response, not permanent) | `get-design-thumbnail` | Page thumbnail URL |
-| Design metadata only | `get-design` | Title, owner, page count, thumbnail |
-| Upload from owner's machine | `upload-asset-from-url` | `asset_id` (one URL per call) |
+| Vaste voorbeeld-URL | `export-design` | Vaste download-URL (veilig om in te voegen) |
+| Miniatuur per pagina (stabieler dan het invulantwoord, niet vast) | `get-design-thumbnail` | URL van de paginaminiatuur |
+| Alleen ontwerpgegevens | `get-design` | Titel, eigenaar, aantal pagina's, miniatuur |
+| Uploaden vanaf de computer van de ondernemer | `upload-asset-from-url` | `asset_id` (één URL per aanroep) |
 
-**Format guidance by channel:**
+**Formaat per kanaal:**
 
-| Channel | Type | Dimensions |
+| Kanaal | Type | Afmetingen |
 |---------|------|-----------|
-| Instagram feed | `png` | 1080×1080 (square) |
-| Instagram story / Reels cover | `png` | 1080×1920 |
-| Facebook feed | `png` | 1200×630 |
-| Email header | `png` | 600×200 |
+| Instagram-tijdlijn | `png` | 1080×1080 (vierkant) |
+| Instagram-story / Reels-omslag | `png` | 1080×1920 |
+| Facebook-tijdlijn | `png` | 1200×630 |
+| Kopafbeelding mail | `png` | 600×200 |
 
 ---
 
-## Rate limits & generation budgeting
+## Limieten en ontwerpbudget
 
-**Hard limit:** 100 requests per minute per token.
+**Harde limiet:** 100 verzoeken per minuut per token.
 
-**Cost per design:** ~5 API calls — 1 `POST /autofills` + 1 `POST /exports`
-+ ~3 polling rounds (`GET /autofills/{job_id}`, `GET /exports/{job_id}`).
-Polling cadence should be 3-5 seconds; faster polling burns quota without
-speeding up completion.
+**Kosten per ontwerp:** ongeveer 5 API-aanroepen: 1 `POST /autofills` + 1 `POST /exports`
++ ongeveer 3 opvraagrondes (`GET /autofills/{job_id}`, `GET /exports/{job_id}`).
+Vraag elke 3 à 5 seconden op; sneller opvragen verbruikt quotum zonder dat het
+sneller klaar is.
 
-**Safe ceiling:** ~15-20 designs per minute leaves comfortable headroom
-under the 100 req/min cap.
+**Veilig plafond:** ongeveer 15 à 20 ontwerpen per minuut laat ruim marge
+onder de limiet van 100 verzoeken per minuut.
 
-**Recommended pacing (used by Stage 3):**
-
-```
-3 candidates per row × 1 row at a time × 30s gap between rows
-= 6 designs (~30 API calls) per 30 seconds
-= 12 designs / minute, about half the ceiling
-```
-
-**Pre-flight budget formula:**
+**Aanbevolen tempo (gebruikt in fase 3):**
 
 ```
-total_designs = (Canva-bound rows) × (candidates per row, default 3)
-total_api_calls ≈ total_designs × 5
-generation_time ≈ (total_designs / 12) minutes
+3 kandidaten per regel × 1 regel per keer × 30 s tussen regels
+= 6 ontwerpen (~30 API-aanroepen) per 30 seconden
+= 12 ontwerpen per minuut, ongeveer de helft van het plafond
 ```
 
-**Back-off pattern for `RATE_LIMIT_EXCEEDED`:**
+**Formule voor het budget bij de voorbereiding:**
 
-1. First hit in a session → wait 60s, retry that one candidate. Treats
-   the error as a transient spike.
-2. Second hit in the same session, or any `quota_exceeded` / daily-cap
-   error → stop generation and surface progress to the owner. Do not
-   retry. The skill asks the owner whether to (a) drop to 1 candidate
-   per remaining row, (b) pause and resume in 60 minutes, or (c) stop
-   and move to captions with what's already generated.
+```
+totaal_ontwerpen = (regels via Canva) × (kandidaten per regel, standaard 3)
+totaal_api_aanroepen ≈ totaal_ontwerpen × 5
+ontwerptijd ≈ (totaal_ontwerpen / 12) minuten
+```
+
+**Terugschakelen bij `RATE_LIMIT_EXCEEDED`:**
+
+1. Eerste keer in een sessie → wacht 60 s en probeer die ene kandidaat opnieuw.
+   Behandel de fout als een korte piek.
+2. Tweede keer in dezelfde sessie, of een fout `quota_exceeded` of daglimiet →
+   stop met ontwerpen en toon de voortgang aan de ondernemer. Niet opnieuw
+   proberen. De skill vraagt de ondernemer of hij (a) terug wil naar 1 kandidaat
+   per resterende regel, (b) wil pauzeren en over 60 minuten verder wil, of (c)
+   wil stoppen en met wat er al is door wil naar de bijschriften.
 
 ---
 
-## Error codes
+## Foutcodes
 
-| Code | Meaning | What to do |
+| Code | Betekenis | Wat te doen |
 |------|---------|-----------|
-| `PERMISSION_DENIED` | Scope missing or wrong tier | Check tier; ask user to reconnect Canva with correct scopes |
-| `DESIGN_NOT_FOUND` | Wrong design ID | Re-list designs and confirm ID |
-| `AUTOFILL_FIELD_NOT_FOUND` | Template field name mismatch | Call `GET /brand-templates/{id}` and re-read `dataset[].label` |
-| `RATE_LIMIT_EXCEEDED` | Too many requests | First hit: wait 60s, retry once. Second hit: stop and ask owner (see Rate limits above) |
-| `JOB_FAILED` | Async job failed | Check `job.error.message`; common cause is oversized asset |
+| `PERMISSION_DENIED` | Scope ontbreekt of verkeerd abonnement | Controleer het abonnement; vraag de gebruiker Canva opnieuw te koppelen met de juiste scopes |
+| `DESIGN_NOT_FOUND` | Verkeerd ontwerp-ID | Vraag de ontwerpen opnieuw op en bevestig het ID |
+| `AUTOFILL_FIELD_NOT_FOUND` | Veldnaam in sjabloon klopt niet | Roep `GET /brand-templates/{id}` aan en lees `dataset[].label` opnieuw |
+| `RATE_LIMIT_EXCEEDED` | Te veel verzoeken | Eerste keer: wacht 60 s, probeer één keer opnieuw. Tweede keer: stop en vraag de ondernemer (zie Limieten hierboven) |
+| `JOB_FAILED` | Asynchrone job mislukt | Bekijk `job.error.message`; vaak is het beeldbestand te groot |

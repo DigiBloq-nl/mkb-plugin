@@ -1,190 +1,200 @@
-# Worked example — Okonkwo Mechanical, July
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Ray Okonkwo runs Okonkwo Mechanical, an HVAC company with four techs. Canva
-Pro is connected. No Shopify (he is a service business, not retail). HubSpot
-is on Starter, so social staging is not available and the CSV path is used.
+# Uitgewerkt voorbeeld: Okonkwo Installatietechniek (fictief), juli
 
-Voice profile is already built and is the one in `../../../../shared/voice-profile.md`:
-short sentences, contractions, "the work" not "solutions," never "reach out."
+Ray Okonkwo heeft Okonkwo Installatietechniek, een installatiebedrijf voor
+klimaat en airco met vier monteurs. Canva Pro is gekoppeld. Geen Shopify (hij
+is een dienstverlener, geen winkel). HubSpot staat op Starter, dus klaarzetten
+van socialmediaberichten is niet beschikbaar en de CSV-route wordt gebruikt.
+
+Het stemprofiel is al gebouwd en staat in `../../../../shared/voice-profile.md`:
+korte zinnen, spreektaal, "het werk" en niet "oplossingen", nooit "neem gerust
+contact op".
 
 ---
 
-## Run 1 — the standing calendar
+## Run 1: de vaste planning
 
 ```
-Owner: "We've gone quiet on Facebook. Can you get us posting again?"
+Ondernemer: "We zijn stil geworden op Facebook. Kun je zorgen dat we weer posten?"
 ```
 
-Open the existing calendar. There isn't one yet, so say so and set a cadence
-before drafting anything:
+Open de bestaande planning. Die is er nog niet, dus zeg dat en spreek een
+ritme af voordat je iets schrijft:
 
 ```
-Nothing on file yet, so this is the first calendar.
+Er staat nog niets, dus dit is de eerste planning.
 
-You're a four-tech shop with an office manager, so three posts a week is
-realistic and two is comfortable. I'd start at two and add the third once
-it's sticking. Sound right?
+Je hebt vier monteurs en iemand op kantoor, dus drie berichten per week is
+haalbaar en twee is comfortabel. Ik zou met twee beginnen en de derde
+toevoegen zodra het loopt. Klinkt dat goed?
 ```
 
-Ray picks two a week for 30 days, Facebook and Instagram. Eight posts, plus
-one email for service-plan renewals.
+Ray kiest twee per week voor 30 dagen, Facebook en Instagram. Acht berichten,
+plus één mail over de verlenging van onderhoudscontracten.
 
-Calendar presented, with the Path column doing its job:
+De planning wordt getoond, met de kolom Route die haar werk doet:
 
-| Date | Channel | Path | Theme | Asset type | Angle |
+| Datum | Kanaal | Route | Thema | Soort beeld | Invalshoek |
 |---|---|---|---|---|---|
-| Jul 8 | Instagram feed | Canva (social) | Useful | Square post | "what that rattling noise means" |
-| Jul 8 | Facebook | Repurpose of Jul 8 IG | Useful | 1200×630 | same |
-| Jul 11 | Email | Text-only | Offer | Email body | "your plan renews Aug 1" |
-| Jul 15 | Instagram feed | Canva (social) | Proof | Square post | Kirby Street install, before and after |
-| Jul 18 | Instagram feed | Canva (social) | Offer | Square post | "July tune-up slots are open" |
-| Jul 22 | Instagram feed | Canva (social) | People | Square post | Marcus joining the crew |
-| Jul 25 | Instagram feed | Canva (social) | Useful | Square post | "why the upstairs is always hotter" |
-| Jul 29 | Instagram feed | Canva (social) | Proof | Square post | Six-building commercial plan |
+| 08-07 | Instagram-tijdlijn | Canva (social) | Nuttig | Vierkant bericht | "wat dat ratelende geluid betekent" |
+| 08-07 | Facebook | Hergebruik van IG 08-07 | Nuttig | 1200×630 | idem |
+| 11-07 | Mail | Alleen tekst | Aanbod | Mailtekst | "je contract loopt op 1 augustus af" |
+| 15-07 | Instagram-tijdlijn | Canva (social) | Bewijs | Vierkant bericht | Installatie Kerkstraat, voor en na |
+| 18-07 | Instagram-tijdlijn | Canva (social) | Aanbod | Vierkant bericht | "er is nog plek voor onderhoud in juli" |
+| 22-07 | Instagram-tijdlijn | Canva (social) | Mensen | Vierkant bericht | Marcus komt het team versterken |
+| 25-07 | Instagram-tijdlijn | Canva (social) | Nuttig | Vierkant bericht | "waarom het boven altijd warmer is" |
+| 29-07 | Instagram-tijdlijn | Canva (social) | Bewijs | Vierkant bericht | Zakelijk plan voor zes panden |
 
-Restate the split before moving on:
-
-```
-Six rows go through Canva. One row is a repurpose of the Jul 8 design, so
-it costs no generation. One row is text-only email. Good to lock this?
-```
-
----
-
-## The generation budget
+Zeg de verdeling hardop voordat je verdergaat:
 
 ```
-Generation budget for this batch:
-  Canva rows:          6
-  Candidates per row:  3
-  Total designs:       18
-  API calls (approx):  ~90
-
-Canva's limit is 100 requests a minute. Running one row at a time with a
-30-second gap, this takes about 2 minutes. Proceed?
-```
-
-Ray says yes at the default. Locked at 3 for the session.
-
----
-
-## Slot inventory — where the first problem showed up
-
-The Jul 15 proof post uses a two-image before-and-after template. Ray sent one
-photo.
-
-```
-The before-and-after template has 2 image slots — Before_Image and
-After_Image. You sent me one photo (kirby_after.jpg). How should I fill
-Before_Image?
-
-  1. You send me the before photo
-  2. Switch to a single-image template for this post
-```
-
-He finds the before shot. Both uploads poll to success, both asset IDs
-recorded, and only then does generation start. Without this, slot two would
-have rendered a stock landscape and the post would have looked finished.
-
----
-
-## Generation, row at a time
-
-Row 1 fires three candidates in parallel, exports all three to permanent PNGs,
-and each one gets looked at. Candidate 2 comes back with the headline in
-template-default lorem text — that one candidate is regenerated, not the row.
-Three good options are presented as a single carousel, Ray picks one, then a
-30-second pause before row 2.
-
-At row 4, Canva returns a rate-limit error. First hit this session, so wait
-60 seconds and retry that one candidate. It succeeds. Nothing is announced to
-Ray for a transient spike; it costs a minute and no decision.
-
-Had it hit a second time, the run would have stopped and asked:
-
-```
-Canva is rate-limiting us. Where things stand:
-  Generated:  posts 1-4 (12 designs)
-  Remaining:  posts 5-6 (6 designs not yet generated)
-
-  1. Drop to one candidate each for the last two — finishes now
-  2. Pause and resume in an hour when quota refills
-  3. Stop here and move to captions with what we have
+Zes regels gaan via Canva. Eén regel hergebruikt het ontwerp van 08-07, dus
+die kost geen ontwerpwerk. Eén regel is mail met alleen tekst. Leggen we dit vast?
 ```
 
 ---
 
-## Copy, in Ray's voice
-
-Anchored on the profile before each caption, not just the first.
-
-Jul 8, Instagram:
+## Het ontwerpbudget
 
 ```
-That rattling when the AC kicks on is usually the blower wheel, not the
-compressor. Cheap fix if you catch it. Not cheap if you don't.
+Ontwerpbudget voor deze reeks:
+  Canva-regels:          6
+  Kandidaten per regel:  3
+  Totaal ontwerpen:      18
+  API-aanroepen (ca.):   ~90
 
-If yours is doing it, send us a video — we can usually tell from the sound.
-
-#hvac #okonkwomechanical #homemaintenance
+De limiet van Canva is 100 verzoeken per minuut. Met één regel per keer en
+30 seconden ertussen duurt dit ongeveer 2 minuten. Doorgaan?
 ```
 
-Short sentences, contractions, gets to the point in line two. What it does
-not say: "reach out," "we're excited," "solutions." Those are on his never-do
-list, and they are the first thing he would have flagged.
+Ray zegt ja op de standaard. Vastgelegd op 3 voor de sessie.
 
-Jul 11, email, text only, no Canva anywhere near it:
+---
+
+## Inventaris per vak: waar het eerste probleem opdook
+
+Het bewijsbericht van 15-07 gebruikt een voor-en-na-sjabloon met twee
+afbeeldingen. Ray stuurde één foto.
 
 ```
-Subject: Your service plan renews Aug 1
-Preheader: Nothing to do unless you want to change it
+Het voor-en-na-sjabloon heeft 2 beeldvakken: Before_Image en After_Image.
+Je stuurde me één foto (kerkstraat_na.jpg). Hoe vul ik Before_Image?
 
-Hi Dana,
+  1. Je stuurt me de foto van ervoor
+  2. Voor dit bericht overstappen op een sjabloon met één afbeelding
+```
 
-Straight answer: your plan renews Aug 1 at the same rate as last year.
-Nothing you need to do.
+Hij vindt de foto van ervoor. Beide uploads worden opgevraagd tot ze geslaagd
+zijn, beide asset-ID's vastgelegd, en pas dan begint het ontwerpen. Zonder dit
+had vak twee een stocklandschap getoond en had het bericht er af uitgezien.
 
-If you've added a unit or want to move to the commercial plan, tell me
-before the 25th and I'll adjust it.
+Omdat het om het huis van een klant gaat, vraagt de skill ook of de klant het
+goed vindt dat zijn woning herkenbaar in beeld komt. Ray bevestigt dat.
 
-Thanks, Ray
+---
+
+## Ontwerpen, regel voor regel
+
+Regel 1 start drie kandidaten tegelijk, exporteert alle drie naar vaste PNG's
+en elk ervan wordt bekeken. Kandidaat 2 komt terug met de kop in standaard
+lorem-ipsumtekst van het sjabloon: alleen die kandidaat wordt opnieuw gemaakt,
+niet de regel. Drie goede opties worden als één carrousel getoond, Ray kiest
+er een, dan 30 seconden pauze voor regel 2.
+
+Bij regel 4 geeft Canva een limietfout. Eerste keer deze sessie, dus 60
+seconden wachten en die ene kandidaat opnieuw proberen. Het lukt. Er wordt Ray
+niets gemeld over een korte piek; het kost een minuut en geen besluit.
+
+Was het een tweede keer gebeurd, dan was de run gestopt met de vraag:
+
+```
+Canva remt ons af. Zo staat het:
+  Gemaakt:  berichten 1 t/m 4 (12 ontwerpen)
+  Over:     berichten 5 en 6 (6 ontwerpen nog niet gemaakt)
+
+  1. Voor de laatste twee naar één kandidaat elk: nu klaar
+  2. Pauzeren en over een uur verder als het quotum weer aangevuld is
+  3. Hier stoppen en met wat er is door naar de bijschriften
 ```
 
 ---
 
-## Staging
+## Tekst, in de stem van Ray
 
-HubSpot Starter means no social staging, so the CSV path runs:
+Vóór elk bijschrift verankerd op het profiel, niet alleen vóór het eerste.
+
+08-07, Instagram:
 
 ```
-Your HubSpot plan doesn't include social scheduling, so here's a CSV you can
-import into Buffer or Later — same dates, captions, and images:
+Dat ratelen als de airco aanslaat, is meestal de ventilator, niet de
+compressor. Goedkoop te verhelpen als je er op tijd bij bent. Niet goedkoop
+als je dat niet bent.
 
-  content-calendar-july.csv
+Doet die van jou het ook? Stuur ons een filmpje, we horen het meestal al aan het geluid.
 
-Two things to know before you import:
-  - The Jul 8 Facebook row reuses the Instagram image, cropped to 1200×630
-  - Nothing publishes until you import it and hit schedule
+#airco #onderhoud #okonkwoinstallatie
+```
 
-The email for Jul 11 is above. Paste it into your email tool when you're
-ready — I haven't queued it anywhere.
+Korte zinnen, spreektaal, in regel twee al ter zake. Wat er niet in staat:
+"neem gerust contact op", "we zijn enthousiast", "oplossingen". Die staan op
+zijn lijst van dingen die nooit mogen, en dat zou het eerste zijn wat hij had
+aangewezen.
+
+11-07, mail, alleen tekst, Canva er nergens bij:
+
+```
+Onderwerp: Je onderhoudscontract loopt op 1 augustus af
+Voorvertoning: Je hoeft niets te doen, tenzij je iets wilt wijzigen
+
+Hoi Dana,
+
+Kort gezegd: je contract wordt op 1 augustus verlengd tegen hetzelfde tarief
+als vorig jaar. Je hoeft niets te doen.
+
+Heb je er een unit bij gekregen of wil je over naar het zakelijke contract?
+Laat het me vóór de 25e weten, dan pas ik het aan.
+
+Groet, Ray
+```
+
+(Dat het tarief gelijk blijft, staat in deze mail omdat Ray dat opgaf. Zonder
+die bevestiging komt er geen tarief in.)
+
+---
+
+## Klaarzetten
+
+HubSpot Starter betekent geen klaarzetten van socialmediaberichten, dus de CSV-route draait:
+
+```
+Je HubSpot-abonnement heeft geen planning voor social, dus hier is een CSV die
+je in Buffer of Later kunt importeren, met dezelfde data, bijschriften en afbeeldingen:
+
+  content-calendar-juli.csv
+
+Twee dingen om te weten voordat je importeert:
+  - De Facebook-regel van 08-07 hergebruikt de Instagram-afbeelding, bijgesneden tot 1200×630
+  - Er wordt niets gepubliceerd tot jij importeert en op inplannen klikt
+
+De mail voor 11-07 staat hierboven. Plak hem in je mailtool als je zover
+bent; ik heb hem nergens in een wachtrij gezet.
 ```
 
 ---
 
-## Run 2 — three weeks later
+## Run 2: drie weken later
 
-The calendar is opened first, not rebuilt:
+De planning wordt eerst geopend, niet opnieuw gebouwd:
 
 ```
-Since we last talked:
-  Published:      6 posts (Jul 8 – Jul 25)
-  Still queued:   2 posts (through Jul 29)
-  Gap starting:   Jul 30
+Sinds we elkaar spraken:
+  Gepubliceerd:   6 berichten (08-07 t/m 25-07)
+  Nog ingepland:  2 berichten (t/m 29-07)
+  Gat vanaf:      30-07
 
-The Kirby Street before-and-after got the most comments by a distance.
-Want me to extend from Jul 30 with more of the proof posts, same two a
-week?
+Het voor-en-na van de Kerkstraat kreeg veruit de meeste reacties. Zal ik
+vanaf 30-07 verlengen met meer bewijsberichten, zelfde twee per week?
 ```
 
-That is the difference between a campaign generator and a content operation.
+Dat is het verschil tussen een campagnegenerator en een contentaanpak.

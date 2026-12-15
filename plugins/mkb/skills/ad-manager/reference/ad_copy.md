@@ -1,112 +1,114 @@
-# Ad Copy and Creative Briefs
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-How to write ads that sound like the owner, and how to hand a visual off to Canva.
+# Advertentieteksten en creatieve briefings
 
-Read [the shared voice profile](../../../shared/voice-profile.md) first. Ads carry the owner's name and their neighbors see them. Generic ad-speak in a local market is worse than no ad.
+Hoe je advertenties schrijft die klinken als de ondernemer, en hoe je beeld overdraagt aan Canva.
+
+Lees eerst [het gedeelde stemprofiel](../../../shared/voice-profile.md). Advertenties dragen de naam van de ondernemer en zijn buren zien ze. Algemene reclametaal in een lokale markt is erger dan geen advertentie.
 
 ---
 
-## Three variants, three different bets
+## Drie varianten, drie verschillende gokjes
 
-Draft three per ad slot. Each variant tests one thing, and you say what.
+Schrijf er drie per advertentieplek. Elke variant test één ding, en je zegt welk.
 
-| Variant | Tests |
+| Variant | Test |
 |---|---|
-| A | The offer — what is being promised |
-| B | The angle — the reason to care, usually a different pain |
-| C | The format — question versus statement, short versus specific |
+| A | Het aanbod: wat er beloofd wordt |
+| B | De invalshoek: de reden om het belangrijk te vinden, meestal een ander probleem |
+| C | De vorm: vraag tegenover bewering, kort tegenover specifiek |
 
-Three headlines that differ by a word teach nothing after USD 600 of spend. If the owner only wants one, give one and say which bet it is making.
-
----
-
-## The structure that works for local service
-
-1. **Say who it is for, in their words.** "Bergen County homeowners" beats "valued customers."
-2. **Name the actual problem.** Specific beats broad. "AC quit in the middle of a heat wave" beats "HVAC issues."
-3. **Say what happens next.** A real, small next step.
-4. **One call to action.** Not three.
-
-Under 40 words for the body on most placements. People are scrolling.
+Drie koppen die één woord verschillen, leren na € 600 aan uitgaven niets. Wil de ondernemer er maar één, geef er dan één en zeg op welk gokje hij inzet.
 
 ---
 
-## Worked example
+## De opbouw die werkt voor lokale dienstverleners
 
-Okonkwo Mechanical, spring tune-up campaign. Ray's voice profile: short sentences, contractions, "the work" not "solutions," never "reach out."
+1. **Zeg voor wie het is, in hun woorden.** "Huiseigenaren in Amersfoort" is beter dan "gewaardeerde klanten".
+2. **Noem het echte probleem.** Specifiek wint van breed. "Airco valt uit midden in een hittegolf" is beter dan "klimaatproblemen".
+3. **Zeg wat er daarna gebeurt.** Een echte, kleine volgende stap.
+4. **Eén oproep tot actie.** Geen drie.
+
+Op de meeste plekken onder de 40 woorden voor de tekst. Mensen scrollen.
+
+---
+
+## Uitgewerkt voorbeeld
+
+Okonkwo Installatietechniek (fictief), campagne voorjaarsonderhoud. Stemprofiel van Ray: korte zinnen, spreektaal, "het werk" en niet "oplossingen", nooit "neem gerust contact op".
 
 ```
-Variant A — tests the offer
-  Headline:  USD 89 AC Tune-Up Before the First Hot Week
-  Body:      We check the whole system, clean the coils, and tell you
-             straight if anything's about to go. Takes about an hour.
-             Booking now for May.
-  CTA:       Book a time
+Variant A: test het aanbod
+  Kop:       Airco-onderhoud voor € 89, vóór de eerste warme week
+  Tekst:     We lopen het hele systeem na, maken de filters schoon en zeggen
+             eerlijk of er iets op knappen staat. Duurt ongeveer een uur.
+             We plannen nu voor mei.
+  Knop:      Plan een afspraak
 
-Variant B — tests the angle (fear of the July breakdown)
-  Headline:  Nobody Wants To Call Us In July
-  Body:      Most emergency calls we get in summer were fixable in spring
-             for a fraction of the cost. An hour now saves the 95-degree
-             phone call later.
-  CTA:       Book a time
+Variant B: test de invalshoek (angst voor de storing in juli)
+  Kop:       Niemand wil ons in juli bellen
+  Tekst:     De meeste spoedklussen in de zomer waren in het voorjaar voor
+             een fractie van de prijs te verhelpen. Een uur nu scheelt later
+             het telefoontje bij 35 graden.
+  Knop:      Plan een afspraak
 
-Variant C — tests the format (question, shorter)
-  Headline:  When Did You Last Have The AC Looked At?
-  Body:      If the answer is "no idea," it's time. USD 89, about an hour,
-             and a straight answer on what shape it's in.
-  CTA:       Book a time
+Variant C: test de vorm (vraag, korter)
+  Kop:       Wanneer is je airco voor het laatst nagekeken?
+  Tekst:     Is het antwoord "geen idee", dan is het tijd. € 89, ongeveer een
+             uur, en een eerlijk antwoord over hoe hij erbij staat.
+  Knop:      Plan een afspraak
 ```
 
-All three sound like Ray. None uses a word he has never written.
+Alle drie klinken als Ray. Geen ervan gebruikt een woord dat hij nooit heeft geschreven. Het bedrag van € 89 staat hier als voorbeeld; in een echte advertentie komt alleen een prijs die de ondernemer zelf heeft opgegeven.
 
 ---
 
-## Rules that keep ads out of trouble
+## Regels die advertenties uit de problemen houden
 
-- **Never invent a price, guarantee, discount, or credential.** If the owner has not said it, it does not go in the ad. This is a legal exposure, not a style preference.
-- **Never state a response time the owner cannot meet.** "We answer in 15 minutes" written into an ad becomes a promise they will be held to.
-- **Avoid superlatives the owner cannot back.** "Best in the county" invites a challenge and reads as noise.
-- **Match the ad to the landing page.** An ad promising USD 89 that lands on a page with no price is the fastest way to waste a budget.
-- **Watch platform rules.** Personal attributes, health claims, and before-and-after imagery are restricted on most platforms. A rejected ad wastes days.
-
----
-
-## Creative briefs
-
-When Canva is connected, generate the asset. When it is not, the brief is the deliverable — hand it to the owner or their designer and it is complete work.
-
-```
-Creative brief — Spring Tune-Up, Variant B
-
-Message:      The July emergency call you can avoid in May
-Format:       Square 1080x1080 for feed, 1080x1920 for stories
-Visual:       Technician at an outdoor condenser unit, daylight, real work
-              clothes. Not stock-photo polished.
-Text on art:  "Nobody wants to call us in July"  — large, top third
-Secondary:    "USD 89 spring tune-up" — bottom, smaller
-Brand:        Okonkwo Mechanical logo bottom right. Navy and white.
-Avoid:        Cartoon thermometers, sweating-emoji visuals, stock smiling
-              families in living rooms
-Deliverables: Both sizes, PNG
-```
-
-Confirm brand colors, logo, and fonts against what the owner has actually used before. If none is on file, ask once and note it, rather than picking.
+- **Verzin nooit een prijs, garantie, korting of erkenning.** Heeft de ondernemer het niet gezegd, dan komt het niet in de advertentie. Dit is een juridisch risico, geen stijlvoorkeur: misleidende reclame is in Nederland niet toegestaan en de ondernemer staat ervoor in.
+- **Noem nooit een reactietijd die de ondernemer niet kan waarmaken.** "We reageren binnen 15 minuten" in een advertentie wordt een belofte waar hij aan wordt gehouden.
+- **Vermijd overtreffende trappen die de ondernemer niet kan onderbouwen.** "De beste van de regio" roept tegenspraak op en leest als ruis.
+- **Laat de advertentie aansluiten op de landingspagina.** Een advertentie die € 89 belooft en landt op een pagina zonder prijs, is de snelste manier om een budget te verspillen.
+- **Ken de regels van het platform.** Persoonlijke kenmerken, gezondheidsclaims en voor-en-na-beelden zijn op de meeste platforms beperkt. Een afgekeurde advertentie kost dagen.
 
 ---
 
-## Sizes worth having on hand
+## Creatieve briefings
 
-| Placement | Size |
+Is Canva gekoppeld, maak dan het beeld. Is het dat niet, dan is de briefing het product: geef hem aan de ondernemer of zijn ontwerper en het is af.
+
+```
+Creatieve briefing: Voorjaarsonderhoud, variant B
+
+Boodschap:    Het spoedtelefoontje in juli dat je in mei kunt voorkomen
+Formaat:      Vierkant 1080x1080 voor de tijdlijn, 1080x1920 voor stories
+Beeld:        Monteur bij een buitenunit, daglicht, echte werkkleding.
+              Geen gelikte stockfoto.
+Tekst op beeld: "Niemand wil ons in juli bellen", groot, bovenste derde
+Tweede regel: "Voorjaarsonderhoud € 89", onderaan, kleiner
+Merk:         Logo Okonkwo Installatietechniek rechtsonder. Marineblauw en wit.
+Vermijden:    Getekende thermometers, zwetende emoji's, lachende
+              stockgezinnen in een woonkamer
+Op te leveren: Beide maten, PNG
+```
+
+Controleer merkkleuren, logo en lettertypen tegen wat de ondernemer eerder echt heeft gebruikt. Staat er niets op dossier, vraag het dan één keer en noteer het, in plaats van zelf te kiezen.
+
+---
+
+## Maten om bij de hand te hebben
+
+| Plaatsing | Maat |
 |---|---|
-| Feed, square | 1080 x 1080 |
-| Feed, portrait | 1080 x 1350 |
-| Stories and Reels, TikTok | 1080 x 1920 |
-| Right column and misc | 1200 x 628 |
+| Tijdlijn, vierkant | 1080 x 1080 |
+| Tijdlijn, staand | 1080 x 1350 |
+| Stories en Reels, TikTok | 1080 x 1920 |
+| Rechterkolom en overig | 1200 x 628 |
 
-Generate the square and the vertical at minimum. Vertical placements are where most of the cheap impressions live, and a square image stretched into a vertical slot looks like a mistake.
+Maak minimaal het vierkante en het staande formaat. Bij staande plaatsingen zitten de meeste goedkope vertoningen, en een vierkante afbeelding die in een staand vak is uitgerekt, ziet eruit als een vergissing.
 
 ---
 
-## After the ads run
+## Als de advertenties lopen
 
-Come back with the variant comparison against the minimum volumes in `diagnostics.md` — 1,000 impressions and 15 results per variant before naming a winner. Then say what the winner taught, not just which one won: "the fear-of-July angle beat the price angle by 40%, so lead with consequence, not discount, in the next round."
+Kom terug met de vergelijking van de varianten, getoetst aan de minimale aantallen in `diagnostics.md`: 1.000 vertoningen en 15 resultaten per variant voordat je een winnaar noemt. Zeg daarna wat de winnaar leerde, niet alleen welke won: "de invalshoek over juli won met 40% van de prijsinvalshoek, dus begin in de volgende ronde met het gevolg, niet met de korting."

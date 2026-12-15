@@ -1,100 +1,104 @@
-# Data Sources
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Where the numbers come from, how to get them without a connector, and how to reconcile the two stories they tell.
+# Gegevensbronnen
+
+Waar de getallen vandaan komen, hoe je ze zonder koppeling krijgt en hoe je de twee verhalen die ze vertellen met elkaar aansluit.
 
 ---
 
-## Connectors
+## Koppelingen
 
-| Source | Status | What to pull |
+| Bron | Status | Wat je ophaalt |
 |---|---|---|
-| Canva | Available | Creative asset generation from a written brief |
-| TikTok Ads | The native connected path (TikTok MCP) | Spend, impressions, clicks, results, cost per result — at campaign, ad group, and ad level |
-| Google Ads | No native connector — reached through a Zapier connection built with `build-connector`, offered once when the owner runs ads there | Whatever the connected Zapier actions expose. CSV export still works when no connection exists |
-| HubSpot | Optional but high value | Leads by source, deals closed by source — the truth check on platform claims |
-| QuickBooks, Shopify, Square | Optional | Revenue actually collected in the period |
+| Canva | Beschikbaar | Beeldmateriaal maken vanuit een geschreven briefing |
+| Meta (Facebook, Instagram), Google Ads, TikTok Ads | Geen eigen koppeling in deze plugin; bereikbaar via een Zapier-koppeling die met `build-connector` is gebouwd, één keer aangeboden als de ondernemer daar adverteert | Wat de gekoppelde Zapier-acties beschikbaar maken. Zonder koppeling werkt de CSV-export |
+| HubSpot | Optioneel, maar veel waarde | Leads per bron, gewonnen deals per bron: de toets op de claims van het platform |
+| Digibloq, Moneybird, Shopify, Stripe (Exact Online via `build-connector`, e-Boekhouden via CSV) | Optioneel | Omzet die in de periode werkelijk is ontvangen |
 
-**Check before assuming.** If a TikTok call or a Zapier action fails, do not retry in a loop and do not stall. Say the path is not available, switch to the export path, and keep going. Never call a platform with no native connector directly — it runs through a built Zapier connection or a CSV.
+**Controleer voordat je iets aanneemt.** Mislukt een Zapier-actie, probeer het dan niet in een lus opnieuw en blijf niet hangen. Zeg dat de route niet beschikbaar is, schakel over op de export en ga door. Benader nooit rechtstreeks een platform zonder koppeling: het loopt via een gebouwde Zapier-koppeling of een CSV.
 
 ---
 
-## The CSV export path
+## Het CSV-exportpad
 
-This is the common path. Treat it as the default, not the fallback.
+Dit is de gewone route. Behandel haar als standaard, niet als noodoplossing.
 
-### What to ask for, in the owner's words
+### Wat je vraagt, in de woorden van de ondernemer
 
-- **Google Ads:** "In Google Ads, go to Campaigns, set the date range to last 30 days, click the download icon, choose CSV."
-- **TikTok:** "Ads Manager, Campaign tab, Export, last 30 days."
+- **Google Ads:** "Ga in Google Ads naar Campagnes, zet de periode op de laatste 30 dagen, klik op het downloadpictogram en kies CSV."
+- **Meta (Facebook en Instagram):** "Advertentiebeheer, tabblad Campagnes, Rapporten, Exporteren, laatste 30 dagen."
+- **TikTok:** "Ads Manager, tabblad Campagne, Exporteren, laatste 30 dagen."
 
-Ask for 90 days too when the question is about trend rather than this month. Say why: "30 days tells us where we are, 90 tells us which way it's moving."
+De menunamen verschillen per taalinstelling en veranderen soms; noem ze als richting, niet als garantie.
 
-### Reading the file
+Vraag ook om 90 dagen als de vraag over de trend gaat en niet over deze maand. Zeg waarom: "30 dagen laat zien waar we staan, 90 laat zien welke kant het op gaat."
 
-Header names differ by platform and by export settings. Map, do not assume.
+### Het bestand lezen
 
-| What you need | Common column names |
+Kolomnamen verschillen per platform, per taalinstelling en per exportinstelling. Koppel ze, neem niets aan.
+
+| Wat je nodig hebt | Gangbare kolomnamen |
 |---|---|
-| Spend | `Amount spent (USD)`, `Cost`, `Total spent` |
-| Impressions | `Impressions`, `Impr.` |
-| Clicks | `Clicks (all)`, `Link clicks`, `Clicks` |
-| Results | `Results`, `Conversions`, `Leads`, `Purchases` |
-| Cost per result | `Cost per result`, `Cost / conv.` — or compute it |
-| Reach and frequency | `Reach`, `Frequency` |
-| Date range | Usually in a header row above the table, not a column |
+| Uitgaven | `Amount spent (EUR)`, `Besteed bedrag (EUR)`, `Cost`, `Kosten`, `Total spent` |
+| Vertoningen | `Impressions`, `Impr.`, `Weergaven` |
+| Klikken | `Clicks (all)`, `Link clicks`, `Clicks`, `Klikken`, `Linkklikken` |
+| Resultaten | `Results`, `Resultaten`, `Conversions`, `Conversies`, `Leads`, `Purchases`, `Aankopen` |
+| Kosten per resultaat | `Cost per result`, `Kosten per resultaat`, `Cost / conv.`, of zelf berekenen |
+| Bereik en frequentie | `Reach`, `Bereik`, `Frequency`, `Frequentie` |
+| Periode | Meestal in een kopregel boven de tabel, niet als kolom |
 
-**Two traps in real exports.** First, `Results` can mean different things per campaign — one row's result is a lead form, another's is a page view. Check the `Result type` column if it exists; if it does not, say the results are not comparable across campaigns rather than summing them. Second, currency symbols and thousands separators arrive as text. Strip them before arithmetic.
+**Twee valkuilen in echte exports.** Ten eerste kan `Results` per campagne iets anders betekenen: bij de ene rij is het resultaat een leadformulier, bij de andere een paginaweergave. Kijk naar de kolom `Result type` als die er is; is die er niet, zeg dan dat de resultaten tussen campagnes niet vergelijkbaar zijn in plaats van ze op te tellen. Ten tweede komen valutatekens en scheidingstekens als tekst binnen, en een Nederlandse export gebruikt een komma voor decimalen en een punt voor duizendtallen. Haal ze weg en lees de notatie goed voordat je rekent.
 
-If a column you need is absent, name it: "This export has spend and clicks but no conversion column, so I can tell you what traffic cost and nothing about what it produced." Then offer the export setting that would include it.
-
----
-
-## Reconciling platform numbers against the CRM
-
-The two will never match. The gap is information, not an error.
-
-**Why platforms report more:**
-
-- View-through conversions — someone saw the ad, did not click, bought later
-- Cross-device attribution the CRM cannot see
-- Attribution windows, often 7 days after a click and 1 day after a view
-- Each platform claims the same conversion when a customer touched several ads
-
-**Why the CRM reports fewer:**
-
-- The source field is blank on records created by hand
-- Phone calls and walk-ins carry no digital source at all
-- Form fills that never became a CRM record
-
-### The method
-
-1. Pull platform-reported results per campaign
-2. Pull CRM leads and closed deals with that source, over the same dates
-3. Show both, side by side, labeled by who reported them
-4. Give the owner one number to steer by — cost per closed job from the CRM — and label the platform figure as the optimistic bound
-
-### Report it like this
-
-```
-Paid social — Spring Tune-Up
-  Spend                      USD 1,840
-  Platform says              34 conversions, USD 54 each
-  CRM says                   19 leads tagged to it, 6 became jobs
-  Cost per real job          USD 307
-  The gap                    The platform counts people who saw the ad and called
-                             later. The CRM only counts what got tagged.
-                             Real number is probably between the two,
-                             closer to the CRM.
-```
-
-Never publish one blended figure. Owners forward these numbers to partners and lenders.
+Ontbreekt een kolom die je nodig hebt, noem hem dan: "Deze export heeft uitgaven en klikken maar geen conversiekolom, dus ik kan je vertellen wat het verkeer kostte en niets over wat het opleverde." Bied daarna de exportinstelling aan die hem wel meeneemt.
 
 ---
 
-## When there is no tracking at all
+## Platformcijfers aansluiten op het CRM
 
-Plenty of small accounts run ads with no pixel and no conversion event. Clicks are the only signal.
+Ze zullen nooit gelijk zijn. Het verschil is informatie, geen fout.
 
-Say it plainly: "There's no conversion tracking on this account, so nobody — not me, not the platform — can tell you what these ads produced. We can compare cost per click across campaigns, which tells you which creative got attention, and that is all it tells you."
+**Waarom platforms meer melden:**
 
-Then offer the fix as the first recommendation, ahead of any budget change. Tracking before optimization; otherwise every later recommendation rests on nothing.
+- Conversies na alleen bekijken: iemand zag de advertentie, klikte niet, kocht later
+- Toeschrijving over apparaten heen die het CRM niet kan zien
+- Toeschrijvingsvensters, vaak 7 dagen na een klik en 1 dag na een weergave
+- Elk platform claimt dezelfde conversie als een klant meerdere advertenties heeft gezien
+
+**Waarom het CRM minder meldt:**
+
+- Het bronveld is leeg bij records die met de hand zijn aangemaakt
+- Telefoontjes en mensen die langskomen hebben helemaal geen digitale bron
+- Ingevulde formulieren die nooit een CRM-record zijn geworden
+
+### De methode
+
+1. Haal de door het platform gemelde resultaten per campagne op
+2. Haal CRM-leads en gewonnen deals met die bron op, over dezelfde periode
+3. Toon beide naast elkaar, met wie ze meldde
+4. Geef de ondernemer één getal om op te sturen (kosten per binnengehaalde opdracht uit het CRM) en benoem het platformcijfer als de optimistische bovengrens
+
+### Meld het zo
+
+```
+Betaalde social: Voorjaarsonderhoud
+  Uitgaven                   € 1.840
+  Platform zegt              34 conversies, € 54 per stuk
+  CRM zegt                   19 leads eraan gekoppeld, 6 werden een opdracht
+  Kosten per echte opdracht  € 307
+  Het verschil               Het platform telt mensen die de advertentie zagen
+                             en later belden. Het CRM telt alleen wat gelabeld is.
+                             Het echte getal ligt waarschijnlijk ertussen,
+                             dichter bij het CRM.
+```
+
+Publiceer nooit één gemengd cijfer. Ondernemers sturen deze getallen door naar compagnons en financiers.
+
+---
+
+## Als er helemaal geen meting is
+
+Veel kleine accounts draaien advertenties zonder pixel en zonder conversiegebeurtenis. Klikken zijn dan het enige signaal.
+
+Zeg het eerlijk: "Er is geen conversiemeting op dit account, dus niemand (ik niet en het platform niet) kan je vertellen wat deze advertenties hebben opgeleverd. We kunnen de kosten per klik tussen campagnes vergelijken. Dat zegt welke creatie aandacht trok, en verder niets."
+
+Bied de oplossing daarna als eerste advies aan, vóór elke budgetwijziging. Eerst meten, dan bijsturen; anders rust elk later advies op niets.

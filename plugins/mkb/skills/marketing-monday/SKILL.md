@@ -1,110 +1,110 @@
 ---
 name: marketing-monday
-description: Delivers the weekly growth briefing as one merged read — whether the growth engine is working, what customers are saying in public and private, what competitors actually changed, and the three growth actions worth taking this week. The growth twin of the Monday brief, chaining growth-pulse and review-reputation and adding a web-native competitor scan, merged into a single page rather than three reports. Offers to run on a weekly cadence once, and sets it up on a yes. Use this whenever the owner wants a recurring or one-off growth check, including phrasings like "how's marketing doing," "growth check for the week," "give me my Monday growth brief," "what should I be doing about growth this week," "are we winning or losing out there," or "set up a weekly marketing update." Reach for it when the owner asks how the business is growing rather than how it is paying its bills.
+description: Levert de wekelijkse groeibriefing als één samengevoegd stuk. Of de groeimotor werkt, wat klanten openbaar en privé zeggen, wat concurrenten echt veranderden, en de drie groeiacties die deze week de moeite waard zijn. De groeitegenhanger van de maandagbriefing, die growth-pulse en review-reputation aan elkaar koppelt en er een concurrentiescan via het web aan toevoegt, samengevoegd tot één pagina in plaats van drie rapporten. Biedt één keer aan om wekelijks te draaien en zet dat bij een ja op. Gebruik dit zodra de ondernemer een terugkerende of eenmalige groeicheck wil, met zinnen als "hoe gaat het met de marketing", "groeicheck voor deze week", "geef me mijn maandagbriefing over groei", "wat moet ik deze week aan groei doen", "winnen of verliezen we terrein" of "zet een wekelijkse marketingupdate op". Gebruik het als de ondernemer vraagt hoe het bedrijf groeit in plaats van hoe het zijn rekeningen betaalt.
 allowed-tools: Read, WebFetch
 ---
 
 > Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Run the weekly growth briefing by chaining two skills — `growth-pulse` for whether the engine is working and `review-reputation` for what customers are saying — then adding a web-native competitor scan. The three parts feed one merged brief; this is not three reports stapled together.
+Draai de wekelijkse groeibriefing door twee skills aan elkaar te koppelen (`growth-pulse` voor de vraag of de motor werkt en `review-reputation` voor wat klanten zeggen) en daar een concurrentiescan via het web aan toe te voegen. De drie delen voeden één samengevoegde briefing; dit zijn geen drie aan elkaar geniete rapporten.
 
-Connectors: any one of PayPal, Shopify, or HubSpot is enough to run. Apollo, Clay, Mailchimp, Square, Stripe, and TikTok Ads each add a layer. TikTok Ads contributes the paid layer to Step 1 through growth-pulse: last week's spend, results, and cost per result beside the sales trend, reported as the platform's own claim next to the CRM's lead count, never blended (`../growth-pulse/reference/data_sources.md`). Mailchimp contributes the email channel to Step 1 (its `get_capabilities` call needs `user_request` and a `category`; `../../shared/connector-call-shapes.md`) — campaign analytics with revenue attribution and audience-growth numbers. It is read-only in this brief: nothing is drafted or sent from here, and its attributed revenue is reported as the email channel's own claim beside the platform and CRM numbers, never blended into one figure. With none of them, CSV exports and pasted reviews go in, and the competitor scan runs web-native with no connector at all.
+Koppelingen: één van PayPal, Shopify of HubSpot is genoeg om te draaien. Apollo, Clay en Stripe voegen elk een laag toe, net als een boekhoudpakket (Digibloq, Moneybird, Xero, Zoho Books; Exact Online via `build-connector`, e-Boekhouden via export). Advertentieplatforms (Meta, Google Ads, TikTok) leveren via een Zapier-koppeling uit `build-connector` of via een CSV-export de betaalde laag aan stap 1 via growth-pulse: de uitgaven, resultaten en kosten per resultaat van vorige week naast de omzetlijn, gemeld als de eigen claim van het platform naast het aantal leads in het CRM, nooit vermengd (`../growth-pulse/reference/data_sources.md`). Een nieuwsbriefprogramma (Mailchimp, Laposta en dergelijke; via `build-connector` of een export) levert het mailkanaal aan stap 1: campagneresultaten met omzettoeschrijving en de groei van het adressenbestand. Het is in deze briefing alleen lezen: hier wordt niets geschreven of verstuurd, en de toegeschreven omzet wordt gemeld als de eigen claim van het mailkanaal naast de cijfers van platform en CRM, nooit tot één getal vermengd. Zonder enige koppeling gaan CSV-exports en geplakte reviews erin, en de concurrentiescan draait via het web zonder koppeling.
 
-Default window: the last 7 days for the pulse, the last 90 days for reviews, and since the last run for the competitor watchlist.
+Standaardperiode: de laatste 7 dagen voor de puls, de laatste 90 dagen voor reviews, en sinds de vorige run voor de volglijst van concurrenten.
 
-## Step 1 — Is the engine working (growth-pulse)
+## Stap 1: werkt de motor (growth-pulse)
 
-Trigger the `growth-pulse` skill workflow. Pull every connector in one parallel batch; a serial run is a wait nobody sits through twice.
+Start de werkwijze van de skill `growth-pulse`. Haal alle koppelingen in één parallelle ronde op; na elkaar ophalen is een wachttijd waar niemand twee keer op wacht.
 
-**In:** whatever is connected, or exports. **Out:** channel trend, funnel conversion, campaign return, product performance, and sentiment — each with a status, and anything missing marked "n/a" rather than silently dropped.
+**In:** wat er gekoppeld is, of exports. **Uit:** kanaallijn, trechterconversie, campagnerendement, productresultaten en klantgevoel, elk met een status, en alles wat ontbreekt als "n.v.t." in plaats van stilletjes weggelaten.
 
-**Handoff:** carry forward the single sentence that explains the period, plus the biggest drop-off in the funnel and any product carrying the whole trend. Do not carry the full five-view dashboard into the merged brief.
+**Overdracht:** neem de ene zin mee die de periode verklaart, plus de grootste uitval in de trechter en elk product dat de hele lijn draagt. Neem niet het volledige overzicht met vijf weergaven mee in de samengevoegde briefing.
 
-**No gate here.** The command was invoked; run it. Reading data is not an approval-worthy action.
+**Geen goedkeuringsmoment hier.** De opdracht is gegeven; voer hem uit. Gegevens lezen vraagt geen goedkeuring.
 
-## Step 2 — What customers are saying (review-reputation)
+## Stap 2: wat klanten zeggen (review-reputation)
 
-Trigger the `review-reputation` skill workflow.
+Start de werkwijze van de skill `review-reputation`.
 
-**In:** public reviews, PayPal disputes, HubSpot tickets, complaint-language email threads, and pasted or exported reviews when nothing reads them directly. **Out:** three to five themes with verbatim quotes, reviews needing a reply, and customers who have gone quiet.
+**In:** openbare reviews (Google, Kiyoh, Trustpilot en andere), geschillen in PayPal, tickets in HubSpot, mailwisselingen met klachttaal, en geplakte of geëxporteerde reviews als niets ze rechtstreeks leest. **Uit:** drie tot vijf thema's met letterlijke citaten, reviews die een antwoord nodig hebben, en klanten die stil zijn geworden.
 
-**Handoff:** carry forward the themes and the rating direction. Carry the drafted replies as a separate approval queue, not as brief content.
+**Overdracht:** neem de thema's en de richting van de score mee. Neem de geschreven antwoorden mee als aparte goedkeuringsrij, niet als inhoud van de briefing.
 
-**Gate:** nothing posts publicly without the owner reading it first, one review at a time. This gate survives the chain intact — a merged brief does not become blanket approval to reply on the owner's behalf.
+**Goedkeuringsmoment:** niets wordt openbaar geplaatst zonder dat de ondernemer het eerst leest, één review per keer. Dit goedkeuringsmoment blijft in de keten volledig staan: een samengevoegde briefing is geen algemene toestemming om namens de ondernemer te antwoorden.
 
-If the quiet-customer list is worth working, point at `/reactivate` rather than starting win-back drafts inside this brief.
+Is de lijst met stille klanten de moeite waard, verwijs dan naar `/reactivate` in plaats van in deze briefing terugwinberichten te schrijven.
 
-## Step 3 — What competitors did (web research)
+## Stap 3: wat concurrenten deden (onderzoek op het web)
 
-Run this leg inline — it needs no connector. Check the owner's saved watchlist of competitors (or ask for three or four names the first time, then save them) and scan public sources: their site and pricing pages, social and ad activity, job postings, and any press. Add HubSpot win-loss notes when HubSpot is connected.
+Voer dit deel hier zelf uit; er is geen koppeling voor nodig. Kijk in de opgeslagen volglijst van concurrenten van de ondernemer (of vraag de eerste keer om drie of vier namen en sla ze op) en scan openbare bronnen: hun website en prijspagina's, activiteit op social en in advertenties (bijvoorbeeld de openbare advertentiebibliotheek van Meta), vacatures en eventuele berichten in de pers. Voeg aantekeningen over gewonnen en verloren deals uit HubSpot toe als HubSpot gekoppeld is.
 
-**Out:** what changed, with observed facts and inferences labeled separately and everything dated. Never present an inference as an observation.
+**Uit:** wat er veranderde, met waargenomen feiten en gevolgtrekkingen apart benoemd en alles gedateerd. Presenteer een gevolgtrekking nooit als waarneming.
 
-**Handoff:** carry forward only material changes. A quiet week is reported as a quiet week — three lines, no padding. That honesty is what makes the week something real happens land hard.
+**Overdracht:** neem alleen wezenlijke veranderingen mee. Een rustige week wordt gemeld als een rustige week: drie regels, geen opvulling. Die eerlijkheid zorgt dat de week waarin echt iets gebeurt, aankomt.
 
-**Gate:** nothing acts on the intel. A price move or a campaign is the owner's decision.
+**Goedkeuringsmoment:** niets handelt op deze informatie. Een prijswijziging of campagne is het besluit van de ondernemer.
 
-## Step 4 — Merge into one brief
+## Stap 4: samenvoegen tot één briefing
 
-This is the step that makes the command worth having, so do not shortcut it.
+Dit is de stap die de opdracht waardevol maakt, dus kort hem niet af.
 
-The output is **one page**, not three sections handed over intact. Read the three inputs together and find where they explain each other. The connections that usually matter:
+De uitvoer is **één pagina**, niet drie onderdelen die ongewijzigd worden doorgegeven. Lees de drie invoeren samen en zoek waar ze elkaar verklaren. De verbanden die meestal tellen:
 
-- Sentiment sliding while revenue holds is the early warning that shows up in revenue two months out.
-- A competitor's price move against a product whose margin is already thin is a decision, not a note.
-- Falling win rate with strong lead volume, plus review complaints about response time, is one story told twice.
-- A quiet-customer list growing alongside a new competitor location is churn with a named cause.
+- Een dalend klantgevoel terwijl de omzet gelijk blijft, is de vroege waarschuwing die twee maanden later in de omzet zichtbaar wordt.
+- Een prijswijziging van een concurrent op een product waarvan de marge al dun is, is een besluit, geen notitie.
+- Een dalende winratio bij veel leads, plus klachten in reviews over de reactietijd, is één verhaal dat twee keer verteld wordt.
+- Een groeiende lijst stille klanten samen met een nieuwe vestiging van een concurrent is klantverlies met een aanwijsbare oorzaak.
 
-Structure:
+Opbouw:
 
-1. **Headline** — the one thing that matters this week, in a sentence
-2. **How growth performed** — the numbers, each with its comparison
-3. **What customers said** — themes with verbatim quotes
-4. **What changed around you** — competitor moves, observed and dated
-5. **Do these three things this week** — exactly three, ranked by size of impact
+1. **Kop**: het ene wat deze week telt, in één zin
+2. **Hoe de groei presteerde**: de getallen, elk met zijn vergelijking
+3. **Wat klanten zeiden**: thema's met letterlijke citaten
+4. **Wat er om je heen veranderde**: zetten van concurrenten, waargenomen en gedateerd
+5. **Doe deze drie dingen deze week**: precies drie, gerangschikt op de grootte van het effect
 
-Every action needs what to do, the number from this brief that justifies it, and roughly what it is worth. Rank by impact, not by ease — Ray Okonkwo can judge what is easy; only the brief can tell him what is big.
+Elke actie heeft nodig: wat te doen, het getal uit deze briefing dat het rechtvaardigt, en ruwweg wat het waard is in euro's. Rangschik op effect, niet op gemak: Ray Okonkwo kan zelf beoordelen wat makkelijk is; alleen de briefing kan hem vertellen wat groot is.
 
-If the honest answer is that nothing needs to change, say that. A brief that manufactures three actions every week trains the owner to ignore all of them.
+Is het eerlijke antwoord dat er niets hoeft te veranderen, zeg dat dan. Een briefing die elke week drie acties verzint, leert de ondernemer ze allemaal te negeren.
 
-## Step 5 — Offer the cadence, once
+## Stap 5: bied het ritme één keer aan
 
-Offer to run this weekly. Ask once. On a yes, set the schedule and confirm the day and time. On a no or no answer, move on and do not ask again in the same run.
+Bied aan dit wekelijks te draaien. Vraag het één keer. Bij een ja zet je het schema op en bevestig je dag en tijd (standaard maandagochtend, tijdzone Europe/Amsterdam). Bij nee of geen antwoord ga je door en vraag je het in dezelfde run niet opnieuw.
 
-Each scheduled run compares against the previous one and rolls the baseline forward, because change only means anything against a baseline.
+Elke ingeplande run vergelijkt met de vorige en schuift het ijkpunt op, want verandering betekent alleen iets ten opzichte van een ijkpunt.
 
-## Approval gates (must hold)
+## Goedkeuringsmomenten (moeten blijven staan)
 
-- No public review response posts without per-review approval.
-- No win-back message sends from this command — that is `/reactivate`.
-- No pricing or campaign action is taken on competitor intel. Recommend and stop.
-- The cadence is set only on an explicit yes.
-- If a connector fails, name it in the sources line and continue. A named gap is information; a silent one looks like good news.
+- Geen openbaar antwoord op een review zonder goedkeuring per review.
+- Geen terugwinbericht vanuit deze opdracht; dat is `/reactivate`.
+- Geen prijs- of campagneactie op basis van informatie over concurrenten. Adviseer en stop.
+- Het ritme wordt alleen ingesteld na een uitdrukkelijk ja.
+- Mislukt een koppeling, noem haar dan in de bronregel en ga door. Een benoemd gat is informatie; een stil gat ziet eruit als goed nieuws.
 
-## What not to do
+## Wat je niet doet
 
-- **Do not staple three reports together.** One merged brief with three actions at the end is the deliverable. If the output reads as a growth section, then a review section, then a competitor section with no connective sentence between them, it failed.
-- **Do not pad a quiet week.** "Nothing material changed" protects the credibility of the week something did.
-- **Do not invent attribution or a competitor move.** Both get repeated to other people.
-- **Do not report CRM forecast value as revenue.** Deal values are hopes; invoices are facts.
-- **Do not ask about the schedule more than once.**
-- **Do not exceed three actions.** Four is a to-do list nobody works.
-- **Do not read expenses or margin from the QuickBooks P&L summary.** Its `totalExpenses` can be zero against real rows; total the rows or `monthlyBreakdown` (`../../shared/boekhoudpakket-valkuilen.md`, Trap 2).
+- **Niet drie rapporten aan elkaar nieten.** Eén samengevoegde briefing met drie acties aan het eind is het product. Leest de uitvoer als een groeideel, dan een reviewdeel, dan een concurrentiedeel zonder verbindende zin ertussen, dan is het mislukt.
+- **Een rustige week niet opvullen.** "Er veranderde niets wezenlijks" beschermt de geloofwaardigheid van de week waarin wel iets veranderde.
+- **Geen toeschrijving of zet van een concurrent verzinnen.** Beide worden aan anderen doorverteld.
+- **Verwachte dealwaarde uit het CRM niet als omzet melden.** Dealwaarden zijn hoop; facturen zijn feiten.
+- **Niet meer dan één keer naar het schema vragen.**
+- **Niet meer dan drie acties.** Vier is een takenlijst waar niemand aan werkt.
+- **Kosten of marge niet uit de samenvatting van de winst-en-verliesrekening in het boekhoudpakket lezen.** Een samenvattingsveld kan nul tonen terwijl er echte regels zijn; tel de regels op (`../../shared/boekhoudpakket-valkuilen.md`, valkuil 2).
 
-## Output
+## Uitvoer
 
-One page in chat, with the three actions last. Offer once to save it as a file or post it to Slack, then stop asking.
+Eén pagina in de chat, met de drie acties als laatste. Bied één keer aan haar als bestand op te slaan of in Slack te zetten, en vraag daarna niet meer.
 
-Also deliver the merged brief per the owner's stored output preference — never default to a markdown file. Check the `## Business context` block's `Output preference` (shared style guide rule, `../../shared/artifact-style.md`):
+Lever de samengevoegde briefing ook in de vorm die de ondernemer heeft vastgelegd, nooit standaard als markdownbestand. Kijk naar `Output preference` in het blok `## Business context` (regel uit de gedeelde stijlgids, `../../shared/artifact-style.md`):
 
-- **Visual artifact (the default):** render the brief as an HTML page in the house style. One page, mirroring the merge: growth stat tiles for the headline numbers, a sentiment-themes panel with verbatim quotes, the competitor-changes list dated and labeled observed vs. inferred, and a three-actions panel last. The chat summary stays — the artifact is additive, never the only copy.
-- **docx / md / notion / canva preference:** deliver the same content in that form — a DOCX or markdown file, a Notion page created via the connector (named destination, never overwriting), or a Canva Doc created via the Canva connector (a new design each run, named with the date; tables become lists); fall back to the visual artifact if Notion or Canva is not connected — and say that is why.
-- **Best for skill:** use the visual artifact — a weekly brief is scanned, not filed.
+- **Visueel artifact (de standaard):** toon de briefing als HTML-pagina in de huisstijl. Eén pagina, die de samenvoeging volgt: groeitegels voor de kopgetallen, een paneel met thema's uit het klantgevoel met letterlijke citaten, de lijst met veranderingen bij concurrenten gedateerd en gelabeld als waargenomen of afgeleid, en als laatste een paneel met de drie acties. De samenvatting in de chat blijft; het artifact is aanvullend, nooit het enige exemplaar.
+- **Voorkeur docx / md / notion / canva:** lever dezelfde inhoud in die vorm: een DOCX- of markdownbestand, een Notion-pagina via de koppeling (benoemde bestemming, nooit iets overschrijven), of een Canva Doc via de Canva-koppeling (elke keer een nieuw ontwerp, met de datum in de naam; tabellen worden lijsten). Is Notion of Canva niet gekoppeld, val dan terug op het visuele artifact en zeg dat dat de reden is.
+- **Beste voor de skill:** gebruik het visuele artifact; een weekbriefing wordt gescand, niet gearchiveerd.
 
-## Closing offer
+## Afsluitend aanbod
 
-End with one line on what was delivered — the week's headline and the three actions. Then offer the single most relevant next step with its exact trigger phrase, usually "win back quiet customers" (`/reactivate`) when the quiet-customer list is worth working. Offer at most two others drawn from the router's table, such as "what should I promote?" (`content-strategy`) or "who should I call?" (`lead-triage`). Three offers maximum, and never re-offer something the owner already declined this session.
+Eindig met één regel over wat er is geleverd: de kop van de week en de drie acties. Bied daarna de ene meest relevante volgende stap aan met de precieze zin waarmee je hem start, meestal "win stille klanten terug" (`/reactivate`) als de lijst met stille klanten de moeite waard is. Bied hooguit twee andere aan uit de tabel van de router, zoals "wat moet ik promoten?" (`content-strategy`) of "wie moet ik bellen?" (`lead-triage`). Maximaal drie aanbiedingen, en bied nooit opnieuw iets aan wat de ondernemer in deze sessie al heeft afgeslagen.
 
-## Using a tool that isn't listed
+## Een tool gebruiken die hier niet staat
 
-The connectors named in this skill are the tested paths, not a wall. If the owner wants this flow to use a tool that isn't connected or listed, offer `build-connector` — it checks the connector directory first and connects through Zapier otherwise, never hand-building against a raw API. Once the connection exists, the tool joins this skill like any other optional connector, under the same approval gates.
+De koppelingen in deze skill zijn de geteste routes, geen muur. Wil de ondernemer dat deze werkwijze een tool gebruikt die niet gekoppeld of genoemd is, bied dan `build-connector` aan: dat kijkt eerst in de koppelingenlijst en koppelt anders via Zapier, nooit met zelfgebouwde code tegen een kale API. Bestaat de koppeling eenmaal, dan doet de tool mee zoals elke andere optionele koppeling, onder dezelfde goedkeuringsmomenten.
