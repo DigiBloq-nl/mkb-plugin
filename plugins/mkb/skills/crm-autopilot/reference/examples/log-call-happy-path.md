@@ -1,68 +1,70 @@
-# Example: log a call with a missing contact
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Worked scenario for the call path — calendar event has three attendees, one of them isn't in HubSpot yet.
+# Voorbeeld: een gesprek vastleggen met een ontbrekend contact (fictief)
 
-## Setup
+Uitgewerkt scenario voor de route gesprek: de agenda-afspraak heeft drie deelnemers, en een van hen staat nog niet in HubSpot.
 
-- User just finished a 30-minute Google Meet titled "Acme — technical deep dive" at 10:00am
-- Attendees on the calendar invite: the user, `sarah.lin@acme.com`, `ben.rivera@acme.com`
-- Sarah Lin is an existing HubSpot contact on the "Acme Q2 Expansion" deal
-- Ben Rivera is NOT in HubSpot
-- The Acme Q2 Expansion deal is the only open deal for Sarah
+## Uitgangssituatie
 
-## User says
+- De gebruiker heeft net een Google Meet van 30 minuten afgerond met de titel "Lindeboom: technische verdieping", om 10:00
+- Deelnemers in de agenda-uitnodiging: de gebruiker, `sanne.visser@lindeboom.example`, `bram.rietveld@lindeboom.example`
+- Sanne Visser is een bestaand HubSpot-contact bij de deal "Lindeboom uitbreiding Q2"
+- Bram Rietveld staat NIET in HubSpot
+- Lindeboom uitbreiding Q2 is de enige open deal van Sanne
 
-> "Log this call."
+## De gebruiker zegt
 
-## Skill behavior
+> "Leg dit gesprek vast."
 
-**Step 1 — Identify intent.**
-Call path. No specific event named — falls back to the most recent completed meeting in the last 24 hours.
+## Wat de skill doet
 
-**Step 2 — Gather context.**
-Finds the "Acme — technical deep dive" event from 10:00am. Confirms with the user before proceeding:
+**Stap 1: bedoeling bepalen.**
+Route gesprek. Er is geen afspraak genoemd, dus de skill valt terug op de meest recente afgeronde afspraak van de afgelopen 24 uur.
 
-> *"Logging the 'Acme — technical deep dive' call from 10:00am this morning — correct?"*
+**Stap 2: context verzamelen.**
+Vindt de afspraak "Lindeboom: technische verdieping" van 10:00. Laat de gebruiker bevestigen voordat hij verdergaat:
 
-User confirms.
+> *"Ik leg het gesprek 'Lindeboom: technische verdieping' van vanochtend 10:00 vast. Klopt dat?"*
 
-Reads event details: 30 minutes, external attendees `sarah.lin@acme.com` and `ben.rivera@acme.com`. No description on the event.
+De gebruiker bevestigt.
 
-**Step 3 — Resolve contact + deal.**
-- Looks up `sarah.lin@acme.com` → exists (Sarah Lin, on Acme Q2 Expansion).
-- Looks up `ben.rivera@acme.com` → does not exist.
-- Announces contact creation:
+Leest de gegevens van de afspraak: 30 minuten, externe deelnemers `sanne.visser@lindeboom.example` en `bram.rietveld@lindeboom.example`. Geen beschrijving bij de afspraak.
 
-> *"Ben Rivera (ben.rivera@acme.com) isn't in HubSpot. Creating the contact and associating to the Acme Q2 Expansion deal."*
+**Stap 3: contact en deal vinden.**
+- Zoekt `sanne.visser@lindeboom.example` → bestaat (Sanne Visser, bij Lindeboom uitbreiding Q2).
+- Zoekt `bram.rietveld@lindeboom.example` → bestaat niet.
+- Kondigt het aanmaken van het contact aan:
 
-Creates the contact with `email`, `firstname: Ben`, `lastname: Rivera`, `company: Acme` (inferred from email domain). Associates to the deal.
+> *"Bram Rietveld (bram.rietveld@lindeboom.example) staat niet in HubSpot. Ik maak het contact aan en koppel het aan de deal Lindeboom uitbreiding Q2."*
 
-Deal resolution: Sarah's only open deal is Acme Q2 Expansion — unambiguous match.
+Maakt het contact aan met `email`, `firstname: Bram`, `lastname: Rietveld`, `company: Lindeboom` (afgeleid uit het maildomein). Koppelt het aan de deal.
 
-**Step 4 — Execute.**
-Writes a call activity on Acme Q2 Expansion:
-- `hs_call_title`: Acme — technical deep dive
-- `hs_call_body`: "Meeting held; notes to be added." (No description on the calendar event; placeholder surfaced to user so they know to add detail.)
+Deal zoeken: de enige open deal van Sanne is Lindeboom uitbreiding Q2; ondubbelzinnig.
+
+**Stap 4: uitvoeren.**
+Schrijft een gespreksactiviteit op Lindeboom uitbreiding Q2:
+- `hs_call_title`: Lindeboom: technische verdieping
+- `hs_call_body`: "Gesprek gehouden; notities volgen." (Geen beschrijving bij de afspraak; de tijdelijke tekst wordt aan de gebruiker gemeld, zodat hij weet dat hij details kan toevoegen.)
 - `hs_call_duration`: 30 min
-- `hs_timestamp`: 10:00am today
-- Associated contacts: Sarah Lin, Ben Rivera
-- Associated deal: Acme Q2 Expansion
+- `hs_timestamp`: vandaag 10:00
+- Gekoppelde contacten: Sanne Visser, Bram Rietveld
+- Gekoppelde deal: Lindeboom uitbreiding Q2
 
-**Step 5 — Approval gate.**
-Announced the contact creation before writing. Activity write is inline per the user's explicit "log this call" request.
+**Stap 5: goedkeuringsmoment.**
+Het aanmaken van het contact is aangekondigd voor het schrijven. Het schrijven van de activiteit gebeurt direct, omdat de gebruiker uitdrukkelijk vroeg "leg dit gesprek vast".
 
-**Step 6 — Report.**
+**Stap 6: rapporteren.**
 
-> Logged call activity to Acme Q2 Expansion:
-> *"Acme — technical deep dive" (30 min, 10:00am)*
-> Created new contact: Ben Rivera (ben.rivera@acme.com) — associated to the deal.
-> Call body is a placeholder — add your notes if you want them on the deal timeline.
-> [HubSpot: Acme Q2 Expansion]
+> Gespreksactiviteit vastgelegd bij Lindeboom uitbreiding Q2:
+> *"Lindeboom: technische verdieping" (30 min, 10:00)*
+> Nieuw contact aangemaakt: Bram Rietveld (bram.rietveld@lindeboom.example), gekoppeld aan de deal.
+> De tekst van het gesprek is tijdelijk; vul je notities aan als je ze op de tijdlijn van de deal wilt.
+> [HubSpot: Lindeboom uitbreiding Q2]
 
-## What this example demonstrates
+## Wat dit voorbeeld laat zien
 
-- Fallback to most-recent-meeting when the user doesn't specify an event
-- Confirmation before acting on inferred context
-- Contact creation with inferred company from email domain
-- Placeholder body with user notification when no meeting notes exist
-- Associating multiple contacts (existing + newly created) to the same activity
+- Terugvallen op de meest recente afspraak als de gebruiker geen afspraak noemt
+- Bevestigen voordat je handelt op afgeleide context
+- Een contact aanmaken met het bedrijf afgeleid uit het maildomein
+- Een tijdelijke tekst met melding aan de gebruiker als er geen notities zijn
+- Meerdere contacten (bestaand en net aangemaakt) aan dezelfde activiteit koppelen

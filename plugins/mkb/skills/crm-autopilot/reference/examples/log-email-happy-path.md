@@ -1,50 +1,52 @@
-# Example: log email to an existing deal (happy path)
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-A worked scenario for the email path — contact exists, deal resolves unambiguously, activity logs cleanly.
+# Voorbeeld: mail vastleggen bij een bestaande deal (zonder problemen, fictief)
 
-## Setup
+Een uitgewerkt scenario voor de route mail: het contact bestaat, de deal is ondubbelzinnig, de activiteit wordt netjes vastgelegd.
 
-- User is viewing an email thread with subject "Acme Q2 pricing follow-up"
-- Thread has three messages between the user and `sarah.lin@acme.com` over the last two days
-- `sarah.lin@acme.com` is an existing contact in HubSpot
-- She is associated to exactly one open deal: "Acme Q2 Expansion" (proposal sent, USD 18K, close date May 15)
+## Uitgangssituatie
 
-## User says
+- De gebruiker bekijkt een mailthread met het onderwerp "Opvolging prijzen Lindeboom Q2"
+- De thread heeft drie berichten tussen de gebruiker en `sanne.visser@lindeboom.example` in de afgelopen twee dagen
+- `sanne.visser@lindeboom.example` is een bestaand contact in HubSpot
+- Ze is gekoppeld aan precies één open deal: "Lindeboom uitbreiding Q2" (offerte verstuurd, € 18.000, sluitdatum 15-05)
 
-> "Add this thread to the deal."
+## De gebruiker zegt
 
-## Skill behavior
+> "Zet deze thread bij de deal."
 
-**Step 1 — Identify intent.**
-Email path (user said "this thread").
+## Wat de skill doet
 
-**Step 2 — Gather context.**
-Reads the thread. Subject: "Acme Q2 pricing follow-up." Latest message (yesterday, 4:12pm) from Sarah: *"Confirmed, 50 seats at USD 360/seat works. Sending the signed SOW Friday."* Primary external contact: `sarah.lin@acme.com`.
+**Stap 1: bedoeling bepalen.**
+Route mail (de gebruiker zei "deze thread").
 
-**Step 3 — Resolve contact + deal.**
-Looks up `sarah.lin@acme.com` → contact exists (Sarah Lin, Acme Corp). Finds open deals associated to her: exactly one, "Acme Q2 Expansion." Match is unambiguous.
+**Stap 2: context verzamelen.**
+Leest de thread. Onderwerp: "Opvolging prijzen Lindeboom Q2". Laatste bericht (gisteren 16:12) van Sanne: *"Akkoord, 50 licenties à € 360 per licentie is prima. De getekende opdrachtbevestiging stuur ik vrijdag."* Belangrijkste externe contact: `sanne.visser@lindeboom.example`.
 
-**Step 4 — Execute.**
-Writes an email activity on Acme Q2 Expansion:
-- `hs_email_subject`: Acme Q2 pricing follow-up
-- `hs_email_text`: "Sarah confirmed 50 seats at USD 360/seat (USD 18K). Signed SOW coming Friday."
-- `hs_timestamp`: yesterday, 4:12pm
-- Associated contact: Sarah Lin
-- Associated deal: Acme Q2 Expansion
+**Stap 3: contact en deal vinden.**
+Zoekt `sanne.visser@lindeboom.example` → contact bestaat (Sanne Visser, Lindeboom Software B.V.). Vindt de open deals die aan haar gekoppeld zijn: precies één, "Lindeboom uitbreiding Q2". Ondubbelzinnig.
 
-**Step 5 — Approval gate.**
-Contact already existed, no creation announcement needed. Activity write happens inline — no separate gate because the user explicitly asked.
+**Stap 4: uitvoeren.**
+Schrijft een mailactiviteit op Lindeboom uitbreiding Q2:
+- `hs_email_subject`: Opvolging prijzen Lindeboom Q2
+- `hs_email_text`: "Sanne bevestigde 50 licenties à € 360 per licentie (€ 18.000). Getekende opdrachtbevestiging komt vrijdag."
+- `hs_timestamp`: gisteren 16:12
+- Gekoppeld contact: Sanne Visser
+- Gekoppelde deal: Lindeboom uitbreiding Q2
 
-**Step 6 — Report.**
+**Stap 5: goedkeuringsmoment.**
+Het contact bestond al, dus geen aankondiging van aanmaken nodig. Het schrijven van de activiteit gebeurt direct; geen apart goedkeuringsmoment, omdat de gebruiker er uitdrukkelijk om vroeg.
 
-> Logged email activity to Acme Q2 Expansion:
-> *"Sarah confirmed 50 seats at USD 360/seat (USD 18K). Signed SOW coming Friday."*
-> Timestamped yesterday 4:12pm. No contact created — Sarah was already on the deal.
-> [HubSpot: Acme Q2 Expansion]
+**Stap 6: rapporteren.**
 
-## What makes this the happy path
+> Mailactiviteit vastgelegd bij Lindeboom uitbreiding Q2:
+> *"Sanne bevestigde 50 licenties à € 360 per licentie (€ 18.000). Getekende opdrachtbevestiging komt vrijdag."*
+> Tijdstip gisteren 16:12. Geen contact aangemaakt; Sanne stond al bij de deal.
+> [HubSpot: Lindeboom uitbreiding Q2]
 
-- Single unambiguous deal association — no fuzzy match needed
-- Contact already existed — no creation flow
-- Thread subject is descriptive — usable as-is for activity title
-- Summary focuses on decisions and numbers, not full thread transcript
+## Waarom dit het pad zonder problemen is
+
+- Eén ondubbelzinnige deal; geen vage overeenkomst nodig
+- Het contact bestond al; geen route voor aanmaken
+- Het onderwerp van de thread is beschrijvend; bruikbaar als titel van de activiteit
+- De samenvatting richt zich op beslissingen en getallen, niet op de volledige thread

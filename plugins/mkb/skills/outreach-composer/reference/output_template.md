@@ -1,147 +1,159 @@
-# Output Template
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Present the sequence for approval before anything queues. The owner reads message one closely and skims the rest — structure the output for that.
+# Opmaak van de uitvoer
+
+Toon de reeks ter goedkeuring voordat er iets in de wachtrij gaat. De ondernemer leest bericht 1 aandachtig en scant de rest; richt de uitvoer daarop in.
 
 ---
 
-## Structure
+## Opbouw
 
 ```
-## Outreach — <who it's for>
+## Mailreeks: <voor wie>
 
-Voice: <one line on what was matched, or that a profile was just built>
-Hook:  <the specific thing this is grounded in, and its source>
+Stijl:      <één regel over wat is overgenomen, of dat er net een profiel is gemaakt>
+Aanleiding: <het concrete punt waarop dit rust, en de bron>
+Grondslag:  <rechtsvorm ontvanger en grond: klant / toestemming / gerechtvaardigd belang (bedrijf) / onbekend>
 
-### Message 1 — sends immediately
+### Bericht 1: gaat direct
 
-Subject: <subject>
+Onderwerp: <onderwerp>
 
-<full message body>
+<volledige tekst van het bericht, met afmeldzin>
 
-### The rest of the sequence
+### De rest van de reeks
 
-| # | Day | Subject | Angle |
+| # | Dag | Onderwerp | Invalshoek |
 |---|---|---|---|
-| 2 | +4 | <subject> | <one line> |
-| 3 | +11 | <subject> | <one line> |
-| 4 | +21 | <subject> | <one line> |
+| 2 | +4 | <onderwerp> | <één regel> |
+| 3 | +11 | <onderwerp> | <één regel> |
+| 4 | +21 | <onderwerp> | <één regel> |
 
-<Full text of messages 2–4 available on request — say the word.>
+<De volledige tekst van bericht 2 tot 4 krijg je op verzoek, zeg het maar.>
 
-### Before this sends
+### Voordat dit verstuurd wordt
 
-<count> messages to <recipient(s)>, from <account>, over <n> days.
-<Any contact-confidence warnings.>
+<aantal> berichten aan <ontvanger(s)>, vanaf <account>, verspreid over <n> dagen.
+<Eventuele waarschuwingen over de betrouwbaarheid van contactgegevens of de grondslag.>
 
-Want changes, or should I queue it?
+Wil je iets aanpassen, of zal ik het inplannen?
 ```
 
 ---
 
-## Worked example
+## Uitgewerkt voorbeeld (fictief)
 
 ```
-## Outreach — Ridgeline Property Group (Dana Whitfield)
+## Mailreeks: Vastgoedbeheer De Waard B.V. (Sanne de Waard)
 
-Voice: Matched to your profile — short sentences, "Straight answer," "Thanks, Ray."
-Hook:  Permit filed for the Kellogg Street building, Mar 14 (county records).
+Stijl:      Volgens je profiel: korte zinnen, "Eerlijk gezegd", "Groet, Ruud".
+Aanleiding: Omgevingsvergunning aangevraagd voor het pand aan de Lindelaan, 14-03 (gemeentelijke bekendmaking).
+Grondslag:  B.V. (KvK in CRM), gerechtvaardigd belang; afmeldzin staat erin.
 
-### Message 1 — sends immediately
+### Bericht 1: gaat direct
 
-Subject: Kellogg Street
+Onderwerp: Lindelaan
 
-Hi Dana,
+Hoi Sanne,
 
-Saw you filed for the Kellogg Street building. Congratulations.
+Ik zag in de bekendmakingen van de gemeente dat jullie een vergunning hebben
+aangevraagd voor het pand aan de Lindelaan. Gefeliciteerd.
 
-Straight answer on why I'm writing: we cover six other property managers in
-the area on single service plans across all their buildings. Usually works out
-cheaper than per-building contracts.
+Eerlijk gezegd schrijf ik je hierom: we doen voor zes andere vastgoedbeheerders
+in de regio het onderhoud van alle panden onder één servicecontract. Dat valt
+meestal goedkoper uit dan losse contracten per pand.
 
-Worth 10 minutes Thursday?
+Tien minuten bellen op donderdag?
 
-Thanks, Ray
+Groet, Ruud
 
-### The rest of the sequence
+Liever geen mail meer van mij? Laat het weten, dan haal ik je van mijn lijst.
 
-| # | Day | Subject | Angle |
+### De rest van de reeks
+
+| # | Dag | Onderwerp | Invalshoek |
 |---|---|---|---|
-| 2 | +4 | Re: Kellogg Street | Corwin & Bay went from 9 contracts to 1, saved 14% |
-| 3 | +11 | Heads up on the code change | New commercial refrigerant rule, Jan deadline — useful either way |
-| 4 | +21 | Last one from me | Clean close-out, door left open |
+| 2 | +4 | Re: Lindelaan | Een andere beheerder ging van 9 contracten naar 1 (resultaat uit eigen klantdossier) |
+| 3 | +11 | Let op: regelwijziging koudemiddelen | Nuttige waarschuwing over een wijziging in de regels, hoe dan ook bruikbaar |
+| 4 | +21 | Laatste bericht van mij | Netjes afsluiten, deur blijft open |
 
-Full text of messages 2–4 available on request — say the word.
+De volledige tekst van bericht 2 tot 4 krijg je op verzoek, zeg het maar.
 
-### Before this sends
+### Voordat dit verstuurd wordt
 
-4 messages to Dana Whitfield (dana.whitfield@ridgelinepg.com — verified),
-from ray@okonkwomechanical.com, over 21 days.
+4 berichten aan Sanne de Waard (sanne@vastgoed-dewaard.example, geverifieerd),
+vanaf ruud@bosman-installatie.example, verspreid over 21 dagen.
 
-Want changes, or should I queue it?
+Wil je iets aanpassen, of zal ik het inplannen?
 ```
+
+De cijfers in bericht 2 komen alleen uit een echt resultaat van de ondernemer. Is er geen, dan kies je een andere invalshoek; verzin nooit een besparing of een klant.
 
 ---
 
-## For a batch
+## Voor een lijst
 
-When the sequence goes to a list rather than one prospect, show one fully worked example and the personalization plan:
+Gaat de reeks naar een lijst in plaats van één persoon, toon dan één volledig uitgewerkt voorbeeld en het plan voor personalisatie:
 
 ```
-## Outreach — 12 prospects from the July list
+## Mailreeks: 12 potentiële klanten van de lijst van juli
 
-Voice: Matched to your profile.
-Structure: same 4-message sequence for all 12.
-Personalization: each message 1 opens with that company's own trigger —
-no shared opener, no merge-field templating.
+Stijl:    Volgens je profiel.
+Opbouw:   dezelfde reeks van 4 berichten voor alle 12.
+Personalisatie: elk bericht 1 opent met de eigen aanleiding van dat bedrijf.
+Geen gedeelde opening, geen samenvoegvelden.
 
-### Fully worked example — Ridgeline Property Group
+### Volledig uitgewerkt voorbeeld: Vastgoedbeheer De Waard B.V.
 
-<message 1 in full>
+<bericht 1 volledig>
 
-### How the other 11 open
+### Hoe de andere 11 openen
 
-| Company | Message 1 opens with |
-|---|---|
-| Corwin & Bay | Facilities Manager posting, Apr 2 |
-| Fairmount Commercial | Second location opened in February |
-| Alder Ridge | No trigger found — honest cold intro, shorter |
-| ... | |
+| Bedrijf | Rechtsvorm | Bericht 1 opent met |
+|---|---|---|
+| Beheer Noord B.V. | B.V. | Vacature facilitair manager, 02-04 |
+| Stichting Fairwonen | Stichting | Tweede locatie geopend in februari |
+| Hendriks Onderhoud | Eenmanszaak | NIET MAILEN: natuurlijk persoon, geen toestemming |
+| Elzenhof Beheer | Onbekend | Geen aanleiding gevonden, rechtsvorm onbekend: eerst controleren |
+| ... | | |
 
-### Before this sends
+### Voordat dit verstuurd wordt
 
-48 messages to 12 contacts over 21 days, from ray@okonkwomechanical.com.
+40 berichten aan 10 contacten verspreid over 21 dagen, vanaf ruud@bosman-installatie.example.
 
-⚠ 3 of 12 contacts are inferred, not verified: Corwin & Bay, Delta Park, Sunfield.
-  Recommend confirming those addresses first — bounces at volume hurt your
-  sending domain for months, including your customer mail.
+Let op: 1 van de 12 is een eenmanszaak zonder toestemming en gaat niet mee.
+1 van de 12 heeft een onbekende rechtsvorm: eerst nakijken in het CRM of bij de KvK.
+3 van de 10 contacten zijn afgeleid, niet geverifieerd: Beheer Noord, Delta Park, Zonneveld.
+  Bevestig die adressen eerst. Veel bounces schaden je verzenddomein maandenlang,
+  ook voor je mail aan bestaande klanten.
 
-Approve all 12, approve the 9 verified only, or make changes?
+Alle 10 goedkeuren, alleen de 7 geverifieerde, of iets aanpassen?
 ```
 
-**Always separate verified from inferred in the approval.** It gives the owner a real choice instead of an all-or-nothing one, and the domain-reputation risk is not something they can be expected to know about.
+**Scheid in de goedkeuring altijd geverifieerd van afgeleid, en wie wel mag van wie niet.** Zo heeft de ondernemer een echte keuze in plaats van alles of niets, en de risico's voor het verzenddomein en de wet kun je niet van hem verwachten dat hij die kent.
 
 ---
 
-## Draft-only mode
+## Alleen concepten
 
-With no mail connector, the deliverable is copy formatted to paste. Say so without apology:
+Zonder mailkoppeling is het resultaat tekst om te plakken. Zeg dat zonder excuses:
 
 ```
-No mail connector, so these are drafts to paste into your own email. Send order
-and timing are noted on each — I'll track what went out if you tell me.
+Er is geen mail gekoppeld, dus dit zijn concepten om in je eigen mail te plakken.
+Volgorde en moment staan bij elk bericht. Als je laat weten wat eruit is, houd ik het bij.
 ```
 
-Give each message a plain header with its send day so the owner can work the sequence manually.
+Geef elk bericht een eenvoudige kop met de verzenddag, zodat de ondernemer de reeks met de hand kan afwerken.
 
 ---
 
-## After edits
+## Na aanpassingen
 
-Fold every correction into `../../../shared/voice-profile.md`, then confirm in one line:
+Verwerk elke correctie in `../../../shared/voice-profile.md` en bevestig in één regel:
 
 ```
-Updated. Cut "just following up" from message 2 and noted it in your voice
-profile so it won't come back.
+Aangepast. "Even ter opvolging" is uit bericht 2 en staat in je schrijfstijlprofiel,
+zodat het niet terugkomt.
 ```
 
-That last clause is what makes the skill feel like it is learning rather than being re-corrected every week.
+Die laatste zin zorgt ervoor dat de skill voelt alsof hij leert, in plaats van dat hij elke week opnieuw verbeterd moet worden.

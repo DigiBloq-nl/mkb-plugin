@@ -1,144 +1,158 @@
 ---
 name: outreach-composer
 description: >
-  Writes prospect outreach and follow-up sequences that sound like the owner
-  wrote them, not like an AI did. Learns a voice profile from the owner's own
-  sent mail, grounds every message in something specific about that prospect,
-  builds the follow-up sequence behind it, queues every send for approval, and
-  logs each touch to the CRM. Runs draft-only when no mail connector is
-  available, so the copy can be pasted anywhere. Use this whenever the owner
-  needs to reach out to prospects or customers — including phrasings like
-  "write this cold email," "draft a follow-up," "reach out to these leads,"
-  "what do I say to them," "I need a sequence for this list," "nudge the people
-  who didn't reply," or "write it but don't make it sound like a robot." Reach
-  for it whenever outreach copy is the deliverable, even for a single message.
+  Schrijft acquisitiemails en opvolgreeksen die klinken alsof de ondernemer ze
+  zelf schreef, niet alsof een AI dat deed. Leert een schrijfstijlprofiel uit
+  de eigen verstuurde mail van de ondernemer, baseert elk bericht op iets
+  concreets over die potentiële klant, bouwt de opvolgreeks erachter, houdt
+  zich aan de AVG en de Telecommunicatiewet (consumenten en zzp'ers alleen met
+  toestemming, bedrijven met afmeldmogelijkheid), zet elke verzending klaar
+  ter goedkeuring en legt elk contactmoment vast in het CRM. Werkt alleen met
+  concepten als er geen mail gekoppeld is, zodat de tekst overal geplakt kan
+  worden. Gebruik dit zodra de ondernemer potentiële of bestaande klanten wil
+  benaderen, ook bij "schrijf deze koude mail", "maak een opvolgmail",
+  "benader deze leads", "wat zeg ik tegen ze", "ik heb een reeks nodig voor
+  deze lijst", "stuur een herinnering aan wie niet reageerde" of "schrijf het,
+  maar niet als een robot". Gebruik het altijd als acquisitietekst het
+  resultaat is, ook voor één bericht.
 allowed-tools: Read, WebFetch
 ---
 
-# Outreach Composer
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Write outreach the owner would actually send under their own name.
+# Acquisitiemails
 
-The single most repeated condition owners set is some version of "without sounding like a bot." Owners will not send copy that embarrasses them, so a message that reads as generated is worth nothing regardless of how well structured it is. Voice fidelity is the product here, not a finishing touch.
+Schrijf acquisitiemails die de ondernemer echt onder eigen naam zou versturen.
 
-## Step 1 — Learn the voice before writing anything
+De voorwaarde die ondernemers het vaakst stellen, is een variant op "zonder dat het als een robot klinkt". Ondernemers versturen geen tekst waarvoor ze zich schamen, dus een bericht dat gegenereerd leest, is niets waard, hoe goed het ook in elkaar zit. Trouw aan de eigen stem is hier het product, geen afwerking.
 
-Read [the shared voice profile](../../shared/voice-profile.md) first. If a profile already exists there, use it and skip to Step 2 — rebuilding it every time wastes the owner's patience and produces drift.
+## Stap 1: leer de stem voordat je iets schrijft
 
-If there is no profile, build one from evidence:
+Lees eerst [het gedeelde schrijfstijlprofiel](../../shared/voice-profile.md). Staat daar al een profiel, gebruik het en ga door naar stap 2. Het elke keer opnieuw opbouwen kost het geduld van de ondernemer en laat de stijl afdrijven.
 
-- **Gmail or Microsoft 365** — pull 15 to 30 of the owner's own sent messages to customers and prospects. This is the best source by a wide margin. Confirm the mailbox is the owner's first (`../../shared/tenant-scope.md`); another tenant's sent mail would teach the wrong voice.
-- **HubSpot** — logged emails and notes
-- **Their website and any published writing** — weaker, but real
-- **Pasted examples** — ask for three emails they were happy with
+Is er geen profiel, bouw er dan een op uit bewijs:
 
-Then extract the specific, imitable traits: sentence length, greeting and sign-off habits, contractions, whether they use exclamation marks, how direct the ask is, what they call their own product, regionalisms, and the things they never do. Save the profile so every later run inherits it.
+- **Gmail** (of een andere mailbox via `build-connector`): haal 15 tot 30 eigen verstuurde mails van de ondernemer aan klanten en potentiële klanten op. Dit is veruit de beste bron. Controleer eerst dat het de mailbox van de ondernemer is (`../../shared/tenant-scope.md`); verstuurde mail van een andere organisatie leert de verkeerde stem.
+- **HubSpot**: vastgelegde mails en notities
+- **Hun website en ander gepubliceerd werk**: zwakker, maar echt
+- **Geplakte voorbeelden**: vraag om drie mails waar hij tevreden over was
 
-**Without any sample, say so and ask for three.** Writing in a guessed voice produces exactly the generic copy the owner is trying to avoid.
+Haal daar de concrete, na te doen kenmerken uit: zinslengte, gewoontes bij aanhef en afsluiting, je of u, of hij uitroeptekens gebruikt, hoe direct de vraag is, hoe hij zijn eigen product noemt, regionale uitdrukkingen, en wat hij nooit doet. Sla het profiel op, zodat elke volgende ronde het overneemt.
 
-## Step 2 — Ground each message in something real
+**Zonder voorbeeld: zeg dat en vraag er drie.** Schrijven in een geraden stem levert precies de algemene tekst op die de ondernemer wil vermijden.
 
-A personalized email is not one with the company name merged into a template. It is one that could only have been sent to that person.
+## Stap 2: mag je deze persoon benaderen, en via welk kanaal?
 
-For each prospect, find the specific hook. In order of strength:
+Voordat je een koud bericht schrijft, check je per contact de spelregels uit `reference/koude-acquisitie.md`:
 
-1. The buying signal from `lead-finder` — a permit filed, a location opened, a role posted
-2. A shared connection or customer
-3. Something specific about their business the owner can genuinely speak to
-4. A relevant result the owner produced for a similar customer
+- **Afmelding of bezwaar in het CRM**: niet benaderen, en niet meeschrijven.
+- **Consument, eenmanszaak, zzp'er of vof**: koud mailen alleen met toestemming, of als eigen klant voor gelijksoortige eigen producten of diensten.
+- **Rechtspersoon** (bv, nv, stichting, vereniging): mag op basis van gerechtvaardigd belang, met afmeldzin en herkomst van de gegevens.
+- **Rechtsvorm onbekend**: behandel als natuurlijk persoon en meld het.
 
-If no hook exists beyond category fit, write a shorter, plainly cold message and say it is cold. A fake-warm opener is worse than an honest cold one, because it reads as a mail merge and destroys credibility in the first line.
+Zet de grondslag bij elk contact in de uitvoer. Dit is geen juridisch advies; bij twijfel beslist de ondernemer, en zonder zijn "ja" gaat er toch niets weg.
 
-**Apollo or Clay, when connected, can fill in the contact and company detail that makes a thin hook usable** — role, tenure, company size, tech stack — the kind of specific that keeps a message from reading as generic. Enrichment data, not a hook on its own.
+## Stap 3: baseer elk bericht op iets echts
 
-## Step 3 — Write the sequence
+Een gepersonaliseerde mail is niet een sjabloon met de bedrijfsnaam erin. Het is een mail die alleen naar die persoon gestuurd had kunnen worden.
 
-Read `reference/sequence_patterns.md` for structure by scenario. Defaults:
+Zoek per potentiële klant de concrete aanleiding. Van sterk naar zwak:
 
-- **Cold outreach** — 4 messages over 3 weeks
-- **Warm or referral** — 3 messages over 2 weeks
-- **Post-meeting follow-up** — 2 messages over 10 days
-- **Re-engagement of a quiet customer** — 3 messages over 4 weeks
+1. Het koopsignaal uit `lead-finder`: een aangevraagde vergunning, een nieuwe vestiging, een vacature
+2. Een gezamenlijke connectie of klant
+3. Iets concreets over hun bedrijf waar de ondernemer echt iets over kan zeggen
+4. Een relevant resultaat dat de ondernemer echt heeft behaald voor een vergelijkbare klant
 
-Each message in a sequence must add something new. A follow-up whose entire content is "just bumping this" trains people to ignore the sender. Give every touch a fresh reason to exist: a different angle, a relevant result, a genuinely useful piece of information, or a clean close-out.
+Is er geen aanleiding behalve dat de branche past, schrijf dan een korter, gewoon koud bericht en zeg dat het koud is. Een nepwarme opening is erger dan een eerlijk koude, want die leest als een samenvoegmail en verspeelt de geloofwaardigheid in de eerste regel.
 
-Length rule: first message under 120 words. Owners in this segment sell to people who read on their phone between jobs.
+**Apollo of Clay kunnen, als ze gekoppeld zijn, de contact- en bedrijfsgegevens aanvullen die een dunne aanleiding bruikbaar maken**: functie, hoe lang iemand er werkt, bedrijfsgrootte, gebruikte software. Het soort detail dat een bericht niet algemeen laat lezen. Verrijking, geen aanleiding op zichzelf. Neem alleen over wat voor dit bericht nodig is (`../../shared/personal-data.md`).
 
-## Step 4 — Self-check against the slop test
+## Stap 4: schrijf de reeks
 
-Before showing anything, run every draft against `reference/slop_test.md`. It catches the specific patterns that make copy read as machine-written.
+Lees `reference/sequence_patterns.md` voor de opbouw per situatie. Standaard:
 
-The fastest checks:
+- **Koude acquisitie**: 4 berichten in 3 weken
+- **Warm of via een aanbeveling**: 3 berichten in 2 weken
+- **Opvolging na een gesprek**: 2 berichten in 10 dagen
+- **Een stille klant opnieuw benaderen**: 3 berichten in 4 weken
 
-- Would the owner say this sentence out loud? If not, rewrite it.
-- Could this message be sent to any other company with two words changed? If yes, it is not personalized.
-- Does it open with a compliment about the prospect's business? Delete it — everyone does this and everyone recognizes it.
-- Is there a phrase here the owner has never used in their life? Cut it.
+Elk bericht in een reeks moet iets nieuws toevoegen. Een opvolging waarvan de hele inhoud "ik stuur dit nog even door" is, leert mensen de afzender te negeren. Geef elk bericht een nieuwe reden van bestaan: een andere invalshoek, een relevant resultaat, echt bruikbare informatie, of een nette afsluiting.
 
-This step is not optional and it is not a formality. It is the difference between copy that gets sent and copy that gets rewritten by hand, which is the outcome the skill exists to prevent.
+Lengteregel: het eerste bericht onder 120 woorden. Ondernemers in dit segment verkopen aan mensen die tussen twee klussen door op hun telefoon lezen. Elk koud bericht aan een bedrijf eindigt met een korte afmeldzin, bijvoorbeeld "Liever geen mail meer van mij? Laat het weten, dan haal ik je van mijn lijst."
 
-## Step 5 — Present for approval
+## Stap 5: controleer jezelf met de robottoets
 
-Show the full sequence before anything queues. Follow `reference/output_template.md`.
+Haal elk concept door `reference/slop_test.md` voordat je iets laat zien. Die vangt de patronen waardoor tekst als machinewerk leest.
 
-Present message one in full, then the rest of the sequence with subject lines and the angle each takes. Owners want to read the first one closely and skim the shape of the rest.
+De snelste controles:
 
-**Deliver per the owner's stored output preference — never default to a markdown file.** Check the `## Business context` block's `Output preference` (shared style guide rule, `../../shared/artifact-style.md`):
+- Zou de ondernemer deze zin hardop zeggen? Zo niet, herschrijf hem.
+- Kan dit bericht met twee woorden anders naar een ander bedrijf? Zo ja, dan is het niet gepersonaliseerd.
+- Begint het met een compliment over hun bedrijf? Schrappen: iedereen doet het en iedereen herkent het.
+- Staat er een uitdrukking in die de ondernemer nooit gebruikt? Eruit.
+- Staat er een lang streepje in? Vervang het door een komma of punt.
 
-- **Visual artifact (the default):** an HTML page in the house style — one card per prospect or sequence, each message as a copy block so any single message can be copied and sent by hand.
-- **docx / md / notion / canva preference:** deliver the same content in that form — a DOCX or markdown file, a Notion page created via the connector (named destination, never overwriting), or a Canva Doc created via the Canva connector (a new design each run, named with the date; tables become lists); fall back to the visual artifact if Notion or Canva is not connected — and say that is why.
-- **Best for skill:** use the visual artifact — the copy blocks are the point.
+Deze stap is niet optioneel en geen formaliteit. Het is het verschil tussen tekst die verstuurd wordt en tekst die met de hand herschreven wordt, en dat laatste is precies wat deze skill moet voorkomen.
 
-Chat keeps the recap and the approval question in every case.
+## Stap 6: ter goedkeuring voorleggen
 
-Then ask what to change. Expect edits — the first pass is a proposal, not a delivery. Fold every edit back into the voice profile, because a correction made once should not have to be made again.
+Toon de hele reeks voordat er iets in de wachtrij gaat. Volg `reference/output_template.md`.
 
-## Step 6 — Queue sends, with approval, one gate at a time
+Toon bericht 1 volledig, en daarna de rest van de reeks met onderwerpregels en de invalshoek van elk bericht. Ondernemers willen het eerste aandachtig lezen en de vorm van de rest scannen.
 
-Sending email under the owner's name is the highest-consequence action in this skill.
+**Lever volgens de opgeslagen uitvoervoorkeur van de ondernemer, nooit standaard als markdownbestand.** Kijk naar `Output preference` in het blok `## Business context` (regel uit de gedeelde stijlgids, `../../shared/artifact-style.md`):
 
-- **Never send without an explicit yes** for that specific batch
-- **State exactly what will happen** before asking: how many messages, to whom, on what schedule, from which account
-- **Never send to a contact marked "inferred"** without flagging it separately. Bounces at volume damage the owner's sending domain for months, and that damage reaches their real customer mail
-- **Approval for message one is not approval for the sequence.** Confirm the follow-ups separately, or set them to draft and let the owner release each
+- **Visuele pagina (de standaard):** een HTML-pagina in de huisstijl, één kaart per potentiële klant of reeks, elk bericht als kopieerblok, zodat elk bericht los gekopieerd en met de hand verstuurd kan worden.
+- **Voorkeur docx / md / notion / canva:** lever dezelfde inhoud in die vorm: een DOCX- of markdownbestand, een Notion-pagina via de koppeling (met naam van de bestemming, nooit overschrijven), of een Canva-document via de Canva-koppeling (elke ronde een nieuw ontwerp met de datum in de naam; tabellen worden lijsten). Val terug op de visuele pagina als Notion of Canva niet gekoppeld is, en zeg dat dat de reden is.
+- **Beste voor de skill:** gebruik de visuele pagina; de kopieerblokken zijn het punt.
 
-**Mailchimp is a drafting destination, not a send route.** When it is connected, an approved
-sequence can be saved into Mailchimp as campaign content for the owner to schedule there.
-Three things govern that:
+De chat houdt in elk geval de samenvatting en de vraag om goedkeuring.
 
-- **It cannot send.** Nothing this skill puts into Mailchimp goes out on its own. The owner presses send in Mailchimp.
-- **Its planner refuses single campaigns.** Mailchimp's campaign planner only produces multi-channel plans — email plus SMS plus social. A one-off email is written here, in the owner's voice, and saved as content. Do not route a single message through the planner and do not report a refusal as a failure.
-- **Do not assume you can read the audience list.** Treat the contact list as unavailable unless a call actually returns it. Build the recipient list from the CRM or the owner's own file, as today.
+Vraag daarna wat er anders moet. Reken op aanpassingen: de eerste versie is een voorstel, geen levering. Verwerk elke aanpassing in het schrijfstijlprofiel, want een correctie die één keer gemaakt is, hoort niet nog eens nodig te zijn.
 
-**Without a mail connector, run draft-only.** Produce the copy formatted to paste anywhere. This is a complete outcome, not a degraded one — plenty of owners prefer to send from their own client anyway.
+## Stap 7: verzendingen inplannen, met goedkeuring, één moment tegelijk
 
-## Step 7 — Log it
+Mail versturen onder de naam van de ondernemer is de actie met de grootste gevolgen in deze skill.
 
-Log every touch to HubSpot when connected: what was sent, when, to whom, and where it sits in the sequence. Without a CRM, keep the record in a file so the next run knows who has already been contacted.
+- **Verstuur nooit zonder een uitdrukkelijk ja** voor die specifieke lijst
+- **Zeg precies wat er gebeurt** voordat je het vraagt: hoeveel berichten, aan wie, volgens welk schema, vanaf welk account
+- **Verstuur nooit naar een contact gemarkeerd als "afgeleid"** zonder dat apart te melden. Veel bounces schaden het verzenddomein van de ondernemer maandenlang, en die schade raakt ook zijn echte klantmail
+- **Verstuur nooit naar een contact zonder grondslag** (zie stap 2). Meld wie er om die reden afvalt
+- **Goedkeuring voor bericht 1 is geen goedkeuring voor de reeks.** Laat de opvolgberichten apart bevestigen, of zet ze als concept en laat de ondernemer ze een voor een vrijgeven
 
-Contacting someone twice with the same opener is a visible, avoidable mistake.
+**Nieuwsbrief- en mailingpakketten** (zoals Mailchimp, Laposta of MailBlue) zijn niet gekoppeld in deze plugin. Wil de ondernemer een goedgekeurde reeks daar als campagne neerzetten, lever dan de tekst als export om te plakken, of bied `build-connector` aan. Ook dan verstuurt deze skill niets: de ondernemer drukt zelf op verzenden in dat pakket. Bouw de ontvangerslijst uit het CRM of het eigen bestand van de ondernemer, niet uit een lijst die je niet kunt lezen.
 
-## What not to do
+**Zonder mailkoppeling: alleen concepten.** Lever de tekst zo opgemaakt dat hij overal geplakt kan worden. Dat is een volledig resultaat, geen noodoplossing: genoeg ondernemers versturen liever vanuit hun eigen mailprogramma.
 
-- **Do not write before learning the voice.** Everything downstream depends on it.
-- **Do not open with flattery about their business.** It is the single clearest tell.
-- **Do not send a follow-up that says only "checking in."** Every touch earns its place.
-- **Do not merge a company name into a template and call it personalized.**
-- **Do not send anything without an explicit approval for that batch.**
-- **Do not claim results the owner has not actually produced.** Invented case studies in outreach are a serious problem, not an exaggeration.
+## Stap 8: vastleggen
 
-## After the send
+Leg elk contactmoment vast in HubSpot als dat gekoppeld is: wat er verstuurd is, wanneer, aan wie, en waar het in de reeks zit. Leg afmeldingen en bezwaren direct vast in het CRM. Zonder CRM houd je het bij in een bestand, zodat de volgende ronde weet wie al benaderd is en wie niet meer benaderd mag worden.
 
-The sequence is approved, queued or drafted, and every touch is logged. The natural next step is "update the CRM" — `crm-autopilot` keeps the next-step queue current as replies come in. Also nearby: "leads are going cold" (`speed-to-lead`) to catch the responses fast, and "find me customers" (`lead-finder`) when this list runs dry. Offer at most three, and skip any offer the owner already declined this session.
+Iemand twee keer met dezelfde opening benaderen is een zichtbare, te vermijden fout. Iemand benaderen die zich heeft afgemeld, is erger.
 
-## Reference files
+## Wat je niet doet
 
-- [`../../shared/voice-profile.md`](../../shared/voice-profile.md) — the owner's voice, shared by every skill that writes in their name
-- `reference/sequence_patterns.md` — structure and cadence by scenario
-- `reference/slop_test.md` — the checklist that catches machine-written copy
-- `reference/output_template.md` — how sequences are presented for approval
-- `reference/gotchas.md` — the failure modes that get owners to stop using this
+- **Niet schrijven voordat je de stem kent.** Alles erna hangt ervan af.
+- **Niet openen met complimenten over hun bedrijf.** Dat is het duidelijkste verraderlijke teken.
+- **Geen opvolging die alleen "even checken" zegt.** Elk bericht verdient zijn plek.
+- **Geen bedrijfsnaam in een sjabloon zetten en het personalisatie noemen.**
+- **Niets versturen zonder uitdrukkelijke goedkeuring voor die lijst.**
+- **Niet koud mailen naar consumenten, eenmanszaken of zzp'ers zonder toestemming, en nooit naar wie zich heeft afgemeld.**
+- **Geen resultaten claimen die de ondernemer niet echt heeft behaald.** Verzonnen klantcases in acquisitie zijn een ernstig probleem, geen overdrijving.
 
-## Using a tool that isn't listed
+## Na het versturen
 
-The connectors named in this skill are the tested paths, not a wall. If the owner wants this flow to use a tool that isn't connected or listed, offer `build-connector` — it checks the connector directory first and connects through Zapier otherwise, never hand-building against a raw API. Once the connection exists, the tool joins this skill like any other optional connector, under the same approval gates.
+De reeks is goedgekeurd, ingepland of als concept klaargezet, en elk contactmoment is vastgelegd. De logische volgende stap is "werk het CRM bij": `crm-autopilot` houdt de lijst met volgende stappen actueel als er antwoorden binnenkomen. Ook dichtbij: "leads worden koud" (`speed-to-lead`) om reacties snel op te pakken, en "vind klanten voor me" (`lead-finder`) als deze lijst op is. Bied er hooguit drie aan, en sla over wat de ondernemer deze sessie al heeft afgewezen.
+
+## Referentiebestanden
+
+- [`../../shared/voice-profile.md`](../../shared/voice-profile.md): de stem van de ondernemer, gedeeld door elke skill die onder zijn naam schrijft
+- `reference/koude-acquisitie.md`: AVG en Telecommunicatiewet bij koude mail en telefoon, ook gebruikt door de andere sales-skills
+- `reference/sequence_patterns.md`: opbouw en tempo per situatie
+- `reference/slop_test.md`: de controlelijst die machinetekst vangt
+- `reference/output_template.md`: hoe reeksen ter goedkeuring worden getoond
+- `reference/gotchas.md`: de fouten waardoor ondernemers ermee stoppen
+
+## Een tool gebruiken die hier niet staat
+
+De koppelingen in deze skill zijn de geteste routes, geen muur. Wil de ondernemer dat deze werkwijze een tool gebruikt die niet gekoppeld of genoemd is, bied dan `build-connector` aan: die kijkt eerst in de koppelingenlijst en koppelt anders via Zapier, nooit met zelfgebouwde code tegen een kale API. Zodra de koppeling bestaat, doet de tool mee als elke andere optionele koppeling, met dezelfde goedkeuringsmomenten.

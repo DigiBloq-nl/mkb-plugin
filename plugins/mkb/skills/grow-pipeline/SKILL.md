@@ -1,92 +1,97 @@
 ---
 name: grow-pipeline
-description: Fills the funnel end to end without the owner babysitting it — reads the market and the competition for context, builds a ranked list of named prospects with a reason attached to each, writes personalized outreach in the owner's own voice, and logs every touch to the CRM. Chains lead-finder, outreach-composer, and crm-autopilot behind a web-native market read, with an owner approval at every handoff. Use this whenever the owner wants more pipeline rather than one specific piece of it, including phrasings like "I need more leads," "fill my funnel," "who should I be calling and what do I say," "find me customers like my best ones and reach out," "build me a prospect list and write the emails," or "sales has gone quiet, get something moving." Reach for it when the owner describes wanting new business generally rather than asking for a list or a single email.
+description: Vult de pijplijn van begin tot eind zonder dat de ondernemer erbij hoeft te blijven. Leest de markt en de concurrentie voor context, maakt een gerangschikte lijst van potentiële klanten met naam en bij elk een reden, schrijft persoonlijke berichten in de eigen stem van de ondernemer (binnen de AVG en de Telecommunicatiewet) en legt elk contactmoment vast in het CRM. Koppelt lead-finder, outreach-composer en crm-autopilot achter een marktverkenning op internet, met goedkeuring van de ondernemer bij elke overdracht. Gebruik dit zodra de ondernemer meer pijplijn wil in plaats van één los onderdeel, ook bij "ik heb meer leads nodig", "vul mijn pijplijn", "wie moet ik bellen en wat zeg ik", "zoek klanten zoals mijn beste en benader ze", "maak een lijst en schrijf de mails" of "het is stil in de verkoop, zorg dat er iets gebeurt". Gebruik het als de ondernemer in het algemeen nieuw werk wil, in plaats van om een lijst of één mail te vragen.
 allowed-tools: Read, WebFetch
 ---
 
-Run the pipeline-building chain: a web-native market read for context, then `lead-finder` for the list, `outreach-composer` for the copy, and `crm-autopilot` for the record. Each skill keeps its own gates, and this command does not loosen any of them.
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Connectors: Apollo (or Clay) plus HubSpot is the full path. Mail (Gmail or Microsoft 365) adds sending. Zoom adds recorded discovery and sales calls to Step 4's logging — read-only, only meetings the owner hosted or attended, and its recordings list covers a one-month window per call, so a sweep asks month by month rather than for a range it cannot return. With none of them, web research plus an uploaded customer CSV goes in, a ranked list and drafted outreach come out for the owner to send by hand, and the log lives in a spreadsheet. That is a real run.
+Voer de keten voor pijplijnopbouw uit: een marktverkenning op internet voor context, daarna `lead-finder` voor de lijst, `outreach-composer` voor de tekst en `crm-autopilot` voor het vastleggen. Elke skill houdt zijn eigen goedkeuringsmomenten, en deze opdracht versoepelt er geen enkele.
 
-## Step 1 — Market context first (web research)
+Koppelingen: Apollo (of Clay) plus HubSpot is de volledige route. Gmail voegt versturen toe (een andere mailbox via `build-connector`). Een videobelpakket zoals Zoom of Teams is in deze plugin niet gekoppeld; via `build-connector` kan het opgenomen kennismakings- en verkoopgesprekken toevoegen aan het vastleggen in stap 4, alleen lezen en alleen gesprekken die de ondernemer zelf organiseerde of bijwoonde. Zonder al die koppelingen gaat er onderzoek op internet plus een geüploade klanten-CSV in, komen er een gerangschikte lijst en klaargezette berichten uit die de ondernemer zelf verstuurt, en staat het logboek in een spreadsheet. Dat is een echte ronde.
 
-Run this leg inline and keep it scoped to what informs targeting — not a full weekly brief. Scan public sources on the owner's competitors and their market: sites and pricing, ad and social activity, job postings, and press.
+## Stap 1: eerst de marktcontext (onderzoek op internet)
 
-**In:** the competitor watchlist if one exists, plus public sources. Win-loss data from HubSpot when connected, which is the sharpest signal available and is not public.
+Doe deze stap hier zelf en beperk hem tot wat de doelgroepkeuze bepaalt, geen volledig weekoverzicht. Bekijk openbare bronnen over de concurrenten van de ondernemer en hun markt: websites en prijzen, advertenties en sociale media, vacatures en nieuws.
 
-**Out:** what changed in the market, which competitors show up in lost deals, and where demand is moving. Observed facts and inferences labeled separately, always.
+**In:** de lijst met concurrenten om te volgen als die bestaat, plus openbare bronnen. Gegevens over gewonnen en verloren deals uit HubSpot als dat gekoppeld is; dat is het scherpste signaal dat er is, en het is niet openbaar.
 
-**Gate:** show the owner the read and ask whether it changes who to target. One question. If nothing material changed, say so in three lines and move on — a quiet market is a valid answer and does not stall the chain.
+**Uit:** wat er in de markt veranderde, welke concurrenten opduiken bij verloren deals, en waar de vraag naartoe beweegt. Waargenomen feiten en conclusies altijd apart gelabeld.
 
-## Step 2 — Build the list (lead-finder)
+**Goedkeuringsmoment:** laat de ondernemer de verkenning zien en vraag of die verandert wie je benadert. Eén vraag. Is er niets wezenlijks veranderd, zeg dat dan in drie regels en ga door: een rustige markt is een geldig antwoord en houdt de keten niet op.
 
-Trigger the `lead-finder` skill workflow, carrying Step 1's context in as targeting input.
+## Stap 2: de lijst maken (lead-finder)
 
-**In:** the owner's real customer base from QuickBooks, HubSpot, or an uploaded CSV, plus the market read. The ideal customer profile is derived from who actually pays, never asked for in the abstract.
+Start de werkwijze van de skill `lead-finder` en geef de context uit stap 1 mee als input voor de doelgroep.
 
-**Out:** 40 to 60 ranked companies with a named person, a reason to call, and a fit-signal-reachability score on each. Inferred contacts marked as inferred.
+**In:** het echte klantenbestand van de ondernemer uit het boekhoudpakket (Digibloq, Moneybird, Xero of Zoho Books via de koppeling; Exact Online of e-Boekhouden via een export), HubSpot of een geüploade CSV, plus de marktverkenning. Het ideale klantprofiel wordt afgeleid uit wie echt betaalt, nooit in het algemeen gevraagd.
 
-**Gate:** the owner gets one correction pass on the profile before the list is built — "yes, but not the ones under 10 employees" is worth more than any enrichment. Then they approve the list before any copy is written.
+**Uit:** 40 tot 60 gerangschikte bedrijven met een persoon met naam, een reden om te bellen, een score voor fit, signaal en bereikbaarheid, en de rechtsvorm met de grondslag om te benaderen. Afgeleide contacten gemarkeerd als afgeleid.
 
-**Gate:** writing the list into HubSpot needs its own yes, with the count of contacts and companies stated. Declining is fine; the XLSX is the deliverable.
+**Goedkeuringsmoment:** de ondernemer krijgt één correctieronde op het profiel voordat de lijst gemaakt wordt ("ja, maar niet die onder de 10 medewerkers" is meer waard dan elke verrijking). Daarna keurt hij de lijst goed voordat er tekst geschreven wordt.
 
-## Step 3 — Write the outreach (outreach-composer)
+**Goedkeuringsmoment:** de lijst in HubSpot zetten heeft een eigen ja nodig, met het aantal contacten en bedrijven erbij. Nee zeggen is prima; de XLSX is dan het resultaat.
 
-Trigger the `outreach-composer` skill workflow against the approved list.
+## Stap 3: de berichten schrijven (outreach-composer)
 
-**In:** the ranked prospects with their reasons, plus the shared voice profile. If no profile exists, it gets built from 15 to 30 of the owner's own sent messages before a word is written.
+Start de werkwijze van de skill `outreach-composer` op de goedgekeurde lijst.
 
-**Out:** a grounded sequence per prospect — first message under 120 words, every touch carrying a fresh reason to exist, run against the slop test before the owner sees it.
+**In:** de gerangschikte potentiële klanten met hun redenen, plus het gedeelde schrijfstijlprofiel. Bestaat er geen profiel, dan wordt het eerst opgebouwd uit 15 tot 30 eigen verstuurde mails van de ondernemer, voordat er een woord geschreven wordt.
 
-**Gate:** the owner reads message one in full and skims the shape of the rest, then edits. Expect edits. Every correction folds back into the voice profile so it does not have to be made twice.
+**Uit:** per potentiële klant een onderbouwde reeks: eerste bericht onder 120 woorden, elk contactmoment met een nieuwe reden van bestaan, door de robottoets gehaald voordat de ondernemer het ziet, en bij koude mail aan een bedrijf een afmeldzin.
 
-**Gate:** sending needs an explicit yes for that specific batch, stating how many messages, to whom, on what schedule, from which account. Approval for message one is not approval for the follow-ups — confirm those separately or leave them as drafts.
+**Goedkeuringsmoment:** de ondernemer leest bericht 1 volledig en scant de vorm van de rest, en past aan. Reken op aanpassingen. Elke correctie gaat terug in het schrijfstijlprofiel, zodat hij niet twee keer nodig is.
 
-**Gate:** prospects whose email address was inferred rather than verified are flagged and approved as their own group. Bounces at volume damage the owner's sending domain for months, and that damage reaches their real customer mail.
+**Goedkeuringsmoment:** versturen heeft een uitdrukkelijk ja nodig voor die specifieke lijst, met hoeveel berichten, aan wie, volgens welk schema en vanaf welk account. Goedkeuring voor bericht 1 is geen goedkeuring voor de opvolging; bevestig die apart of laat ze als concept staan.
 
-Without a mail connector the whole thing runs draft-only, formatted to paste anywhere.
+**Goedkeuringsmoment:** potentiële klanten van wie het mailadres afgeleid is in plaats van geverifieerd, worden gemarkeerd en als eigen groep goedgekeurd. Veel bounces schaden het verzenddomein van de ondernemer maandenlang, en die schade raakt ook zijn echte klantmail.
 
-## Step 4 — Log it (crm-autopilot)
+**Goedkeuringsmoment:** eenmanszaken, vof's, zzp'ers en consumenten zonder toestemming, contacten met een afmelding, en contacten met een onbekende rechtsvorm krijgen geen koude mail. Ze worden apart getoond met de reden (`../outreach-composer/reference/koude-acquisitie.md`).
 
-Trigger the `crm-autopilot` skill workflow in log mode.
+Zonder mailkoppeling loopt alles als concept, opgemaakt om overal te plakken.
 
-**In:** every touch that was sent or drafted, with who, when, and where it sits in the sequence.
+## Stap 4: vastleggen (crm-autopilot)
 
-**Out:** activity logged against the right contact and deal, a next step with a date on every open row, and the quiet ones surfaced for the next pass.
+Start de werkwijze van de skill `crm-autopilot` in de stand voor vastleggen.
 
-**Gate:** CRM writes are approved. Contact creation is announced before it happens. Deal stage and amount are proposed, never written. Nothing is ever deleted.
+**In:** elk contactmoment dat verstuurd of klaargezet is, met wie, wanneer en waar het in de reeks zit. Ook afmeldingen en bezwaren die binnenkwamen.
 
-Without a CRM, the log goes to the lightweight spreadsheet so the next run knows who was already contacted. Contacting someone twice with the same opener is a visible, avoidable mistake.
+**Uit:** activiteit vastgelegd bij het juiste contact en de juiste deal, een volgende stap met datum bij elke open rij, en de stille contacten naar boven gehaald voor de volgende ronde.
 
-## Approval gates (must hold)
+**Goedkeuringsmoment:** schrijven in het CRM wordt goedgekeurd. Het aanmaken van een contact wordt aangekondigd voordat het gebeurt. Dealfase en bedrag worden voorgesteld, nooit geschreven. Er wordt nooit iets verwijderd.
 
-- No outreach sends without an explicit batch approval — drafts until then.
-- Inferred contacts are flagged and approved separately from verified ones.
-- No CRM write without a yes, and no deal created unprompted.
-- No fabricated email address, phone number, or competitor fact enters the chain at any step.
-- If a connector fails — Apollo, HubSpot, the mail connector — name it, and ask whether to retry, fall back to files, or stop.
+Zonder CRM gaat het logboek naar de eenvoudige spreadsheet, zodat de volgende ronde weet wie al benaderd is en wie zich heeft afgemeld. Iemand twee keer met dezelfde opening benaderen is een zichtbare, te vermijden fout.
 
-## What not to do
+## Goedkeuringsmomenten (moeten blijven staan)
 
-- **Do not skip the market step to get to the list faster.** It is what makes the reasons on each row specific instead of generic.
-- **Do not pad the list.** Forty researched rows Ray Okonkwo will actually call beat five hundred scraped ones he bounces off.
-- **Do not merge a company name into a template and call it personalized.** If the message could go to anyone with two words changed, it is not ready.
-- **Do not treat one approval as approval for the chain.** The list, the copy, the send, and the CRM write are four separate decisions.
-- **Do not send to inferred addresses in the same batch as verified ones.**
-- **Do not treat missing Apollo as a blocker.** Web research plus a customer export is a designed path.
+- Er gaan geen berichten weg zonder uitdrukkelijke goedkeuring per lijst; tot die tijd zijn het concepten.
+- Afgeleide contacten worden gemarkeerd en apart van geverifieerde goedgekeurd.
+- Geen koude mail aan wie dat volgens de Telecommunicatiewet niet mag, en nooit aan wie zich heeft afgemeld.
+- Niet schrijven in het CRM zonder een ja, en geen deal aanmaken zonder dat erom gevraagd is.
+- Geen verzonnen mailadres, telefoonnummer of feit over een concurrent komt in een stap van de keten.
+- Werkt een koppeling niet (Apollo, HubSpot, de mailkoppeling), noem hem dan en vraag of je het opnieuw probeert, terugvalt op bestanden, of stopt.
 
-## Output
+## Wat je niet doet
 
-**Deliver the pipeline package per the owner's stored output preference — never default to a markdown file.** Check the `## Business context` block's `Output preference` (shared style guide rule, `../../shared/artifact-style.md`):
+- **Sla de marktstap niet over om sneller bij de lijst te zijn.** Die maakt de redenen in elke rij concreet in plaats van algemeen.
+- **Vul de lijst niet op.** Veertig onderzochte rijen die Ruud Bosman echt belt, winnen van vijfhonderd geschraapte waar hij op afhaakt.
+- **Zet geen bedrijfsnaam in een sjabloon om het dan personalisatie te noemen.** Kan het bericht met twee woorden anders naar iedereen, dan is het niet klaar.
+- **Zie één goedkeuring niet als goedkeuring voor de keten.** De lijst, de tekst, het versturen en het schrijven in het CRM zijn vier aparte beslissingen.
+- **Stuur niet naar afgeleide adressen in dezelfde lijst als geverifieerde.**
+- **Zie een ontbrekende Apollo-koppeling niet als blokkade.** Onderzoek op internet plus een klantenexport is een bedoelde route.
 
-- **Visual artifact (the default):** render the run as an HTML page in the house style — prospects found, drafted, and sent as stat tiles, the list as rows with each row's reason, and an inferred-contact pill where one applies. **Each drafted message is a copy block** so the owner can copy it and send it by hand.
-- **docx / md / notion / canva preference:** deliver the same content in that form — a DOCX or markdown file, a Notion page created via the connector (named destination, never overwriting), or a Canva Doc created via the Canva connector (a new design each run, named with the date; tables become lists); fall back to the visual artifact if Notion or Canva is not connected — and say that is why.
-- **Best for skill:** use the visual artifact — this output is a list the owner works from, not prose.
+## Uitvoer
 
-End with a one-paragraph recap: what the market read said, how many prospects made the list and how it was built, how many messages were drafted versus sent and to whom, what was written to the CRM, and what still needs the owner.
+**Lever het pijplijnpakket volgens de opgeslagen uitvoervoorkeur van de ondernemer, nooit standaard als markdownbestand.** Kijk naar `Output preference` in het blok `## Business context` (regel uit de gedeelde stijlgids, `../../shared/artifact-style.md`):
 
-Then one short close: the funnel is filled and every touch is logged. The natural next step is "leads are going cold" — `speed-to-lead` catches the replies and new inbound this outreach generates before they cool. Also nearby: "win back quiet customers" (`/reactivate`) for the customers already lost, and "is my marketing working" (`growth-pulse`) to see whether the pipeline push shows up in the numbers. Offer at most three, and skip any offer the owner already declined this session.
+- **Visuele pagina (de standaard):** maak de ronde als HTML-pagina in de huisstijl: gevonden, klaargezette en verstuurde potentiële klanten als kengetaltegels, de lijst als rijen met de reden per rij, en een label "afgeleid" of "niet mailen" waar dat van toepassing is. **Elk klaargezet bericht is een kopieerblok**, zodat de ondernemer het kan kopiëren en zelf versturen.
+- **Voorkeur docx / md / notion / canva:** lever dezelfde inhoud in die vorm: een DOCX- of markdownbestand, een Notion-pagina via de koppeling (met naam van de bestemming, nooit overschrijven), of een Canva-document via de Canva-koppeling (elke ronde een nieuw ontwerp met de datum in de naam; tabellen worden lijsten). Val terug op de visuele pagina als Notion of Canva niet gekoppeld is, en zeg dat dat de reden is.
+- **Beste voor de skill:** gebruik de visuele pagina; deze uitvoer is een lijst waarmee de ondernemer werkt, geen lopende tekst.
 
-## Using a tool that isn't listed
+Sluit af met een samenvatting van één alinea: wat de marktverkenning zei, hoeveel potentiële klanten op de lijst kwamen en hoe die gemaakt is, hoeveel berichten klaargezet tegenover verstuurd en aan wie, wie er om wettelijke redenen niet gemaild is, wat er in het CRM is gezet, en wat nog op de ondernemer wacht.
 
-The connectors named in this skill are the tested paths, not a wall. If the owner wants this flow to use a tool that isn't connected or listed, offer `build-connector` — it checks the connector directory first and connects through Zapier otherwise, never hand-building against a raw API. Once the connection exists, the tool joins this skill like any other optional connector, under the same approval gates.
+Daarna één korte afsluiting: de pijplijn is gevuld en elk contactmoment is vastgelegd. De logische volgende stap is "leads worden koud": `speed-to-lead` pakt de antwoorden en nieuwe aanvragen die deze berichten opleveren op voordat ze afkoelen. Ook dichtbij: "haal stille klanten terug" (`/reactivate`) voor de klanten die al weg zijn, en "werkt mijn marketing" (`growth-pulse`) om te zien of de inzet op de pijplijn in de cijfers terugkomt. Bied er hooguit drie aan, en sla over wat de ondernemer deze sessie al heeft afgewezen.
+
+## Een tool gebruiken die hier niet staat
+
+De koppelingen in deze skill zijn de geteste routes, geen muur. Wil de ondernemer dat deze werkwijze een tool gebruikt die niet gekoppeld of genoemd is, bied dan `build-connector` aan: die kijkt eerst in de koppelingenlijst en koppelt anders via Zapier, nooit met zelfgebouwde code tegen een kale API. Zodra de koppeling bestaat, doet de tool mee als elke andere optionele koppeling, met dezelfde goedkeuringsmomenten.

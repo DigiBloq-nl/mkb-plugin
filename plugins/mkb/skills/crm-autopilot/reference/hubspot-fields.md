@@ -1,62 +1,65 @@
-# HubSpot fields and activity types
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-The specific HubSpot objects, properties, and activity types the `crm-autopilot` skill reads from and writes to. Only the fields listed here are in-scope for this skill — everything else in HubSpot is untouched.
+# HubSpot-velden en activiteitstypes
 
-## Contacts — write
+De HubSpot-objecten, eigenschappen en activiteitstypes die de skill `crm-autopilot` leest en schrijft. Alleen de velden hier vallen binnen deze skill; al het andere in HubSpot blijft onaangeroerd.
 
-| Field         | Usage                                                                                  |
+## Contacten: schrijven
+
+| Veld          | Gebruik                                                                                |
 |---------------|----------------------------------------------------------------------------------------|
-| `email`       | Primary identifier for lookup + dedupe. Always set on creation.                        |
-| `firstname`   | Set from email signature or calendar invite if available. Leave blank if unknown.      |
-| `lastname`    | Set from email signature or calendar invite if available. Leave blank if unknown.      |
-| `company`     | Set from email signature domain or calendar organization if available.                 |
+| `email`       | Belangrijkste sleutel voor opzoeken en ontdubbelen. Altijd invullen bij aanmaken.      |
+| `firstname`   | Uit de mailhandtekening of agenda-uitnodiging als die er is. Leeg laten als onbekend.  |
+| `lastname`    | Uit de mailhandtekening of agenda-uitnodiging als die er is. Leeg laten als onbekend.  |
+| `company`     | Uit het domein van de handtekening of de organisatie in de agenda als die er is.       |
 
-Do not write any other contact properties. Owner, lifecycle stage, and lead source are user-managed fields — never overwrite.
+Schrijf geen andere contacteigenschappen. Eigenaar, lifecycle stage en leadbron beheert de gebruiker zelf; nooit overschrijven. Dat geldt ook voor afmeldingen (`hs_email_optout`): lees ze, overschrijf ze nooit.
 
-## Contacts — read (for lookup)
+## Contacten: lezen (om op te zoeken)
 
-| Field         | Usage                                                              |
+| Veld          | Gebruik                                                            |
 |---------------|--------------------------------------------------------------------|
-| `email`       | Search key. Case-insensitive exact match.                          |
-| `firstname` · `lastname` · `company` | Displayed to the user during ambiguity resolution. |
-| `hs_object_id`| Used for association with deals and activities.                    |
+| `email`       | Zoeksleutel. Exacte overeenkomst, hoofdletterongevoelig.           |
+| `firstname` · `lastname` · `company` | Getoond aan de gebruiker als het dubbelzinnig is. |
+| `hs_object_id`| Gebruikt om te koppelen aan deals en activiteiten.                 |
+| `hs_email_optout` | Afgemeld voor mail: geen opvolgmail klaarzetten.               |
 
-## Deals — read (all cleanup + resolution paths)
+## Deals: lezen (alle routes voor opschonen en opzoeken)
 
-| Field                       | Usage                                                    |
+| Veld                        | Gebruik                                                  |
 |-----------------------------|----------------------------------------------------------|
-| `dealname`                  | Displayed to the user; used for fuzzy match against email/meeting topic |
-| `dealstage`                 | Read-only during cleanup — flag discrepancies, never change |
-| `amount`                    | Read during cleanup; flag if recent email/meeting implies change |
-| `closedate`                 | Read during cleanup; flag if outdated                    |
-| `hs_next_step`              | Read + propose updates during cleanup                    |
-| `hubspot_owner_id`          | Displayed to the user; never changed                     |
-| `notes_last_updated`        | Used to detect stale deals. This is HubSpot's "Last Activity Date" on the deal object. There is no `hs_lastactivitydate` property — do not look for one |
-| Associated contacts         | Used to determine whether recent email/meeting participants are on the deal |
+| `dealname`                  | Getoond aan de gebruiker; gebruikt voor een vage overeenkomst met het onderwerp van mail of afspraak |
+| `dealstage`                 | Alleen lezen bij opschonen: afwijkingen markeren, nooit wijzigen |
+| `amount`                    | Lezen bij opschonen; markeren als recente mail of een afspraak op een wijziging wijst |
+| `closedate`                 | Lezen bij opschonen; markeren als verouderd              |
+| `hs_next_step`              | Lezen en wijzigingen voorstellen bij opschonen           |
+| `hubspot_owner_id`          | Getoond aan de gebruiker; nooit gewijzigd                |
+| `notes_last_updated`        | Gebruikt om stille deals te vinden. Dit is de "Last Activity Date" van HubSpot op het dealobject. Er is geen eigenschap `hs_lastactivitydate`; zoek er niet naar |
+| Gekoppelde contacten        | Gebruikt om te bepalen of deelnemers aan recente mail of afspraken bij de deal horen |
 
-## Deals — write (cleanup path only, with approval)
+## Deals: schrijven (alleen route opschonen, met goedkeuring)
 
-| Field           | Rule                                                             |
+| Veld            | Regel                                                            |
 |-----------------|------------------------------------------------------------------|
-| `hs_next_step`  | Propose updates; write only with explicit user approval          |
-| `closedate`     | Propose updates; write only with explicit user approval          |
-| `amount`        | Propose updates; write only with explicit user approval          |
-| Contact assoc.  | Propose adding missing deal participants; write only with approval |
+| `hs_next_step`  | Wijziging voorstellen; alleen schrijven na uitdrukkelijke goedkeuring |
+| `closedate`     | Wijziging voorstellen; alleen schrijven na uitdrukkelijke goedkeuring |
+| `amount`        | Wijziging voorstellen; alleen schrijven na uitdrukkelijke goedkeuring |
+| Contactkoppeling | Voorstellen om ontbrekende deelnemers aan de deal toe te voegen; alleen schrijven na goedkeuring |
 
-**Never write** `dealstage`, `pipeline`, `hubspot_owner_id`, or any custom property during cleanup. Those are owner-managed.
+**Schrijf nooit** `dealstage`, `pipeline`, `hubspot_owner_id` of een eigen (custom) eigenschap bij opschonen. Die beheert de ondernemer.
 
-## Activities — write
+## Activiteiten: schrijven
 
-| Activity type                  | Used by        | Fields set                                                               |
+| Activiteitstype                | Gebruikt door  | Ingevulde velden                                                         |
 |--------------------------------|----------------|--------------------------------------------------------------------------|
-| Email engagement (`EMAIL`)     | Email path     | `hs_email_subject` (thread subject), `hs_email_text` (summary, not full thread), `hs_timestamp` (latest message time), associated contact(s) + deal |
-| Call engagement (`CALL`)       | Call path      | `hs_call_title` (event title), `hs_call_body` (summary), `hs_call_duration` (from calendar), `hs_timestamp` (event start), associated contact(s) + deal |
-| Note (`NOTE`)                  | Cleanup path   | `hs_note_body` (when flagging something for future review that doesn't fit a field update) |
+| Mail (`EMAIL`)                 | Route mail     | `hs_email_subject` (onderwerp van de thread), `hs_email_text` (samenvatting, niet de volledige thread), `hs_timestamp` (tijd van het laatste bericht), gekoppelde contact(en) en deal |
+| Gesprek (`CALL`)               | Route gesprek  | `hs_call_title` (titel van de afspraak), `hs_call_body` (samenvatting), `hs_call_duration` (uit de agenda), `hs_timestamp` (begin van de afspraak), gekoppelde contact(en) en deal |
+| Notitie (`NOTE`)               | Route opschonen | `hs_note_body` (om iets te markeren voor later dat niet in een veldwijziging past) |
 
-Use HubSpot's standard engagement vocabulary. Do not invent custom activity types.
+Gebruik de standaardwoorden van HubSpot voor engagements. Verzin geen eigen activiteitstypes.
 
-## Association rules
+## Regels voor koppelingen tussen records
 
-- Every activity must associate to the deal AND to at least one contact.
-- If a contact is created on-the-fly during activity logging, associate it to the deal in the same operation so the activity shows up on both the contact and deal timelines.
-- Do not associate a contact to a deal during an activity-logging flow unless the contact is actually a participant in that email thread or meeting.
+- Elke activiteit wordt gekoppeld aan de deal EN aan minstens één contact.
+- Wordt er tijdens het vastleggen een contact aangemaakt, koppel het dan in dezelfde handeling aan de deal, zodat de activiteit op de tijdlijn van zowel het contact als de deal verschijnt.
+- Koppel tijdens het vastleggen van een activiteit geen contact aan een deal, tenzij het contact echt deelnam aan die mailthread of afspraak.

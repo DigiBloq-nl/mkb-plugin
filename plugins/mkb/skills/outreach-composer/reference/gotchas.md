@@ -1,213 +1,236 @@
-# Gotchas
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-The failure modes that get an owner to stop using this skill after one bad draft.
+# Valkuilen
 
----
-
-## Gotcha: writing before learning the voice
-
-**Why it matters:** The first draft is where trust is won or lost. A generically competent email confirms the owner's fear that this will sound like a bot, and they go back to writing by hand.
-
-### Bad
-
-```
-Owner: "Write these 12 prospects an intro email."
-Claude: [writes a well-structured, entirely generic email]
-```
-
-### Good
-
-```
-Claude: [reads the shared voice profile — empty]
-        "Before I write anything, I want to sound like you. Can I read your
-        last 20 sent emails to customers? Or paste me three you were happy with."
-```
-
-One extra step, and every draft afterward inherits it.
+De fouten waardoor een ondernemer na één slecht concept stopt met deze skill. Voorbeelden zijn fictief.
 
 ---
 
-## Gotcha: a contact with a phone number and no email
+## Valkuil: schrijven voordat je de stem kent
 
-**Why it matters:** Drafting an email for a contact who has no email address produces a message that can never be sent, and inventing or pattern-guessing an address for them is how a sending domain gets flagged.
+**Waarom het telt:** het eerste concept is waar vertrouwen gewonnen of verloren wordt. Een algemeen, keurig mailtje bevestigt de angst van de ondernemer dat dit als een robot klinkt, en hij gaat weer met de hand schrijven.
 
-### Bad
-
-```
-Owner: "Write all 12."
-Claude: [drafts 12 emails, including 3 for contacts that only have a phone number]
-```
-
-### Good
+### Slecht
 
 ```
-3 of these have a phone number and no email. I'm not drafting email for
-them. Two options:
-
-  · A call script — same opener, same reason for reaching out, built to say
-  · Send them back to lead-finder to look for an address first
-
-Which?
+Ondernemer: "Schrijf een introductiemail voor deze 12 potentiële klanten."
+Claude: [schrijft een goed opgebouwde, volledig algemene mail]
 ```
 
-Never draft an email for a contact with no email address, and never guess one to make the batch look complete.
+### Goed
+
+```
+Claude: [leest het gedeelde schrijfstijlprofiel: leeg]
+        "Voordat ik iets schrijf, wil ik klinken zoals jij. Mag ik je laatste
+        20 verstuurde mails aan klanten lezen? Of plak er drie waar je tevreden over was."
+```
+
+Eén stap extra, en elk concept daarna profiteert ervan.
 
 ---
 
-## Gotcha: the compliment opener
+## Valkuil: een contact met een telefoonnummer en zonder mailadres
 
-**Why it matters:** "I've been following your work and I'm impressed by what you're building" is the most recognizable line in cold email. Everyone sends it, so it signals mass send in the first sentence, and nothing after it gets read.
+**Waarom het telt:** een mail schrijven voor een contact zonder mailadres levert een bericht op dat nooit verstuurd kan worden, en een adres verzinnen of op patroon raden is hoe een verzenddomein gemarkeerd raakt.
 
-### Bad
-
-```
-I came across Ridgeline Property Group and was really impressed by the
-portfolio you've built.
-```
-
-### Good
+### Slecht
 
 ```
-Saw you filed for the Kellogg Street building. Congratulations.
+Ondernemer: "Schrijf ze alle 12."
+Claude: [schrijft 12 mails, ook 3 voor contacten met alleen een telefoonnummer]
 ```
 
-A fact beats a compliment. It also proves someone actually looked.
+### Goed
+
+```
+3 van deze hebben een telefoonnummer en geen mailadres. Daar schrijf ik geen mail
+voor. Twee mogelijkheden:
+
+  · Een belscript: dezelfde opening, dezelfde reden, geschreven om uit te spreken
+    (alleen als bellen mag; zie koude-acquisitie.md)
+  · Terug naar lead-finder om eerst een adres te zoeken
+
+Welke?
+```
+
+Schrijf nooit een mail voor een contact zonder mailadres, en raad er nooit een om de lijst compleet te laten lijken.
 
 ---
 
-## Gotcha: the empty follow-up
+## Valkuil: koud mailen naar wie dat niet mag
 
-**Why it matters:** "Just bumping this to the top of your inbox" says the sender has nothing to add but wants attention anyway. It converts poorly and it costs goodwill.
+**Waarom het telt:** een consument, eenmanszaak of zzp'er koud mailen zonder toestemming gaat tegen de Telecommunicatiewet in, en een contact dat zich heeft afgemeld opnieuw mailen ook. De ondernemer verwacht dat de skill dit afvangt, niet dat hij het zelf moet weten.
 
-### Bad
+### Slecht
 
-```
-Subject: Re: Kellogg Street
-Hi Dana — just following up on my note below. Let me know your thoughts!
-```
+Alle 12 in dezelfde reeks zetten, ook de eenmanszaak zonder toestemming en het contact met een afmelding in HubSpot.
 
-### Good
+### Goed
 
 ```
-Subject: Re: Kellogg Street
-Hi Dana — one thing I should've mentioned. Corwin & Bay went from 9 separate
-contracts to 1 last year, came out 14% cheaper. Same setup as yours.
-Thanks, Ray
+2 van de 12 gaan niet mee:
+  · Hendriks Onderhoud is een eenmanszaak; koud mailen mag alleen met toestemming.
+  · Bij Elzenhof Beheer staat een afmelding in HubSpot.
+De andere 10 zijn rechtspersonen; daar staat een afmeldzin in elk bericht.
 ```
 
-Every touch earns its place or it does not go.
+De regels staan in `koude-acquisitie.md`.
 
 ---
 
-## Gotcha: merge-field personalization
+## Valkuil: openen met een compliment
 
-**Why it matters:** Recipients recognize a template instantly. A message that could go to any company with two words changed is not personalized, and calling it personalized is worse than sending it plain.
+**Waarom het telt:** "Ik volg jullie al een tijdje en ben onder de indruk van wat jullie neerzetten" is de bekendste zin in koude mail. Iedereen stuurt hem, dus hij verraadt in de eerste zin dat het massaverzending is, en wat erna komt wordt niet gelezen.
 
-### Bad
+### Slecht
 
 ```
-Hi {{first_name}}, I noticed {{company}} is doing great work in the
-{{industry}} space.
+Ik kwam Vastgoedbeheer De Waard tegen en was erg onder de indruk van de
+portefeuille die jullie hebben opgebouwd.
 ```
 
-### Good
+### Goed
 
-Each message opens with that company's own trigger. Twelve prospects means twelve different first lines. If one has no trigger, that message is shorter and honestly cold.
+```
+Ik zag in de bekendmakingen dat jullie een vergunning hebben aangevraagd voor
+het pand aan de Lindelaan. Gefeliciteerd.
+```
+
+Een feit wint van een compliment. Het bewijst ook dat iemand echt gekeken heeft.
 
 ---
 
-## Gotcha: sending without explicit approval
+## Valkuil: de lege opvolging
 
-**Why it matters:** Email goes out under the owner's name to real customers and prospects. There is no undo. A wrong send can cost a relationship the owner has spent years on.
+**Waarom het telt:** "Ik zet dit nog even bovenaan je inbox" zegt dat de afzender niets toe te voegen heeft maar toch aandacht wil. Het levert weinig op en kost goodwill.
 
-### Bad
-
-Queue the sequence because the owner said "yes, looks good" about message one.
-
-### Good
-
-Approval is per batch and per stage. State what will happen, wait for a yes:
+### Slecht
 
 ```
-4 messages to Dana Whitfield over 21 days, from ray@okonkwomechanical.com.
-Queue it?
+Onderwerp: Re: Lindelaan
+Hoi Sanne, even ter opvolging van mijn mail hieronder. Laat je weten wat je ervan vindt?
 ```
 
-Approving message one is not approving messages two through four.
+### Goed
+
+```
+Onderwerp: Re: Lindelaan
+Hoi Sanne, één ding dat ik had moeten noemen. Een andere beheerder ging vorig
+jaar van 9 losse contracten naar 1. Zelfde situatie als bij jullie.
+Groet, Ruud
+```
+
+(Het voorbeeld werkt alleen als het resultaat echt bestaat; zie "een verzonnen resultaat" hieronder.) Elk bericht verdient zijn plek, of het gaat niet.
 
 ---
 
-## Gotcha: sending to inferred addresses at volume
+## Valkuil: personalisatie met samenvoegvelden
 
-**Why it matters:** This is the most damaging failure here and the owner has no way to see it coming. Bounces at volume get the sending domain flagged. That degrades their real customer email for months, and nobody connects it back to an outreach batch from July.
+**Waarom het telt:** ontvangers herkennen een sjabloon meteen. Een bericht dat met twee woorden anders naar elk bedrijf kan, is niet gepersonaliseerd, en het zo noemen is erger dan het gewoon zo versturen.
 
-### Bad
-
-Send to all 12, including the 3 pattern-guessed addresses.
-
-### Good
+### Slecht
 
 ```
-⚠ 3 of 12 contacts are inferred, not verified. Recommend confirming those
-first — bounces at volume hurt your sending domain for months, including your
-customer mail.
-
-Approve all 12, or just the 9 verified?
+Hoi {{first_name}}, ik zag dat {{company}} mooi werk levert in de
+{{industry}}-sector.
 ```
 
-Give the owner the real choice. They cannot be expected to know the risk.
+### Goed
+
+Elk bericht opent met de eigen aanleiding van dat bedrijf. Twaalf potentiële klanten betekent twaalf verschillende eerste regels. Heeft er een geen aanleiding, dan is dat bericht korter en eerlijk koud.
 
 ---
 
-## Gotcha: a follow-up landing after a reply
+## Valkuil: versturen zonder uitdrukkelijke goedkeuring
 
-**Why it matters:** Nothing says "automated" more clearly than a "just following up" arriving two days after the recipient already answered.
+**Waarom het telt:** mail gaat onder de naam van de ondernemer naar echte klanten en potentiële klanten. Er is geen ongedaan maken. Een verkeerde verzending kan een relatie kosten waar de ondernemer jaren aan heeft gewerkt.
 
-### Bad
+### Slecht
 
-Sequence runs on schedule regardless of replies.
+De reeks inplannen omdat de ondernemer "ja, ziet er goed uit" zei over bericht 1.
 
-### Good
+### Goed
 
-Any reply stops the sequence, including out-of-office until it expires. Hand the thread to the owner.
+Goedkeuring geldt per lijst en per fase. Zeg wat er gaat gebeuren en wacht op een ja:
+
+```
+4 berichten aan Sanne de Waard verspreid over 21 dagen, vanaf ruud@bosman-installatie.example.
+Inplannen?
+```
+
+Goedkeuring voor bericht 1 is geen goedkeuring voor bericht 2 tot 4.
 
 ---
 
-## Gotcha: an invented result
+## Valkuil: in grote aantallen naar afgeleide adressen sturen
 
-**Why it matters:** "We helped a similar company cut costs 30%" in an email the owner sends under their own name is a claim they will have to defend on the call. If it is not true, that is a real problem, not a stylistic one.
+**Waarom het telt:** dit is hier de schadelijkste fout, en de ondernemer ziet hem niet aankomen. Veel bounces zorgen dat het verzenddomein gemarkeerd wordt. Dat verslechtert maandenlang de bezorging van zijn gewone klantmail, en niemand legt het verband met een mailactie uit juli.
 
-### Bad
+### Slecht
 
-```
-We've helped dozens of property managers reduce HVAC spend by up to 30%.
-```
+Naar alle 12 sturen, ook de 3 op patroon geraden adressen.
 
-Where did 30% come from? Nowhere.
-
-### Good
+### Goed
 
 ```
-Corwin & Bay went from 9 separate contracts to 1 last year, came out 14%
-cheaper.
+Let op: 3 van de 12 contacten zijn afgeleid, niet geverifieerd. Bevestig die
+eerst. Veel bounces schaden je verzenddomein maandenlang, ook voor je klantmail.
+
+Alle 12 goedkeuren, of alleen de 9 geverifieerde?
 ```
 
-Pull the number from actual customer data, or leave the claim out. If the owner has no comparable result to cite, say what they do instead of inventing evidence.
+Geef de ondernemer de echte keuze. Je kunt niet verwachten dat hij het risico kent.
 
 ---
 
-## Gotcha: making the same correction twice
+## Valkuil: een opvolging na een antwoord
 
-**Why it matters:** An owner who has to strike "just following up" out of every batch concludes the skill is not learning and goes back to writing by hand.
+**Waarom het telt:** niets zegt zo duidelijk "geautomatiseerd" als een "even ter opvolging" die twee dagen nadat de ontvanger al geantwoord heeft binnenkomt.
 
-### Bad
+### Slecht
 
-Apply the edit to this draft and move on.
+De reeks loopt volgens schema door, wat er ook terugkomt.
 
-### Good
+### Goed
 
-Apply it, write it into the shared voice profile, and say so:
+Elk antwoord stopt de reeks, ook een afwezigheidsmelding tot die verlopen is. Geef de thread aan de ondernemer.
+
+---
+
+## Valkuil: een verzonnen resultaat
+
+**Waarom het telt:** "We hebben een vergelijkbaar bedrijf 30% kosten laten besparen" in een mail die de ondernemer onder eigen naam verstuurt, is een bewering die hij aan de telefoon moet verdedigen. Klopt hij niet, dan is dat een echt probleem, geen stijlkwestie. Misleidende reclame is bovendien niet toegestaan.
+
+### Slecht
 
 ```
-Cut it, and noted it in your voice profile so it won't come back.
+We hebben tientallen vastgoedbeheerders geholpen tot 30% te besparen op klimaattechniek.
+```
+
+Waar komt die 30% vandaan? Nergens.
+
+### Goed
+
+```
+Een andere beheerder ging vorig jaar van 9 losse contracten naar 1.
+```
+
+Haal het getal uit echte klantgegevens of laat de bewering weg. Heeft de ondernemer geen vergelijkbaar resultaat, beschrijf dan wat hij doet in plaats van bewijs te verzinnen.
+
+---
+
+## Valkuil: twee keer dezelfde correctie
+
+**Waarom het telt:** een ondernemer die in elke lijst "even ter opvolging" moet schrappen, concludeert dat de skill niet leert en gaat weer met de hand schrijven.
+
+### Slecht
+
+De aanpassing in dit concept doorvoeren en verdergaan.
+
+### Goed
+
+Doorvoeren, in het gedeelde schrijfstijlprofiel zetten, en het zeggen:
+
+```
+Geschrapt, en in je schrijfstijlprofiel gezet zodat het niet terugkomt.
 ```

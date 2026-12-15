@@ -1,82 +1,84 @@
-# Cleanup checklist
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-The fields the `crm-autopilot` skill checks during a deal cleanup, plus the evidence needed to flag each. This runs when the user says "clean up HubSpot," "clean up Salesforce," or "is this deal up to date" scoped to a specific deal.
+# Controlelijst opschonen
 
-Work through every item. Present findings as a review list; write only what the user approves.
+De velden die de skill `crm-autopilot` controleert bij het opschonen van een deal, plus het bewijs dat nodig is om elk punt te markeren. Dit loopt als de gebruiker zegt "ruim HubSpot op", "ruim Salesforce op" of "klopt deze deal nog", toegespitst op een bepaalde deal.
 
-**Field names below are HubSpot's.** On Salesforce the same checks read these fields on `Opportunity`, through the discover → describe → dispatch_readonly flow in `salesforce-fields.md`:
+Loop elk punt af. Toon de bevindingen als lijst om te beoordelen; schrijf alleen wat de gebruiker goedkeurt.
 
-| Check | HubSpot | Salesforce |
+**De veldnamen hieronder zijn die van HubSpot.** Bij Salesforce (als dat via `build-connector` gekoppeld is) lezen dezelfde controles deze velden op `Opportunity`, via de werkwijze discover → describe → dispatch_readonly in `salesforce-fields.md`:
+
+| Controle | HubSpot | Salesforce |
 |---|---|---|
-| 1. Last activity | `notes_last_updated` | `LastActivityDate` (null = nothing ever logged) |
-| 2. Next step | `hs_next_step` | `NextStep` |
-| 3. Stage | `dealstage` | `StageName` — flag only, never written |
-| 4. Close date | `closedate` | `CloseDate` |
-| 5. Amount | `amount` | `Amount` — flag only, never written |
-| 6. Associated contacts | deal associations | `OpportunityContactRoles` subquery; a missing person is created as a `Contact` (or reported as an existing unconverted `Lead`) before a role is proposed |
-| 7. Notes | notes on the deal | `Task` and `Event` records against the opportunity; a clarifying note is a new `Task` with `Status` = Completed, never an edit |
+| 1. Laatste activiteit | `notes_last_updated` | `LastActivityDate` (leeg = nooit iets vastgelegd) |
+| 2. Volgende stap | `hs_next_step` | `NextStep` |
+| 3. Fase | `dealstage` | `StageName`: alleen markeren, nooit schrijven |
+| 4. Sluitdatum | `closedate` | `CloseDate` |
+| 5. Bedrag | `amount` | `Amount`: alleen markeren, nooit schrijven |
+| 6. Gekoppelde contacten | koppelingen van de deal | subquery `OpportunityContactRoles`; een ontbrekende persoon wordt eerst als `Contact` aangemaakt (of gemeld als bestaande niet-omgezette `Lead`) voordat een rol wordt voorgesteld |
+| 7. Notities | notities op de deal | `Task`- en `Event`-records bij de opportunity; een verduidelijkende notitie is een nieuwe `Task` met `Status` = Completed, nooit een bewerking |
 
-## 1. Last activity date
+## 1. Datum laatste activiteit
 
-**Check:** Is the deal's `notes_last_updated` older than the most recent real interaction (email or meeting) involving its associated contacts?
+**Controle:** is `notes_last_updated` van de deal ouder dan de meest recente echte interactie (mail of afspraak) met de gekoppelde contacten?
 
-**Evidence to flag:** An email thread or calendar event in the last 14 days with one of the deal's contacts, newer than `notes_last_updated`.
+**Bewijs om te markeren:** een mailthread of agenda-afspraak in de laatste 14 dagen met een van de contacten van de deal, nieuwer dan `notes_last_updated`.
 
-**Proposed action:** Offer to log the missing activity. Don't mark the deal itself; logging the activity updates `notes_last_updated` automatically.
+**Voorgestelde actie:** aanbieden om de ontbrekende activiteit vast te leggen. Markeer de deal zelf niet; het vastleggen van de activiteit werkt `notes_last_updated` automatisch bij.
 
-## 2. Next-step field (`hs_next_step`)
+## 2. Veld volgende stap (`hs_next_step`)
 
-**Check:** Does the current `hs_next_step` still reflect what was agreed in the latest email or meeting?
+**Controle:** past de huidige `hs_next_step` nog bij wat er in de laatste mail of afspraak is afgesproken?
 
-**Evidence to flag:** The field says "send pricing" and a subsequent email shows pricing was sent. Or the field is blank and a recent meeting explicitly set a next action.
+**Bewijs om te markeren:** het veld zegt "prijs sturen" en een latere mail laat zien dat de prijs verstuurd is. Of het veld is leeg en een recente afspraak legde uitdrukkelijk een volgende actie vast.
 
-**Proposed action:** Propose a new value (or blank if the step is completed). Show current → proposed side-by-side.
+**Voorgestelde actie:** een nieuwe waarde voorstellen (of leeg als de stap gedaan is). Toon huidig → voorstel naast elkaar.
 
-## 3. Deal stage (`dealstage`)
+## 3. Dealfase (`dealstage`)
 
-**Check:** Do recent interactions suggest the deal has moved stage — e.g., proposal sent, contract signed, lost to a competitor?
+**Controle:** wijzen recente interacties erop dat de deal van fase is veranderd, bijvoorbeeld offerte verstuurd, contract getekend, verloren aan een concurrent?
 
-**Evidence to flag:** Explicit language in email/meeting notes like "we're moving forward," "we signed," "we went with [competitor]," or a change in meeting cadence.
+**Bewijs om te markeren:** uitdrukkelijke taal in mail of afspraaknotities zoals "we gaan ermee verder", "we hebben getekend", "we hebben voor [concurrent] gekozen", of een verandering in hoe vaak er afspraken zijn.
 
-**Proposed action:** **Flag only — never change stage automatically.** Surface the evidence and let the user decide.
+**Voorgestelde actie:** **alleen markeren, nooit automatisch de fase wijzigen.** Laat het bewijs zien en laat de gebruiker beslissen.
 
-## 4. Close date (`closedate`)
+## 4. Sluitdatum (`closedate`)
 
-**Check:** Has the latest email/meeting referenced a revised timeline that conflicts with the current `closedate`?
+**Controle:** noemde de laatste mail of afspraak een aangepaste planning die botst met de huidige `closedate`?
 
-**Evidence to flag:** Phrases like "pushing to Q3," "we'll sign by end of month," or "delayed until next quarter."
+**Bewijs om te markeren:** zinnen als "het schuift naar Q3", "we tekenen voor het eind van de maand" of "uitgesteld tot volgend kwartaal".
 
-**Proposed action:** Propose an updated date. Show current → proposed.
+**Voorgestelde actie:** een nieuwe datum voorstellen. Toon huidig → voorstel.
 
-## 5. Amount (`amount`)
+## 5. Bedrag (`amount`)
 
-**Check:** Has the latest email/meeting mentioned a different deal size?
+**Controle:** noemde de laatste mail of afspraak een andere dealgrootte?
 
-**Evidence to flag:** Explicit revised pricing in a pricing email, expanded scope in a meeting, or reduced scope the customer accepted.
+**Bewijs om te markeren:** een uitdrukkelijk aangepaste prijs in een mail over de prijs, een grotere omvang in een afspraak, of een kleinere omvang die de klant accepteerde.
 
-**Proposed action:** Propose an updated amount. Show current → proposed.
+**Voorgestelde actie:** een nieuw bedrag voorstellen. Toon huidig → voorstel. Let op exclusief of inclusief btw; vergelijk niet door elkaar.
 
-## 6. Associated contacts
+## 6. Gekoppelde contacten
 
-**Check:** Are there people on recent emails or meetings with the deal's contacts who aren't themselves associated to the deal?
+**Controle:** zitten er mensen in recente mails of afspraken met de contacten van de deal die zelf niet aan de deal gekoppeld zijn?
 
-**Evidence to flag:** An email CC or meeting attendee whose domain matches an existing deal contact's domain but who isn't on the deal.
+**Bewijs om te markeren:** iemand in de cc van een mail of een deelnemer aan een afspraak met hetzelfde domein als een bestaand contact van de deal, die niet bij de deal staat.
 
-**Proposed action:** Propose adding the missing contact(s) to the deal. Create the contact in the CRM first if they don't exist yet (Salesforce: a `Contact`, then an `OpportunityContactRole`; both announced before writing).
+**Voorgestelde actie:** voorstellen de ontbrekende contact(en) aan de deal toe te voegen. Maak het contact eerst aan in het CRM als het nog niet bestaat (Salesforce: een `Contact`, daarna een `OpportunityContactRole`; allebei aangekondigd voor het schrijven).
 
-## 7. Notes hygiene
+## 7. Notities op orde
 
-**Check:** Are there notes or activities older than 90 days that explicitly contradict the current deal state?
+**Controle:** zijn er notities of activiteiten ouder dan 90 dagen die uitdrukkelijk in strijd zijn met de huidige stand van de deal?
 
-**Evidence to flag:** A note saying "customer is lost" on a deal still in an open stage, or a note with an outdated contract amount.
+**Bewijs om te markeren:** een notitie "klant is verloren" bij een deal die nog in een open fase staat, of een notitie met een verouderd contractbedrag.
 
-**Proposed action:** Add a new note clarifying the current state — **never edit or delete** the old note. Append, don't rewrite history.
+**Voorgestelde actie:** een nieuwe notitie toevoegen die de huidige stand verduidelijkt. **Bewerk of verwijder de oude notitie nooit.** Toevoegen, de geschiedenis niet herschrijven.
 
-## Output format
+## Opmaak van de uitvoer
 
-Present findings as a numbered list, each item showing:
-- What was flagged
-- The evidence (email subject + date, or meeting title + date)
-- The proposed action (or "flag only" for stage changes)
+Toon de bevindingen als genummerde lijst, elk punt met:
+- Wat er gemarkeerd is
+- Het bewijs (onderwerp van de mail plus datum, of titel van de afspraak plus datum)
+- De voorgestelde actie (of "alleen markeren" bij fasewijzigingen)
 
-Then ask for approval item-by-item or bulk-approve. Write only what's approved.
+Vraag daarna om goedkeuring per punt of in één keer. Schrijf alleen wat is goedgekeurd.

@@ -1,110 +1,112 @@
-# Gotchas
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Edge cases where the `crm-autopilot` skill is most likely to produce bad CRM data. Each entry uses the Good / Bad pattern.
+# Valkuilen
 
----
-
-## Gotcha: Creating a duplicate contact when the email is already in HubSpot under a different case
-
-**Why it matters:** HubSpot dedupes on exact email match. `Sarah.Lin@acme.com` and `sarah.lin@acme.com` are treated as distinct, but an owner who already created one will see a silent duplicate appear. That destroys the owner's trust in the skill.
-
-### ✗ Bad
-
-> Searched HubSpot for `Sarah.Lin@acme.com` — no match. Creating new contact: Sarah Lin (Sarah.Lin@acme.com).
-
-New contact is created; owner's existing `sarah.lin@acme.com` contact now has a duplicate.
-
-### ✓ Good
-
-> Searched HubSpot for `sarah.lin@acme.com` (case-insensitive) — no match. Creating new contact: Sarah Lin (sarah.lin@acme.com). Announcing before write.
-
-Always normalize email to lowercase before lookup. Announce the creation so the owner can catch misses.
+Randgevallen waarin de skill `crm-autopilot` de grootste kans heeft om slechte CRM-gegevens te maken. Elk punt gebruikt het patroon Goed / Slecht. Voorbeelden zijn fictief.
 
 ---
 
-## Gotcha: Writing the full email thread as the activity body
+## Valkuil: een dubbel contact aanmaken terwijl het mailadres al in HubSpot staat met andere hoofdletters
 
-**Why it matters:** HubSpot activities are signal surfaces for fast scanning, not a transcript archive. A 12-message thread pasted into the activity body is useless; a three-sentence summary of what was agreed is actionable.
+**Waarom het telt:** HubSpot ontdubbelt op een exact gelijk mailadres. `Sanne.Visser@lindeboom.example` en `sanne.visser@lindeboom.example` worden als verschillend gezien, en een ondernemer die er al een had aangemaakt, ziet stilletjes een dubbel record verschijnen. Dat kost zijn vertrouwen in de skill.
 
-### ✗ Bad
+### ✗ Slecht
 
-> **Activity body:**
-> *From: Sarah Lin — Thu Apr 9…*
-> *Hi! Following up on our call, here are the specs we discussed…*
-> *[1,200 more words]*
+> HubSpot doorzocht op `Sanne.Visser@lindeboom.example`: geen overeenkomst. Nieuw contact aanmaken: Sanne Visser (Sanne.Visser@lindeboom.example).
 
-Owner scrolls past it every time.
+Er wordt een nieuw contact aangemaakt; het bestaande contact `sanne.visser@lindeboom.example` heeft nu een dubbel.
 
-### ✓ Good
+### ✓ Goed
 
-> **Activity body:** Sarah confirmed scope for Q2 expansion — 50 seats, USD 18K ACV, start date June 1. She'll send the signed SOW by Friday. No open questions.
+> HubSpot doorzocht op `sanne.visser@lindeboom.example` (hoofdletterongevoelig): geen overeenkomst. Nieuw contact aanmaken: Sanne Visser (sanne.visser@lindeboom.example). Aangekondigd voor het schrijven.
 
-Summary names the decisions, the numbers, and the next step.
+Zet het mailadres altijd om naar kleine letters voordat je zoekt. Kondig het aanmaken aan, zodat de ondernemer missers kan opvangen.
 
 ---
 
-## Gotcha: Auto-creating a deal when the right one can't be resolved
+## Valkuil: de volledige mailthread als tekst van de activiteit schrijven
 
-**Why it matters:** Duplicate deals are very hard to untangle in HubSpot — they split activity history, confuse reporting, and the owner usually notices weeks later when a forecast looks wrong.
+**Waarom het telt:** activiteiten in HubSpot zijn om snel te scannen, geen archief van verslagen. Een thread van 12 berichten in de tekst van de activiteit is nutteloos; een samenvatting van drie zinnen over wat er is afgesproken, is bruikbaar.
 
-### ✗ Bad
+### ✗ Slecht
 
-> No open deal found for Sarah Lin at Acme. Creating new deal: "Acme — new opportunity" and logging the call to it.
+> **Tekst van de activiteit:**
+> *Van: Sanne Visser, do 09-04…*
+> *Hoi! Naar aanleiding van ons gesprek hierbij de specificaties die we bespraken…*
+> *[nog 1.200 woorden]*
 
-Now there are two Acme deals and the owner has no idea which one is real.
+De ondernemer scrollt er elke keer langs.
 
-### ✓ Good
+### ✓ Goed
 
-> No open deal found for Sarah Lin at Acme. Which deal should I log this to? Options: (1) Acme Q2 Expansion (closed-won Feb), (2) Acme Renewal 2027 (open). Or do you want to skip logging for now?
+> **Tekst van de activiteit:** Sanne bevestigde de omvang van de uitbreiding in Q2: 50 licenties, jaarwaarde € 18.000, startdatum 1 juni. Ze stuurt de getekende opdrachtbevestiging uiterlijk vrijdag. Geen open vragen.
 
-Ask. Never create a deal on behalf of the owner.
-
----
-
-## Gotcha: Resolving against an empty portal
-
-**Why it matters:** A brand-new HubSpot portal returns zero contacts and zero deals, and every resolution step then "fails" in a way that reads like a data problem. The skill starts proposing contacts to create and deals to log against, and the owner ends up with a CRM seeded by a logging run instead of by their own setup.
-
-### ✗ Bad
-
-> No contact found for sarah@acme.com. Creating contact. No open deal found — which deal should I log this to? (none listed)
-
-The portal has nothing in it. There is no deal to pick.
-
-### ✓ Good
-
-> Your CRM has no contacts or deals yet — it looks brand new. I can keep this call log in the spreadsheet CRM until it is populated (on HubSpot, I can also start its own setup). Which?
-
-Check the counts first (Step 3). An empty portal is a setup question, not a resolution problem. Do not use `get_user_details`' `onboarded` flag as the test: a portal full of contacts can still report `onboarded: false`. The flag says whether HubSpot's guided setup ran, not whether there is data.
+De samenvatting noemt de beslissingen, de getallen en de volgende stap.
 
 ---
 
-## Gotcha: Proposing a deal stage change based on email language
+## Valkuil: automatisch een deal aanmaken als de juiste niet te vinden is
 
-**Why it matters:** "We're moving forward" in an email doesn't always mean "advance to closed-won." Customers say it when they're moving forward with evaluation, or with a procurement step. Owners have context the skill doesn't. Auto-advancing stage is destructive to the pipeline.
+**Waarom het telt:** dubbele deals zijn in HubSpot heel lastig te ontwarren: ze splitsen de activiteitsgeschiedenis, verwarren rapportages, en de ondernemer merkt het meestal weken later als een prognose niet klopt.
 
-### ✗ Bad
+### ✗ Slecht
 
-> Email from Sarah says "we're moving forward." Proposing `dealstage` → Closed Won. Writing now.
+> Geen open deal gevonden voor Sanne Visser bij Lindeboom. Nieuwe deal aanmaken: "Lindeboom, nieuwe kans" en het gesprek daaraan koppelen.
 
-### ✓ Good
+Nu zijn er twee deals voor Lindeboom en de ondernemer heeft geen idee welke de echte is.
 
-> Flagging: the Apr 18 email from Sarah ("we're moving forward with the Anthropic evaluation") may indicate stage movement. Current stage is "Proposal Sent." Do you want to advance it? I won't change stage without your explicit go-ahead.
+### ✓ Goed
 
-Surface the evidence, hold the write.
+> Geen open deal gevonden voor Sanne Visser bij Lindeboom. Bij welke deal zal ik dit vastleggen? Opties: (1) Lindeboom uitbreiding Q2 (gewonnen in februari), (2) Lindeboom verlenging 2027 (open). Of wil je het vastleggen nu overslaan?
+
+Vraag het. Maak nooit een deal aan namens de ondernemer.
 
 ---
 
-## Gotcha: Overwriting an owner-set next-step during cleanup
+## Valkuil: zoeken in een lege portal
 
-**Why it matters:** The owner may have set a next step that reflects context the skill can't see — a phone call, a Slack thread, a private note. Overwriting it because a recent email suggests something different erases real work.
+**Waarom het telt:** een gloednieuwe HubSpot-portal geeft nul contacten en nul deals terug, en elke zoekstap "faalt" dan op een manier die leest als een gegevensprobleem. De skill begint contacten voor te stellen om aan te maken en deals om bij vast te leggen, en de ondernemer eindigt met een CRM dat gevuld is door een vastlegronde in plaats van door zijn eigen inrichting.
 
-### ✗ Bad
+### ✗ Slecht
 
-> `hs_next_step` currently says "wait for legal review." Latest email from Sarah says "let's schedule pricing review." Updating `hs_next_step` to "schedule pricing review."
+> Geen contact gevonden voor sanne@lindeboom.example. Contact aanmaken. Geen open deal gevonden: bij welke deal zal ik dit vastleggen? (geen opties)
 
-### ✓ Good
+De portal is leeg. Er is geen deal om te kiezen.
 
-> `hs_next_step` currently reads "wait for legal review" (set by you 3 days ago). The Apr 19 email from Sarah suggests a pricing review is also needed. Propose appending or replacing? Current → Proposed: "wait for legal review" → "wait for legal review; then schedule pricing review." Approve?
+### ✓ Goed
 
-Show the current value, propose the change explicitly, wait for approval.
+> Je CRM heeft nog geen contacten of deals; het lijkt gloednieuw. Ik kan dit gespreksverslag in het spreadsheet-CRM bijhouden tot het gevuld is (bij HubSpot kan ik ook de eigen inrichting starten). Wat wil je?
+
+Controleer eerst de tellingen (stap 3). Een lege portal is een inrichtingsvraag, geen zoekprobleem. Gebruik de vlag `onboarded` van `get_user_details` niet als toets: een portal vol contacten kan nog steeds `onboarded: false` melden. De vlag zegt of de begeleide inrichting van HubSpot is doorlopen, niet of er gegevens zijn.
+
+---
+
+## Valkuil: een wijziging van de dealfase voorstellen op basis van woorden in een mail
+
+**Waarom het telt:** "we gaan ermee verder" in een mail betekent niet altijd "naar gewonnen". Klanten zeggen het ook als ze verdergaan met de evaluatie of met een inkoopstap. Ondernemers hebben context die de skill niet heeft. Automatisch de fase verhogen beschadigt de pijplijn.
+
+### ✗ Slecht
+
+> Mail van Sanne zegt "we gaan ermee verder". Voorstel `dealstage` → Closed Won. Wordt nu geschreven.
+
+### ✓ Goed
+
+> Ter info: de mail van Sanne van 18-04 ("we gaan verder met de evaluatie van jullie voorstel") kan op een fasewijziging wijzen. Huidige fase is "Offerte verstuurd". Wil je hem verhogen? Ik wijzig de fase niet zonder jouw uitdrukkelijke ja.
+
+Laat het bewijs zien, houd het schrijven tegen.
+
+---
+
+## Valkuil: een volgende stap van de ondernemer overschrijven bij opschonen
+
+**Waarom het telt:** de ondernemer heeft misschien een volgende stap ingesteld op basis van context die de skill niet ziet: een telefoontje, een Slack-thread, een eigen notitie. Die overschrijven omdat een recente mail iets anders suggereert, wist echt werk.
+
+### ✗ Slecht
+
+> `hs_next_step` zegt nu "wachten op juridische check". Laatste mail van Sanne zegt "laten we de prijsbespreking inplannen". `hs_next_step` wordt bijgewerkt naar "prijsbespreking inplannen".
+
+### ✓ Goed
+
+> `hs_next_step` zegt nu "wachten op juridische check" (3 dagen geleden door jou ingesteld). De mail van Sanne van 19-04 wijst erop dat er ook een prijsbespreking nodig is. Toevoegen of vervangen? Huidig → voorstel: "wachten op juridische check" → "wachten op juridische check; daarna prijsbespreking inplannen". Akkoord?
+
+Toon de huidige waarde, stel de wijziging uitdrukkelijk voor, wacht op goedkeuring.

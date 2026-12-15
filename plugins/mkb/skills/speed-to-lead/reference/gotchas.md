@@ -1,167 +1,172 @@
-# Gotchas
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Failure modes that cost real leads or real reputation. This skill acts fast and unattended, so its mistakes reach people before anyone can catch them.
+# Valkuilen
 
----
-
-## Gotcha: the generic acknowledgement
-
-**Why it matters:** "Thanks for reaching out, we'll be in touch shortly" is what the prospect already assumed would happen. It buys nothing, and it burns the one moment when a real answer would have won the job.
-
-### Bad
-
-```
-Hi Dana,
-Thanks for reaching out! We've received your inquiry and someone will be in
-touch shortly.
-```
-
-### Good
-
-```
-Hi Dana,
-Yes — we cover multi-building portfolios on one service plan, and six is well
-inside what we handle.
-I could walk the sites Thursday morning or Friday after 1. Either work?
-```
-
-Answer the question they asked. That is the whole difference.
+Fouten die echte leads of echte reputatie kosten. Deze skill werkt snel en zonder toezicht, dus zijn fouten bereiken mensen voordat iemand ze kan opvangen. Voorbeelden zijn fictief.
 
 ---
 
-## Gotcha: offering a calendar slot that isn't free
+## Valkuil: de algemene ontvangstbevestiging
 
-**Why it matters:** The prospect picks Thursday, the owner is already booked, and now there is a second exchange and an apology — at exactly the moment fast response was supposed to be the advantage.
+**Waarom het telt:** "Bedankt voor je bericht, we nemen zo snel mogelijk contact op" is wat de aanvrager al verwachtte. Het levert niets op, en het verspilt het ene moment waarop een echt antwoord de opdracht had gewonnen.
 
-### Bad
+### Slecht
 
-Suggest plausible-sounding times without reading the calendar.
+```
+Hoi Sanne,
+Bedankt voor je bericht! We hebben je aanvraag ontvangen en nemen zo snel
+mogelijk contact met je op.
+```
 
-### Good
+### Goed
 
-Read the live calendar. Respect working hours and travel time between jobs. If no calendar is connected, ask for their availability instead of inventing slots.
+```
+Hoi Sanne,
+Ja, we doen het onderhoud van meerdere panden onder één servicecontract, en zes
+is ruim binnen wat we aankunnen.
+Ik kan donderdagochtend of vrijdag na 13:00 langs de panden. Past een van beide?
+```
+
+Beantwoord de vraag die ze stelden. Dat is het hele verschil.
 
 ---
 
-## Gotcha: replying underneath a human
+## Valkuil: een agendamoment aanbieden dat niet vrij is
 
-**Why it matters:** A colleague answered twenty minutes ago. An automated reply landing below it looks disorganized to the prospect and undermines the person who actually handled it.
+**Waarom het telt:** de aanvrager kiest donderdag, de ondernemer is al bezet, en nu volgt een tweede uitwisseling en een excuus, precies op het moment dat snel reageren het voordeel moest zijn.
 
-### Bad
+### Slecht
 
-Reply to everything unanswered by the skill's own log.
+Aannemelijk klinkende tijden voorstellen zonder de agenda te lezen.
 
-### Good
+### Goed
 
-Check the thread. If anyone from the business has already replied, leave it alone and note it in the digest.
-
----
-
-## Gotcha: ignoring out-of-scope inquiries
-
-**Why it matters:** Silence reads as being ignored, and in a small market it produces the review that says "nobody ever got back to me." A thirty-second honest reply produces a referral instead.
-
-### Bad
-
-Sort it out of scope, send nothing.
-
-### Good
-
-```
-Straight answer: commercial kitchen refrigeration isn't something we're
-certified for. Basin Cooling handles this — ask for Teri, tell her I sent you.
-```
-
-Owners consistently report referral flow coming back from this.
+Lees de actuele agenda. Houd rekening met werktijden en reistijd tussen klussen. Is er geen agenda gekoppeld, vraag dan naar hun beschikbaarheid in plaats van momenten te verzinnen.
 
 ---
 
-## Gotcha: drafting a price
+## Valkuil: antwoorden onder een mens
 
-**Why it matters:** A number in an email under the owner's name is a commitment the prospect will hold them to. Pricing depends on things the model cannot see — access, unit age, what the crew finds.
+**Waarom het telt:** een collega antwoordde twintig minuten geleden. Een antwoord daaronder ziet er voor de aanvrager rommelig uit en ondermijnt de persoon die het echt afhandelde.
 
-### Bad
+### Slecht
 
-```
-For a six-building portfolio you're looking at around USD 1,400 a month.
-```
+Alles beantwoorden wat volgens het eigen logboek van de skill onbeantwoord is.
 
-### Good
+### Goed
 
-```
-Straight answer on pricing: it depends on unit age and access, but for a
-portfolio that size it usually lands cheaper than per-building contracts.
-```
-
-Direction, not a number. A draft that names a price carries a flag in the digest so the owner sees it before approving.
+Bekijk de thread. Heeft iemand van het bedrijf al geantwoord, laat het dan met rust en noteer het in het overzicht.
 
 ---
 
-## Gotcha: sending because the owner said "just send them"
+## Valkuil: aanvragen buiten bereik negeren
 
-**Why it matters:** An owner who has approved thirty drafts unedited will, reasonably, ask you to stop asking. A reply in their name is still their decision, and the one time the draft is wrong is the one time they needed to see it. There is no auto-send mode in this skill, and "just send them from now on" does not create one.
+**Waarom het telt:** stilte voelt als genegeerd worden, en in een kleine markt levert dat de review op met "niemand heeft ooit iets van zich laten horen". Een eerlijk antwoord van dertig seconden levert in plaats daarvan een doorverwijzing op.
 
-### Bad
+### Slecht
 
-Take "you can just send the easy ones" as standing permission and stop presenting drafts.
+Indelen als buiten bereik, niets versturen.
 
-### Good
-
-Say what you can do instead, in one line, and keep presenting the batch:
+### Goed
 
 ```
-I don't send on my own — every reply waits for your yes. I'll have the
-overnight ones drafted and sorted by 7 am so it's one click for the batch,
-and I'll page you in Slack the moment a hot one lands.
+Eerlijk gezegd: koeltechniek voor bedrijfskeukens is niet iets waarvoor wij
+gecertificeerd zijn. Koeltechniek Van Dam doet dit wel. Vraag naar Tineke en
+zeg dat ik je stuur.
 ```
 
-Batch approval in the digest is the speed lever. Sending unseen is not.
+Ondernemers merken steeds dat hier doorverwijzingen van terugkomen.
 
 ---
 
-## Gotcha: the overnight form loop
+## Valkuil: een prijs in het concept zetten
 
-**Why it matters:** A broken web form or a bot can produce dozens of submissions. Thirty-two replies from the owner's domain in one hour destroys their sending reputation, and it hits their real customer mail for months afterward.
+**Waarom het telt:** een getal in een mail onder de naam van de ondernemer is een toezegging waar de aanvrager hem aan houdt. Een prijs hangt af van dingen die het model niet ziet: bereikbaarheid, leeftijd van de installatie, wat de monteurs aantreffen. Bovendien moet de ondernemer zelf bepalen of een prijs inclusief of exclusief btw genoemd wordt.
 
-### Bad
-
-Process all 32 and send all 32.
-
-### Good
+### Slecht
 
 ```
-32 inquiries overnight, 6x normal, 19 near-identical. Looks like a form loop
-or a bot. I haven't replied to any — want me to send the 3 that look real?
+Voor zes panden moet je denken aan ongeveer € 1.400 per maand.
 ```
 
-Volume anomalies always stop and ask, in every mode.
+### Goed
+
+```
+Eerlijk gezegd over de prijs: die hangt af van de leeftijd van de installaties en
+de bereikbaarheid, maar voor zo'n portefeuille valt het meestal goedkoper uit
+dan losse contracten per pand.
+```
+
+Een richting, geen getal. Een concept dat toch een prijs noemt, krijgt een markering in het overzicht, zodat de ondernemer het ziet voordat hij goedkeurt.
 
 ---
 
-## Gotcha: inventing familiarity
+## Valkuil: versturen omdat de ondernemer zei "stuur ze maar gewoon"
 
-**Why it matters:** "I saw the great work you're doing at Ridgeline" when nobody looked is the same tell as a template. In an instant reply it is worse, because the timing makes it obvious nobody could have looked.
+**Waarom het telt:** een ondernemer die dertig concepten ongewijzigd heeft goedgekeurd, vraagt begrijpelijk of je kunt stoppen met vragen. Een antwoord onder zijn naam blijft zijn beslissing, en de ene keer dat het concept fout is, is precies de keer dat hij het had moeten zien. Er is geen stand voor automatisch versturen in deze skill, en "stuur ze voortaan gewoon" maakt er geen.
 
-### Bad
+### Slecht
+
+"Je mag de makkelijke gewoon versturen" opvatten als vaste toestemming en stoppen met concepten tonen.
+
+### Goed
+
+Zeg in één regel wat je in plaats daarvan kunt doen, en blijf de lijst tonen:
 
 ```
-I've been following Ridgeline for a while and love what you're building.
+Ik verstuur zelf niets: elk antwoord wacht op jouw ja. Ik zorg dat de aanvragen
+van de nacht om 07:00 klaar en gesorteerd zijn, zodat het één klik is voor de
+lijst, en ik meld je in Slack zodra er een hete binnenkomt.
 ```
 
-### Good
-
-Reference only what they actually wrote in the inquiry. The speed is the impressive part. It does not need decoration.
+Goedkeuring per lijst in het overzicht is de hefboom voor snelheid. Ongezien versturen niet.
 
 ---
 
-## Gotcha: burying the hot lead
+## Valkuil: het formulier dat 's nachts in een lus zit
 
-**Why it matters:** The digest exists to get the owner to act. A hot lead listed fourth, chronologically, in a list of seven is a hot lead that waits until lunch.
+**Waarom het telt:** een kapot webformulier of een bot kan tientallen inzendingen opleveren. Tweeëndertig antwoorden vanaf het domein van de ondernemer in één uur maken zijn verzendreputatie kapot, en dat raakt zijn echte klantmail maandenlang.
 
-### Bad
+### Slecht
 
-List inquiries in the order they arrived.
+Alle 32 verwerken en alle 32 versturen.
 
-### Good
+### Goed
 
-Hot first, always, with one instruction attached. Everything else after.
+```
+32 aanvragen vannacht, 6 keer zoveel als normaal, 19 bijna identiek. Lijkt op een
+formulier in een lus of een bot. Ik heb er nog geen enkele beantwoord. Zal ik de 3
+klaarzetten die echt lijken?
+```
+
+Afwijkende aantallen leiden altijd tot stoppen en vragen, in elke stand.
+
+---
+
+## Valkuil: verzonnen bekendheid
+
+**Waarom het telt:** "Ik zag het mooie werk dat jullie bij Vastgoedbeheer De Waard doen" terwijl niemand keek, verraadt net zo veel als een sjabloon. In een direct antwoord is het erger, omdat de timing duidelijk maakt dat niemand gekeken kan hebben.
+
+### Slecht
+
+```
+Ik volg Vastgoedbeheer De Waard al een tijdje en vind het geweldig wat jullie neerzetten.
+```
+
+### Goed
+
+Verwijs alleen naar wat ze echt in de aanvraag schreven. De snelheid is wat indruk maakt. Daar is geen versiering voor nodig.
+
+---
+
+## Valkuil: de hete lead begraven
+
+**Waarom het telt:** het overzicht bestaat om de ondernemer te laten handelen. Een hete lead die als vierde in een chronologische lijst van zeven staat, is een hete lead die tot de lunch wacht.
+
+### Slecht
+
+Aanvragen tonen in de volgorde waarin ze binnenkwamen.
+
+### Goed
+
+Heet altijd eerst, met één instructie erbij. De rest daarna.

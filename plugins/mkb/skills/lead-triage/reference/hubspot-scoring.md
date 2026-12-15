@@ -1,169 +1,182 @@
-# HubSpot Scoring — lead-triage
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Field names, scoring weights, and ICP defaults.
+# HubSpot-scoring voor lead-triage
 
----
-
-## Fields to pull
-
-| HubSpot field | Used for |
-|---|---|
-| `firstname`, `lastname` | Display |
-| `company` | Display. Usually empty — prefer the associated company's `name`, below. |
-| `email` | Follow-up draft recipient |
-| `lifecyclestage` | Filter (keep Lead, MQL) |
-| `hs_lead_status` | Filter (exclude Unqualified) + tie-break |
-| `jobtitle` | Authority tie-break |
-| `hs_buying_role` | Authority tie-break |
-| `num_associated_deals` | Tie-break — a lead with pipeline attached outranks one without |
-| `hs_is_unworked` | Tie-break — `true` means nobody has touched it yet |
-| `createdate` | Urgency — lead age |
-| `notes_last_updated` | Recency penalty. HubSpot labels this "Last Activity Date". There is no `hs_last_activity_date` on the contact object — do not look for one. |
-| `num_notes` | Pre-filter for the note-body fetch below — a count alone cannot fire the keyword signal |
-| `hs_sales_email_last_replied` | Engagement — reply signal |
-| `hs_email_open` | Engagement — open count (use only if within 30 days) |
-| `hs_analytics_last_visit_timestamp` | Engagement — site visit |
-| `num_contacted_notes` | Engagement — outreach volume |
-
-### Company fit fields live on the COMPANY record, not the contact
-
-`industry` and `numemployees` exist on the contact object but are almost never
-filled in. The populated copies live on the company associated with the contact.
-Pull those instead:
-
-| COMPANY field | Used for |
-|---|---|
-| `name` | Display — the real company name |
-| `industry` | Company fit |
-| `numberofemployees` | Company fit — exact headcount |
-| `hs_employee_range` | Company fit — fallback when `numberofemployees` is empty |
-
-Fetch the associated company for each lead, then read fit from there. Only fall
-back to the contact-level `industry` / `numemployees` if there is no associated
-company at all.
-
-### The enrichment leg: when there is no associated company
-
-When every lead in a portal has no company
-association, company fit scores 5 across the board and the dimension
-contributes nothing. With a lead-data connector connected — Apollo or Clay,
-peers per `../../../shared/connector-neutrality.md` — fill the gap from the
-lead's email domain instead of scoring it flat:
-
-1. Collect the leads with no associated company and a business email domain
-   (skip gmail, outlook, yahoo, icloud and the like — nothing to enrich).
-2. **Say the count and ask once.** Enrichment is metered: each row spends
-   credits. *"32 leads have no company on file. Enriching them from their
-   email domains costs roughly 32 credits in Clay. Go ahead?"* Run only on a
-   yes for this run; a no means the flat ladder below applies to those rows.
-3. Enrich by domain:
-   - **Clay:** `find-and-enrich-company` per domain, reading industry and
-     employee count from the returned company data points. Batch through
-     `find-and-enrich-list-of-contacts` when the connector offers it for the
-     whole set.
-   - **Apollo:** `apollo_organizations_enrich` per domain, reading
-     `industry` and `estimated_num_employees`.
-4. Score company fit from the enriched values using the same table as an
-   associated company. Mark those rows "fit from enrichment" in the caveats.
-5. **Never write the enriched fields back to the CRM from this skill.**
-   Offer it as a `crm-autopilot` hygiene run afterward, behind its write
-   gate, if the owner wants the company records created.
-
-Without a lead-data connector, or on a no, the flat-score ladder stands.
-
-### Fetch note bodies for the urgency scan
-
-The urgency keywords live in note *bodies*, and note bodies are engagements —
-they never arrive with the contact property pull. `num_notes` only says a note
-exists; the +15 keyword signal cannot fire unless the bodies are actually read.
-
-How to do it without flooding the API:
-
-1. Score every lead first *without* the note-keyword signal (provisional score).
-2. Fetch associated notes only for the top ~25 leads by provisional score — or
-   for every lead with `num_notes` > 0 when fewer than 25 have notes.
-3. Pull via the contact → notes association and read the note body
-   (`hs_note_body`). One page of notes per lead, most recent first, is enough.
-4. Scan the bodies for the urgency keywords and re-score with the +15 where a
-   keyword hits. Say in the caveats when notes existed but were not fetched
-   (beyond the cap) rather than claiming they contained nothing.
+Veldnamen, scoringsgewichten en standaard-ICP.
 
 ---
 
-## Scoring model (0–100 composite)
+## Velden om op te halen
 
-Four dimensions, each 0–25. Sum for composite.
-
-### Engagement (0–25)
-Only count signals from the last 30 days. Older signals score 0.
-
-| Signal | Points |
+| HubSpot-veld | Gebruikt voor |
 |---|---|
-| Email reply in last 14 days | +15 |
-| Email open in last 7 days (no reply) | +8 |
-| Site visit in last 7 days | +5 |
-| >3 outreach attempts, no reply | −5 |
+| `firstname`, `lastname` | Weergave |
+| `company` | Weergave. Meestal leeg: gebruik liever de `name` van het gekoppelde bedrijf, zie hieronder. |
+| `email` | Ontvanger van de opvolgmail |
+| `lifecyclestage` | Filter (Lead en MQL houden) |
+| `hs_lead_status` | Filter (Unqualified eruit) plus beslissing bij gelijke stand |
+| `hs_email_optout` | Filter: `true` betekent afgemeld voor mail; niet op de lijst |
+| `jobtitle` | Beslissing bij gelijke stand op zeggenschap |
+| `hs_buying_role` | Beslissing bij gelijke stand op zeggenschap |
+| `num_associated_deals` | Beslissing bij gelijke stand: een lead met een deal eraan gaat voor een zonder |
+| `hs_is_unworked` | Beslissing bij gelijke stand: `true` betekent dat nog niemand ermee bezig is geweest |
+| `createdate` | Urgentie: leeftijd van de lead |
+| `notes_last_updated` | Aftrek voor recentheid. HubSpot noemt dit "Last Activity Date". Er is geen `hs_last_activity_date` op het contactobject; zoek er niet naar. |
+| `num_notes` | Voorfilter voor het ophalen van notities hieronder; een aantal alleen kan het trefwoordsignaal niet laten afgaan |
+| `hs_sales_email_last_replied` | Betrokkenheid: antwoordsignaal |
+| `hs_email_open` | Betrokkenheid: aantal keer geopend (alleen gebruiken als binnen 30 dagen) |
+| `hs_analytics_last_visit_timestamp` | Betrokkenheid: websitebezoek |
+| `num_contacted_notes` | Betrokkenheid: hoe vaak er contact is gezocht |
 
-### Company fit (0–25)
-Default ICP if owner hasn't stated one: any industry, 1–50 employees.
+### De velden voor bedrijfsfit staan op het BEDRIJF, niet op het contact
 
-| Match | Points |
+`industry` en `numemployees` bestaan op het contactobject, maar zijn bijna nooit
+ingevuld. De gevulde versies staan op het bedrijf dat aan het contact gekoppeld
+is. Haal die op:
+
+| BEDRIJFSveld | Gebruikt voor |
 |---|---|
-| Industry + size both match ICP | 25 |
-| Size matches, industry unknown | 15 |
-| Industry matches, size unknown | 12 |
-| Neither matches or both unknown | 5 |
+| `name` | Weergave: de echte bedrijfsnaam |
+| `industry` | Bedrijfsfit |
+| `numberofemployees` | Bedrijfsfit: exact aantal medewerkers |
+| `hs_employee_range` | Bedrijfsfit: terugval als `numberofemployees` leeg is |
 
-### Urgency (0–25)
+Haal per lead het gekoppelde bedrijf op en lees de fit daaruit. Val alleen terug
+op `industry` / `numemployees` van het contact als er helemaal geen gekoppeld
+bedrijf is.
 
-| Signal | Points |
-|---|---|
-| Note contains "urgent," "ASAP," "deadline," "budget approved" — requires the note-body fetch above; `num_notes` alone cannot fire this | +15 |
-| Lead age 7–21 days (prime follow-up window) | +10 |
-| Lead age <7 days | +5 |
-| Lead age >60 days | −5 |
+### De verrijkingsstap: als er geen gekoppeld bedrijf is
 
-### Recency penalty (subtracted from composite)
+Heeft geen enkele lead in een portal een gekoppeld bedrijf, dan scoort
+bedrijfsfit overal 5 en draagt die dimensie niets bij. Met een koppeling voor
+leadgegevens (Apollo of Clay, gelijkwaardig volgens
+`../../../shared/connector-neutrality.md`) vul je het gat aan via het
+maildomein van de lead in plaats van vlak te scoren:
 
-| Last activity | Subtract |
-|---|---|
-| <24 hours ago | −25 |
-| 1–3 days ago | −10 |
-| 4–7 days ago | −5 |
-| >7 days ago | 0 |
+1. Verzamel de leads zonder gekoppeld bedrijf met een zakelijk maildomein
+   (sla gmail, outlook, hotmail, live, yahoo, icloud, ziggo, kpnmail, home.nl
+   en dergelijke over; daar valt niets te verrijken).
+2. **Noem het aantal en vraag het één keer.** Verrijken kost credits per rij.
+   *"32 leads hebben geen bedrijf in het CRM. Ze verrijken via hun maildomein
+   kost ongeveer 32 credits in Clay. Zal ik het doen?"* Voer het alleen uit na
+   een ja voor deze ronde; bij nee geldt de ladder voor vlakke scores hieronder
+   voor die rijen.
+3. Verrijk per domein:
+   - **Clay:** `find-and-enrich-company` per domein; lees branche en aantal
+     medewerkers uit de teruggegeven bedrijfsgegevens. Werk in één keer via
+     `find-and-enrich-list-of-contacts` als de koppeling dat voor de hele set
+     aanbiedt.
+   - **Apollo:** `apollo_organizations_enrich` per domein; lees `industry` en
+     `estimated_num_employees`.
+4. Scoor bedrijfsfit uit de verrijkte waarden met dezelfde tabel als bij een
+   gekoppeld bedrijf. Markeer die rijen in de kanttekeningen als "fit uit
+   verrijking".
+5. **Schrijf de verrijkte velden vanuit deze skill nooit terug in het CRM.**
+   Bied het daarna aan als opschoonronde in `crm-autopilot`, achter het
+   goedkeuringsmoment daarvan, als de ondernemer de bedrijfsrecords wil laten
+   aanmaken.
+
+Zonder koppeling voor leadgegevens, of bij nee, blijft de ladder voor vlakke
+scores staan. Verrijk alleen wat voor de score nodig is (AVG,
+`../../../shared/personal-data.md`).
+
+### Tekst van notities ophalen voor de urgentiecontrole
+
+De urgentietrefwoorden staan in de *tekst* van notities, en notities zijn
+engagements: ze komen nooit mee met het ophalen van contacteigenschappen.
+`num_notes` zegt alleen dat er een notitie bestaat; het trefwoordsignaal van +15
+kan pas afgaan als de tekst echt gelezen is.
+
+Zo doe je het zonder de API te overspoelen:
+
+1. Scoor eerst elke lead *zonder* het trefwoordsignaal (voorlopige score).
+2. Haal gekoppelde notities alleen op voor de top van ongeveer 25 leads op
+   voorlopige score, of voor elke lead met `num_notes` > 0 als minder dan 25
+   leads notities hebben.
+3. Haal ze op via de koppeling contact → notities en lees de tekst
+   (`hs_note_body`). Eén pagina notities per lead, nieuwste eerst, is genoeg.
+4. Zoek in de tekst naar de urgentietrefwoorden en herbereken met +15 waar een
+   trefwoord raakt. Zeg in de kanttekeningen wanneer er notities waren die niet
+   zijn opgehaald (boven de grens), in plaats van te beweren dat er niets in
+   stond.
 
 ---
 
-## Custom ICP (runtime override)
+## Scoringsmodel (totaal 0 tot 100)
 
-If the owner states an ICP at runtime ("focus on SaaS, 10–100 employees"), apply it for that session only.
+Vier dimensies, elk 0 tot 25. Optellen voor het totaal.
+
+### Betrokkenheid (0 tot 25)
+Tel alleen signalen van de laatste 30 dagen. Oudere signalen scoren 0.
+
+| Signaal | Punten |
+|---|---|
+| Antwoord op mail in de laatste 14 dagen | +15 |
+| Mail geopend in de laatste 7 dagen (geen antwoord) | +8 |
+| Websitebezoek in de laatste 7 dagen | +5 |
+| Meer dan 3 pogingen, geen antwoord | −5 |
+
+### Bedrijfsfit (0 tot 25)
+Standaard-ICP als de ondernemer er geen heeft genoemd: elke branche, 1 tot 50 medewerkers.
+
+| Overeenkomst | Punten |
+|---|---|
+| Branche en grootte passen allebei bij het ICP | 25 |
+| Grootte past, branche onbekend | 15 |
+| Branche past, grootte onbekend | 12 |
+| Geen van beide past, of beide onbekend | 5 |
+
+### Urgentie (0 tot 25)
+
+| Signaal | Punten |
+|---|---|
+| Notitie bevat "urgent", "spoed", "asap", "deadline", "budget rond" of "budget goedgekeurd" (vereist het ophalen van notities hierboven; `num_notes` alleen kan dit niet laten afgaan) | +15 |
+| Lead is 7 tot 21 dagen oud (beste moment om op te volgen) | +10 |
+| Lead is jonger dan 7 dagen | +5 |
+| Lead is ouder dan 60 dagen | −5 |
+
+### Aftrek voor recentheid (van het totaal af)
+
+| Laatste activiteit | Aftrek |
+|---|---|
+| Minder dan 24 uur geleden | −25 |
+| 1 tot 3 dagen geleden | −10 |
+| 4 tot 7 dagen geleden | −5 |
+| Meer dan 7 dagen geleden | 0 |
 
 ---
 
-## When the scores come out flat
+## Eigen ICP (tijdens het gebruik)
 
-A CRM with no logged engagement scores every lead the same: ten leads, ten
-identical composites of 0. Sorting
-identical scores produces arbitrary order, and presenting that as a priority
-list is worse than saying nothing.
+Noemt de ondernemer tijdens het gebruik een ICP ("focus op installatiebedrijven, 10 tot 100 medewerkers"), pas dat dan alleen voor die sessie toe.
 
-**Check for this before showing a ranked list.** If the top and bottom composite
-differ by less than 10 points, the model has not separated anything. Say so
-plainly:
+---
 
-> *"These leads score almost identically — your CRM has no logged emails, calls,
-> or site visits for them, so the engagement and fit signals are all empty. Here
-> they are ordered by what the CRM does know."*
+## Als de scores vlak uitvallen
 
-Then order by this ladder instead of by composite, and label it as such:
+Een CRM zonder vastgelegde betrokkenheid scoort elke lead hetzelfde: tien leads,
+tien keer een totaal van 0. Gelijke scores sorteren geeft een willekeurige
+volgorde, en die als prioriteitenlijst presenteren is erger dan niets zeggen.
 
-1. `hs_lead_status` — `NEW` before `IN_PROGRESS` before empty
-2. `hs_is_unworked` = `true` — nobody has touched it yet
-3. `hs_buying_role` — contains `DECISION_MAKER`, then `CHAMPION`, then the rest
-4. `jobtitle` — seniority words (VP, Director, Head, Chief, Owner, Manager)
-5. `num_associated_deals` ≥ 1 — pipeline already attached
-6. `createdate` — newest first
+**Controleer dit voordat je een gerangschikte lijst toont.** Verschillen het
+hoogste en laagste totaal minder dan 10 punten, dan heeft het model niets
+onderscheiden. Zeg dat gewoon:
 
-**Never present ladder order as a score.** Show it as "ordered by CRM signal"
-and drop the numeric score column entirely, so the owner is not reading
-precision that does not exist.
+> *"Deze leads scoren bijna gelijk: je CRM heeft voor hen geen vastgelegde
+> mails, gesprekken of websitebezoeken, dus de signalen voor betrokkenheid en
+> fit zijn leeg. Hier staan ze op volgorde van wat het CRM wel weet."*
+
+Orden dan volgens deze ladder in plaats van op totaal, en zeg dat erbij:
+
+1. `hs_lead_status`: `NEW` voor `IN_PROGRESS` voor leeg
+2. `hs_is_unworked` = `true`: nog niemand mee bezig geweest
+3. `hs_buying_role`: eerst `DECISION_MAKER`, dan `CHAMPION`, dan de rest
+4. `jobtitle`: woorden die op senioriteit wijzen (eigenaar, DGA, directeur,
+   hoofd, manager, bedrijfsleider, en Engelse titels als Owner, Director, Head,
+   Chief, VP)
+5. `num_associated_deals` ≥ 1: er hangt al een deal aan
+6. `createdate`: nieuwste eerst
+
+**Presenteer de volgorde van de ladder nooit als score.** Toon het als "op
+volgorde van CRM-signaal" en laat de kolom met scores helemaal weg, zodat de
+ondernemer geen precisie leest die er niet is.

@@ -1,152 +1,175 @@
-# Gotchas
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Failure modes that produce a list nobody calls, or worse, one that damages the owner.
+# Valkuilen
 
----
-
-## Gotcha: asking the owner to describe their ideal customer
-
-**Why it matters:** Owners describe who they wish they sold to. The data describes who actually pays. These differ in a way that matters, and the gap is usually the whole insight.
-
-### Bad
-
-```
-Claude: "Who's your ideal customer?"
-Owner:  "Mid-size commercial clients, really anyone who values quality."
-```
-
-That produces a search with no usable filters.
-
-### Good
-
-```
-Claude: [reads 340 customers from QuickBooks, ranks by value, compares quartiles]
-        "Your best customers are commercial property managers with 3 to 15
-        buildings inside 25 miles, who came by referral. Your worst are
-        residential emergency calls from search ads. Does that match?"
-Owner:  "Yes — but over 15 buildings they go to the big regional firms."
-```
-
-The owner's job is to correct the profile, not to invent it.
+Fouten die een lijst opleveren die niemand belt, of erger, een die de ondernemer schaadt. Voorbeelden zijn fictief.
 
 ---
 
-## Gotcha: the five-hundred-row list
+## Valkuil: de ondernemer vragen zijn ideale klant te beschrijven
 
-**Why it matters:** A huge list transfers the qualification work back to the owner, which is the work they were trying to hand off. They open it, cannot tell where to start, and never open it again.
+**Waarom het telt:** ondernemers beschrijven aan wie ze zouden willen verkopen. De gegevens beschrijven wie echt betaalt. Die verschillen op een manier die ertoe doet, en dat verschil is meestal het hele inzicht.
 
-### Bad
-
-Scrape every company in the category within 50 miles. Deliver 512 rows.
-
-### Good
-
-Forty to sixty rows, each with a reason to call, sorted by score. Say what was cut and why:
+### Slecht
 
 ```
-47 companies met the bar; 61 more were found and cut for weak fit.
+Claude:      "Wie is je ideale klant?"
+Ondernemer:  "Middelgrote zakelijke klanten, eigenlijk iedereen die kwaliteit waardeert."
+```
+
+Dat levert een zoekopdracht zonder bruikbare filters op.
+
+### Goed
+
+```
+Claude:      [leest 340 klanten uit het boekhoudpakket, rangschikt op waarde, vergelijkt de kwarten]
+             "Je beste klanten zijn zakelijke vastgoedbeheerders met 3 tot 15 panden
+             binnen 40 km, binnengekomen via een aanbeveling. Je slechtste zijn spoedklussen
+             bij particulieren via zoekadvertenties. Klopt dat?"
+Ondernemer:  "Ja, maar boven de 15 panden gaan ze naar de grote regionale bedrijven."
+```
+
+De ondernemer corrigeert het profiel; hij hoeft het niet te bedenken.
+
+---
+
+## Valkuil: de lijst van vijfhonderd rijen
+
+**Waarom het telt:** een enorme lijst schuift het kwalificeren terug naar de ondernemer, en dat werk wilde hij juist kwijt. Hij opent hem, weet niet waar te beginnen, en opent hem nooit meer.
+
+### Slecht
+
+Elk bedrijf in de categorie binnen 80 km schrapen. 512 rijen leveren.
+
+### Goed
+
+Veertig tot zestig rijen, elk met een reden om te bellen, gesorteerd op score. Zeg wat er geschrapt is en waarom:
+
+```
+47 bedrijven haalden de lat; 61 andere zijn gevonden en geschrapt omdat ze slecht pasten.
 ```
 
 ---
 
-## Gotcha: a fabricated email address
+## Valkuil: een verzonnen mailadres
 
-**Why it matters:** This is the most damaging failure in the skill. Sending to guessed addresses at volume gets the owner's sending domain flagged. That hurts their real customer email for months, and they will not connect it to a prospect list from six weeks ago.
+**Waarom het telt:** dit is de schadelijkste fout in de skill. In grote aantallen naar geraden adressen sturen, laat het verzenddomein van de ondernemer markeren. Dat schaadt zijn echte klantmail maandenlang, en hij legt het verband niet met een leadlijst van zes weken eerder.
 
-### Bad
-
-```
-Contact: dana.whitfield@ridgelinepg.com
-```
-
-Constructed from a naming pattern and presented as fact.
-
-### Good
+### Slecht
 
 ```
-Contact: Dana Whitfield, Facilities Director
-Route:   dana.whitfield@ridgelinepg.com
-Confidence: inferred — pattern-matched from two other addresses at this
-            company, not verified
+Contact: sanne.dewaard@vastgoed-dewaard.example
 ```
 
-The downstream outreach step treats inferred addresses differently. It can only do that if the confidence level is honest.
+Samengesteld uit een naampatroon en als feit gepresenteerd.
+
+### Goed
+
+```
+Contact:         Sanne de Waard, directeur
+Route:           sanne.dewaard@vastgoed-dewaard.example
+Betrouwbaarheid: afgeleid, op patroon van twee andere adressen bij dit bedrijf,
+                 niet geverifieerd
+```
+
+De stap voor berichten daarna behandelt afgeleide adressen anders. Dat kan alleen als de betrouwbaarheid eerlijk is.
 
 ---
 
-## Gotcha: an invented buying signal
+## Valkuil: een eenmanszaak als zakelijke lead behandelen
 
-**Why it matters:** The owner opens the call with the signal. If it is wrong, the call ends immediately and they stop trusting every row on the list.
+**Waarom het telt:** een eenmanszaak, vof of zzp'er is voor de Telecommunicatiewet een natuurlijk persoon. Koud mailen mag dan alleen met toestemming. Staat zo'n bedrijf zonder markering op de lijst, dan mailt de ondernemer straks in strijd met de regels.
 
-### Bad
-
-```
-Why now: Likely expanding based on industry trends
-```
-
-That is a guess wearing the costume of a fact.
-
-### Good
+### Slecht
 
 ```
-Why now: Filed a permit for a 7th building on Mar 14 (county records)
+Hendriks Onderhoud · 2 medewerkers · past goed · mailadres geverifieerd
 ```
 
-Or, honestly:
+### Goed
 
 ```
-Why now: No specific trigger found — strong fit, cold approach
+Hendriks Onderhoud (eenmanszaak, KvK) · 2 medewerkers · past goed
+Grondslag: koud mailen alleen met toestemming; bellen of via een introductie
 ```
 
-A row with no signal is fine. A row with a fictional one is not.
+Zie `../../outreach-composer/reference/koude-acquisitie.md`.
 
 ---
 
-## Gotcha: writing to the CRM without approval
+## Valkuil: een verzonnen koopsignaal
 
-**Why it matters:** A bulk import of 47 companies and 39 contacts into a live CRM is hours to unwind if the owner did not want it, and there is no undo button they can reach.
+**Waarom het telt:** de ondernemer opent het gesprek met het signaal. Klopt het niet, dan is het gesprek meteen voorbij en vertrouwt hij geen enkele rij op de lijst meer.
 
-### Bad
+### Slecht
 
-Create the records, then mention it.
+```
+Waarom nu: groeit waarschijnlijk, gezien de trends in de branche
+```
 
-### Good
+Dat is een gok verkleed als feit.
 
-State exactly what will be created, including the tag and the confirmation that nothing existing changes. Wait for a yes.
+### Goed
+
+```
+Waarom nu: vroeg op 14-03 een vergunning aan voor een zevende pand (gemeentelijke bekendmaking)
+```
+
+Of, eerlijk:
+
+```
+Waarom nu: geen concrete aanleiding gevonden. Past goed, koude benadering
+```
+
+Een rij zonder signaal is prima. Een rij met een verzonnen signaal niet.
 
 ---
 
-## Gotcha: dead companies on the list
+## Valkuil: in het CRM schrijven zonder goedkeuring
 
-**Why it matters:** Directories go stale. Three bounced calls in a row and the owner abandons the list, regardless of how good rows 4 through 47 are.
+**Waarom het telt:** een massa-import van 47 bedrijven en 39 contacten in een werkend CRM kost uren om terug te draaien als de ondernemer het niet wilde, en hij heeft geen knop om het ongedaan te maken.
 
-### Bad
+### Slecht
 
-Take the association roster at face value.
+De records aanmaken en het daarna melden.
 
-### Good
+### Goed
 
-Confirm each company still exists and still looks active before it goes on the list. It is quick, and it protects the first ten rows — the only ones that get a chance to earn trust.
+Zeg precies wat er wordt aangemaakt, inclusief het label en de bevestiging dat er niets bestaands verandert. Wacht op een ja.
 
 ---
 
-## Gotcha: treating missing Apollo as a blocker
+## Valkuil: opgeheven bedrijven op de lijst
 
-**Why it matters:** Most owners in this segment have no data provider connected and never will. If the skill stalls without one, it does not work for the majority of its audience.
+**Waarom het telt:** lijsten verouderen. Drie mislukte telefoontjes achter elkaar en de ondernemer legt de lijst weg, hoe goed rij 4 tot 47 ook zijn.
 
-### Bad
+### Slecht
+
+De ledenlijst van de vereniging voor waar aannemen.
+
+### Goed
+
+Bevestig voordat een bedrijf op de lijst komt dat het nog bestaat en actief lijkt (website, KvK-handelsregister). Dat is snel, en het beschermt de eerste tien rijen, de enige die de kans krijgen om vertrouwen te verdienen.
+
+---
+
+## Valkuil: een ontbrekende Apollo-koppeling als blokkade zien
+
+**Waarom het telt:** de meeste ondernemers in dit segment hebben geen databron gekoppeld en zullen dat ook nooit doen. Als de skill zonder vastloopt, werkt hij niet voor het grootste deel van zijn publiek.
+
+### Slecht
 
 ```
-"I need Apollo connected to build a prospect list."
+"Ik heb een Apollo-koppeling nodig om een lijst met potentiële klanten te maken."
 ```
 
-### Good
+### Goed
 
 ```
-"Apollo isn't connected, so I'll build this from public sources — permit
-filings, the property association roster, and review sites. Expect a shorter
-list than a data provider would give, but every row will be one I actually
-checked."
+"Apollo is niet gekoppeld, dus ik maak dit uit openbare bronnen: bekendmakingen
+van vergunningen, het KvK-handelsregister, een ledenlijst en reviewsites. Reken op
+een kortere lijst dan een databron zou geven, maar elke rij is er een die ik echt
+heb gecontroleerd."
 ```
 
-Web-sourced lists are often better per row. Say that plainly rather than apologizing for the path.
+Lijsten uit openbare bronnen zijn per rij vaak beter. Zeg dat gewoon, in plaats van je te verontschuldigen voor de route.

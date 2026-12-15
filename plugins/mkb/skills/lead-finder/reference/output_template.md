@@ -1,124 +1,129 @@
-# Output Template
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Chat summary first, XLSX second, CRM write only after approval.
+# Opmaak van de uitvoer
+
+Eerst de samenvatting in de chat, dan de XLSX, en pas na goedkeuring in het CRM.
 
 ---
 
-## Chat summary
+## Samenvatting in de chat
 
 ```
-## Prospect list — <count> companies
+## Lijst potentiële klanten: <aantal> bedrijven
 
-<One sentence on what the profile turned out to be.>
+<Eén zin over wat het profiel bleek te zijn.>
 
-### Start with these
+### Begin met deze
 
-1. **<Company>** — <size, location> · <the signal, with date and source>
-   <Contact name, title, how to reach them>
+1. **<Bedrijf>** (<rechtsvorm>): <grootte, plaats> · <het signaal, met datum en bron>
+   <Naam contact, functie, hoe je ze bereikt>
 2. ...
 
-<Through 10.>
+<Tot en met 10.>
 
-### About this list
+### Over deze lijst
 
-Built from <n> of your customers. Profile: <one line>.
-Sourced via <Apollo | web research>. <count> companies met the bar; <n> more
-were found and cut for weak fit.
+Gemaakt op basis van <n> van je klanten. Profiel: <één regel>.
+Gevonden via <Apollo | Clay | onderzoek op internet>. <aantal> bedrijven haalden de lat;
+<n> andere zijn gevonden en geschrapt omdat ze slecht pasten.
+<aantal> zijn eenmanszaak of vof: mailen alleen met toestemming, zie de kolom Grondslag.
 
-<Full list attached as XLSX with all columns.>
+<Volledige lijst als XLSX bijgevoegd, met alle kolommen.>
 ```
 
-Ten in chat is the right number. It is what an owner will actually read before deciding whether the list is any good.
+Tien in de chat is het goede aantal. Zoveel leest een ondernemer echt voordat hij beslist of de lijst iets is.
 
 ---
 
-## Worked example
+## Uitgewerkt voorbeeld (fictief)
 
 ```
-## Prospect list — 47 companies
+## Lijst potentiële klanten: 47 bedrijven
 
-Your best customers are commercial property managers with 3 to 15 buildings
-inside 25 miles who came in through referrals — not the residential emergency
-calls that make up most of your volume.
+Je beste klanten zijn zakelijke vastgoedbeheerders met 3 tot 15 panden binnen
+40 km, die via een aanbeveling binnenkwamen. Niet de spoedklussen bij particulieren
+die het grootste deel van je werk uitmaken.
 
-### Start with these
+### Begin met deze
 
-1. **Ridgeline Property Group** — 6 buildings, 18 mi · Filed a permit for a 7th
-   on Mar 14 (county records). Current HVAC vendor has three 2-star reviews
-   this quarter.
-   Dana Whitfield, Facilities Director · direct line verified
+1. **Vastgoedbeheer De Waard** (B.V.): 6 panden, 30 km · Vroeg op 14-03 een
+   vergunning aan voor een zevende (gemeentelijke bekendmaking). Hun huidige
+   installateur kreeg dit kwartaal drie reviews van 2 sterren.
+   Sanne de Waard, directeur · direct nummer geverifieerd
 
-2. **Corwin & Bay Management** — 9 buildings, 11 mi · Hired a Facilities
-   Manager, posted Apr 2. Shares a tenant with your customer Alder Street
-   Partners — possible warm intro.
-   Marcus Ilo, Operations Director · email inferred, not verified
+2. **Beheer Noord** (B.V.): 9 panden, 18 km · Vacature voor een facilitair
+   manager, geplaatst 02-04. Deelt een huurder met je klant Elzenhof Vastgoed,
+   mogelijk een warme introductie.
+   Mark Ilić, hoofd bedrijfsvoering · mailadres afgeleid, niet geverifieerd
 
-3. **Fairmount Commercial** — 4 buildings, 23 mi · Opened their second
-   location in February.
-   Contact unknown — general office line only
+3. **Stichting Fairwonen** (stichting): 4 panden, 37 km · Opende in februari
+   een tweede locatie.
+   Contact onbekend, alleen het algemene nummer
 
-### About this list
+### Over deze lijst
 
-Built from 340 of your customers. Profile: commercial property managers,
-3–15 buildings, within 25 miles, referral-sourced, maintenance contract first.
-Sourced via web research (Apollo not connected) — county permit filings,
-property association roster, and review platforms.
-47 companies met the bar; 61 more were found and cut for weak fit.
+Gemaakt op basis van 340 van je klanten. Profiel: zakelijke vastgoedbeheerders,
+3 tot 15 panden, binnen 40 km, via aanbeveling, eerst een onderhoudscontract.
+Gevonden via onderzoek op internet (Apollo niet gekoppeld): bekendmakingen van
+vergunningen, het KvK-handelsregister, een ledenlijst en reviewplatforms.
+47 bedrijven haalden de lat; 61 andere zijn gevonden en geschrapt omdat ze slecht pasten.
 
-Full list attached as XLSX.
+Volledige lijst als XLSX bijgevoegd.
 ```
 
-Note row 3. Contact unknown, kept anyway, marked honestly. The owner may already know them.
+Let op rij 3. Contact onbekend, toch gehouden, eerlijk gemarkeerd. Misschien kent de ondernemer ze al.
 
 ---
 
-## XLSX columns
+## Kolommen van de XLSX
 
-In this order. The first six are what gets used; the rest is evidence.
+In deze volgorde. De eerste zeven worden gebruikt; de rest is bewijs.
 
-| Column | Notes |
+| Kolom | Toelichting |
 |---|---|
-| Rank | 1 to n |
-| Company | |
-| Why now | The signal, in one sentence, with its date |
-| Contact | Name and title, or "unknown" |
-| Contact route | Email, phone, or the path to find one |
-| Contact confidence | verified · inferred · unknown |
-| Fit score | 0–10 |
-| Signal score | 0–10 |
-| Reachability score | 0–10 |
-| Total score | |
-| Size | Employees, locations, or revenue band |
-| Location | City and distance from the owner |
-| Signal source | Where the trigger came from, with a link where one exists |
-| Warm path | Shared customer or connection, if any |
-| Notes | Anything that didn't fit above |
+| Plaats | 1 tot n |
+| Bedrijf | |
+| Waarom nu | Het signaal in één zin, met datum |
+| Contact | Naam en functie, of "onbekend" |
+| Contactroute | Mail, telefoon, of de weg om er een te vinden |
+| Betrouwbaarheid contact | geverifieerd · afgeleid · onbekend |
+| Rechtsvorm en grondslag | bv/nv/stichting/vereniging (gerechtvaardigd belang) · eenmanszaak/vof/zzp (alleen met toestemming) · onbekend |
+| KvK-nummer | Alleen als het uit het register komt; nooit verzonnen |
+| Fitscore | 0 tot 10 |
+| Signaalscore | 0 tot 10 |
+| Bereikbaarheidsscore | 0 tot 10 |
+| Totaalscore | |
+| Grootte | Medewerkers, vestigingen of omzetklasse |
+| Locatie | Plaats en afstand tot de ondernemer in km |
+| Bron signaal | Waar de aanleiding vandaan komt, met link waar die bestaat |
+| Warme route | Gezamenlijke klant of connectie, als die er is |
+| Notities | Alles wat hierboven niet paste |
 
-Freeze the header row. Sort by total score descending. Format scores as numbers, not text.
-
----
-
-## The CRM write
-
-Only after an explicit yes, and only after saying exactly what will happen:
-
-```
-Ready to add to HubSpot: 47 companies and 39 contacts, tagged
-"prospect-list-2026-07". Nothing existing gets modified. Say go and I'll create them.
-```
-
-Name the tag. Confirm nothing existing is touched. A bad bulk import takes hours to unwind, and the owner has no way to preview it themselves.
-
-If they decline, the XLSX is the deliverable. That is a complete outcome, not a partial one.
+Zet de kopregel vast. Sorteer aflopend op totaalscore. Zet scores als getal, niet als tekst, met de komma als decimaalteken (landinstelling `nl-NL`).
 
 ---
 
-## Contact confidence is not optional
+## In het CRM zetten
 
-Every contact row carries its confidence level.
+Alleen na een uitdrukkelijk ja, en pas nadat je precies hebt gezegd wat er gebeurt:
 
-- **verified** — the address or number came from a source that confirms it
-- **inferred** — constructed from a pattern, such as a standard email format
-- **unknown** — no route found
+```
+Klaar om toe te voegen aan HubSpot: 47 bedrijven en 39 contacten, met het label
+"leadlijst-2026-07". Er wordt niets bestaands aangepast. Zeg "ga" en ik maak ze aan.
+```
 
-Sending to inferred addresses at volume is how a domain gets flagged as spam. That damage lasts months and it hits the owner's real customer email too. Mark it so the outreach step can treat it differently.
+Noem het label. Bevestig dat er niets bestaands verandert. Een slechte massa-import kost uren om terug te draaien, en de ondernemer kan hem zelf niet vooraf bekijken.
+
+Weigert hij, dan is de XLSX het resultaat. Dat is een volledig resultaat, geen gedeeltelijk.
+
+---
+
+## Betrouwbaarheid van het contact is niet optioneel
+
+Elke contactrij heeft zijn betrouwbaarheid.
+
+- **geverifieerd**: het adres of nummer komt uit een bron die het bevestigt
+- **afgeleid**: samengesteld uit een patroon, zoals een standaard mailformaat
+- **onbekend**: geen route gevonden
+
+In grote aantallen naar afgeleide adressen sturen, is hoe een domein als spam gemarkeerd raakt. Die schade duurt maanden en raakt ook de echte klantmail van de ondernemer. Markeer het, zodat de stap voor berichten het anders kan behandelen.

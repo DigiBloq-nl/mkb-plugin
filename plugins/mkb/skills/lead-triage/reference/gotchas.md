@@ -1,76 +1,97 @@
-# Gotchas — lead-triage
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
+
+# Valkuilen bij lead-triage
 
 ---
 
-## Gotcha: "Pipeline" bare trigger runs full scoring when user just wants a status check
+## Valkuil: alleen "pijplijn" start een volledige scoring terwijl de gebruiker een stand van zaken wil
 
-**Why it matters:** "Pipeline" alone is ambiguous — the owner may want deal-stage totals, not a scored call list.
+**Waarom het telt:** "pijplijn" alleen is dubbelzinnig. De ondernemer wil misschien totalen per dealfase, geen gescoorde bellijst.
 
-### ✗ Bad
+### ✗ Slecht
 ```
-User: "how's my pipeline?"
-Claude: [runs full scoring, returns 12-lead ranked list]
-```
-
-### ✓ Good
-```
-User: "how's my pipeline?"
-Claude: "Quick pipeline overview (deal stages + total value) or prioritized
-         call list for today?"
+Gebruiker: "hoe staat mijn pijplijn ervoor?"
+Claude: [voert de volledige scoring uit, geeft een gerangschikte lijst van 12 leads]
 ```
 
----
-
-## Gotcha: Stale engagement data inflates scores
-
-**Why it matters:** `hs_email_open` is cumulative — opens from a year-old campaign make a cold lead look hot.
-
-### ✗ Bad
+### ✓ Goed
 ```
-Lead has 20 opens (all 11 months ago). Scores 25/25 on engagement.
-Appears as #1. Owner calls; lead has no memory of the brand.
-```
-
-### ✓ Good
-```
-Cap engagement signals at 30 days. If all signals are older than 30 days,
-engagement score = 0 and talking point notes:
-"Engagement signals are stale (last: [date]) — approach as cold outreach."
+Gebruiker: "hoe staat mijn pijplijn ervoor?"
+Claude: "Kort overzicht van de pijplijn (dealfases en totale waarde) of een
+         geprioriteerde bellijst voor vandaag?"
 ```
 
 ---
 
-## Gotcha: Customers appear in the lead list
+## Valkuil: oude betrokkenheidsgegevens blazen scores op
 
-**Why it matters:** Calling a `Customer` or `Evangelist` as a lead prospect is embarrassing.
+**Waarom het telt:** `hs_email_open` telt op: geopende mails van een campagne van een jaar geleden laten een koude lead er warm uitzien.
 
-### ✗ Bad
+### ✗ Slecht
 ```
-Lifecycle filter not applied → existing customer appears as #2 on the list.
+Lead heeft 20 keer geopend (allemaal 11 maanden geleden). Scoort 25/25 op betrokkenheid.
+Staat op 1. De ondernemer belt; de lead kent het merk niet meer.
 ```
 
-### ✓ Good
+### ✓ Goed
 ```
-Filter strictly: lifecyclestage = Lead or MQL only.
-If a contact has a blank lifecycle stage, include with a warning flag:
-"⚠ Lifecycle stage not set — confirm this is a lead before calling."
+Beperk betrokkenheidssignalen tot 30 dagen. Zijn alle signalen ouder dan 30 dagen,
+dan is de score voor betrokkenheid 0 en staat bij het gesprekspunt:
+"De signalen zijn oud (laatste: [datum]): benader dit als koude acquisitie."
 ```
 
 ---
 
-## Gotcha: Proposing calendar slots that conflict with existing events
+## Valkuil: klanten staan in de leadlijst
 
-**Why it matters:** Proposing a time the owner is already booked erodes trust immediately.
+**Waarom het telt:** een `Customer` of `Evangelist` bellen alsof het een potentiële klant is, is gênant.
 
-### ✗ Bad
+### ✗ Slecht
 ```
-Claude proposes "Tuesday 2–2:30 PM" without checking Calendar.
-Owner already has a client call in that slot.
+Filter op lifecycle niet toegepast → bestaande klant staat op 2 in de lijst.
 ```
 
-### ✓ Good
+### ✓ Goed
 ```
-Fetch Calendar for next two business days before proposing any slot.
-Only propose windows with no existing events ±15 minutes buffer.
-If no free window exists, say so and offer to look further out.
+Filter strikt: lifecyclestage = alleen Lead of MQL.
+Heeft een contact een lege lifecycle stage, neem hem dan op met een waarschuwing:
+"⚠ Lifecycle stage niet ingevuld: controleer of dit een lead is voordat je belt."
+```
+
+---
+
+## Valkuil: iemand op de lijst die zich heeft afgemeld
+
+**Waarom het telt:** wie zich heeft afgemeld of bezwaar heeft gemaakt, opnieuw benaderen gaat tegen de AVG en de Telecommunicatiewet in, en kost vertrouwen.
+
+### ✗ Slecht
+```
+Contact met hs_email_optout = true staat op 3, met een klaargezette opvolgmail.
+```
+
+### ✓ Goed
+```
+Contacten met een afmelding of bezwaar gaan eruit vóór het scoren.
+"2 contacten weggelaten: afgemeld of bezwaar gemaakt."
+```
+
+Zie `../../outreach-composer/reference/koude-acquisitie.md`.
+
+---
+
+## Valkuil: belmomenten voorstellen die botsen met bestaande afspraken
+
+**Waarom het telt:** een tijd voorstellen waarop de ondernemer al bezet is, kost meteen vertrouwen.
+
+### ✗ Slecht
+```
+Claude stelt "dinsdag 14:00 tot 14:30" voor zonder de agenda te bekijken.
+De ondernemer heeft op dat moment al een klantgesprek.
+```
+
+### ✓ Goed
+```
+Haal de agenda van de komende twee werkdagen op voordat je een moment voorstelt.
+Stel alleen blokken voor zonder bestaande afspraak binnen 15 minuten ervoor of erna.
+Is er geen vrij blok, zeg dat en bied aan verder vooruit te kijken.
 ```

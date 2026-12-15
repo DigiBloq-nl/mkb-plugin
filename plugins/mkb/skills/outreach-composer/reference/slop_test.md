@@ -1,164 +1,173 @@
-# The Slop Test
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Run every draft through this before showing it to the owner. These are the specific patterns that make copy read as machine-written, and owners recognize all of them instantly because their own inboxes are full of them.
+# De robottoets
 
----
-
-## The four fast checks
-
-**1. Would the owner say this sentence out loud?**
-
-Read it aloud in their voice. If it sounds like a brochure, rewrite it. Business email that nobody would ever say is the most common tell there is.
-
-**2. Could this go to a different company with two words changed?**
-
-If yes, it is a template with a merge field, not personalization. The prospect has received forty of these this month.
-
-**3. Does it open with a compliment about their business?**
-
-Delete it. "I've been following your work and I'm impressed by what you're building" is the single most recognizable opener in cold email. Everyone uses it, so it signals mass send.
-
-**4. Is there a phrase here the owner has never used?**
-
-Check against the never-uses list in the shared voice profile. One foreign phrase undoes an otherwise good message.
+Haal elk concept hier doorheen voordat de ondernemer het ziet. Dit zijn de patronen waardoor tekst als machinewerk leest, en ondernemers herkennen ze allemaal meteen, omdat hun eigen inbox er vol mee zit.
 
 ---
 
-## Banned openers
+## De vier snelle controles
 
-These read as generated regardless of what follows.
+**1. Zou de ondernemer deze zin hardop zeggen?**
 
-- "I hope this email finds you well"
-- "I hope you're doing well"
-- "I wanted to reach out"
-- "I came across your company and"
-- "I've been following your work"
-- "Quick question for you"
-- "I'll keep this brief"
-- "I know you're busy, so"
+Lees hem hardop voor in zijn stem. Klinkt het als een folder, herschrijf het dan. Zakelijke mail die niemand ooit zou uitspreken, is het meest voorkomende verraderlijke teken.
 
-**What to open with instead:** the specific reason you are writing. The permit filing. The mutual customer. The thing that happened.
+**2. Kan dit met twee woorden anders naar een ander bedrijf?**
+
+Zo ja, dan is het een sjabloon met een samenvoegveld, geen personalisatie. De ontvanger heeft er deze maand veertig van gekregen.
+
+**3. Begint het met een compliment over hun bedrijf?**
+
+Schrappen. "Ik volg jullie al een tijdje en ben onder de indruk van wat jullie neerzetten" is de bekendste opening van koude mail. Iedereen gebruikt hem, dus hij verraadt massaverzending.
+
+**4. Staat er een uitdrukking in die de ondernemer nooit gebruikt?**
+
+Controleer tegen de lijst "gebruikt nooit" in het gedeelde schrijfstijlprofiel. Eén vreemde uitdrukking maakt een verder goed bericht kapot.
+
+---
+
+## Verboden openingen
+
+Deze lezen als gegenereerd, wat er ook volgt.
+
+- "Ik hoop dat alles goed met je gaat"
+- "Ik hoop dat deze mail je in goede gezondheid bereikt"
+- "Ik wilde even contact met je opnemen"
+- "Ik kwam jullie bedrijf tegen en"
+- "Ik volg jullie werk al een tijdje"
+- "Korte vraag"
+- "Ik zal het kort houden"
+- "Ik weet dat je het druk hebt, dus"
+
+**Begin in plaats daarvan met:** de concrete reden waarom je schrijft. De vergunningaanvraag. De gezamenlijke klant. Wat er gebeurd is.
 
 ```
-Bad:  I hope this finds you well. I wanted to reach out because I came across
-      Ridgeline and was impressed by your portfolio.
+Slecht: Ik hoop dat alles goed met je gaat. Ik wilde even contact opnemen omdat ik
+        Vastgoedbeheer De Waard tegenkwam en erg onder de indruk was van jullie portefeuille.
 
-Good: Saw you filed for the Kellogg Street building. Congratulations.
+Goed:   Ik zag in de bekendmakingen dat jullie een vergunning hebben aangevraagd voor
+        het pand aan de Lindelaan. Gefeliciteerd.
 ```
 
 ---
 
-## Banned filler
+## Verboden opvulling
 
-Phrases that occupy space without carrying meaning.
+Uitdrukkingen die ruimte innemen zonder iets te zeggen.
 
-| Cut | Because |
+| Schrappen | Waarom |
 |---|---|
-| "reach out" / "circle back" / "touch base" | Corporate register almost no owner actually uses |
-| "leverage" / "utilize" / "solutions" | Nobody says these out loud |
-| "at your earliest convenience" | Say "when you get a chance" |
-| "I'd love to" | Usually means "I want to" — say that |
-| "excited to" | Manufactured enthusiasm reads as fake |
-| "synergy" / "align" / "unlock" | Instantly recognizable as generated |
-| "just following up" / "just bumping this" | Says the follow-up has no content |
-| "let me know if you have any questions" | Filler closer; use a real ask |
+| "even sparren" / "afstemmen" / "kortsluiten" | Vergadertaal die bijna geen ondernemer echt gebruikt |
+| "oplossingen" / "ontzorgen" / "optimaliseren" | Niemand zegt dit hardop |
+| "op een voor u geschikt moment" | Zeg "als je even tijd hebt" |
+| "ik zou het leuk vinden om" | Betekent meestal "ik wil": zeg dat |
+| "enthousiast om" | Gemaakt enthousiasme leest als nep |
+| "synergie" / "waarde toevoegen" / "naar een hoger niveau tillen" | Direct herkenbaar als gegenereerd |
+| "even ter opvolging" / "ik stuur dit nog even door" | Zegt dat de opvolging geen inhoud heeft |
+| "laat het weten als je vragen hebt" | Opvullende afsluiter; stel een echte vraag |
+| Engelse leenwoorden die de ondernemer niet gebruikt ("follow-uppen", "touchbase") | Verraden vertaalde sjablonen |
 
 ---
 
-## Structural tells
+## Verraderlijke opbouw
 
-**Three neat parallel bullets.** Real people write one thing, or a messy list. Perfectly balanced trios are a generation artifact.
+**Drie nette, gelijke opsommingstekens.** Echte mensen schrijven één ding, of een rommelig lijstje. Perfect gebalanceerde drietallen zijn een bijproduct van genereren.
 
-**A sentence that restates the previous one.** Generated copy pads. Owners do not.
+**Een zin die de vorige herhaalt.** Gegenereerde tekst vult op. Ondernemers niet.
 
-**Every paragraph the same length.** Real writing is lumpy.
+**Elke alinea even lang.** Echte tekst is hobbelig.
 
-**Em dashes everywhere.** Owners use commas and periods. A message with three em dashes was not written by a contractor between jobs.
+**Overal lange streepjes.** Ondernemers gebruiken komma's en punten. Een bericht met drie lange streepjes is niet tussen twee klussen door door een installateur geschreven. Gebruik ze nooit.
 
-**A closing that summarizes what was just said.** In a 90-word email, this is filler by definition.
+**Een afsluiting die samenvat wat net gezegd is.** In een mail van 90 woorden is dat per definitie opvulling.
+
+**Wisselen tussen je en u.** Kies wat het schrijfstijlprofiel zegt en houd het vol.
 
 ---
 
-## The ask
+## De vraag
 
-Every message needs exactly one, and it should be small.
+Elk bericht heeft er precies één nodig, en die moet klein zijn.
 
 ```
-Bad:  Let me know if you'd like to explore how we might be able to help
-      with your facilities needs.
+Slecht: Laat gerust weten of je wilt verkennen hoe wij jullie kunnen ondersteunen
+        bij jullie facilitaire behoeften.
 
-Good: Worth a 10-minute call Thursday?
+Goed:   Tien minuten bellen op donderdag?
 ```
 
-A vague ask gets a vague non-response. A specific small ask gets a yes or a no, and both are useful.
+Een vage vraag krijgt een vage niet-reactie. Een concrete kleine vraag krijgt een ja of een nee, en allebei zijn bruikbaar.
 
 ---
 
-## Length
+## Lengte
 
-| Message | Ceiling |
+| Bericht | Maximum |
 |---|---|
-| Cold, first touch | 120 words |
-| Follow-up | 60 words |
-| Warm or referral | 150 words |
-| Post-meeting | 100 words |
+| Koud, eerste bericht | 120 woorden |
+| Opvolging | 60 woorden |
+| Warm of via aanbeveling | 150 woorden |
+| Na een gesprek | 100 woorden |
 
-Over the ceiling, cut rather than tighten. The parts that go first are the opener, the credentials paragraph, and the closing summary — none of them earn their space.
-
----
-
-## Worked rewrite
-
-**Before — 118 words, fails every check:**
-
-```
-Hi Dana,
-
-I hope this email finds you well! I wanted to reach out because I came across
-Ridgeline Property Group and was really impressed by the portfolio you've built
-in the commercial space.
-
-At Okonkwo Mechanical, we specialize in providing comprehensive HVAC solutions
-tailored to the unique needs of multi-building property managers. We'd love to
-explore how we might be able to leverage our expertise to help optimize your
-facilities operations.
-
-Would you be open to a brief call to discuss how we can add value to your
-portfolio? Let me know if you have any questions!
-
-Best regards,
-Ray Okonkwo
-```
-
-**After — 54 words, in Ray's actual voice:**
-
-```
-Hi Dana,
-
-Saw you filed for the Kellogg Street building. Congratulations.
-
-Straight answer on why I'm writing: we cover six other property managers in
-the area on single service plans across all their buildings. Usually works out
-cheaper than per-building contracts.
-
-Worth 10 minutes Thursday?
-
-Thanks, Ray
-```
-
-What changed: the opener became a real fact. The credentials became a specific claim about comparable customers. The ask became answerable. Every banned phrase is gone. And it sounds like Ray, because it uses his greeting, his sign-off, his "straight answer," and his sentence length.
+Boven het maximum: schrappen, niet strakker formuleren. Wat als eerste weg moet: de opening, de alinea over hoe goed je bent, en de samenvatting aan het eind. Geen van drieën verdient zijn plek. De afmeldzin bij koude mail telt niet mee en blijft altijd staan.
 
 ---
 
-## When a draft cannot pass
+## Uitgewerkte herschrijving (fictief)
 
-Sometimes there is genuinely no hook — no signal, no connection, nothing specific.
-
-Do not manufacture one. Write a shorter, honestly cold message and tell the owner it is cold:
+**Vooraf: 105 woorden, zakt voor elke controle:**
 
 ```
-No specific trigger on this one, so it's a straight cold intro. Shorter on
-purpose — there's nothing to reference and pretending otherwise is worse.
+Beste Sanne,
+
+Ik hoop dat deze mail je in goede gezondheid bereikt! Ik wilde even contact met
+je opnemen, omdat ik Vastgoedbeheer De Waard tegenkwam en erg onder de indruk was
+van de portefeuille die jullie hebben opgebouwd.
+
+Bij Bosman Installatietechniek zijn we gespecialiseerd in totaaloplossingen voor
+klimaattechniek, afgestemd op de unieke behoeften van vastgoedbeheerders met
+meerdere panden. We zouden graag verkennen hoe we onze expertise kunnen inzetten
+om jullie facilitaire processen te optimaliseren.
+
+Sta je open voor een kort gesprek over hoe wij waarde kunnen toevoegen aan jullie
+portefeuille? Laat het weten als je vragen hebt!
+
+Met vriendelijke groet,
+Ruud Bosman
 ```
 
-An honest cold email at 40 words outperforms a fake-warm one at 120, and it does not cost the owner credibility if the prospect ever compares notes.
+**Erna: ongeveer 55 woorden, in de echte stem van Ruud:**
+
+```
+Hoi Sanne,
+
+Ik zag in de bekendmakingen van de gemeente dat jullie een vergunning hebben
+aangevraagd voor het pand aan de Lindelaan. Gefeliciteerd.
+
+Eerlijk gezegd schrijf ik je hierom: we doen voor zes andere vastgoedbeheerders
+in de regio het onderhoud van alle panden onder één servicecontract. Dat valt
+meestal goedkoper uit dan losse contracten per pand.
+
+Tien minuten bellen op donderdag?
+
+Groet, Ruud
+
+Liever geen mail meer van mij? Laat het weten, dan haal ik je van mijn lijst.
+```
+
+Wat er veranderde: de opening werd een echt feit. Het "wij zijn goed" werd een concrete bewering over vergelijkbare klanten (die echt moet kloppen). De vraag werd beantwoordbaar. Elke verboden uitdrukking is weg. En het klinkt als Ruud, omdat het zijn aanhef, zijn afsluiting, zijn "eerlijk gezegd" en zijn zinslengte gebruikt.
+
+---
+
+## Als een concept niet door de toets komt
+
+Soms is er echt geen aanleiding: geen signaal, geen connectie, niets concreets.
+
+Verzin er dan geen. Schrijf een korter, eerlijk koud bericht en zeg tegen de ondernemer dat het koud is:
+
+```
+Geen concrete aanleiding bij deze, dus het is een gewone koude introductie.
+Bewust korter: er is niets om naar te verwijzen, en doen alsof is erger.
+```
+
+Een eerlijke koude mail van 40 woorden doet het beter dan een nepwarme van 120, en het kost de ondernemer geen geloofwaardigheid als de ontvanger ooit ervaringen uitwisselt.

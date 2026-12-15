@@ -1,184 +1,189 @@
-# Response Patterns
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Reply structure by bucket, plus the digest format for scheduled runs.
+# Antwoordpatronen
 
-The shared rule: answer the actual question first. Everything else in the reply is secondary to proving a real person read what they wrote.
+Opbouw van het antwoord per bak, plus de opmaak van het overzicht voor geplande rondes. Voorbeelden zijn fictief.
 
----
-
-## Qualified — the standard reply
-
-Four parts, under 100 words.
-
-```
-<Greeting per voice profile>
-
-<Answer their specific question.>
-
-<Confirm you can help, in one line.>
-
-<Two or three real calendar slots.>
-
-<Sign-off per voice profile>
-```
-
-**Worked example:**
-
-```
-Hi Dana,
-
-Yes — we cover multi-building portfolios on a single service plan, and six
-buildings is well inside what we handle.
-
-Straight answer on pricing: it depends on unit age and access, but for a
-portfolio that size it usually lands cheaper than per-building contracts.
-
-I could walk the sites Thursday morning or Friday after 1. Either work?
-
-Thanks, Ray
-```
-
-The prospect asked whether the owner handles portfolios and what it costs. Both got answered. The times are real. It took 68 words.
+De gedeelde regel: beantwoord eerst de echte vraag. Al het andere in het antwoord komt na het bewijs dat een echt mens las wat ze schreven.
 
 ---
 
-## Hot — the same reply, faster, plus a human
+## Gekwalificeerd: het standaardantwoord
 
-Hot leads get the identical reply structure. What changes is that a human is told immediately and the ask gets more direct.
-
-```
-Hi Marcus,
-
-No cooling on a 40,000 sq ft floor is a same-day problem — yes, we can help.
-
-I can have someone there this afternoon. Calling you in the next few minutes
-to confirm the address and access.
-
-Thanks, Ray
-```
-
-Then the routing message to the owner:
+Vier delen, onder 100 woorden.
 
 ```
-🔥 HOT — Marcus Ilo, Corwin & Bay Management
-No cooling, 40,000 sq ft commercial floor, needs same day.
-9 buildings, existing portfolio-sized prospect.
-I replied saying you'd call in the next few minutes.
-→ Call 503-555-0142 now.
+<Aanhef volgens schrijfstijlprofiel>
+
+<Beantwoord hun concrete vraag.>
+
+<Bevestig in één regel dat je kunt helpen.>
+
+<Twee of drie echte momenten uit de agenda.>
+
+<Afsluiting volgens schrijfstijlprofiel>
 ```
 
-The routing note ends with one instruction. Not a summary, not options.
+**Uitgewerkt voorbeeld:**
+
+```
+Hoi Sanne,
+
+Ja, we doen het onderhoud van meerdere panden onder één servicecontract, en
+zes panden is ruim binnen wat we aankunnen.
+
+Eerlijk gezegd over de prijs: die hangt af van de leeftijd van de installaties
+en de bereikbaarheid, maar voor zo'n portefeuille valt het meestal goedkoper uit
+dan losse contracten per pand.
+
+Ik kan donderdagochtend of vrijdag na 13:00 langs de panden. Past een van beide?
+
+Groet, Ruud
+```
+
+De aanvrager vroeg of de ondernemer meerdere panden doet en wat het kost. Beide zijn beantwoord. De tijden zijn echt. Het kostte ongeveer 70 woorden. Er wordt geen bedrag genoemd dat de ondernemer niet zelf heeft opgegeven.
 
 ---
 
-## Unclear — one question
+## Heet: hetzelfde antwoord, sneller, plus een mens
+
+Hete leads krijgen exact dezelfde opbouw. Wat verandert: een mens wordt direct ingelicht en de vraag wordt directer.
 
 ```
-Hi Sam,
+Hoi Mark,
 
-Happy to help with this — one thing I need first: is this for a commercial
-building or a house? Changes who I'd send and what it runs.
+Geen koeling op een kantoorvloer van ruim 3.500 m² is een probleem voor vandaag.
+Ja, we kunnen helpen.
 
-Thanks, Ray
+Ik kan vanmiddag iemand sturen. Ik bel je binnen een paar minuten om het adres
+en de toegang te bevestigen.
+
+Groet, Ruud
 ```
 
-One question, the one that resolves the sort. A four-question form here loses the lead, which is the exact opposite of the point.
+Daarna de melding aan de ondernemer:
+
+```
+🔥 HEET: Mark Ilić, Beheer Noord
+Geen koeling, zakelijke vloer van ruim 3.500 m², moet vandaag.
+9 panden, potentiële klant met een hele portefeuille.
+In het concept staat dat je binnen een paar minuten belt.
+→ Bel nu (nummer staat in het CRM).
+```
+
+De melding eindigt met één instructie. Geen samenvatting, geen keuzes. Zet geen volledige contactgegevens in een kanaal met meer mensen dan nodig.
 
 ---
 
-## Out of scope — honest, and refer
+## Onduidelijk: één vraag
 
 ```
-Hi Priya,
+Hoi Sam,
 
-Straight answer: commercial kitchen refrigeration isn't something we're
-certified for, so I'd be doing you a disservice taking it on.
+Ik help je graag. Eén ding moet ik eerst weten: gaat het om een bedrijfspand
+of een woonhuis? Dat bepaalt wie ik stuur en wat het kost.
 
-Basin Cooling handles this — ask for Teri, tell her I sent you. She's good.
-
-Thanks, Ray
+Groet, Ruud
 ```
 
-Thirty seconds. In a small market this comes back, and the alternative is a review complaining nobody answered.
-
-If there is no one to refer to, still reply. "Not something we do, sorry — didn't want to leave you hanging" beats silence.
+Eén vraag, de vraag die de indeling oplost. Een formulier met vier vragen kost hier de lead, en dat is precies het tegenovergestelde van de bedoeling.
 
 ---
 
-## Rules across every reply
+## Buiten bereik: eerlijk, en doorverwijzen
 
-**Under 100 words.** They are contacting competitors in the same sitting.
+```
+Hoi Fatima,
 
-**Real times only.** Read the calendar. An offered slot that turns out to be taken costs a second exchange at the exact moment speed mattered.
+Eerlijk gezegd: koeltechniek voor bedrijfskeukens is niet iets waarvoor wij
+gecertificeerd zijn, dus ik zou je er geen plezier mee doen.
 
-**No automation disclaimer.** "This is an automated response" undoes the whole benefit. Write as the owner, plainly.
+Koeltechniek Van Dam doet dit wel. Vraag naar Tineke en zeg dat ik je stuur.
+Zij is goed.
 
-**No invented familiarity.** Reference only what they actually wrote. "I saw you're doing great work" when nobody looked is a tell.
+Groet, Ruud
+```
 
-**Match their register.** A three-word inquiry gets a short reply. A detailed one gets a fuller answer.
+Dertig seconden. In een kleine markt komt dit terug, en het alternatief is een review waarin staat dat niemand antwoordde. Noem alleen een bedrijf of persoon waarnaar de ondernemer zelf doorverwijst; verzin er nooit een.
 
-**Never reply under a human's response.** Check the thread first.
+Is er niemand om naar door te verwijzen, antwoord dan toch. "Dat doen wij helaas niet, maar ik wilde je niet laten wachten" wint van stilte.
 
 ---
 
-## The digest, for scheduled runs
+## Regels voor elk antwoord
 
-```
-## Inbound — <period>
+**Onder 100 woorden.** Ze benaderen in dezelfde zit ook concurrenten.
 
-<count> inquiries · median time to draft <time> · oldest draft waiting <time>
+**Alleen echte tijden.** Lees de agenda. Een aangeboden moment dat bezet blijkt, kost een extra uitwisseling op precies het moment dat snelheid telde.
 
-🔥 <n> need you now
-   - <name, company> — <one line> → <action> (paged <channel> at <time>)
+**Geen melding dat het automatisch is.** "Dit is een automatisch bericht" maakt het hele voordeel ongedaan. Schrijf gewoon als de ondernemer.
 
-✎ <n> drafted, waiting for your approval
-   - <name> — <what they wanted> · draft proposes <meeting time>
-   - <name> — unclear, draft asks <the question>
-   - <name> — out of scope, draft refers to <referred to>
-   Say "send the qualified ones" or "send all" to approve this batch.
+**Geen verzonnen bekendheid.** Verwijs alleen naar wat ze echt schreven. "Ik zie dat jullie mooi werk leveren" terwijl niemand keek, verraadt het.
 
-⚑ <n> held, no draft
-   - <name> — <what the message asked for> → verify by <channel on file>
+**Volg hun toon.** Een aanvraag van drie woorden krijgt een kort antwoord. Een uitgebreide krijgt een vollediger antwoord. Volg ook je of u.
 
-✓ <n> approved and sent since the last digest
-   - <name> — <what they wanted> · <meeting time, if booked>
-
-<Anything unavailable this run.>
-```
-
-**Worked example:**
-
-```
-## Inbound — overnight, Jul 26–27
-
-7 inquiries · median time to draft 4 minutes · oldest draft waiting 6 h 40 m
-
-🔥 1 needs you now
-   - Marcus Ilo, Corwin & Bay — no cooling, 40,000 sq ft, same day
-     → Call 503-555-0142. Paged #sales-hot at 11:52 pm; nobody has picked
-     it up. The draft says you'll ring first thing.
-
-✎ 5 drafted, waiting for your approval
-   - Dana Whitfield, Ridgeline — 6-building service plan · proposes Thu 9:00
-   - Cole Erikson, Fairmount — quote on rooftop replacement · proposes Fri 13:30
-   - Ana Reyes — annual maintenance renewal · proposes Thu 15:00
-   - Sam Yoon — unclear, draft asks if it's commercial or residential
-   - Priya Nandan — out of scope, draft refers to Basin Cooling (Teri)
-   Say "send the qualified ones" to send the first three, or "send all."
-
-⚑ 1 held, no draft
-   - "Terrance Bell" — asks you to pay a deposit to a new account today
-     → sending domain is one letter off. Verify by the number on file.
-
-✓ 0 approved and sent since the last digest
-```
-
-**Lead with the two times.** Four minutes to a draft is the proof this skill works overnight; the oldest-draft number is the nudge to approve the batch, and it is the one that keeps response time honest. Nothing in the digest is described as answered or booked until the owner has approved it.
+**Antwoord nooit onder het antwoord van een mens.** Bekijk eerst de thread.
 
 ---
 
-## What the digest must not become
+## Het overzicht, voor geplande rondes
 
-A list of everything that happened, with no sorting. The owner reads the first section and acts. If hot leads are buried in a chronological list, the digest has failed at its only job.
+```
+## Binnengekomen: <periode>
 
-Hot first, always. Even if it is the only section with anything in it.
+<aantal> aanvragen · mediane tijd tot concept <tijd> · oudste concept wacht <tijd>
+
+🔥 <n> hebben je nu nodig
+   - <naam, bedrijf>: <één regel> → <actie> (gemeld in <kanaal> om <tijd>)
+
+✎ <n> klaargezet, wachten op je goedkeuring
+   - <naam>: <wat ze wilden> · concept stelt <afspraakmoment> voor
+   - <naam>: onduidelijk, concept vraagt <de vraag>
+   - <naam>: buiten bereik, concept verwijst door naar <naar wie>
+   Zeg "verstuur de gekwalificeerde" of "verstuur alles" om deze lijst goed te keuren.
+
+⚑ <n> vastgehouden, geen concept
+   - <naam>: <waar het bericht om vroeg> → controleer via <bekend kanaal>
+
+✓ <n> goedgekeurd en verstuurd sinds het vorige overzicht
+   - <naam>: <wat ze wilden> · <afspraakmoment, als geboekt>
+
+<Wat deze ronde niet beschikbaar was.>
+```
+
+**Uitgewerkt voorbeeld:**
+
+```
+## Binnengekomen: nacht van 26 op 27 juli
+
+7 aanvragen · mediane tijd tot concept 4 minuten · oudste concept wacht 6 uur 40 min
+
+🔥 1 heeft je nu nodig
+   - Mark Ilić, Beheer Noord: geen koeling, ruim 3.500 m², moet vandaag
+     → Bel (nummer in het CRM). Gemeld in #verkoop-heet om 23:52; niemand heeft
+     het opgepakt. Het concept zegt dat je meteen 's ochtends belt.
+
+✎ 5 klaargezet, wachten op je goedkeuring
+   - Sanne de Waard, Vastgoedbeheer De Waard: servicecontract 6 panden · stelt do 09:00 voor
+   - Koen Eriksen, Fairwonen: offerte vervanging dakunit · stelt vr 13:30 voor
+   - Anouk Reijnders: verlenging jaarlijks onderhoud · stelt do 15:00 voor
+   - Sam de Jong: onduidelijk, concept vraagt of het om een bedrijfspand of woonhuis gaat
+   - Fatima Nanhoe: buiten bereik, concept verwijst door naar Koeltechniek Van Dam (Tineke)
+   Zeg "verstuur de gekwalificeerde" om de eerste drie te versturen, of "verstuur alles".
+
+⚑ 1 vastgehouden, geen concept
+   - "Teun Bél": vraagt je vandaag een aanbetaling over te maken naar een nieuw rekeningnummer
+     → het verzenddomein wijkt één letter af. Controleer via het nummer dat je al had.
+
+✓ 0 goedgekeurd en verstuurd sinds het vorige overzicht
+```
+
+**Begin met de twee tijden.** Vier minuten tot een concept is het bewijs dat deze skill 's nachts werkt; het getal van het oudste concept is het duwtje om de lijst goed te keuren, en het houdt de reactietijd eerlijk. Niets in het overzicht wordt beschreven als beantwoord of geboekt voordat de ondernemer het heeft goedgekeurd.
+
+---
+
+## Wat het overzicht niet mag worden
+
+Een lijst van alles wat er gebeurde, zonder sortering. De ondernemer leest het eerste deel en handelt. Liggen hete leads begraven in een chronologische lijst, dan heeft het overzicht zijn enige taak gemist.
+
+Heet altijd eerst. Ook als dat het enige deel is waar iets in staat.

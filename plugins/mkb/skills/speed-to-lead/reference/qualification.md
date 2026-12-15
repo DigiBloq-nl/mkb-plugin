@@ -1,153 +1,155 @@
-# Qualification
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-The owner's criteria, stored once and reused every run. **Read this before asking anything.** Re-interviewing the owner about their criteria on every run makes a skill built for speed feel slow.
+# Kwalificatie
 
----
-
-## Deriving criteria without an interview
-
-If no criteria exist yet, do not start with a questionnaire. Derive a draft from evidence and let the owner correct it.
-
-Pull from closed-won deals in HubSpot and paying customers in QuickBooks:
-
-- What services do won deals actually involve
-- What size and type of customer
-- What geography, and how far out they realistically travel
-- What deal sizes are worth their time
-- What patterns show up in deals that were lost or refunded
-
-Then show a draft and ask for one correction pass:
-
-```
-From your last 40 closed deals, it looks like you take on:
-  Commercial, 3+ buildings, within 30 miles, jobs over about USD 2,000.
-  Residential emergency calls you take but they rarely repeat.
-
-Anything I've got wrong?
-```
-
-One question, one answer, done. That is the whole setup.
-
-**With no CRM and no accounting connector**, the same shape still works. Two paths, in order:
-
-1. Ask the owner for a rough sense in a couple of lines — what they take on, who they take it on for, how far they travel, and what is too small to be worth it. Two lines is enough to sort on; do not turn it into a questionnaire.
-2. If they would rather not answer, draft the criteria from the inquiries themselves — the services being asked about, the locations, the sizes — and confirm the draft once.
-
-Either way it ends the same: a written draft, one correction pass, then it lives in this file. Zero connectors is a supported path, not a degraded one.
+De criteria van de ondernemer, één keer vastgelegd en elke ronde opnieuw gebruikt. **Lees dit voordat je iets vraagt.** De ondernemer elke ronde opnieuw over zijn criteria ondervragen, maakt een skill die om snelheid draait traag.
 
 ---
 
-## The four buckets
+## Criteria afleiden zonder vraaggesprek
 
-**Hot — route to a human now**
+Zijn er nog geen criteria, begin dan niet met een vragenlijst. Leid een concept af uit bewijs en laat de ondernemer het corrigeren.
 
-Fits the profile and shows urgency. Signals:
+Haal het uit gewonnen deals in HubSpot en betalende klanten in het boekhoudpakket (Digibloq, Moneybird, Xero of Zoho Books via de koppeling; Exact Online of e-Boekhouden via een export):
 
-- Explicit timing: "this week," "urgent," "our system is down"
-- A named budget or an approved project
-- They ask about availability or start dates
-- Repeat customer or a named referral
-- Deal size well above the owner's average
+- Welke diensten gewonnen deals echt betreffen
+- Welke grootte en soort klant
+- Welke regio, en hoe ver ze in de praktijk rijden
+- Welke dealgrootte hun tijd waard is
+- Welke patronen opduiken bij deals die verloren gingen of werden terugbetaald
 
-**Qualified — reply and book**
+Toon daarna een concept en vraag om één correctieronde:
 
-Fits the profile, no time pressure. The default for most good inquiries.
+```
+Uit je laatste 40 gewonnen deals blijkt dat je dit aanneemt:
+  Zakelijk, 3 of meer panden, binnen 50 km, klussen vanaf ongeveer € 2.000.
+  Spoedklussen bij particulieren neem je aan, maar die komen zelden terug.
 
-**Unclear — reply with one question**
+Heb ik iets verkeerd?
+```
 
-Not enough information to sort. The reply asks the single question that resolves it — the one whose answer changes the outcome. Not a form, not four questions.
+Eén vraag, één antwoord, klaar. Dat is de hele inrichting. De bedragen en afstanden komen uit de eigen gegevens van de ondernemer; noem nooit een grens die je niet uit zijn gegevens of zijn antwoord hebt.
 
-Most common resolving questions: what service, where, and when.
+**Zonder CRM en zonder koppeling met het boekhoudpakket** werkt dezelfde vorm ook. Twee routes, in deze volgorde:
 
-**Out of scope — reply honestly, refer on**
+1. Vraag de ondernemer om een ruwe indruk in een paar regels: wat hij aanneemt, voor wie, hoe ver hij rijdt, en wat te klein is om de moeite waard te zijn. Twee regels is genoeg om op te sorteren; maak er geen vragenlijst van.
+2. Wil hij liever niet antwoorden, leid de criteria dan af uit de aanvragen zelf (de diensten waarnaar gevraagd wordt, de plaatsen, de grootte) en laat het concept één keer bevestigen.
 
-Wrong service, outside the area, too small, or something the owner does not do.
-
-**Still answer these.** Thirty seconds of honesty in a small market is worth more than the inquiry was. Say plainly it isn't a fit, and name someone who is when possible. Owners get real referral flow back from this, and the alternative is a public review complaining nobody replied.
+Hoe dan ook eindigt het hetzelfde: een geschreven concept, één correctieronde, en daarna staat het in dit bestand. Geen enkele koppeling is een ondersteunde route, geen mindere.
 
 ---
 
-## Sorting rules
+## De vier bakken
 
-**Urgency beats fit for routing.** A marginal-fit inquiry that says "our unit failed and we open tomorrow" is hot. Fit determines what to say; urgency determines how fast a human sees it.
+**Heet: nu naar een mens**
 
-**When torn between two buckets, take the more attentive one.** Treating a qualified lead as hot costs the owner one glance. Treating a hot lead as qualified can cost the job.
+Past bij het profiel en heeft haast. Signalen:
 
-**Out of scope is about fit, not about tone.** A rude inquiry that fits is still qualified. Route it and let the owner decide.
+- Uitdrukkelijke timing: "deze week", "spoed", "ons systeem ligt eruit"
+- Een genoemd budget of een goedgekeurd project
+- Ze vragen naar beschikbaarheid of een startdatum
+- Terugkerende klant of een aanbeveling met naam
+- Dealgrootte ruim boven het gemiddelde van de ondernemer
 
-**One inquiry, one bucket.** If someone asks about three things, sort on the one with the highest value.
+**Gekwalificeerd: antwoorden en boeken**
 
----
+Past bij het profiel, geen tijdsdruk. De standaard voor de meeste goede aanvragen.
 
-## Criteria format
+**Onduidelijk: antwoorden met één vraag**
 
-```
-## Qualification criteria — <owner or business>
-Built:   <date>  ·  From: <n> closed-won deals, <n> customers
-Updated: <date> — <what changed>
+Te weinig informatie om in te delen. Het antwoord stelt de ene vraag die het oplost: de vraag waarvan het antwoord de uitkomst verandert. Geen formulier, geen vier vragen.
 
-Takes on:
-  Services:  <list>
-  Customer:  <type and size>
-  Geography: <radius or area>
-  Deal size: <floor, if any>
+De meest voorkomende beslissende vragen: welke dienst, waar, en wanneer.
 
-Does not take on:
-  <list — this matters as much as the positive criteria>
+**Buiten bereik: eerlijk antwoorden, doorverwijzen**
 
-Hot signals, beyond the defaults:
-  <owner-specific — e.g. "any mention of the Riverside district">
+Verkeerde dienst, buiten de regio, te klein, of iets wat de ondernemer niet doet.
 
-Refer out to:
-  <names or firms for common out-of-scope requests>
-```
+**Beantwoord deze toch.** Dertig seconden eerlijkheid in een kleine markt is meer waard dan de aanvraag was. Zeg gewoon dat het niet past, en noem iemand die wel past als dat kan. Ondernemers krijgen hier echte doorverwijzingen voor terug, en het alternatief is een openbare review waarin staat dat niemand antwoordde.
 
 ---
 
-## Worked example
+## Regels voor het indelen
 
-```
-## Qualification criteria — Okonkwo Mechanical
-Built:   2026-07-27  ·  From: 40 closed-won deals, 340 customers
-Updated: 2026-07-27 — initial
+**Urgentie gaat voor fit bij het routeren.** Een aanvraag die maar net past en zegt "onze installatie is uitgevallen en we gaan morgen open" is heet. Fit bepaalt wat je zegt; urgentie bepaalt hoe snel een mens het ziet.
 
-Takes on:
-  Services:  Commercial HVAC install, service contracts, emergency repair
-  Customer:  Property managers and commercial buildings, 3+ locations preferred
-  Geography: 30 miles of Salem
-  Deal size: Above ~USD 2,000; smaller only for existing customers
+**Twijfel je tussen twee bakken, kies dan de meest oplettende.** Een gekwalificeerde lead als heet behandelen, kost de ondernemer één blik. Een hete lead als gekwalificeerd behandelen, kan de opdracht kosten.
 
-Does not take on:
-  Residential new construction
-  Refrigeration (commercial kitchen) — no certification
-  Anything past Eugene
+**Buiten bereik gaat over fit, niet over toon.** Een onbeleefde aanvraag die past, is nog steeds gekwalificeerd. Routeer hem en laat de ondernemer beslissen.
 
-Hot signals, beyond the defaults:
-  System down or no heat/cooling — always hot regardless of fit
-  Any mention of a multi-building portfolio
-
-Refer out to:
-  Refrigeration → Basin Cooling, ask for Teri
-  Residential new build → Halvorsen Heating
-```
-
-The "does not take on" and "refer out" sections do most of the work. They turn a dead-end inquiry into a thirty-second answer that builds reputation.
+**Eén aanvraag, één bak.** Vraagt iemand naar drie dingen, deel dan in op het ding met de hoogste waarde.
 
 ---
 
-## Keeping criteria current
-
-When the owner overrides a sort, record why:
+## Opmaak van de criteria
 
 ```
-Updated: 2026-08-09 — residential emergency now qualified, not out of scope.
-         Ray: "they turn into commercial referrals more than I thought."
+## Kwalificatiecriteria: <ondernemer of bedrijf>
+Gemaakt:   <datum>  ·  Uit: <n> gewonnen deals, <n> klanten
+Bijgewerkt: <datum>: <wat er veranderde>
+
+Neemt aan:
+  Diensten:    <lijst>
+  Klant:       <soort en grootte>
+  Regio:       <straal of gebied>
+  Dealgrootte: <ondergrens, als die er is>
+
+Neemt niet aan:
+  <lijst; dit telt net zo zwaar als de positieve criteria>
+
+Hete signalen, naast de standaard:
+  <eigen aan de ondernemer, bijvoorbeeld "elke vermelding van bedrijventerrein De Hoek">
+
+Verwijst door naar:
+  <namen of bedrijven voor veelvoorkomende aanvragen buiten bereik>
 ```
 
-An override that happens twice is a criteria change, not an exception. Update the file rather than making the owner correct the same sort every week.
+---
+
+## Uitgewerkt voorbeeld (fictief)
+
+```
+## Kwalificatiecriteria: Bosman Installatietechniek
+Gemaakt:   27-07-2026  ·  Uit: 40 gewonnen deals, 340 klanten
+Bijgewerkt: 27-07-2026: eerste versie
+
+Neemt aan:
+  Diensten:    Aanleg klimaatinstallaties zakelijk, servicecontracten, storingen
+  Klant:       Vastgoedbeheerders en bedrijfspanden, bij voorkeur 3 of meer locaties
+  Regio:       binnen 50 km van Zwolle
+  Dealgrootte: Vanaf ongeveer € 2.000; kleiner alleen voor bestaande klanten
+
+Neemt niet aan:
+  Nieuwbouw woningen
+  Koeltechniek bedrijfskeukens: geen certificering
+  Alles voorbij Groningen
+
+Hete signalen, naast de standaard:
+  Installatie ligt eruit, geen verwarming of koeling: altijd heet, ongeacht fit
+  Elke vermelding van een portefeuille met meerdere panden
+
+Verwijst door naar:
+  Koeltechniek bedrijfskeukens → Koeltechniek Van Dam, vraag naar Tineke
+  Nieuwbouw woningen → Installatiebedrijf Hofstra
+```
+
+De delen "neemt niet aan" en "verwijst door naar" doen het meeste werk. Ze maken van een doodlopende aanvraag een antwoord van dertig seconden dat reputatie opbouwt.
+
+---
+
+## Criteria actueel houden
+
+Overrulet de ondernemer een indeling, leg dan vast waarom:
+
+```
+Bijgewerkt: 09-08-2026: spoedklussen bij particulieren nu gekwalificeerd, niet buiten bereik.
+            Ruud: "daar komen meer zakelijke doorverwijzingen uit dan ik dacht."
+```
+
+Een overrule die twee keer gebeurt, is een wijziging van de criteria, geen uitzondering. Werk het bestand bij in plaats van de ondernemer elke week dezelfde indeling te laten corrigeren.
 
 ---
 
 ## Criteria
 
-*No criteria set yet. The first set gets written here.*
+*Nog geen criteria vastgelegd. De eerste set komt hier.*

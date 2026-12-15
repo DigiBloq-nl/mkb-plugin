@@ -1,78 +1,82 @@
-# Sourcing Look-alikes
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Two paths. Apollo when it's connected, web research when it isn't. Both produce a real list.
+# Vergelijkbare bedrijven vinden
 
----
-
-## With Apollo
-
-The primary path. Filter on the profile dimensions, then pull contacts and signals in the same pass.
-
-Useful filters, in rough order of value for this segment:
-
-- Industry and sub-industry
-- Employee count band
-- Location radius from the owner
-- Technologies in use, where it indicates fit
-- Recent hiring activity
-- Funding or ownership change
-
-Pull contacts by title rather than by name. For SMB targets the decision-maker titles worth searching are owner, president, general manager, operations manager, and facilities manager. Titles vary enormously by trade — check what the owner's existing contacts are called and search for those.
-
-**Clay** is a peer of Apollo (`../../../shared/connector-neutrality.md`): whichever is connected runs the search. Same approach, different tool — `find-and-enrich-company` for the look-alike companies, `find-and-enrich-contacts-at-company` for the people. Both are metered; name the estimated credits before searching.
+Twee routes. Apollo of Clay als die gekoppeld zijn, onderzoek op internet als dat niet zo is. Beide leveren een echte lijst op.
 
 ---
 
-## Without Apollo — web research
+## Met Apollo
 
-Slower, smaller, and often higher quality per row because each company was actually looked at. Do not treat this as degraded output.
+De hoofdroute. Filter op de dimensies van het profiel en haal in dezelfde ronde contacten en signalen op.
 
-### General sources
+Bruikbare filters, ruwweg op volgorde van waarde voor dit segment:
 
-- Industry association member directories — usually the single best source
-- State and county business registries and license lookups
-- Chamber of commerce member lists
-- Review platforms, filtered by category and geography
-- LinkedIn company search
-- Local news for expansions, openings, and awards
+- Branche en subbranche
+- Klasse van het aantal medewerkers
+- Straal rond de vestiging van de ondernemer
+- Gebruikte technologie, als die iets zegt over de fit
+- Recente vacatures
+- Investering of wisseling van eigenaar
 
-### By industry
+Zoek contacten op functie, niet op naam. Bij mkb-doelgroepen zijn de functies van beslissers die het zoeken waard zijn: eigenaar, directeur, DGA, bedrijfsleider, hoofd bedrijfsvoering, facilitair manager (en de Engelse varianten als owner, managing director, operations manager). Functienamen verschillen enorm per branche: kijk hoe de bestaande contacten van de ondernemer heten en zoek daarop. De Nederlandse dekking van internationale databronnen is wisselend; zeg het als een zoekopdracht weinig oplevert.
 
-| Industry | Where the list lives |
+**Clay** is gelijkwaardig aan Apollo (`../../../shared/connector-neutrality.md`): de gekoppelde tool voert de zoekopdracht uit. Zelfde aanpak, andere tool: `find-and-enrich-company` voor de vergelijkbare bedrijven, `find-and-enrich-contacts-at-company` voor de mensen. Beide kosten credits; noem de geschatte credits voordat je zoekt.
+
+---
+
+## Zonder Apollo: onderzoek op internet
+
+Langzamer, kleiner, en per rij vaak beter omdat er naar elk bedrijf echt gekeken is. Behandel dit niet als mindere uitvoer.
+
+### Algemene bronnen
+
+- **KvK-handelsregister**: zoeken op naam, plaats en activiteit (SBI-code) geeft rechtsvorm, vestigingen en of het bedrijf nog bestaat. Grotere selecties zijn betaalde producten van de KvK `[te controleren]`.
+- Ledenlijsten van brancheverenigingen: meestal de beste losse bron
+- Ondernemersverenigingen en bedrijvenkringen in de regio
+- Reviewplatforms (Google, Kiyoh, Trustpilot), gefilterd op categorie en regio
+- Bedrijfspagina's op LinkedIn (bekijken, niet automatisch schrapen)
+- Regionaal nieuws over uitbreiding, opening en prijzen
+- Vacaturesites (werk.nl, Indeed, LinkedIn) voor groei als signaal
+
+### Per branche
+
+| Branche | Waar de lijst staat |
 |---|---|
-| Trades and construction | Contractor license databases, permit filings, builder association rosters |
-| Healthcare | State provider directories, practice association lists, facility licensing records |
-| Restaurants and retail | Health inspection databases, delivery platform listings, mall and district directories |
-| Professional services | Bar and CPA association directories, industry award lists |
-| Manufacturing | Supplier directories, trade show exhibitor lists, industry registries |
-| Nonprofits | Grantmaker databases, state charity registries, foundation 990 filings |
-| Property management | Property records, apartment association rosters, listing sites |
+| Vakmensen en bouw | Bekendmakingen van omgevingsvergunningen (gemeente, officielebekendmakingen.nl), erkenningsregisters, ledenlijsten van brancheorganisaties |
+| Zorg | Openbare registers van zorgaanbieders en beroepsbeoefenaars, lijsten van beroepsverenigingen |
+| Horeca en winkels | Google Maps, bezorgplatforms, winkelcentrum- en binnenstadsoverzichten, ledenlijsten van horeca- en winkeliersverenigingen |
+| Zakelijke dienstverlening | Zoekregisters van beroepsorganisaties (advocaten, accountants), winnaars van brancheprijzen |
+| Productie | Leveranciersgidsen, exposantenlijsten van vakbeurzen, brancheregisters |
+| Goede doelen en stichtingen | ANBI-register van de Belastingdienst, overzichten van fondsen |
+| Vastgoedbeheer | Bedrijfsvastgoedsites, ledenlijsten van vastgoedorganisaties, Kadaster (betaald) |
+| Overheid en semi-overheid | Gunningen en aankondigingen op TenderNed |
 
-**Permit and license filings are the most underrated source for trades.** They are public, dated, and a filing is itself a buying signal.
+**Bekendmakingen van vergunningen zijn voor vakmensen de meest onderschatte bron.** Ze zijn openbaar, hebben een datum, en een aanvraag is zelf al een koopsignaal.
 
-### Contact discovery without a data provider
+### Contactpersonen vinden zonder databron
 
-- Company website team and about pages
-- Public filings that name officers
-- Association member listings, which often include a named contact
-- Review responses, which are frequently signed by the owner
+- De team- en over-ons-pagina's op de website van het bedrijf
+- Het KvK-handelsregister (bestuurders en eigenaren)
+- Ledenlijsten van verenigingen, vaak met een contactpersoon
+- Reacties op reviews, vaak ondertekend door de eigenaar
 
-When a contact cannot be found, keep the company and mark the contact unknown. Do not drop a good-fit company because the name is missing — the owner may already know them.
-
----
-
-## How many rows
-
-Target 40 to 60 companies.
-
-A five-hundred-row scrape looks impressive and gets ignored, because the owner cannot tell which twenty to start with and the effort of finding out exceeds the effort of the original manual process. Forty researched rows with a reason attached each get worked.
-
-If the profile is genuinely narrow and only 12 companies exist, deliver 12 and say so. A short honest list is fine. Padding it with poor fits to hit a number destroys the ranking, which is the entire value of the deliverable.
+Neem alleen zakelijke contactgegevens over, met de bron erbij (AVG). Kun je geen contact vinden, houd het bedrijf en markeer het contact als onbekend. Schrap geen goed passend bedrijf omdat de naam ontbreekt; misschien kent de ondernemer ze al.
 
 ---
 
-## Verification
+## Hoeveel rijen
 
-Before a row goes on the list, confirm the company still exists and still matches. Directories go stale, businesses close, and a list with dead companies on it gets abandoned after the third bounce.
+Mik op 40 tot 60 bedrijven.
 
-Check the website resolves and the business looks active. This is quick and it is the difference between a list that gets worked and one that gets deleted.
+Een geschraapte lijst van vijfhonderd rijen ziet er indrukwekkend uit en wordt genegeerd, omdat de ondernemer niet kan zien met welke twintig hij moet beginnen, en dat uitzoeken meer moeite kost dan het oorspronkelijke handwerk. Veertig onderzochte rijen met elk een reden worden wel afgewerkt.
+
+Is het profiel echt smal en bestaan er maar 12 bedrijven, lever er dan 12 en zeg dat. Een korte, eerlijke lijst is prima. Aanvullen met slecht passende bedrijven om een aantal te halen, maakt de rangschikking kapot, en die is de hele waarde van het resultaat.
+
+---
+
+## Controle
+
+Bevestig voordat een rij op de lijst komt dat het bedrijf nog bestaat en nog past. Lijsten verouderen, bedrijven sluiten, en een lijst met opgeheven bedrijven wordt na de derde mislukte poging weggelegd.
+
+Controleer of de website werkt en het bedrijf actief lijkt, en kijk in het KvK-handelsregister of het niet is uitgeschreven. Dat is snel, en het is het verschil tussen een lijst die wordt afgewerkt en een die wordt weggegooid.

@@ -1,83 +1,85 @@
-# Example: clean up a stale deal
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Worked scenario for the cleanup path — user asks the skill to audit one specific deal, skill surfaces findings and waits for approval.
+# Voorbeeld: een verouderde deal opschonen (fictief)
 
-## Setup
+Uitgewerkt scenario voor de route opschonen: de gebruiker vraagt de skill één bepaalde deal te controleren, de skill toont de bevindingen en wacht op goedkeuring.
 
-- Deal: "Acme Q2 Expansion" — stage "Proposal Sent," amount USD 18K, close date May 15, next step "send pricing," `notes_last_updated` 22 days ago
-- Deal has two associated contacts: Sarah Lin and Ben Rivera
-- Last 14 days of email with Sarah include an Apr 18 thread titled "Re: Acme pricing" where Sarah confirmed the pricing and said "we'll sign once our legal review wraps, should be mid-June"
-- A calendar event on Apr 20 titled "Acme — legal review walkthrough" included a new person, `maria.chen@acme.com`, who is not in HubSpot and not on the deal
-- No email, meeting, or note suggests the deal has moved stage
+## Uitgangssituatie
 
-## User says
+- Deal: "Lindeboom uitbreiding Q2", fase "Offerte verstuurd", bedrag € 18.000, sluitdatum 15-05, volgende stap "prijs sturen", `notes_last_updated` 22 dagen geleden
+- Aan de deal zijn twee contacten gekoppeld: Sanne Visser en Bram Rietveld
+- In de mail van de afgelopen 14 dagen met Sanne zit een thread van 18-04 met het onderwerp "Re: prijzen Lindeboom", waarin Sanne de prijs bevestigde en zei "we tekenen zodra onze juridische check klaar is, waarschijnlijk half juni"
+- Een agenda-afspraak op 20-04 met de titel "Lindeboom: doorloop juridische check" had een nieuwe deelnemer, `maria.chen@lindeboom.example`, die niet in HubSpot en niet bij de deal staat
+- Geen mail, afspraak of notitie wijst erop dat de deal van fase veranderd is
 
-> "Clean up the Acme Q2 Expansion deal."
+## De gebruiker zegt
 
-## Skill behavior
+> "Ruim de deal Lindeboom uitbreiding Q2 op."
 
-**Step 1 — Identify intent.**
-Cleanup path, scoped to one named deal.
+## Wat de skill doet
 
-**Step 2 — Gather context.**
-Pulls the deal record. Pulls email threads from the last 14 days involving Sarah and Ben. Pulls calendar events from the same window.
+**Stap 1: bedoeling bepalen.**
+Route opschonen, beperkt tot één genoemde deal.
 
-**Step 3 — Resolve.**
-Deal explicitly named — no resolution needed. Contacts on recent emails/meetings: Sarah (on deal), Ben (on deal), Maria Chen (not on deal, not in HubSpot).
+**Stap 2: context verzamelen.**
+Haalt het dealrecord op. Haalt mailthreads van de afgelopen 14 dagen met Sanne en Bram op. Haalt agenda-afspraken uit dezelfde periode op.
 
-**Step 4 — Walk the cleanup checklist.**
+**Stap 3: zoeken.**
+De deal is uitdrukkelijk genoemd; niets op te zoeken. Contacten in recente mails en afspraken: Sanne (bij de deal), Bram (bij de deal), Maria Chen (niet bij de deal, niet in HubSpot).
 
-Skill does NOT write anything yet. Produces this review list:
+**Stap 4: de controlelijst aflopen.**
 
-> **Cleanup review — Acme Q2 Expansion**
+De skill schrijft nog NIETS. Hij maakt deze lijst om te beoordelen:
+
+> **Opschonen: Lindeboom uitbreiding Q2**
 >
-> **1. Last activity date.** Deal shows 22 days old. Newer activity found: Apr 18 email from Sarah ("Re: Acme pricing"), Apr 20 meeting ("Acme — legal review walkthrough"). Neither is logged to HubSpot.
-> **→ Propose:** Log the Apr 18 email and the Apr 20 meeting as activities on this deal.
+> **1. Datum laatste activiteit.** De deal toont 22 dagen oud. Nieuwere activiteit gevonden: mail van Sanne van 18-04 ("Re: prijzen Lindeboom"), afspraak van 20-04 ("Lindeboom: doorloop juridische check"). Geen van beide is in HubSpot vastgelegd.
+> **→ Voorstel:** de mail van 18-04 en de afspraak van 20-04 vastleggen als activiteiten op deze deal.
 >
-> **2. Next-step field.** Currently "send pricing." The Apr 18 email shows pricing was sent and confirmed by Sarah.
-> **→ Propose:** `hs_next_step`: "send pricing" → "wait for legal review sign-off."
+> **2. Veld volgende stap.** Nu "prijs sturen". De mail van 18-04 laat zien dat de prijs verstuurd en door Sanne bevestigd is.
+> **→ Voorstel:** `hs_next_step`: "prijs sturen" → "wachten op akkoord juridische check".
 >
-> **3. Deal stage.** Currently "Proposal Sent." No evidence of stage movement — Sarah said they'll sign *after* legal review. Stage is consistent with reality.
-> **→ Flag only — no change.**
+> **3. Dealfase.** Nu "Offerte verstuurd". Geen bewijs van een fasewijziging: Sanne zei dat ze *na* de juridische check tekenen. De fase klopt met de werkelijkheid.
+> **→ Alleen markeren, geen wijziging.**
 >
-> **4. Close date.** Currently May 15. Sarah's Apr 18 email says "should be mid-June."
-> **→ Propose:** `closedate`: May 15 → June 15.
+> **4. Sluitdatum.** Nu 15-05. De mail van Sanne van 18-04 zegt "waarschijnlijk half juni".
+> **→ Voorstel:** `closedate`: 15-05 → 15-06.
 >
-> **5. Amount.** Currently USD 18K. Apr 18 email confirms 50 seats at USD 360 = USD 18K. No change needed.
-> **→ No action.**
+> **5. Bedrag.** Nu € 18.000. De mail van 18-04 bevestigt 50 licenties à € 360 = € 18.000. Geen wijziging nodig.
+> **→ Geen actie.**
 >
-> **6. Associated contacts.** Maria Chen (`maria.chen@acme.com`) attended the Apr 20 legal review meeting. Not on the deal, not in HubSpot.
-> **→ Propose:** Create the contact and associate to the deal.
+> **6. Gekoppelde contacten.** Maria Chen (`maria.chen@lindeboom.example`) was bij de afspraak over de juridische check op 20-04. Niet bij de deal, niet in HubSpot.
+> **→ Voorstel:** het contact aanmaken en aan de deal koppelen.
 >
-> **7. Notes hygiene.** No conflicting notes found in the last 90 days.
-> **→ No action.**
+> **7. Notities op orde.** Geen tegenstrijdige notities gevonden in de afgelopen 90 dagen.
+> **→ Geen actie.**
 >
-> Approve items 1, 2, 4, 6 to write? Or specify which ones.
+> Punten 1, 2, 4 en 6 goedkeuren om te schrijven? Of noem welke.
 
-**Step 5 — Approval gate.**
-Waits for the user. User replies: *"Yes to all except 4 — leave close date alone, she might be optimistic."*
+**Stap 5: goedkeuringsmoment.**
+Wacht op de gebruiker. De gebruiker antwoordt: *"Ja op alles behalve 4. Laat de sluitdatum staan, ze is misschien te optimistisch."*
 
-**Step 6 — Execute approved items.**
-- Logs the Apr 18 email as an email activity
-- Logs the Apr 20 meeting as a call activity with attendees Sarah, Ben, and (newly created) Maria
-- Updates `hs_next_step` to "wait for legal review sign-off"
-- Does NOT update `closedate`
-- Creates Maria Chen contact and associates to the deal
+**Stap 6: goedgekeurde punten uitvoeren.**
+- Legt de mail van 18-04 vast als mailactiviteit
+- Legt de afspraak van 20-04 vast als gespreksactiviteit met deelnemers Sanne, Bram en (net aangemaakt) Maria
+- Werkt `hs_next_step` bij naar "wachten op akkoord juridische check"
+- Werkt `closedate` NIET bij
+- Maakt het contact Maria Chen aan en koppelt het aan de deal
 
-**Report.**
+**Rapport.**
 
-> Wrote changes to Acme Q2 Expansion:
-> - Logged Apr 18 email and Apr 20 call activities
-> - Updated next step to "wait for legal review sign-off"
-> - Created contact Maria Chen (maria.chen@acme.com) and added to deal
-> Close date unchanged per your call.
-> Deal stage was flagged as consistent with reality — no change needed.
-> [HubSpot: Acme Q2 Expansion]
+> Wijzigingen geschreven in Lindeboom uitbreiding Q2:
+> - Mail van 18-04 en gesprek van 20-04 vastgelegd als activiteiten
+> - Volgende stap bijgewerkt naar "wachten op akkoord juridische check"
+> - Contact Maria Chen (maria.chen@lindeboom.example) aangemaakt en aan de deal toegevoegd
+> Sluitdatum ongewijzigd, zoals je wilde.
+> De dealfase is gemarkeerd als in overeenstemming met de werkelijkheid; geen wijziging nodig.
+> [HubSpot: Lindeboom uitbreiding Q2]
 
-## What this example demonstrates
+## Wat dit voorbeeld laat zien
 
-- Every field check from `../cleanup-checklist.md` applied to one deal
-- Side-by-side current → proposed framing for every proposed change
-- Stage change correctly held as flag-only
-- User selectively approves items — skill honors the exact selection
-- Contact creation folded into the same approval cycle
+- Elke veldcontrole uit `../cleanup-checklist.md` toegepast op één deal
+- Huidig → voorstel naast elkaar bij elke voorgestelde wijziging
+- Fasewijziging terecht alleen gemarkeerd
+- De gebruiker keurt een selectie goed, en de skill volgt die selectie precies
+- Het aanmaken van een contact zit in dezelfde goedkeuringsronde

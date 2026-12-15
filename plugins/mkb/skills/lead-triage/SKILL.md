@@ -2,80 +2,86 @@
 name: lead-triage
 version: 0.1.1
 description: >
-  Scores inbound HubSpot leads by engagement signals, company fit, and urgency
-  markers, ranks the ones worth a call today with talking points, drafts the
-  follow-ups, and proposes calendar times for the owner to book. Use when the
-  owner asks to prioritize, score, or rank leads, asks "who should I call
-  first," or asks about their pipeline. An ask that wants the ranked leads
-  turned into a call list with time blocked on the calendar routes to
-  /call-list, which runs this skill first and then books the time.
+  Scoort binnenkomende HubSpot-leads op betrokkenheid, bedrijfsfit en
+  urgentiesignalen, rangschikt de leads die vandaag een telefoontje waard zijn
+  met gesprekspunten, zet opvolgmails klaar en stelt belmomenten in de agenda
+  voor die de ondernemer kan boeken. Gebruik als de ondernemer leads wil
+  prioriteren, scoren of rangschikken, vraagt "wie moet ik eerst bellen",
+  "welke leads zijn het warmst" of "hoe staat mijn pijplijn ervoor". Wil hij
+  de gerangschikte leads omgezet zien in een bellijst met tijd geblokt in de
+  agenda, ga dan naar /call-list, dat deze skill eerst uitvoert en daarna de
+  tijd boekt.
 allowed-tools: Read, WebFetch
 ---
 
-# Lead Triage
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-## Quick start
+# Leads prioriteren
 
-Pull inbound leads from HubSpot, score them, and surface a ranked call list with talking points. Drafts follow-ups and proposes calendar slots — never sends or books without owner approval.
+## Snel aan de slag
+
+Haal binnenkomende leads op uit HubSpot, scoor ze en toon een gerangschikte bellijst met gesprekspunten. Zet opvolgmails klaar en stelt agendamomenten voor; verstuurt of boekt nooit iets zonder goedkeuring van de ondernemer.
 
 ```
-User: "prioritize my leads"
-→ Pull contacts: lifecycle stage Lead or MQL, status ≠ Unqualified
-→ Score each across engagement, company fit, urgency, recency
-→ Return ranked list (size adapts to volume) with talking points
-→ Offer to draft follow-ups and propose calendar slots
+Gebruiker: "prioriteer mijn leads"
+→ Contacten ophalen: lifecycle stage Lead of MQL, status ≠ Unqualified, geen afmelding
+→ Elke lead scoren op betrokkenheid, bedrijfsfit, urgentie, recentheid
+→ Gerangschikte lijst teruggeven (lengte past zich aan) met gesprekspunten
+→ Aanbieden om opvolgmails klaar te zetten en belmomenten voor te stellen
 ```
 
-## Workflow
+## Werkwijze
 
-1. **Pull leads from HubSpot.** Fetch contacts with `lifecyclestage` = `Lead` or `MQL` and `hs_lead_status` ≠ `Unqualified`. Use the field list in [reference/hubspot-scoring.md](reference/hubspot-scoring.md). If HubSpot is unavailable — not installed, not connected, or erroring — do not stop. Say so plainly and run the "No HubSpot?" path at the bottom of this file: ask for a CSV export or a rough pasted list, and score that instead.
-   - **Empty portal check.** If the pull returns zero contacts of any lifecycle stage, the portal is empty, not filtered wrong. Say so in one line, offer HubSpot's own setup (`manage_onboarding`, action `SET_GOAL`) or the "No HubSpot?" path, and do not diagnose lifecycle stages on a portal with nothing in it. The count is the test: `get_user_details` returns an `onboarded` flag, but a portal can report `onboarded: false` while holding hundreds of contacts, so the flag alone never decides this.
+1. **Leads ophalen uit HubSpot.** Haal contacten op met `lifecyclestage` = `Lead` of `MQL` en `hs_lead_status` ≠ `Unqualified`. Gebruik de veldenlijst in [reference/hubspot-scoring.md](reference/hubspot-scoring.md). Is HubSpot niet beschikbaar (niet geïnstalleerd, niet gekoppeld of met fouten), stop dan niet. Zeg het gewoon en volg het pad "Geen HubSpot?" onderaan dit bestand: vraag om een CSV-export of een ruwe geplakte lijst, en scoor die.
+   - **Controle op een lege portal.** Levert het ophalen nul contacten op in welke lifecycle stage dan ook, dan is de portal leeg en niet verkeerd gefilterd. Zeg dat in één regel, bied de eigen inrichting van HubSpot aan (`manage_onboarding`, actie `SET_GOAL`) of het pad "Geen HubSpot?", en ga geen lifecycle stages analyseren in een portal waar niets in staat. Het aantal is de toets: `get_user_details` geeft een vlag `onboarded` terug, maar een portal kan `onboarded: false` melden en toch honderden contacten bevatten, dus de vlag alleen beslist dit nooit.
+   - **Afmeldingen eruit.** Contacten met een afmelding voor mail (`hs_email_optout` = true) of een bezwaar of "niet benaderen" in de notities komen niet op de bellijst. Tel ze en meld het aantal in één regel. Zie `../outreach-composer/reference/koude-acquisitie.md`.
 
-2. **Clarify if trigger is ambiguous.** If the user said only "pipeline" without a qualifier, ask: *"Quick pipeline overview (deal stages + total value) or prioritized call list?"* — then route accordingly. Do not score leads on a bare "pipeline."
+2. **Vraag door als de vraag onduidelijk is.** Zei de gebruiker alleen "pijplijn" zonder meer, vraag dan: *"Kort overzicht van de pijplijn (dealfases en totale waarde) of een geprioriteerde bellijst?"* en ga daarna de goede kant op. Scoor geen leads op alleen het woord "pijplijn".
 
-3. **Score each lead.** Apply the four-dimension model in [reference/hubspot-scoring.md](reference/hubspot-scoring.md):
-   - **Engagement** — email replies, opens, site visits in HubSpot (last 30 days only)
-   - **Company fit** — industry and employee count vs. owner's ICP (default: any industry, 1–50 employees). Read these from the company associated with the lead, not from the contact record — see the scoring reference. When leads have no associated company and a lead-data connector (Apollo or Clay) is connected, the enrichment leg in the scoring reference fills industry and size from the lead's email domain. It is metered — say how many rows it would enrich and what that costs in credits, and run it only on the owner's yes for this run. Nothing enriched is written back to the CRM from here.
-   - **Urgency** — lead age, stage duration, notes containing "urgent / ASAP / deadline / budget approved". The keyword check requires actually fetching note bodies via the contact → notes association — follow the "Fetch note bodies" section of the scoring reference; the note count alone cannot fire it.
-   - **Recency penalty** — subtract points if last activity was <24 hours ago (already touched today)
+3. **Scoor elke lead.** Pas het model met vier dimensies toe uit [reference/hubspot-scoring.md](reference/hubspot-scoring.md):
+   - **Betrokkenheid**: antwoorden op mail, geopende mails, websitebezoek in HubSpot (alleen de laatste 30 dagen)
+   - **Bedrijfsfit**: branche en aantal medewerkers tegenover het ideale klantprofiel (ICP) van de ondernemer (standaard: elke branche, 1 tot 50 medewerkers). Lees deze uit het bedrijf dat aan de lead gekoppeld is, niet uit het contactrecord; zie de scoringsreferentie. Hebben leads geen gekoppeld bedrijf en is een koppeling voor leadgegevens (Apollo of Clay) actief, dan vult de verrijkingsstap in de scoringsreferentie branche en grootte aan op basis van het maildomein van de lead. Dat kost credits: zeg hoeveel rijen verrijkt zouden worden en wat dat kost, en voer het alleen uit na een ja van de ondernemer voor deze ronde. Niets wat verrijkt is, wordt vanuit hier terug in het CRM geschreven.
+   - **Urgentie**: leeftijd van de lead, tijd in de huidige fase, notities met "urgent / spoed / asap / deadline / budget rond / budget goedgekeurd". De controle op trefwoorden vereist dat je de tekst van de notities echt ophaalt via de koppeling contact → notities; volg het deel "Tekst van notities ophalen" in de scoringsreferentie. Het aantal notities alleen kan hem niet laten afgaan.
+   - **Aftrek voor recentheid**: trek punten af als de laatste activiteit minder dan 24 uur geleden was (vandaag al contact gehad)
 
-   **Then check whether the scores actually separated.** If the highest and lowest composite differ by less than 10 points, the CRM has no signal to rank on. Do not present the order as a ranking — run the flat-score path in the scoring reference, say plainly that the signals are empty, and order by CRM facts instead. A false ranking sends the owner to call the wrong person.
+   **Controleer daarna of de scores echt uit elkaar liggen.** Verschillen de hoogste en laagste totaalscore minder dan 10 punten, dan heeft het CRM geen signaal om op te rangschikken. Presenteer de volgorde dan niet als rangschikking: volg het pad voor vlakke scores in de scoringsreferentie, zeg gewoon dat de signalen leeg zijn, en orden op CRM-feiten. Een valse rangschikking laat de ondernemer de verkeerde persoon bellen.
 
-4. **Build the ranked list.** Sort descending by composite score. Adapt list size to volume:
-   - ≤10 leads → show all
-   - 11–30 leads → show top 5
-   - >30 leads → show top 8
+4. **Maak de gerangschikte lijst.** Sorteer aflopend op totaalscore. Pas de lengte aan het aantal aan:
+   - 10 leads of minder: toon alles
+   - 11 tot 30 leads: toon de top 5
+   - meer dan 30 leads: toon de top 8
 
-   For each lead: name, company, score, one-paragraph talking point, last activity summary. If engagement signals are all >30 days old, flag: *"Engagement signals are stale — approach as cold outreach."*
+   Per lead: naam, bedrijf, score, gesprekspunt van één alinea, samenvatting van de laatste activiteit, en of bellen mag (bedrijf, of consument met toestemming of klantrelatie). Zijn alle betrokkenheidssignalen ouder dan 30 dagen, meld dan: *"De signalen zijn oud: benader dit als koude acquisitie."*
 
-5. **Offer follow-up drafts.** Ask: *"Draft follow-ups for any of these?"* If yes, write one email per selected lead in the owner's voice per [the shared voice profile](../../shared/voice-profile.md). If that file has no profile yet, follow its "When there is no sample" instruction — ask for three emails the owner was happy with; if they decline, draft plain and neutral and say the drafts are un-voiced. Never invent a personality. Show drafts; do not send. If Mail is unavailable, hand the drafts over in chat as subject plus body for the owner to paste — that is a complete outcome.
+5. **Bied opvolgmails aan.** Vraag: *"Zal ik voor een paar hiervan een opvolgmail klaarzetten?"* Zo ja, schrijf per gekozen lead één mail in de stem van de ondernemer volgens [het gedeelde schrijfstijlprofiel](../../shared/voice-profile.md). Staat daar nog geen profiel, volg dan de instructie "Als er geen voorbeeld is": vraag om drie mails waar de ondernemer tevreden over was; weigert hij, schrijf dan eenvoudig en neutraal en zeg dat de concepten niet in zijn stem zijn. Verzin nooit een persoonlijkheid. Toon de concepten; verstuur niets. Is Gmail niet beschikbaar, geef de concepten dan in de chat als onderwerp plus tekst om te plakken; dat is een volledig resultaat.
 
-6. **Render the triage board as an artifact.** After the short chat answer — never instead of it — build an HTML page using the house artifact style (`../../shared/artifact-style.md`): a ranked table with each lead's composite score in mono, an urgency status pill per row (good / warn / critical), and a talking-points line under each lead. If the flat-score path fired, say so on the page and drop the pill colors to neutral.
+6. **Maak het prioriteringsoverzicht als pagina.** Na het korte antwoord in de chat (nooit in plaats daarvan) bouw je een HTML-pagina in de huisstijl (`../../shared/artifact-style.md`): een gerangschikte tabel met de totaalscore van elke lead in monospace, een urgentielabel per rij (goed / let op / kritiek), en een regel met gesprekspunten onder elke lead. Is het pad voor vlakke scores gebruikt, zeg dat dan op de pagina en maak de labels neutraal van kleur.
 
-7. **Offer calendar slots.** Ask: *"Propose call slots for any of these?"* If yes, check Calendar for open 30-minute windows in the next two business days (avoid slots with existing events ±15 min). Propose two options per lead. Never create calendar events without explicit owner approval. If Calendar is unavailable, ask the owner for two or three windows they can offer and use those instead of inventing times.
+7. **Bied belmomenten aan.** Vraag: *"Zal ik voor een paar hiervan belmomenten voorstellen?"* Zo ja, zoek in Google Calendar naar vrije blokken van 30 minuten in de komende twee werkdagen (vermijd momenten binnen 15 minuten van een bestaande afspraak). Stel per lead twee opties voor, in 24-uursnotatie. Maak nooit afspraken zonder uitdrukkelijke goedkeuring van de ondernemer. Is de agenda niet beschikbaar, vraag de ondernemer dan om twee of drie momenten die hij kan aanbieden en gebruik die in plaats van tijden te verzinnen.
 
-## Approval gates
+## Goedkeuringsmomenten
 
-- **Never send an email.** Draft only; owner sends from their inbox.
-- **Never create calendar events until approved by the user.**
-- **Never change lifecycle stage or mark a lead Unqualified** unless the owner explicitly asks.
-- **Never include `Customer` or `Evangelist` lifecycle contacts** in the lead list.
-- **If zero leads match the filter**, explain why and offer to check what lifecycle stages are in use — do not fabricate a list.
+- **Verstuur nooit een mail.** Alleen concepten; de ondernemer verstuurt vanuit zijn eigen inbox.
+- **Maak nooit agenda-afspraken voordat de gebruiker ze goedkeurt.**
+- **Wijzig nooit de lifecycle stage en markeer een lead nooit als Unqualified**, tenzij de ondernemer daar uitdrukkelijk om vraagt.
+- **Neem nooit contacten met lifecycle `Customer` of `Evangelist` op** in de leadlijst.
+- **Neem nooit contacten met een afmelding of bezwaar op** in de bellijst.
+- **Komen er nul leads door het filter**, leg dan uit waarom en bied aan te kijken welke lifecycle stages in gebruik zijn. Verzin geen lijst.
 
-## Reference
+## Referentie
 
-- [reference/hubspot-scoring.md](reference/hubspot-scoring.md) — HubSpot field names, scoring weights, ICP defaults
-- [reference/gotchas.md](reference/gotchas.md) — edge cases: stale data, zero leads, pipeline disambiguation, customer contamination
-- [reference/examples/happy-path-triage.md](reference/examples/happy-path-triage.md) — worked output for a 7-lead list with draft and slot proposal
+- [reference/hubspot-scoring.md](reference/hubspot-scoring.md): HubSpot-veldnamen, scoringsgewichten, standaard-ICP
+- [reference/gotchas.md](reference/gotchas.md): randgevallen: oude gegevens, nul leads, "pijplijn" verduidelijken, klanten die ertussen zitten
+- [reference/examples/happy-path-triage.md](reference/examples/happy-path-triage.md): uitgewerkte uitvoer voor een lijst van 7 leads met concept en voorstel voor belmomenten
 
-## Closing offer
+## Afsluitend aanbod
 
-End with one line on what the triage produced, then the most relevant next step with its trigger phrase — usually "call list" (`/call-list`) to add calendar blocks around the ranking. Up to two others when they fit: "write this outreach" (`outreach-composer`) or "update the CRM" (`crm-autopilot`). Never more than three, and never re-offer something the owner already declined this session.
+Sluit af met één regel over wat de prioritering heeft opgeleverd, en daarna de meest relevante volgende stap met de triggerzin: meestal "bellijst" (`/call-list`) om agendablokken rond de rangschikking te zetten. Hooguit twee andere als ze passen: "schrijf deze mail" (`outreach-composer`) of "werk het CRM bij" (`crm-autopilot`). Nooit meer dan drie, en bied nooit opnieuw aan wat de ondernemer deze sessie al heeft afgewezen.
 
-## No HubSpot?
+## Geen HubSpot?
 
-Paste or upload the lead list — a CSV export or even a rough list works. Scoring and talking points run the same; the ranked call list comes back as chat plus a file instead of writing to the CRM.
+Plak of upload de leadlijst: een CSV-export of zelfs een ruwe lijst werkt. Scoren en gesprekspunten gaan hetzelfde; de gerangschikte bellijst komt terug in de chat plus een bestand, in plaats van in het CRM. Zoho CRM werkt ook als koppeling; zie `../../shared/crm-of-record.md` voor de veldentabel.
 
-## Using a tool that isn't listed
+## Een tool gebruiken die hier niet staat
 
-The connectors named in this skill are the tested paths, not a wall. If the owner wants this flow to use a tool that isn't connected or listed, offer `build-connector` — it checks the connector directory first and connects through Zapier otherwise, never hand-building against a raw API. Once the connection exists, the tool joins this skill like any other optional connector, under the same approval gates.
+De koppelingen in deze skill zijn de geteste routes, geen muur. Wil de ondernemer dat deze werkwijze een tool gebruikt die niet gekoppeld of genoemd is, bied dan `build-connector` aan: die kijkt eerst in de koppelingenlijst en koppelt anders via Zapier, nooit met zelfgebouwde code tegen een kale API. Zodra de koppeling bestaat, doet de tool mee als elke andere optionele koppeling, met dezelfde goedkeuringsmomenten.

@@ -1,68 +1,74 @@
-# Example: Happy-path triage — 7-lead list
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-7 leads → show all (≤10 rule). Owner ICP: SaaS, 10–50 employees.
+# Voorbeeld: prioritering zonder problemen, lijst van 7 leads (fictief)
+
+7 leads → toon alles (regel: 10 of minder). ICP van de ondernemer: softwarebedrijven, 10 tot 50 medewerkers.
 
 ---
 
-## Ranked output
+## Gerangschikte uitvoer
 
 ```
-Here are your 7 leads, ranked by priority:
+Hier zijn je 7 leads, op volgorde van prioriteit:
 
 ─────────────────────────────────────
-1. Sarah Chen · Acme SaaS · Score: 78
-   Last activity: 2 days ago (email reply)
-   Sarah replied asking about API limits — evaluating for a 22-person team.
-   Strong ICP fit. Lead is 12 days old (prime window). Open with her API
-   question; offer a 20-min demo to walk through limits live.
+1. Sanne Visser · Lindeboom Software B.V. · Score: 78
+   Laatste activiteit: 2 dagen geleden (antwoord op mail)
+   Sanne antwoordde met een vraag over de API-limieten; ze bekijkt het voor een
+   team van 22 mensen. Past goed bij het ICP. Lead is 12 dagen oud (beste moment).
+   Begin met haar vraag over de API; bied een demo van 20 minuten aan om de
+   limieten live te laten zien.
 
-2. Marcus Webb · Loop Analytics · Score: 64
-   Last activity: 5 days ago (site visit)
-   Visited pricing page twice this week, no reply to outreach. 31 employees,
-   SaaS — good fit. Try a softer touch: share a case study instead of another
-   demo ask.
+2. Joris Bakker · Datalus B.V. · Score: 64
+   Laatste activiteit: 5 dagen geleden (websitebezoek)
+   Bekeek deze week twee keer de prijspagina, geen reactie op mail. 31 medewerkers,
+   software: past goed. Probeer het zachter: stuur een klantverhaal in plaats van
+   weer een demo voor te stellen.
 
-3. Priya Nair · BuildFast · Score: 51
-   Last activity: 9 days ago (email open)
-   Opened the intro email, no reply. 18 days old — approaching stale. One
-   more value-add touch (ROI one-pager) before deprioritizing.
+3. Fatima El Amrani · Bouwsnel B.V. · Score: 51
+   Laatste activiteit: 9 dagen geleden (mail geopend)
+   Opende de introductiemail, geen antwoord. 18 dagen oud: wordt bijna oud.
+   Nog één nuttig contactmoment (een overzicht van de opbrengst op één A4)
+   voordat de prioriteit omlaag gaat.
 
-[4–7 follow same format, scores 30–45]
+[4 tot 7 in dezelfde opmaak, scores 30 tot 45]
 ─────────────────────────────────────
 
-Draft follow-ups for any of these? (e.g., "draft for 1 and 2")
-Propose call slots? (e.g., "find times for Sarah and Marcus")
+1 contact weggelaten: afgemeld voor mail.
+
+Zal ik voor een paar hiervan een opvolgmail klaarzetten? (bijvoorbeeld "voor 1 en 2")
+Zal ik belmomenten voorstellen? (bijvoorbeeld "zoek tijden voor Sanne en Joris")
 ```
 
 ---
 
-## Follow-up draft — Sarah Chen
+## Opvolgmail: Sanne Visser
 
 ```
-Subject: Re: API limits question
+Onderwerp: Re: vraag over API-limieten
 
-Hi Sarah,
+Hoi Sanne,
 
-Happy to answer the API limits question properly on a short call rather
-than over email.
+Je vraag over de API-limieten beantwoord ik graag goed in een kort gesprek
+in plaats van per mail.
 
-[Owner adds availability after booking]
+[Ondernemer vult beschikbaarheid in na het boeken]
 
-Would that work?
+Komt dat uit?
 
-[Owner name]
+[Naam ondernemer]
 ```
-Draft shown. Not sent.
+Concept getoond. Niet verstuurd.
 
 ---
 
-## Calendar proposal — Sarah Chen
+## Voorstel belmomenten: Sanne Visser
 
 ```
-Open 30-min slots (next 2 business days):
-  • Thu Apr 25 · 10:00–10:30 AM
-  • Thu Apr 25 · 2:00–2:30 PM
-  • Fri Apr 26 · 9:00–9:30 AM
+Vrije blokken van 30 minuten (komende 2 werkdagen):
+  • donderdag 25-04 · 10:00 tot 10:30
+  • donderdag 25-04 · 14:00 tot 14:30
+  • vrijdag 26-04 · 09:00 tot 09:30
 
-No events created — pick one and book it directly.
+Geen afspraken gemaakt: kies er een en boek hem zelf.
 ```

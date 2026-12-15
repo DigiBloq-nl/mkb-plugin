@@ -1,92 +1,96 @@
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
+
 # Scoring
 
-Three components. The score decides the order the owner works the list in, which is the main thing the list is for.
+Drie onderdelen. De score bepaalt in welke volgorde de ondernemer de lijst afwerkt, en daar is de lijst vooral voor.
 
 ```
-score = (fit x 0.4) + (signal x 0.4) + (reachability x 0.2)
+score = (fit x 0,4) + (signaal x 0,4) + (bereikbaarheid x 0,2)
 ```
 
-Each component runs 0 to 10. Signal is weighted equal to fit deliberately — a good-fit company with nothing happening is a cold call, and cold calls are what the owner was already doing badly.
+Elk onderdeel loopt van 0 tot 10. Signaal weegt bewust even zwaar als fit: een goed passend bedrijf waar niets gebeurt, is een koud telefoontje, en koude telefoontjes deed de ondernemer al, en niet goed.
 
 ---
 
-## Fit — 40%
+## Fit: 40%
 
-How closely the company matches the profile from `icp_method.md`.
+Hoe goed het bedrijf past bij het profiel uit `icp_method.md`.
 
-| Score | Meaning |
+| Score | Betekenis |
 |---|---|
-| 9–10 | Matches every profile criterion |
-| 7–8 | Matches the core criteria, off on one secondary dimension |
-| 5–6 | Plausible, but missing something that matters |
-| 3–4 | Adjacent — worth including only if signal is strong |
-| 0–2 | Do not include it |
+| 9 tot 10 | Past op elk criterium van het profiel |
+| 7 tot 8 | Past op de kerncriteria, wijkt af op één bijzaak |
+| 5 tot 6 | Aannemelijk, maar er ontbreekt iets wat ertoe doet |
+| 3 tot 4 | Ernaast: alleen opnemen als het signaal sterk is |
+| 0 tot 2 | Niet opnemen |
 
-If the profile has a counter-pattern ("under 10 employees churns"), a company matching the counter-pattern caps at 4 regardless of everything else.
+Heeft het profiel een tegenpatroon ("onder de 10 medewerkers vertrekt"), dan komt een bedrijf dat in dat tegenpatroon past nooit boven de 4, wat de rest ook is.
 
 ---
 
-## Signal — 40%
+## Signaal: 40%
 
-Evidence something is happening right now. This is the difference between a prospect list and a directory.
+Bewijs dat er nu iets gebeurt. Dit is het verschil tussen een lijst met potentiële klanten en een adresboek.
 
-| Signal | Score | Why it matters |
+| Signaal | Score | Waarom het telt |
 |---|---|---|
-| New location, expansion, or major permit filed | 10 | They are spending and their existing vendors may not scale |
-| Hiring for a role related to what the owner sells | 9 | Budget already approved |
-| Leadership or ownership change | 8 | New decision-makers re-evaluate vendors |
-| Funding, acquisition, or major contract won | 8 | Money and new needs at once |
-| Recent poor reviews of their current provider | 8 | Active dissatisfaction, usually the warmest signal available |
-| Seasonal timing matches their buying cycle | 6 | Right time, no specific trigger |
-| Recent website or brand refresh | 5 | Investing, but weak evidence of need |
-| Nothing found | 2 | Not disqualifying, just cold |
+| Nieuwe vestiging, uitbreiding of grote vergunning aangevraagd | 10 | Ze geven geld uit en hun huidige leveranciers groeien misschien niet mee |
+| Vacature voor een functie die raakt aan wat de ondernemer verkoopt | 9 | Het budget is er al |
+| Nieuwe directie of nieuwe eigenaar | 8 | Nieuwe beslissers kijken opnieuw naar leveranciers |
+| Investering, overname of grote opdracht gewonnen (bijvoorbeeld een gunning op TenderNed) | 8 | Geld en nieuwe behoeften tegelijk |
+| Recente slechte reviews over hun huidige leverancier | 8 | Actieve ontevredenheid, meestal het warmste signaal dat er is |
+| Het seizoen past bij hun inkoopmoment | 6 | Goed moment, geen concrete aanleiding |
+| Recent nieuwe website of huisstijl | 5 | Ze investeren, maar zwak bewijs van behoefte |
+| Niets gevonden | 2 | Geen reden om af te vallen, alleen koud |
 
-**A signal needs a date and a source.** "Expanding" is a rumor. "Filed a permit for a second location on Mar 14, county records" is a reason to call this week.
+**Een signaal heeft een datum en een bron nodig.** "Groeit" is een gerucht. "Vroeg op 14-03 een vergunning aan voor een tweede vestiging, gemeentelijke bekendmaking" is een reden om deze week te bellen.
 
-Never invent a signal. A prospect list with fabricated triggers destroys the owner's credibility on the first call, and they will never trust the skill again.
+Verzin nooit een signaal. Een lijst met verzonnen aanleidingen verspeelt de geloofwaardigheid van de ondernemer bij het eerste gesprek, en daarna vertrouwt hij de skill nooit meer.
 
 ---
 
-## Reachability — 20%
+## Bereikbaarheid: 20%
 
-How directly the owner can get in front of the decision-maker.
+Hoe direct de ondernemer bij de beslisser kan komen.
 
 | Route | Score |
 |---|---|
-| Shared customer or mutual connection who would introduce | 10 |
-| Named decision-maker with a verified direct contact | 8 |
-| Named decision-maker, contact inferred but unverified | 6 |
-| Named person, but not the decision-maker | 4 |
-| General company contact only | 3 |
-| No contact route found | 1 |
+| Gezamenlijke klant of connectie die wil introduceren | 10 |
+| Beslisser met naam en een geverifieerd direct contact | 8 |
+| Beslisser met naam, contact afgeleid maar niet geverifieerd | 6 |
+| Persoon met naam, maar niet de beslisser | 4 |
+| Alleen een algemeen contact van het bedrijf | 3 |
+| Geen contactroute gevonden | 1 |
 
-**Warm paths are worth hunting for.** Cross-check target companies against the owner's existing customer list, shared associations, and overlapping geography. A referral route converts several times better than anything cold, and owners consistently underestimate how many they already have.
+**Warme routes zijn het zoeken waard.** Leg de doelbedrijven naast de bestaande klantenlijst van de ondernemer, gedeelde verenigingen en overlappende regio's. Een route via een aanbeveling levert meerdere keren beter op dan alles wat koud is, en ondernemers onderschatten steeds hoeveel ze er al hebben.
 
----
-
-## Presenting the score
-
-Show the rank and the reason, not the arithmetic. Owners do not want to see a weighted formula; they want to know why this company is number three.
-
-**Bad:**
-```
-Ridgeline Property Group — score 8.4
-```
-
-**Good:**
-```
-3. Ridgeline Property Group — 6 buildings, 18 miles out.
-   Filed a permit for a 7th on Mar 14. Their current HVAC vendor has
-   three 2-star reviews this quarter. Contact: Dana Whitfield, Facilities
-   Director, direct line verified.
-```
-
-Same score. Only one of them gets called.
+Bereikbaarheid zegt niets over of benaderen mag. Dat volgt uit de rechtsvorm en de grondslag (`../../outreach-composer/reference/koude-acquisitie.md`); zet het als aparte kolom, niet in de score.
 
 ---
 
-## Ties and cutoffs
+## De score tonen
 
-Break ties toward signal recency. A trigger from last week beats one from last quarter.
+Toon de plaats en de reden, niet de rekensom. Ondernemers willen geen gewogen formule zien; ze willen weten waarom dit bedrijf nummer drie is.
 
-Anything scoring below 4 does not go on the list at all. Including weak rows to reach a target count is the fastest way to make the ranking meaningless, and the ranking is the product.
+**Slecht:**
+```
+Vastgoedbeheer De Waard B.V.: score 8,4
+```
+
+**Goed:**
+```
+3. Vastgoedbeheer De Waard B.V.: 6 panden, 30 km verderop.
+   Vroeg op 14-03 een vergunning aan voor een zevende. Hun huidige
+   installateur kreeg dit kwartaal drie reviews van 2 sterren.
+   Contact: Sanne de Waard, directeur, direct nummer geverifieerd.
+```
+
+Zelfde score. Alleen de tweede wordt gebeld.
+
+---
+
+## Gelijke stand en ondergrens
+
+Bij gelijke stand wint het meest recente signaal. Een aanleiding van vorige week gaat voor een van vorig kwartaal.
+
+Alles onder de 4 komt helemaal niet op de lijst. Zwakke rijen opnemen om een aantal te halen, is de snelste manier om de rangschikking betekenisloos te maken, en de rangschikking is het product.

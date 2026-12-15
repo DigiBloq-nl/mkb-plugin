@@ -1,122 +1,128 @@
-# Salesforce objects, fields, and activity types
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-The Salesforce objects and fields the `crm-autopilot` skill reads and writes,
-and how it reaches them. Only the fields listed here are in scope; everything
-else in the org is left alone.
+# Salesforce-objecten, velden en activiteitstypes
 
-**Source of these names.** Standard-object API names, plus the Headless 360
-tool contract Salesforce published. Any operation name `discover` returns is
-the truth over this file.
+De Salesforce-objecten en velden die de skill `crm-autopilot` leest en schrijft,
+en hoe hij ze bereikt. Alleen de velden hier vallen binnen deze skill; al het
+andere in de organisatie blijft onaangeroerd.
 
----
-
-## How the connector works
-
-Salesforce is reached through the Headless 360 server, which the owner adds
-as a custom connector (it has a per-org address and its own OAuth client, so
-it is not in the plugin manifest). It exposes four tools, and every step in
-this skill is the same three-beat flow:
-
-1. `discover` — say what you need in plain words ("find a contact by email",
-   "open opportunities with no recent activity", "log a completed call").
-   It returns ranked operations.
-2. `describe` — the one you pick. Read its parameters and any ordered steps
-   before calling. Never skip this: parameter names are the operation's,
-   not this file's.
-3. `dispatch_readonly` for any read; `dispatch` only for the one write the
-   owner approved. `dispatch` runs as the signed-in user with that user's
-   access, and there is no delete operation, which matches this skill's
-   first gate.
-
-Shape notes are in `../../../shared/connector-call-shapes.md`.
+**Herkomst van deze namen.** API-namen van standaardobjecten, plus het
+toolcontract van Headless 360 dat Salesforce publiceerde. Een operatienaam die
+`discover` teruggeeft, gaat altijd voor op dit bestand.
 
 ---
 
-## Contacts — write (`Contact`)
+## Hoe de koppeling werkt
 
-| Field | Usage |
+Salesforce wordt bereikt via de Headless 360-server, die de ondernemer zelf als
+eigen koppeling toevoegt (bijvoorbeeld via `build-connector`). Die heeft een
+adres per organisatie en een eigen OAuth-client, en staat daarom niet in
+`.mcp.json` van deze plugin. Hij biedt vier tools, en elke stap in deze skill
+volgt dezelfde drie stappen:
+
+1. `discover`: zeg in gewone woorden wat je nodig hebt ("find a contact by
+   email", "open opportunities with no recent activity", "log a completed
+   call"). Je krijgt gerangschikte operaties terug.
+2. `describe`: de operatie die je kiest. Lees de parameters en eventuele
+   stappen op volgorde voordat je aanroept. Sla dit nooit over: de
+   parameternamen zijn die van de operatie, niet die van dit bestand.
+3. `dispatch_readonly` voor elke leesactie; `dispatch` alleen voor de ene
+   schrijfactie die de ondernemer goedkeurde. `dispatch` draait als de
+   ingelogde gebruiker met diens rechten, en er is geen operatie om te
+   verwijderen, wat past bij het eerste goedkeuringsmoment van deze skill.
+
+Notities over de vorm van aanroepen staan in `../../../shared/connector-call-shapes.md`.
+
+---
+
+## Contacten: schrijven (`Contact`)
+
+| Veld | Gebruik |
 |---|---|
-| `Email` | Primary identifier for lookup and dedupe. Always set on creation. |
-| `FirstName` | From the email signature or calendar invite if available. |
-| `LastName` | Required by Salesforce. From the signature or invite; if unknown, ask before creating — do not invent one. |
-| `AccountId` | Set only when the company is unambiguous (an existing Account matching the email domain). Otherwise leave blank and say so. |
+| `Email` | Belangrijkste sleutel voor opzoeken en ontdubbelen. Altijd invullen bij aanmaken. |
+| `FirstName` | Uit de mailhandtekening of agenda-uitnodiging als die er is. |
+| `LastName` | Verplicht in Salesforce. Uit de handtekening of uitnodiging; is het onbekend, vraag het dan voordat je aanmaakt. Verzin er geen. |
+| `AccountId` | Alleen invullen als het bedrijf ondubbelzinnig is (een bestaand Account dat bij het maildomein past). Anders leeg laten en dat zeggen. |
 
-Do not write any other contact field. `OwnerId`, `LeadSource`, and any custom
-field are user-managed.
+Schrijf geen andere contactvelden. `OwnerId`, `LeadSource` en eigen (custom)
+velden beheert de gebruiker.
 
-## Contacts — read (for lookup)
+## Contacten: lezen (om op te zoeken)
 
-| Field | Usage |
+| Veld | Gebruik |
 |---|---|
-| `Email` | Search key. Salesforce email matching is case-insensitive. |
-| `FirstName` · `LastName` · `Account.Name` | Shown to the owner during ambiguity resolution. |
-| `Id` | The `WhoId` on any activity logged against this person. |
+| `Email` | Zoeksleutel. Salesforce vergelijkt mailadressen hoofdletterongevoelig. |
+| `FirstName` · `LastName` · `Account.Name` | Getoond aan de ondernemer als het dubbelzinnig is. |
+| `Id` | De `WhoId` op elke activiteit die bij deze persoon wordt vastgelegd. |
 
-A person may exist as a `Lead` rather than a `Contact` (unconverted). Search
-both by email, with `IsConverted = false` on the Lead side — a converted lead's
-row persists and would otherwise match beside the Contact it became. A match
-on an unconverted `Lead` is reported as a lead, and the activity is
-logged with `WhoId` = the lead's `Id` **and no `WhatId`** — Salesforce
-rejects an activity that names a Lead and an Opportunity together. Say the
-deal is unset and that it attaches once the lead is converted.
+Een persoon kan bestaan als `Lead` in plaats van `Contact` (niet omgezet). Zoek
+in beide op mailadres, met `IsConverted = false` aan de kant van Lead; de rij van
+een omgezette lead blijft bestaan en zou anders naast het Contact waarin hij
+veranderde ook overeenkomen. Een overeenkomst met een niet-omgezette `Lead`
+wordt als lead gemeld, en de activiteit wordt vastgelegd met `WhoId` = de `Id`
+van de lead **en zonder `WhatId`**: Salesforce weigert een activiteit die een
+Lead en een Opportunity tegelijk noemt. Zeg dat de deal niet is ingevuld en dat
+hij gekoppeld wordt zodra de lead is omgezet.
 
-## Opportunities — read (all cleanup and resolution paths)
+## Opportunities: lezen (alle routes voor opschonen en opzoeken)
 
-| Field | Usage |
+| Veld | Gebruik |
 |---|---|
-| `Name` | Shown to the owner; fuzzy-matched against the email subject or meeting title |
-| `StageName` | Read-only during cleanup — flag discrepancies, never change |
-| `Amount` | Read during cleanup; flag if a recent email or meeting implies a change |
-| `CloseDate` | Read during cleanup; flag if in the past on an open opportunity |
-| `NextStep` | Read, and propose updates during cleanup |
-| `OwnerId` → `Owner.Name` | Shown to the owner; never changed |
-| `IsClosed` | Open-pipeline filter |
-| `LastActivityDate` | Stale-deal detection. Set by completed Tasks and Events; **null on a record with no logged activity ever** — treat null as the quietest deal, not as "no data" |
-| `OpportunityContactRoles` (subquery) | Whether the email or meeting participants are on the opportunity. A child object, not a column: `SELECT Id, (SELECT ContactId, Role FROM OpportunityContactRoles) FROM Opportunity WHERE Id = ...` |
+| `Name` | Getoond aan de ondernemer; vage overeenkomst met het onderwerp van de mail of de titel van de afspraak |
+| `StageName` | Alleen lezen bij opschonen: afwijkingen markeren, nooit wijzigen |
+| `Amount` | Lezen bij opschonen; markeren als recente mail of een afspraak op een wijziging wijst |
+| `CloseDate` | Lezen bij opschonen; markeren als die in het verleden ligt bij een open opportunity |
+| `NextStep` | Lezen, en wijzigingen voorstellen bij opschonen |
+| `OwnerId` → `Owner.Name` | Getoond aan de ondernemer; nooit gewijzigd |
+| `IsClosed` | Filter voor de open pijplijn |
+| `LastActivityDate` | Stille deals vinden. Gezet door afgeronde Tasks en Events; **leeg bij een record waarop nooit activiteit is vastgelegd**. Behandel leeg als de stilste deal, niet als "geen gegevens" |
+| `OpportunityContactRoles` (subquery) | Of de deelnemers aan mail of afspraak bij de opportunity horen. Een onderliggend object, geen kolom: `SELECT Id, (SELECT ContactId, Role FROM OpportunityContactRoles) FROM Opportunity WHERE Id = ...` |
 
-## Opportunities — write (cleanup path only, with approval)
+## Opportunities: schrijven (alleen route opschonen, met goedkeuring)
 
-| Field | Rule |
+| Veld | Regel |
 |---|---|
-| `NextStep` | Proposed from the extracted next step; written only on approval |
-| `CloseDate` | Proposed when the evidence names a date; written only on approval |
-| `StageName`, `Amount` | **Never written by this skill.** Flag and defer; stage drives the forecast the owner reports to other people |
+| `NextStep` | Voorgesteld uit de gevonden volgende stap; alleen geschreven na goedkeuring |
+| `CloseDate` | Voorgesteld als het bewijs een datum noemt; alleen geschreven na goedkeuring |
+| `StageName`, `Amount` | **Nooit geschreven door deze skill.** Markeren en laten liggen; de fase bepaalt de prognose die de ondernemer aan anderen rapporteert |
 
-Never create an Opportunity unprompted. Never close one.
+Maak nooit een Opportunity aan zonder dat erom gevraagd is. Sluit er nooit een.
 
-## Activities — write
+## Activiteiten: schrijven
 
-| Activity | Object | Fields |
+| Activiteit | Object | Velden |
 |---|---|---|
-| Call | `Task` | `Subject`, `Description` (the summary, never the transcript), `ActivityDate` (the real date), `Status` = Completed, `TaskSubtype` = Call, `WhoId` (contact or lead), `WhatId` (opportunity) |
-| Email | `Task` | Same, `TaskSubtype` = Email |
-| Meeting | `Event` | `Subject`, `Description`, `StartDateTime` and `EndDateTime` (the real times), `WhoId`, `WhatId` |
+| Gesprek | `Task` | `Subject`, `Description` (de samenvatting, nooit het verslag), `ActivityDate` (de echte datum), `Status` = Completed, `TaskSubtype` = Call, `WhoId` (contact of lead), `WhatId` (opportunity) |
+| Mail | `Task` | Hetzelfde, `TaskSubtype` = Email |
+| Afspraak | `Event` | `Subject`, `Description`, `StartDateTime` en `EndDateTime` (de echte tijden), `WhoId`, `WhatId` |
 
-`WhoId` takes a Contact or Lead `Id`; `WhatId` takes an Opportunity or Account
-`Id`. Either may stand alone: a deal-only activity (`WhatId` set, no `WhoId`) is
-valid, and so is a contact-only one. The single constraint is that a Lead
-`WhoId` requires an empty `WhatId`. An activity with neither is orphaned and
-invisible from the deal; if the deal cannot be resolved, log against the
-contact and say the deal is unset.
+`WhoId` neemt een `Id` van een Contact of Lead; `WhatId` neemt een `Id` van een
+Opportunity of Account. Elk kan alleen staan: een activiteit alleen bij een deal
+(`WhatId` ingevuld, geen `WhoId`) is geldig, en een activiteit alleen bij een
+contact ook. De enige beperking is dat een Lead als `WhoId` een lege `WhatId`
+vereist. Een activiteit zonder beide is wees en onzichtbaar vanaf de deal; kan
+de deal niet gevonden worden, leg dan vast bij het contact en zeg dat de deal
+niet is ingevuld.
 
-## Association rules
+## Regels voor koppelingen tussen records
 
-- A contact joins an opportunity through `OpportunityContactRole`; propose
-  adding a participant who is on the email or meeting but not on the
-  opportunity, never add silently.
-- A contact's company is `AccountId`. If the email domain matches exactly one
-  Account, propose it; if it matches none or several, leave it blank and say
-  so.
+- Een contact komt bij een opportunity via `OpportunityContactRole`; stel voor
+  een deelnemer toe te voegen die in de mail of afspraak zat maar niet bij de
+  opportunity staat, en voeg nooit stilletjes toe.
+- Het bedrijf van een contact is `AccountId`. Past het maildomein bij precies
+  één Account, stel dat dan voor; past het bij geen of bij meerdere, laat het
+  leeg en zeg dat.
 
 ---
 
-## What the Salesforce path cannot do here
+## Wat de Salesforce-route hier niet kan
 
-- **Delete.** No operation exists; the skill never wanted one.
-- **Arbitrary joins in one read.** SOQL covers parent lookups (contact →
-  account, opportunity → account) and one level of child subquery (an
-  opportunity's contact roles); anything wider is two reads, and the report
-  says so.
-- **Bypass the user's own access.** `dispatch` runs as the signed-in owner.
-  A field they cannot edit in Salesforce cannot be edited from here either,
-  and the error is reported as that, not as a plugin failure.
+- **Verwijderen.** Er bestaat geen operatie voor; de skill wilde er ook nooit een.
+- **Willekeurige joins in één leesactie.** SOQL dekt opzoeken in bovenliggende
+  records (contact → account, opportunity → account) en één niveau subquery op
+  onderliggende records (de contactrollen van een opportunity); alles wat
+  breder is, zijn twee leesacties, en het rapport zegt dat.
+- **De eigen rechten van de gebruiker omzeilen.** `dispatch` draait als de
+  ingelogde ondernemer. Een veld dat hij in Salesforce niet mag bewerken, kan
+  hier ook niet bewerkt worden, en de fout wordt zo gemeld, niet als fout van
+  de plugin.
