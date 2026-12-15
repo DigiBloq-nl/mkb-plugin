@@ -1,237 +1,247 @@
-# Gotchas
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Failure modes. Several of these are security issues, and the owner will not be thinking about any of them.
+# Valkuilen
 
----
-
-## Gotcha: asking the owner to paste a password
-
-**Why it matters:** The most serious failure in this skill. A password in a conversation is a credential in a place it was never meant to be, and it usually grants far more access than the integration needs.
-
-### Bad
-
-```
-What's your ServiceTrade login? I'll set up the connection.
-```
-
-### Good
-
-```
-This needs a read-only API token, not your login. Create one under
-Settings → API, then add it through the connector settings — don't paste it
-here.
-```
-
-Tokens and OAuth only. If a system offers nothing but password auth, say so and let the owner decide with that knowledge rather than working around it.
-
-Whatever the credential type, it goes into the platform's own credential storage — never into a file, a prompt, or a URL.
+Manieren waarop het misgaat. Een aantal ervan gaat over beveiliging, en de ondernemer denkt aan geen van alle.
 
 ---
 
-## Gotcha: using the owner's own login instead of a dedicated integration user
+## Valkuil: de ondernemer een wachtwoord laten plakken
 
-**Why it matters:** Access tied to the owner's personal login can't be revoked later without locking them out of their own account.
+**Waarom het ertoe doet:** de ernstigste fout in deze skill. Een wachtwoord in een gesprek is een inloggegeven op een plek waar het nooit hoorde, en het geeft meestal veel meer toegang dan de koppeling nodig heeft.
 
-### Bad
+### Fout
 
-Connect the integration using the owner's own username and password, or their personal OAuth session, because it's the account already sitting in front of them.
+```
+Wat zijn je inloggegevens voor je planningspakket? Dan zet ik de koppeling op.
+```
 
-### Good
+### Goed
 
-Where the platform supports it, create a dedicated integration user (or a scoped token tied to one) for the connector instead. Access can be revoked later without touching the owner's own login.
+```
+Hiervoor is een API-token met alleen leesrechten nodig, niet je login. Maak er
+een aan in de instellingen van je pakket (meestal onder Instellingen, API) en
+voeg hem toe via de instellingen van de koppeling. Plak hem niet hier.
+```
+
+Alleen tokens en OAuth. Biedt een systeem niets anders dan aanmelden met een wachtwoord, zeg dat dan en laat de ondernemer beslissen met die kennis, in plaats van er omheen te werken.
+
+Welk soort inloggegeven ook: het gaat in de eigen opslag voor inloggegevens van het platform, nooit in een bestand, een prompt of een URL, en het komt nooit in de uitvoer (`../../../shared/personal-data.md`).
 
 ---
 
-## Gotcha: creating a connector before saying what it reaches
+## Valkuil: de eigen login van de ondernemer gebruiken in plaats van een aparte koppelgebruiker
 
-**Why it matters:** An owner who doesn't know what a connector can see or do before it's created can't meaningfully say yes to it.
+**Waarom het ertoe doet:** toegang die aan de persoonlijke login van de ondernemer hangt, is later niet in te trekken zonder hem uit zijn eigen account te sluiten.
 
-### Bad
+### Fout
 
-Connect first, mention the scope only if asked.
+De koppeling maken met de eigen gebruikersnaam en het wachtwoord van de ondernemer, of met zijn persoonlijke OAuth-sessie, omdat dat het account is dat toevallig openstaat.
 
-### Good
+### Goed
 
-```
-The Zapier connection needs ServiceTrade connected inside your Zapier
-account. It'll see work orders and customers. It can't change anything or
-see billing.
-
-Connect it in Zapier under Apps → ServiceTrade — sign in there directly,
-don't paste any password here.
-```
+Maak waar het platform het toelaat een aparte koppelgebruiker (of een token met beperkte rechten die daaraan vastzit) voor de koppeling. De toegang is later in te trekken zonder de eigen login van de ondernemer aan te raken.
 
 ---
 
-## Gotcha: requesting more access than the job needs
+## Valkuil: een koppeling maken voordat je zegt waar hij bij kan
 
-**Why it matters:** A connector with write access to the system of record can do damage the owner has no way to reverse or even notice.
+**Waarom het ertoe doet:** een ondernemer die niet weet wat een koppeling kan zien of doen voordat hij wordt gemaakt, kan er niet echt ja tegen zeggen.
 
-### Bad
+### Fout
 
-Request full access because it is simpler than working out the minimum.
+Eerst koppelen, de reikwijdte alleen noemen als ernaar wordt gevraagd.
 
-### Good
-
-```
-Read-only is enough for this — it only needs to see work orders. If you later
-want it creating them, that's a separate change and I'd add approval gates.
-```
-
-Narrow scope, stated in plain terms, before anything is created.
-
----
-
-## Gotcha: building before checking
-
-**Why it matters:** An hour spent building something that already existed is an hour the owner paid for nothing.
-
-### Bad
-
-Start creating a Zapier connection immediately — or worse, start writing custom code against the tool's REST API.
-
-### Good
-
-Check the Claude connector directory and MCP registry first, then Zapier, then scheduled exports. Report the finding, then build — and the build is the Zapier connection, never hand-written API code.
-
----
-
-## Gotcha: an unbounded scope
-
-**Why it matters:** "Connect my ERP" has no definition of done. It becomes a project, stalls, and the owner concludes the whole capability doesn't work.
-
-### Bad
-
-Accept "connect my ERP" as the requirement.
-
-### Good
+### Goed
 
 ```
-What would you do with it first? If it's "see open work orders in my morning
-brief," that's buildable this afternoon. The whole system is a bigger
-conversation.
-```
+Voor de Zapier-koppeling moet je planningspakket in je Zapier-account
+gekoppeld zijn. Hij ziet werkbonnen en klanten. Hij kan niets wijzigen en ziet
+geen facturatie.
 
-Start with one endpoint that unblocks one thing.
-
----
-
-## Gotcha: not checking the plan tier
-
-**Why it matters:** API access is frequently gated to higher subscription tiers. Building against an API the owner cannot use is a wasted afternoon, and it happens often.
-
-### Bad
-
-Read the docs, build the connector, discover at test time that the token endpoint returns 403.
-
-### Good
-
-```
-One thing before I build: ServiceTrade puts API access on Pro and above.
-Which plan are you on?
+Koppel het in Zapier onder Apps, en meld je daar direct aan; plak hier geen
+wachtwoord.
 ```
 
 ---
 
-## Gotcha: overselling reliability
+## Valkuil: meer toegang vragen dan het werk nodig heeft
 
-**Why it matters:** A custom connector is not a first-party integration. An owner who thinks it is will not investigate when their data quietly goes stale.
+**Waarom het ertoe doet:** een koppeling met schrijfrechten op het leidende systeem (bijvoorbeeld de boekhouding) kan schade doen die de ondernemer niet kan terugdraaien en zelfs niet opmerkt.
 
-### Bad
+### Fout
 
-```
-All set — ServiceTrade is connected.
-```
+Volledige toegang vragen omdat dat makkelijker is dan het minimum uitzoeken.
 
-### Good
+### Goed
 
 ```
-Connected. Worth knowing how this breaks:
-  - The token expires in 90 days. I'll flag it before then.
-  - If they change their API, this stops working. No warning from their side.
-  - If work orders ever show as zero and that seems wrong, it's probably this,
-    not your data.
+Alleen lezen is hiervoor genoeg: hij hoeft alleen werkbonnen te zien. Wil je
+later dat hij ze ook aanmaakt, dan is dat een aparte wijziging en dan zet ik er
+goedkeuringsmomenten bij.
 ```
 
-The third line is the important one. It teaches the owner to recognize the failure instead of trusting a wrong answer.
+Smalle rechten, in gewone woorden gezegd, voordat er iets wordt aangemaakt.
 
 ---
 
-## Gotcha: silent failure
+## Valkuil: bouwen voordat je hebt gekeken
 
-**Why it matters:** A connector that stops working without saying so produces confidently wrong output. The morning brief shows no open work orders and the owner believes it.
+**Waarom het ertoe doet:** een uur bouwen aan iets wat al bestond, is een uur waarvoor de ondernemer niets kreeg.
 
-### Bad
+### Fout
 
-Return an empty result when the fetch fails.
+Direct een Zapier-koppeling gaan maken, of erger, eigen code schrijven tegen de REST-API van de tool.
 
-### Good
+### Goed
 
-Distinguish "no records" from "could not fetch," and surface the second:
-
-```
-Work orders: unavailable — ServiceTrade returned an auth error. This is a
-connector problem, not an empty queue.
-```
-
-For scheduled exports, check the file's age. If it is older than the expected interval, say so.
+Kijk eerst in de lijst met koppelingen van Claude en het MCP-register, dan Zapier, dan vaste exports. Meld de uitkomst, bouw dan; en het bouwen is de Zapier-koppeling, nooit met de hand geschreven API-code.
 
 ---
 
-## Gotcha: a write connector with no approval gate
+## Valkuil: een grenzeloze afbakening
 
-**Why it matters:** A connector that can modify the system of record unattended can do damage nobody notices for weeks.
+**Waarom het ertoe doet:** "Koppel mijn ERP" heeft geen definitie van klaar. Het wordt een project, loopt vast, en de ondernemer concludeert dat het hele vermogen niet werkt.
 
-### Bad
+### Fout
 
-Build write access because the owner asked for it, with no gate.
+"Koppel mijn ERP" als eis aannemen.
 
-### Good
-
-Every write is gated, and the gate states what will change:
+### Goed
 
 ```
-This would mark WO-4471 complete and set the close date to today.
-Confirm?
+Wat zou je er als eerste mee doen? Is het "open werkbonnen zien in mijn
+ochtendoverzicht", dan is dat vanmiddag te bouwen. Het hele systeem is een
+groter gesprek.
 ```
 
-This holds regardless of what the owner requested. It is not a preference.
+Begin met één gegevensstroom die één ding vrijmaakt.
 
 ---
 
-## Gotcha: a surprise Zapier bill
+## Valkuil: het abonnement niet controleren
 
-**Why it matters:** Zapier bills per task. An owner who discovers a USD 70 monthly charge blames the integration, and they are right to.
+**Waarom het ertoe doet:** API-toegang zit vaak alleen in duurdere abonnementen. Bouwen tegen een API die de ondernemer niet mag gebruiken, is een verloren middag, en dat gebeurt vaak.
 
-### Bad
+### Fout
 
-Build the Zapier connection, mention nothing about cost.
+De documentatie lezen, de koppeling bouwen en bij het testen ontdekken dat de aanroep voor het token 403 geeft.
 
-### Good
+### Goed
 
 ```
-This runs through Zapier — about 40 tasks a day at your volume, which is
-their USD 30 tier. Fine if it's worth it, but worth knowing first.
+Eén ding voordat ik bouw: volgens de documentatie van je pakket zit
+API-toegang alleen in bepaalde abonnementen. Welk abonnement heb je?
 ```
+
+Noem alleen een abonnementsnaam als je die in de documentatie van de leverancier hebt gelezen.
 
 ---
 
-## Gotcha: choosing clever over boring
+## Valkuil: meer betrouwbaarheid beloven dan er is
 
-**Why it matters:** The owner cannot debug anything. A clever integration that breaks in November is worse than a dull one that never does.
+**Waarom het ertoe doet:** een eigen koppeling is geen officiële koppeling van de leverancier. Een ondernemer die denkt van wel, gaat niet zoeken als zijn gegevens stilletjes verouderen.
 
-### Bad
-
-Build a screen-level workaround because it is more automatic than a weekly export.
-
-### Good
+### Fout
 
 ```
-I could automate this by driving their web interface, but it'd break any time
-they change the page and you'd get no warning.
-
-Can you export the CSV once a week instead? Less clever, still working next
-year.
+Klaar, je planningspakket is gekoppeld.
 ```
 
-Recommending the manual step is often the right call, and owners respect being told which is which.
+### Goed
+
+```
+Gekoppeld. Goed om te weten hoe dit kan stukgaan:
+  - Het token verloopt na de termijn die het pakket hanteert. Ik meld het
+    voordat het zover is.
+  - Verandert de leverancier zijn API, dan werkt dit niet meer. Zonder
+    waarschuwing van hun kant.
+  - Staan er ooit nul werkbonnen en lijkt dat niet te kloppen, dan ligt het
+    waarschijnlijk hieraan, niet aan je gegevens.
+```
+
+De derde regel is de belangrijkste. Daarmee leert de ondernemer de storing herkennen in plaats van een fout antwoord te vertrouwen.
+
+---
+
+## Valkuil: stil falen
+
+**Waarom het ertoe doet:** een koppeling die ophoudt te werken zonder het te zeggen, levert zelfverzekerd foute uitvoer. Het ochtendoverzicht toont geen open werkbonnen en de ondernemer gelooft het (`../../../shared/absent-is-not-zero.md`).
+
+### Fout
+
+Een leeg resultaat teruggeven als het ophalen mislukt.
+
+### Goed
+
+Maak onderscheid tussen "geen records" en "kon niet ophalen", en laat het tweede zien:
+
+```
+Werkbonnen: niet beschikbaar. Het planningspakket gaf een aanmeldfout. Dit is
+een probleem met de koppeling, geen lege wachtrij.
+```
+
+Controleer bij vaste exports de leeftijd van het bestand. Is het ouder dan de verwachte tussenpoos, zeg dat dan.
+
+---
+
+## Valkuil: een schrijvende koppeling zonder goedkeuringsmoment
+
+**Waarom het ertoe doet:** een koppeling die het leidende systeem zonder toezicht kan wijzigen, kan schade doen die wekenlang niemand opmerkt.
+
+### Fout
+
+Schrijfrechten bouwen omdat de ondernemer erom vroeg, zonder goedkeuringsmoment.
+
+### Goed
+
+Elke schrijfactie krijgt een goedkeuringsmoment, en dat zegt wat er verandert:
+
+```
+Hiermee zet ik WB-4471 op afgerond met vandaag als sluitdatum.
+Bevestigen?
+```
+
+Dit geldt wat de ondernemer ook vroeg. Het is geen voorkeur.
+
+---
+
+## Valkuil: een onverwachte rekening van Zapier
+
+**Waarom het ertoe doet:** Zapier rekent per taak af. Een ondernemer die een onverwachte maandrekening ontdekt, geeft de koppeling de schuld, en terecht.
+
+### Fout
+
+De Zapier-koppeling bouwen en niets over kosten zeggen.
+
+### Goed
+
+```
+Dit loopt via Zapier: ongeveer 40 taken per dag bij jouw volume. Kijk op de
+prijspagina van Zapier welk abonnement daarbij hoort en wat het nu kost. Prima
+als het dat waard is, maar goed om eerst te weten.
+```
+
+Noem geen prijs uit je geheugen; lees de actuele prijspagina of laat de ondernemer hem bekijken.
+
+---
+
+## Valkuil: slim boven saai kiezen
+
+**Waarom het ertoe doet:** de ondernemer kan niets repareren. Een slimme koppeling die in november stukgaat, is erger dan een saaie die nooit stukgaat.
+
+### Fout
+
+Een noodoplossing op schermniveau bouwen omdat die automatischer is dan een wekelijkse export.
+
+### Goed
+
+```
+Ik zou dit kunnen automatiseren door hun webscherm te bedienen, maar dat gaat
+stuk zodra ze de pagina veranderen en je krijgt geen waarschuwing.
+
+Kun je in plaats daarvan één keer per week de CSV exporteren? Minder slim,
+werkt volgend jaar nog.
+```
+
+De handmatige stap aanraden is vaak de juiste keuze, en ondernemers waarderen het dat je zegt welke wat is.

@@ -1,103 +1,105 @@
-# Gotchas
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Known failure modes for the business-pulse skill. Good / Bad pairs.
+# Valkuilen
 
----
-
-## Gotcha: QuickBooks returns unexpected state
-
-**Why it matters:** QuickBooks can return empty results, a sync-in-progress state, or an auth error without throwing a hard exception. Treating silence as "no data" causes the pulse to skip Cash entirely without telling the owner — they assume their business has no QuickBooks data.
-
-### ✗ Bad
-
-```
-Claude: [QuickBooks returns empty response]
-        → skips Cash section silently
-        → pulse presents no cash data; owner assumes QB isn't connected
-```
-
-The owner spends 10 minutes reconnecting QuickBooks before realizing it was always connected — just in a transient state.
-
-### ✓ Good
-
-```
-Claude: [QuickBooks returns empty response or error]
-        → Cash section header present with: "n/a — QuickBooks unavailable (sync error or auth required)"
-        → "Sources unavailable: QuickBooks — returned empty response" in appendix
-```
-
-The owner sees the gap explicitly and can decide whether to reconnect or proceed with a partial pulse.
+Bekende manieren waarop de skill business-pulse misgaat. Telkens een fout en een goed voorbeeld.
 
 ---
 
-## Gotcha: Gmail auth failure mid-pulse
+## Valkuil: het boekhoudpakket geeft een onverwachte toestand
 
-**Why it matters:** Gmail auth is intermittently flaky. Surfacing a raw auth error in the middle of the pulse looks broken and breaks the owner's trust in the skill.
+**Waarom het ertoe doet:** een boekhoudkoppeling kan een leeg resultaat, een lopende synchronisatie of een aanmeldfout teruggeven zonder harde foutmelding. Wie stilte leest als "geen gegevens", laat het onderdeel Geld helemaal weg zonder het de ondernemer te vertellen. Die denkt dan dat zijn boekhouding niet gekoppeld is.
 
-### ✗ Bad
-
-```
-Claude: [Gmail auth error mid-composition]
-        → "Error: Gmail authentication failed. Please re-authenticate."
-        → pulse output stops or shows raw error in Watch List section
-```
-
-The owner sees a broken tool, not a useful briefing.
-
-### ✓ Good
+### ✗ Fout
 
 ```
-Claude: [Gmail auth error]
-        → continues pulse without Watch List section
-        → appendix: "Gmail — auth error; Watch List unavailable this run"
-        → all other sections unaffected
+Claude: [boekhoudpakket geeft een leeg antwoord]
+        → slaat het onderdeel Geld stil over
+        → de pols toont geen geldgegevens; de ondernemer denkt dat de koppeling er niet is
 ```
 
-The pulse still delivers value. The owner is informed, not alarmed.
+De ondernemer is 10 minuten bezig met opnieuw koppelen voordat hij doorheeft dat de koppeling er steeds was, alleen even in een tussentoestand.
+
+### ✓ Goed
+
+```
+Claude: [boekhoudpakket geeft een leeg antwoord of een fout]
+        → kop Geld staat er, met: "n.v.t.: Moneybird niet beschikbaar (synchronisatiefout of opnieuw aanmelden nodig)"
+        → in de bijlage: "Niet beschikbare bronnen: Moneybird: leeg antwoord"
+```
+
+De ondernemer ziet het gat en kan zelf kiezen: opnieuw koppelen of verder met een gedeeltelijke pols.
 
 ---
 
-## Gotcha: Asking permission before pulling data
+## Valkuil: aanmeldfout van Gmail midden in de pols
 
-**Why it matters:** The skill's core value is doing the work without prompting. An owner who invoked the pulse already implicitly approved the data pull. Asking "should I check QuickBooks?" or "can I read your emails?" defeats the purpose and erodes trust in the skill as an autonomous assistant.
+**Waarom het ertoe doet:** de aanmelding bij Gmail hapert af en toe. Een kale aanmeldfout midden in de pols ziet eruit alsof alles kapot is en kost vertrouwen in de skill.
 
-### ✗ Bad
-
-```
-Owner: "catch me up on the business"
-Claude: "Should I check QuickBooks for your cash balance? And is it okay to look at your HubSpot pipeline?"
-```
-
-Three more round trips before anything useful is delivered.
-
-### ✓ Good
+### ✗ Fout
 
 ```
-Owner: "catch me up on the business"
-Claude: [immediately dispatches all parallel tool calls]
-        → presents pulse in one response
+Claude: [aanmeldfout Gmail tijdens het samenstellen]
+        → "Fout: Gmail-authenticatie mislukt. Meld je opnieuw aan."
+        → de pols stopt of toont de kale fout in de Aandachtslijst
+```
+
+De ondernemer ziet een kapotte tool, geen bruikbaar overzicht.
+
+### ✓ Goed
+
+```
+Claude: [aanmeldfout Gmail]
+        → maakt de pols af zonder Aandachtslijst
+        → bijlage: "Gmail: aanmeldfout; Aandachtslijst deze keer niet beschikbaar"
+        → alle andere onderdelen blijven zoals ze zijn
+```
+
+De pols levert nog steeds iets op. De ondernemer is op de hoogte, niet geschrokken.
+
+---
+
+## Valkuil: toestemming vragen voordat je gegevens ophaalt
+
+**Waarom het ertoe doet:** de kern van deze skill is dat hij het werk doet zonder te vragen. Een ondernemer die de pols start, heeft het ophalen van gegevens daarmee al goedgekeurd. "Zal ik in je boekhouding kijken?" of "mag ik je mail lezen?" maakt het nut ongedaan en ondermijnt het vertrouwen in de skill als zelfstandige assistent.
+
+### ✗ Fout
+
+```
+Ondernemer: "praat me even bij over de zaak"
+Claude: "Zal ik in Moneybird je banksaldo opzoeken? En mag ik naar je pijplijn in HubSpot kijken?"
+```
+
+Drie extra rondes voordat er iets bruikbaars komt.
+
+### ✓ Goed
+
+```
+Ondernemer: "praat me even bij over de zaak"
+Claude: [start direct alle parallelle toolaanroepen]
+        → toont de pols in één antwoord
 ```
 
 ---
 
-## Gotcha: Slack write requires explicit confirmation
+## Valkuil: schrijven in Slack vraagt uitdrukkelijke bevestiging
 
-**Why it matters:** Slack write posts to channels other people can see. Auto-posting without confirmation could embarrass the owner or spam a team.
+**Waarom het ertoe doet:** een bericht in Slack verschijnt in kanalen die anderen lezen. Automatisch plaatsen zonder bevestiging kan de ondernemer in verlegenheid brengen of het team overspoelen.
 
-### ✗ Bad
-
-```
-Claude: [at end of pulse]
-        "I've posted this to #general."
-```
-
-Owner never asked for a Slack post; now the whole team has the financial data.
-
-### ✓ Good
+### ✗ Fout
 
 ```
-Claude: [at end of pulse]
-        "Want me to post this to Slack? If so, which channel?"
+Claude: [aan het eind van de pols]
+        "Ik heb dit in #algemeen gezet."
 ```
 
-Slack write only happens with a specific "yes + channel name" from the owner. Never assume.
+De ondernemer heeft nooit om een Slack-bericht gevraagd; nu heeft het hele team de financiële cijfers.
+
+### ✓ Goed
+
+```
+Claude: [aan het eind van de pols]
+        "Zal ik dit in Slack zetten? Zo ja, in welk kanaal?"
+```
+
+Schrijven in Slack gebeurt alleen na een concreet "ja, in kanaal ..." van de ondernemer. Neem het nooit aan.

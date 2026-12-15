@@ -1,111 +1,113 @@
-# Gotchas
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-## Gotcha: Skipping the prove-value step when a connection takes too long
+# Valkuilen
 
-**Why it matters:** If the owner connects a tool but Claude moves straight to the interview, the "aha" moment never lands. The prove-value step is what makes the owner trust the setup is worth completing — and what distinguishes this skill from a form-filling exercise.
+## Valkuil: de stap die de waarde laat zien overslaan als koppelen lang duurt
 
-### ✗ Bad
+**Waarom het ertoe doet:** koppelt de ondernemer een tool en gaat Claude direct door naar de vragen, dan valt het kwartje nooit. De stap die de waarde laat zien, zorgt dat de ondernemer erop vertrouwt dat de inrichting de moeite waard is, en maakt het verschil tussen deze skill en een formulier invullen.
 
-> "Great, QuickBooks is connected! Now let me ask you a few questions about your business."
+### ✗ Fout
 
-Skips the recipe entirely. Owner leaves not knowing what they just enabled.
+> "Mooi, Moneybird is gekoppeld! Dan stel ik je nu een paar vragen over je bedrijf."
 
-### ✓ Good
+Slaat het recept helemaal over. De ondernemer weet niet wat hij net heeft aangezet.
 
-> "QuickBooks is live. Let me pull your last 30 days of cash flow — takes about 10 seconds."
-> *[runs cash-flow-snapshot, shows results]*
-> "That's what we can do anytime you want a number check. Now, a few questions about your business…"
+### ✓ Goed
 
-The demo runs before the interview, every time, without exception.
+> "Moneybird is gekoppeld. Ik haal je kasstroom van de afgelopen 30 dagen op; dat duurt ongeveer 10 seconden."
+> *[draait cash-flow-snapshot, toont de uitkomst]*
+> "Dat kan ik altijd voor je doen als je de cijfers wilt zien. Dan nu een paar vragen over je bedrijf..."
 
----
-
-## Gotcha: Dumping all five interview questions at once
-
-**Why it matters:** Five questions presented together feel like a form, not a conversation. Owners either skim-answer or drop off. Conversational pacing produces richer answers and higher completion.
-
-### ✗ Bad
-
-> "To get you set up, I need: (1) What kind of business do you run? (2) How many employees? (3) What are your top headaches? (4) What tools do you use? (5) How often do you want check-ins?"
-
-### ✓ Good
-
-Ask each question, receive the full answer, then ask the next. Compress to three (industry, headaches, tools) if the owner signals they're in a hurry — never skip those three.
+De demonstratie komt voor het gesprek, elke keer, zonder uitzondering.
 
 ---
 
-## Gotcha: Writing context without showing the profile first
+## Valkuil: alle vragen tegelijk stellen
 
-**Why it matters:** Silent writes feel intrusive and remove the owner's chance to correct misheard answers. Showing the draft profile is also a natural confirmation that Claude understood correctly — it often surfaces a correction the owner wouldn't have volunteered.
+**Waarom het ertoe doet:** vijf vragen in één keer voelen als een formulier, niet als een gesprek. Ondernemers antwoorden dan vluchtig of haken af. Een gesprekstempo geeft betere antwoorden en meer mensen maken het af.
 
-### ✗ Bad
+### ✗ Fout
 
-> "Got it, I've saved your business profile!"
+> "Om je op weg te helpen wil ik weten: (1) Wat voor bedrijf heb je? (2) Hoeveel medewerkers? (3) Wat zijn je grootste ergernissen? (4) Welke tools gebruik je? (5) Hoe vaak wil je dat ik me meld?"
 
-No preview, no approval — owner doesn't know what was written.
+### ✓ Goed
 
-### ✓ Good
+Stel elke vraag, wacht het volledige antwoord af, stel dan de volgende. Beperk het tot drie (branche, ergernissen, tools) als de ondernemer laat merken dat hij haast heeft; sla die drie nooit over.
 
-> "Here's what I'm about to save as your business profile — let me know if anything needs fixing:"
+---
+
+## Valkuil: context bewaren zonder eerst het profiel te laten zien
+
+**Waarom het ertoe doet:** stil bewaren voelt opdringerig en neemt de ondernemer de kans om verkeerd begrepen antwoorden te verbeteren. Het conceptprofiel laten zien is ook een natuurlijke bevestiging dat Claude het goed heeft begrepen; vaak komt er zo een correctie boven die de ondernemer anders niet had genoemd.
+
+### ✗ Fout
+
+> "Duidelijk, ik heb je bedrijfsprofiel bewaard!"
+
+Geen voorbeeld, geen goedkeuring: de ondernemer weet niet wat er is opgeslagen.
+
+### ✓ Goed
+
+> "Dit ga ik bewaren als je bedrijfsprofiel. Zeg het als er iets moet worden aangepast:"
 >
 > ```
-> Business: Lakewood Hardware — retail hardware store
-> Size: 4 people (including owner)
-> Top headaches: cash flow gaps · slow-paying contractors · scheduling part-timers
-> Connected tools: QuickBooks, Gmail
-> Country: US
-> Currency: USD
-> Financial year end: 31 December
-> Weekly cadence: weekly check-in every Monday
+> Business: IJzerwarenhandel De Linde, winkel in gereedschap en ijzerwaren
+> Size: 4 mensen (de ondernemer meegerekend)
+> Top headaches: gaten in de kas · aannemers die traag betalen · roosters voor parttimers
+> Connected tools: Moneybird, Gmail
+> Country: NL
+> Currency: EUR
+> Financial year end: 31 december
+> Weekly cadence: weekcheck elke maandag
 > Onboarded: 2026-04-23
 > ```
 >
-> "Look right? I'll save it once you confirm."
+> "Klopt dit? Ik bewaar het zodra je bevestigt."
 
-Show the block, wait for approval, then write.
-
----
-
-## Gotcha: Pitching the platform instead of the capability
-
-**Why it matters:** Owners already know what HubSpot, QuickBooks, Gmail, and Calendar do. When the recommendation reads like a product page ("HubSpot — One place for every lead, customer, deal, and conversation…"), it lands as an ad, not advice. The owner tunes out exactly when we need their attention.
-
-### ✗ Bad
-
-> "1. HubSpot (CRM) — One place for every lead, customer, deal, and conversation. Once it's in, I can prioritize who to call today, draft follow-ups, log notes from your inbox, and spot deals going stale.
->
-> 2. Gmail — Email is where most of the chaos lives: commitments buried in threads, customer questions waiting on a reply, things slipping through. Connecting your inbox lets me surface what actually needs an answer…"
-
-Reads like marketing for HubSpot and Gmail. The owner is being sold to.
-
-### ✓ Good
-
-> "For customer follow-up, the two pieces I'd want are a CRM and your inbox.
->
-> What do you use for a CRM today?"
->
-> *(Owner: "Pipedrive.")*
->
-> "Got it — we don't have a Pipedrive connector yet. Two ways to go: I can connect Pipedrive through Zapier, which takes about ten minutes of setup and then lead scoring and drafted follow-ups work from inside it. Or you can export your leads as a CSV whenever you want a call list, and I'll work from that. Which do you prefer?"
-
-States the function, asks what the owner uses without naming a vendor, offers the Zapier connection and the fallback with the trade-off in one line each, and leaves the decision with the owner. It never suggests switching to a CRM we happen to support. If the owner asks "which CRM should I get?" — that's an explicit invitation; describe what each connector in the category unlocks, alphabetically and in the same number of words, and let them choose.
+Laat het blok zien, wacht op goedkeuring, schrijf dan.
 
 ---
 
-## Gotcha: Recommending a vendor because it is the one we have
+## Valkuil: het platform aanprijzen in plaats van wat het doet
 
-**Why it matters:** The plugin is neutral. An owner on Xero told to "connect QuickBooks first" hears that their tool is second-class, and an owner with no bookkeeping tool told to get a specific one hears an ad. Both are wrong. The rule is `../../../shared/connector-neutrality.md`.
+**Waarom het ertoe doet:** ondernemers weten al wat HubSpot, Moneybird, Gmail en een agenda doen. Leest het advies als een productpagina ("HubSpot: één plek voor elke lead, klant, deal en elk gesprek..."), dan komt het over als reclame, niet als advies. De ondernemer haakt af precies wanneer je zijn aandacht nodig hebt.
 
-### ✗ Bad
+### ✗ Fout
 
-> "Let's connect QuickBooks first — that lets me pull your cash position anytime."
-
-### ✓ Good
-
-> "Let's start with your bookkeeping — what do you use?"
+> "1. HubSpot (CRM): één plek voor elke lead, klant, deal en elk gesprek. Als het erin zit, kan ik bepalen wie je vandaag belt, opvolgmails opstellen, notities uit je inbox vastleggen en deals zien die stilvallen.
 >
-> *(Owner: "Xero.")*
->
-> "Xero it is. Here's how to authorize the connection…"
+> 2. Gmail: in je mail zit de meeste chaos: toezeggingen die in draadjes verdwijnen, klantvragen die op een antwoord wachten, dingen die erdoorheen glippen. Als je je inbox koppelt, kan ik laten zien wat echt een antwoord nodig heeft..."
 
-Ask the category, connect what they name. If they have nothing in the category, say what the zero-connector path gives them and name the category — "once you have a bookkeeping tool connected, this gets deeper" — not a product.
+Leest als reclame voor HubSpot en Gmail. Er wordt iets aan de ondernemer verkocht.
+
+### ✓ Goed
+
+> "Voor het opvolgen van klanten wil ik twee dingen: een CRM en je inbox.
+>
+> Welk CRM gebruik je nu?"
+>
+> *(Ondernemer: "Pipedrive.")*
+>
+> "Duidelijk. Voor Pipedrive is er nog geen koppeling in deze plugin. Twee mogelijkheden: ik kan Pipedrive via Zapier koppelen; dat kost ongeveer tien minuten inrichten en daarna werken het rangschikken van leads en opgestelde opvolgmails vanuit Pipedrive. Of je exporteert je leads als CSV wanneer je een bellijst wilt, en dan werk ik daarmee. Wat heeft je voorkeur?"
+
+Noemt de functie, vraagt wat de ondernemer gebruikt zonder een pakket te noemen, biedt de Zapier-koppeling en de terugvalroute aan met de afweging in één regel per optie, en laat de keuze bij de ondernemer. Stelt nooit voor over te stappen op een CRM dat de plugin toevallig ondersteunt. Vraagt de ondernemer "welk CRM moet ik nemen?", dan is dat een uitdrukkelijke uitnodiging: beschrijf wat elke koppeling in de categorie oplevert, alfabetisch en in evenveel woorden, en laat hem kiezen.
+
+---
+
+## Valkuil: een pakket aanraden omdat de plugin het heeft
+
+**Waarom het ertoe doet:** de plugin is neutraal. Een ondernemer met e-Boekhouden die hoort "koppel eerst Moneybird", hoort dat zijn pakket tweederangs is, en een ondernemer zonder boekhoudpakket die een bepaald pakket aangeraden krijgt, hoort reclame. Allebei fout. Dat geldt ook voor Digibloq, het pakket van de makers van deze versie. De regel staat in `../../../shared/connector-neutrality.md`.
+
+### ✗ Fout
+
+> "Laten we eerst Digibloq koppelen; dan kan ik altijd je banksaldo ophalen."
+
+### ✓ Goed
+
+> "Laten we met je boekhouding beginnen. Welk pakket gebruik je?"
+>
+> *(Ondernemer: "e-Boekhouden.")*
+>
+> "Dan e-Boekhouden. Daar heeft deze plugin geen eigen koppeling voor. Ik kan hem via `build-connector` koppelen (via Zapier, als e-Boekhouden daar beschikbaar is), of je exporteert je openstaande posten als CSV en ik werk daarmee. Wat wil je?"
+
+Vraag naar de categorie, koppel wat de ondernemer noemt. Heeft hij niets in de categorie, zeg dan wat de route zonder koppeling hem oplevert en noem de categorie ("als er een boekhoudpakket gekoppeld is, wordt dit vollediger"), geen product.

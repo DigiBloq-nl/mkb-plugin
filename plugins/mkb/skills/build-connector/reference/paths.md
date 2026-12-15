@@ -1,106 +1,115 @@
-# Build Paths
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Options in order of preference. Prefer the boring one — the owner cannot debug a clever integration that fails in November.
+# Bouwroutes
 
-**There is no direct-API build path.** Even when a tool has a clean, documented REST API, do not hand-build a connector against it: that code becomes the business's to maintain — token plumbing, rate limits, silent vendor changes — and nobody here will maintain it. When the Claude connector directory has nothing, the build path is Zapier.
+Opties in volgorde van voorkeur. Kies de saaie: de ondernemer kan een slimme koppeling die in november uitvalt niet repareren.
 
----
-
-## 1. Existing Claude connector / MCP server
-
-**When:** one exists in the Claude connector directory (or the MCP registry) and covers the need.
-
-Always first choice. Someone else maintains it, it survives vendor API changes, and there is nothing custom to break.
-
-Work: install, authenticate, verify scope. Usually minutes.
+**Er is geen bouwroute direct op een API.** Ook als een tool een nette, gedocumenteerde REST-API heeft, bouw je er geen koppeling met de hand tegenaan: die code wordt dan het onderhoud van het bedrijf (tokens, limieten, stille wijzigingen bij de leverancier) en niemand hier gaat dat onderhouden. Heeft de lijst met koppelingen van Claude niets, dan is Zapier de bouwroute.
 
 ---
 
-## 2. Zapier connection
+## 1. Bestaande koppeling van Claude of MCP-server
 
-**When:** nothing in the directory, and the tool is one of Zapier's 8,000+ apps. This is the build path when the directory has nothing; the mechanics are in `use-zapier.md`.
+**Wanneer:** er staat er een in de lijst met koppelingen van Claude (of in het MCP-register) en die dekt de behoefte.
 
-Good for: "when a work order is created, do X." Zapier handles the trigger and the plumbing.
+Altijd de eerste keuze. Iemand anders onderhoudt hem, hij overleeft API-wijzigingen bij de leverancier, en er is niets eigens wat kan stukgaan.
 
-Poor for: bulk historical pulls, or anything high-volume. Zapier bills per task and the arithmetic gets bad quickly.
+In deze plugin hebben onder meer Digibloq, Moneybird, Xero en Zoho Books (boekhouding), PayPal en Stripe (betalen) en Shopify (webwinkel) zo'n koppeling (`plugins/mkb/.mcp.json`).
 
-**Say the cost out loud.** An owner who discovers a USD 70 monthly Zapier bill they didn't expect blames the integration, and they are not wrong to.
+Werk: installeren, aanmelden, rechten controleren. Meestal een paar minuten.
+
+---
+
+## 2. Zapier-koppeling
+
+**Wanneer:** niets in de lijst, en de tool is een van de duizenden apps op Zapier. Dit is de bouwroute als de lijst niets heeft; hoe het werkt, staat in `use-zapier.md`.
+
+Goed voor: "als er een werkbon wordt aangemaakt, doe X." Zapier regelt de aanleiding en de leidingen.
+
+Slecht voor: grote hoeveelheden historische gegevens ophalen, of alles met veel volume. Zapier rekent per taak af en dat loopt snel op.
+
+Voor e-Boekhouden en Exact Online: kijk in stap 2 van `discovery.md` of ze op Zapier staan en of de acties die de ondernemer nodig heeft (bijvoorbeeld openstaande posten of facturen lezen) erbij zitten. Neem dat niet aan; meld wat je vond.
+
+**Noem de kosten hardop.** Een ondernemer die een onverwachte maandrekening van Zapier ontdekt, geeft de koppeling de schuld, en daar heeft hij gelijk in.
 
 ```
-This works through Zapier. Roughly 40 tasks a day at your volume, which is
-their USD 30 tier. Fine if that's worth it — worth knowing before we build.
+Dit loopt via Zapier. Bij jouw volume zijn het ongeveer 40 taken per dag; kijk
+op de prijspagina van Zapier welk abonnement daarbij hoort en wat dat nu kost.
+Prima als het dat waard is, maar goed om te weten voordat we bouwen.
 ```
+
+Noem geen bedrag voor een abonnement van Zapier uit je geheugen; prijzen veranderen. Lees de actuele prijs of laat de ondernemer hem bekijken.
 
 ---
 
-## 3. Scheduled export
+## 3. Vaste export
 
-**When:** not in the directory and not on Zapier, but the system can email or drop a file on a schedule.
+**Wanneer:** niet in de lijst en niet op Zapier, maar het systeem kan op vaste momenten een bestand mailen of klaarzetten. Voor Nederlandse boekhoudpakketten zonder eigen koppeling (e-Boekhouden, Exact Online) is een export van bijvoorbeeld openstaande posten, grootboekmutaties of de btw-rubrieken vaak de eenvoudigste en betrouwbaarste route.
 
-**Underrated.** No tokens to expire, no rate limits, no API changes. For a once-daily need it is often strictly better than a live integration.
+**Onderschat.** Geen tokens die verlopen, geen limieten, geen API-wijzigingen. Voor een dagelijkse behoefte is het vaak gewoon beter dan een live koppeling.
 
-Set up:
+Inrichten:
 
-1. Configure the export in the source system — daily, to a specific address
-2. Watch that inbox for the file
-3. Parse and use it
+1. Stel de export in het bronsysteem in: dagelijks (of wekelijks), naar een vast adres of een vaste map
+2. Houd die inbox of map in de gaten voor het bestand
+3. Lees het in en gebruik het
 
-The main weakness is latency. A daily export cannot support anything needing same-hour data. Say so rather than letting the owner discover it.
+De grootste zwakte is vertraging. Een dagelijkse export kan niets ondersteunen wat gegevens van hetzelfde uur nodig heeft. Zeg dat, in plaats van het de ondernemer zelf te laten ontdekken.
 
-**The failure mode is quiet.** If the export stops arriving, nothing errors — the data just goes stale. Build in a check: if no file has arrived in longer than the expected interval, say so loudly.
-
----
-
-## 4. Screen-level workaround
-
-**When:** everything else failed and the need is real.
-
-Fragile by nature. It breaks whenever the vendor changes their interface, which they do without warning.
-
-Only appropriate when:
-
-- The data genuinely cannot be reached another way
-- The need is significant enough to justify the maintenance
-- The owner understands it will break, and roughly how often
-
-Say it plainly:
-
-```
-This would work, but it's held together with tape — any interface change on
-their side breaks it, and you'd have no warning beyond the data stopping.
-
-Before we go there: can you export this manually once a week? Less clever,
-but it'll still work next year.
-```
-
-Recommending the manual export over the fragile automation is usually the right call, and owners respect being told.
+**Het faalt stil.** Komt de export niet meer binnen, dan geeft niets een fout: de gegevens raken gewoon verouderd. Bouw een controle in: is er langer dan de verwachte tussenpoos geen bestand binnengekomen, zeg dat dan duidelijk.
 
 ---
 
-## Choosing when several work
+## 4. Noodoplossing op schermniveau
 
-| Priority | Reasoning |
+**Wanneer:** al het andere is mislukt en de behoefte is echt.
+
+Van nature kwetsbaar. Hij gaat stuk zodra de leverancier zijn scherm verandert, en dat gebeurt zonder waarschuwing.
+
+Alleen gepast als:
+
+- De gegevens echt niet op een andere manier te bereiken zijn
+- De behoefte groot genoeg is om het onderhoud te rechtvaardigen
+- De ondernemer begrijpt dat het stukgaat, en ongeveer hoe vaak
+
+Zeg het gewoon:
+
+```
+Dit zou werken, maar het hangt met plakband aan elkaar: elke wijziging in hun
+scherm breekt het, en je merkt het pas als de gegevens wegblijven.
+
+Voordat we daaraan beginnen: kun je dit één keer per week met de hand
+exporteren? Minder slim, maar het werkt volgend jaar nog.
+```
+
+De handmatige export aanraden boven de kwetsbare automatisering is meestal de juiste keuze, en ondernemers waarderen het dat je dat zegt.
+
+---
+
+## Kiezen als er meer werken
+
+| Voorrang | Redenering |
 |---|---|
-| Fewest moving parts | Every component is something that can break unmonitored |
-| Nothing to maintain | The owner cannot debug it and will not pay someone to |
-| Fails loudly | Silent failure is worse than no connector |
-| Read-only where possible | Narrower access, smaller consequences |
-| No per-task cost | Unless the owner has agreed to it |
+| Minste bewegende delen | Elk onderdeel kan zonder toezicht stukgaan |
+| Niets te onderhouden | De ondernemer kan het niet repareren en gaat er niemand voor betalen |
+| Faalt luid | Stil falen is erger dan geen koppeling |
+| Alleen lezen waar het kan | Smallere toegang, kleinere gevolgen |
+| Geen kosten per taak | Tenzij de ondernemer ermee heeft ingestemd |
 
-**A daily CSV that always works beats a live API that breaks quarterly.** The owner's actual requirement is that their morning brief is right, not that the integration is elegant.
+**Een dagelijkse CSV die altijd werkt, wint van een live API die elk kwartaal stukgaat.** Wat de ondernemer echt eist, is dat zijn ochtendoverzicht klopt, niet dat de koppeling elegant is.
 
 ---
 
-## Scoping the build
+## De bouw afbakenen
 
-Whatever the path, build only what was scoped.
+Welke route ook: bouw alleen wat is afgebakend.
 
 ```
-Bad:  Connect ServiceTrade.
-Good: Pull open work orders daily, with customer, description, and assignee,
-      so they appear in the morning brief.
+Fout:  Koppel e-Boekhouden.
+Goed:  Zet elke maandag een export van de openstaande debiteuren uit
+       e-Boekhouden in de map "Exports", zodat invoice-chase ermee kan werken.
 ```
 
-The second is buildable this afternoon and testable against a known answer. The first is a project with no definition of done.
+De tweede is vanmiddag te bouwen en te toetsen tegen een bekend antwoord. De eerste is een project zonder definitie van klaar.
 
-More endpoints can be added when something needs them. Building the whole API surface up front means securing and maintaining code nothing uses.
+Meer gegevensstromen komen erbij als iets ze nodig heeft. Het hele API-oppervlak vooraf bouwen betekent code beveiligen en onderhouden die niets gebruikt.

@@ -1,204 +1,207 @@
-# Gotchas
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Failure modes that produce a skill nobody uses, or one that does damage unattended.
+# Valkuilen
 
----
-
-## Gotcha: re-interviewing about a task they just walked through
-
-**Why it matters:** The owner spent twenty minutes doing the task with you. Opening with "so tell me about your process" says none of it was being paid attention to.
-
-### Bad
-
-```
-Owner: "That was great — can you remember how to do that?"
-Claude: "Sure! Let's start by understanding your workflow. What systems do
-        you use for commission data?"
-```
-
-### Good
-
-```
-Claude: "Here's what I think this is: [the sequence, the rules picked up from
-        the corrections]. Right?"
-```
-
-The transcript is the specification. The corrections are the business rules.
+Manieren waarop een skill ontstaat die niemand gebruikt, of een die zonder toezicht schade doet.
 
 ---
 
-## Gotcha: hardcoding the example
+## Valkuil: opnieuw ondervragen over een taak die net is doorlopen
 
-**Why it matters:** A skill built around last Tuesday works exactly once. The owner runs it next month, gets nonsense, and never opens it again.
+**Waarom het ertoe doet:** de ondernemer heeft twintig minuten met je aan de taak gewerkt. Beginnen met "vertel eens over je werkwijze" zegt dat er niet is opgelet.
 
-### Bad
-
-```
-Pull the Continental commission file for June and match against the
-34 policies booked.
-```
-
-### Good
+### Fout
 
 ```
-Pull the current month's carrier commission file from the statement email.
-Match every line against policies booked in the CRM for that period.
+Ondernemer: "Dat ging goed. Kun je onthouden hoe dit moet?"
+Claude: "Zeker! Laten we beginnen met je werkwijze begrijpen. Welke systemen
+        gebruik je voor provisiegegevens?"
 ```
 
-Fixed: the sequence, the sources, the rules. Varies: the month, the carrier, the counts.
+### Goed
+
+```
+Claude: "Zo zie ik het: [de volgorde, de regels uit de correcties]. Klopt dat?"
+```
+
+Het gesprek is de specificatie. De correcties zijn de bedrijfsregels.
 
 ---
 
-## Gotcha: gating every step
+## Valkuil: het voorbeeld vastleggen
 
-**Why it matters:** A skill that asks nine times is slower than doing the task manually. The owner stops running it and cannot articulate why.
+**Waarom het ertoe doet:** een skill die rond vorige dinsdag is gebouwd, werkt precies één keer. De ondernemer draait hem volgende maand, krijgt onzin en opent hem nooit meer.
 
-### Bad
-
-Approval before pulling the file, before matching, before flagging, before drafting, before each email.
-
-### Good
-
-Gate the sends and the ambiguous judgment calls. Let reading, matching, computing, and drafting run:
+### Fout
 
 ```
-6 chase emails, one per carrier, USD 2,340 in discrepancies, from your address.
-Send them?
+Haal het provisiebestand van Verzekeraar De Vries voor juni op en leg het naast
+de 34 geboekte polissen.
 ```
 
-One gate, at the consequential moment.
+### Goed
+
+```
+Haal het provisiebestand van de verzekeraar voor de huidige maand uit de mail
+met het overzicht. Leg elke regel naast de polissen die voor die periode in het
+CRM zijn geboekt.
+```
+
+Vast: de volgorde, de bronnen, de regels. Verandert: de maand, de verzekeraar, de aantallen.
 
 ---
 
-## Gotcha: a vague gate
+## Valkuil: bij elke stap een goedkeuringsmoment
 
-**Why it matters:** "Ready to proceed?" asks the owner to approve something invisible. The first time it goes wrong, every gate in the plugin loses credibility.
+**Waarom het ertoe doet:** een skill die negen keer vraagt, is langzamer dan de taak met de hand doen. De ondernemer draait hem niet meer en kan niet uitleggen waarom.
 
-### Bad
+### Fout
+
+Goedkeuring voor het ophalen van het bestand, voor het naast elkaar leggen, voor het melden, voor het opstellen, voor elke mail.
+
+### Goed
+
+Zet een goedkeuringsmoment bij het versturen en bij de dubbelzinnige oordelen. Laat lezen, naast elkaar leggen, rekenen en opstellen lopen:
 
 ```
-I've prepared the emails. Ready to proceed?
+6 mails om na te vragen, één per verzekeraar, € 2.340 aan verschillen, vanaf
+jouw adres. Versturen?
 ```
 
-### Good
-
-State the count, the recipients, the amounts, and the account it sends from. Consent needs to be informed to be worth anything.
+Eén goedkeuringsmoment, op het moment dat het ertoe doet.
 
 ---
 
-## Gotcha: skipping the test run
+## Valkuil: een vaag goedkeuringsmoment
 
-**Why it matters:** An owner who hasn't seen the skill reproduce a known-good answer will check its output manually every time. That saves nothing, and eventually they stop running it.
+**Waarom het ertoe doet:** "Klaar om door te gaan?" vraagt de ondernemer iets onzichtbaars goed te keuren. De eerste keer dat het misgaat, verliest elk goedkeuringsmoment in de plugin zijn geloofwaardigheid.
 
-### Bad
-
-Build it, register it, tell them it's ready.
-
-### Good
-
-Run it against the case they walked through, and show both:
+### Fout
 
 ```
-Ran it on June's file — the one you just did by hand.
-
-Found the same 6 discrepancies, same amounts. It also flagged a 7th at USD 61
-on the Meridian file that you skipped. Was that deliberate, or worth adding
-to the rules?
+Ik heb de mails klaargezet. Klaar om door te gaan?
 ```
 
-That last question is how the skill gets a rule it was missing.
+### Goed
+
+Noem het aantal, de ontvangers, de bedragen en het account waarvandaan het verstuurd wordt. Toestemming is alleen iets waard als hij geïnformeerd is.
 
 ---
 
-## Gotcha: generic business language
+## Valkuil: de testrun overslaan
 
-**Why it matters:** A skill written in vocabulary the owner doesn't use feels like it belongs to someone else. They won't trust it to run unattended, which was the whole point.
+**Waarom het ertoe doet:** een ondernemer die de skill geen bekende goede uitkomst heeft zien herhalen, controleert de uitvoer elke keer met de hand. Dat bespaart niets, en op een gegeven moment draait hij hem niet meer.
 
-### Bad
+### Fout
+
+Bouwen, aanmelden, zeggen dat hij klaar is.
+
+### Goed
+
+Draai hem op het geval dat de ondernemer net doorliep, en laat beide zien:
 
 ```
-Reconcile revenue recognition variances against booked commitments.
+Gedraaid op het bestand van juni, hetzelfde dat je net met de hand deed.
+
+Dezelfde 6 verschillen gevonden, dezelfde bedragen. Hij meldde ook een 7e van
+€ 61 in het bestand van Verzekeraar Het Anker, die jij oversloeg. Was dat
+bewust, of moet dat bij de regels?
 ```
 
-### Good
-
-```
-Match the carrier file against what's booked and flag anything off by more
-than USD 5.
-```
+Met die laatste vraag krijgt de skill een regel die hij nog miste.
 
 ---
 
-## Gotcha: a shared skill that sends
+## Valkuil: algemene bedrijfstaal
 
-**Why it matters:** A skill that emails customers, run by someone who didn't build it and doesn't know its assumptions, is a genuine hazard. The owner sharing it is not thinking about that.
+**Waarom het ertoe doet:** een skill in woorden die de ondernemer niet gebruikt, voelt alsof hij van iemand anders is. Hij vertrouwt hem niet om zonder toezicht te draaien, en daar ging het juist om.
 
-### Bad
-
-```
-Shared with your team.
-```
-
-### Good
+### Fout
 
 ```
-Sharing this with Teri and Marcus. Worth knowing: it sends email from
-whoever runs it, and it assumes the USD 50 skip rule you set.
+Stem afwijkingen in de opbrengstverantwoording af met geboekte verplichtingen.
+```
 
-Recommend I set it to draft-only for them — they'd review and send rather
-than it going out automatically. Your call.
+### Goed
+
+```
+Leg het bestand van de verzekeraar naast wat geboekt is en meld alles wat meer
+dan € 5 afwijkt.
 ```
 
 ---
 
-## Gotcha: building a skill that already exists
+## Valkuil: een gedeelde skill die verstuurt
 
-**Why it matters:** A duplicate clutters the router, competes for triggers with the shipped skill, and will be maintained by nobody.
+**Waarom het ertoe doet:** een skill die klanten mailt en wordt gedraaid door iemand die hem niet heeft gebouwd en zijn aannames niet kent, is een echt gevaar. De ondernemer die hem deelt, denkt daar niet aan.
 
-### Bad
-
-Build "chase unpaid invoices" from scratch.
-
-### Good
+### Fout
 
 ```
-This is close to what `invoice-chase` already does. Want me to check whether
-it covers your case before we build something new?
+Gedeeld met je team.
 ```
 
----
-
-## Gotcha: one skill that's really four
-
-**Why it matters:** A skill covering an entire month-end process breaks in ways that are hard to isolate, and a skill the owner can't debug is one they abandon.
-
-### Bad
-
-Accept "automate my month-end" as a single skill.
-
-### Good
-
-Name the split and start with the heaviest piece:
+### Goed
 
 ```
-That's three things: reconciling, chasing the gaps, and writing the summary.
-Want to start with the reconciliation? It's the part that takes longest, and
-the others get easier once it exists.
+Ik deel dit met Sanne en Mehmet. Goed om te weten: hij verstuurt mail vanaf
+het adres van wie hem draait, en hij gaat uit van jouw regel om alles onder
+€ 50 over te slaan.
+
+Ik raad aan hem voor hen op alleen concepten te zetten: zij kijken na en
+versturen, in plaats van dat het automatisch de deur uit gaat. Jij beslist.
 ```
 
 ---
 
-## Gotcha: no fallback
+## Valkuil: een skill bouwen die al bestaat
 
-**Why it matters:** A skill that requires a connector the owner might lose access to is a skill that breaks silently. This audience changes tools constantly.
+**Waarom het ertoe doet:** een dubbele skill maakt de router rommelig, concurreert om dezelfde startzinnen met de meegeleverde skill en wordt door niemand onderhouden.
 
-### Bad
+### Fout
 
-The skill assumes the carrier portal connector exists.
+"Onbetaalde facturen nagaan" helemaal opnieuw bouwen.
 
-### Good
+### Goed
 
 ```
-No connector for your carrier portal. Forward me the monthly statement and
-I'll do the rest — same output, one extra step.
+Dit lijkt veel op wat `invoice-chase` al doet. Zal ik eerst kijken of die jouw
+geval dekt voordat we iets nieuws bouwen?
+```
+
+---
+
+## Valkuil: één skill die eigenlijk vier is
+
+**Waarom het ertoe doet:** een skill die een hele maandafsluiting dekt, gaat mis op manieren die lastig te isoleren zijn, en een skill die de ondernemer niet kan doorgronden, laat hij liggen.
+
+### Fout
+
+"Automatiseer mijn maandafsluiting" als één skill aannemen.
+
+### Goed
+
+Benoem de opsplitsing en begin met het zwaarste deel:
+
+```
+Dat zijn drie dingen: aansluiten, de gaten nagaan en de samenvatting schrijven.
+Zullen we met het aansluiten beginnen? Dat kost het meeste tijd, en de rest
+wordt makkelijker zodra dat er is.
+```
+
+---
+
+## Valkuil: geen terugvalroute
+
+**Waarom het ertoe doet:** een skill die een koppeling vereist waar de ondernemer de toegang toe kan verliezen, gaat stil kapot. Deze doelgroep wisselt voortdurend van tools.
+
+### Fout
+
+De skill gaat ervan uit dat de koppeling met het portaal van de verzekeraar bestaat.
+
+### Goed
+
+```
+Er is geen koppeling met het portaal van je verzekeraar. Stuur me het
+maandoverzicht door en ik doe de rest: dezelfde uitkomst, één stap extra.
 ```

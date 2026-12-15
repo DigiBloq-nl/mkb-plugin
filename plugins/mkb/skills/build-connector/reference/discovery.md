@@ -1,120 +1,135 @@
-# Discovery
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-This file gives instructions on how to discover ways to connect to the named tool, in a specific order. Once a section turns up a match, stop — no need to go down the other paths. Most of the time something already exists, and finding it takes ten minutes against an hour of building.
+# Zoeken
 
----
-
-## 1. Search Claude native connectors
-
-**Primary — `ToolSearch`.** Check whether Claude can already reach this tool:
-
-1. Call `ToolSearch` with the exact product name as the query, e.g. `ToolSearch({query: "ServiceTrade", max_results: 5})`.
-2. If that returns nothing relevant, retry once with the vendor's category instead of the brand name (e.g. `"field service management"`).
-
-`ToolSearch` only finds connectors already configured for this session — a miss here doesn't rule out a server existing that just hasn't been added yet. A hit may come back twice, as the owner's own entry and as the plugin's `small-business:<name>` registration; that is one connector: use whichever entry is authorized, the owner's if both (`../../../shared/connector-neutrality.md`, "One connector, two registrations").
-
-**Secondary — search the MCP Registry.** If `ToolSearch` comes up empty, check whether an MCP server exists for this tool anywhere in the open ecosystem:
-
-1. Check `ToolSearch` for a `SearchMcpRegistry` tool — some hosts expose this natively. If it's available, call it with the product name.
-2. Otherwise, call `WebFetch` on `https://registry.modelcontextprotocol.io/v0.1/servers?search=<exact product name>` — a public, no-auth API with the same underlying data.
-
-If any of the above turns up a match, this is the answer: guiding the owner through connecting it is the whole job, and the best outcome. Otherwise, continue to section 2.
+Dit bestand beschrijft hoe je, in een vaste volgorde, zoekt naar manieren om met de genoemde tool te koppelen. Zodra een onderdeel een match oplevert, stop je; de andere routes hoef je dan niet meer af. Meestal bestaat er al iets, en dat vinden kost tien minuten tegenover een uur bouwen.
 
 ---
 
-## 2. Search Zapier connections
+## 1. Zoek in de eigen koppelingen van Claude
 
-**Primary path — the Zapier MCP is present.** This plugin declares it in `.mcp.json`, so this is normally the case:
+**Eerst: `ToolSearch`.** Kijk of Claude deze tool al kan bereiken:
 
-1. Call `ToolSearch` for `discover_zapier_actions` — Zapier's own app/action discovery tool — then run it with the exact product name from Step 1.
-2. If it's listed, check for the specific trigger or action this use case needs, not just that the app itself is on Zapier. An app that is on Zapier but lacks the one action the scope needs is not a match — say so plainly and continue to section 3.
+1. Roep `ToolSearch` aan met de precieze productnaam als zoekopdracht, bijvoorbeeld `ToolSearch({query: "e-Boekhouden", max_results: 5})`.
+2. Levert dat niets bruikbaars op, probeer het dan één keer opnieuw met de categorie in plaats van de merknaam (bijvoorbeeld `"accounting"` of `"field service management"`).
 
-**Fallback — the Zapier MCP isn't installed or isn't reachable.** Check the public app directory directly instead:
+`ToolSearch` vindt alleen koppelingen die al voor deze sessie zijn ingesteld: geen treffer betekent niet dat er geen server bestaat die alleen nog niet is toegevoegd. Een treffer kan twee keer terugkomen, als eigen ingang van de ondernemer en als registratie van de plugin `mkb:<naam>`; dat is één koppeling: gebruik de ingang die geautoriseerd is, die van de ondernemer als ze het allebei zijn (`../../../shared/connector-neutrality.md`, "Eén koppeling, twee registraties").
 
-1. WebFetch `zapier.com/apps/<product-slug>/integrations.md` — the markdown mirror, not the HTML page — to see if the app is listed and what it integrates with.
-2. Treat this as lower-confidence than the MCP path — it confirms the app exists on Zapier, but not which specific trigger or action is available. Confirm that once the MCP connection is available.
-3. If it's still unclear which surface to use, `zapier.com/llms.txt` and `zapier.com/.well-known/ai-catalog.json` are Zapier's own machine-readable indexes of its discovery surfaces (MCP, SDK, app directory) — a map of where to look, not a search tool themselves.
+Koppelingen die de plugin al meelevert, staan in `plugins/mkb/.mcp.json` (onder meer Digibloq, Moneybird, Xero en Zoho Books voor de boekhouding). Noemt de ondernemer een van die pakketten, dan is koppelen via de plugin het antwoord. e-Boekhouden en Exact Online staan er niet in; zoek voor die pakketten gewoon verder volgens dit bestand.
 
-**Fit and cost.** Zapier is a good fit when the need is a lookup or an action on demand, the volume is low, or the alternative is a fragile custom build. It is a poor fit for pulling large volumes of historical data, or anywhere a per-task cost would add up — Zapier bills per task. See `zapier.com/pricing.md` for plan tiers and how tasks are billed before committing to this path; the estimate goes in front of the owner (`use-zapier.md`, "Estimating the task bill").
+**Daarna: zoek in het MCP-register.** Levert `ToolSearch` niets op, kijk dan of er ergens in het open ecosysteem een MCP-server voor deze tool bestaat:
 
-If no connection is found for this app or service, continue to section 3.
+1. Zoek met `ToolSearch` naar een tool `SearchMcpRegistry`; sommige omgevingen bieden die zelf aan. Is hij er, roep hem dan aan met de productnaam.
+2. Anders: roep `WebFetch` aan op `https://registry.modelcontextprotocol.io/v0.1/servers?search=<precieze productnaam>`, een openbare API zonder aanmelding met dezelfde onderliggende gegevens.
+
+Een server uit het register is niet door de makers van deze plugin gecontroleerd. Noem wie hem aanbiedt, zeg dat het geen officiële koppeling van de leverancier is als dat zo is, en laat de ondernemer beslissen voordat hij er gegevens aan geeft.
+
+Levert een van de stappen hierboven een match op, dan is dit het antwoord: de ondernemer door het koppelen begeleiden is het hele werk, en de beste uitkomst. Anders ga je door naar onderdeel 2.
 
 ---
 
-## 3. Search for a documented API
+## 2. Zoek in de koppelingen van Zapier
 
-Most modern SaaS has an API, even when the pricing page doesn't mention it. This is for context on what's technically possible — never a path to hand-build against, per the skill's own rule.
+**Hoofdroute: de Zapier-MCP is er.** Deze plugin noemt hem in `.mcp.json`, dus dat is normaal gesproken zo:
 
-1. WebFetch `docs.<vendor>.com` or `developer.<vendor>.com` — most vendors publish API docs at one of these.
-2. If neither resolves, search the vendor's support knowledge base for "API," and check the owner's account settings for an API key section — a key section is proof one exists even when undocumented.
-3. If still nothing, check the vendor's community forum for integration questions — API existence often surfaces there before it's officially documented.
+1. Zoek met `ToolSearch` naar `discover_zapier_actions`, het eigen zoekgereedschap van Zapier voor apps en acties, en draai het met de precieze productnaam uit stap 1.
+2. Staat de app erin, kijk dan of de specifieke aanleiding (trigger) of actie die dit gebruik nodig heeft erbij zit, niet alleen of de app zelf op Zapier staat. Een app die op Zapier staat maar de ene actie mist die de afbakening nodig heeft, is geen match: zeg dat gewoon en ga door naar onderdeel 3.
 
-What to establish once found — auth, endpoints, and limits; skip the SDK docs, tutorials, and marketing pages:
+**Terugval: de Zapier-MCP is niet geïnstalleerd of niet bereikbaar.** Kijk dan direct in de openbare lijst met apps:
 
-| Question | Why it matters |
+1. Haal met WebFetch `zapier.com/apps/<product-slug>/integrations.md` op (de markdown-versie, niet de HTML-pagina) om te zien of de app erin staat en waarmee hij koppelt.
+2. Zie dit als minder zeker dan de MCP-route: het bevestigt dat de app op Zapier staat, maar niet welke aanleiding of actie beschikbaar is. Bevestig dat zodra de MCP-koppeling er is.
+3. Is nog onduidelijk welke ingang je moet gebruiken, dan zijn `zapier.com/llms.txt` en `zapier.com/.well-known/ai-catalog.json` de eigen machineleesbare overzichten van Zapier van zijn zoekingangen (MCP, SDK, lijst met apps): een kaart van waar je moet kijken, geen zoekgereedschap op zich.
+
+**Past het, en wat kost het.** Zapier past goed als de behoefte een opzoeking of een actie op verzoek is, als het volume laag is, of als het alternatief een kwetsbare eigen bouw is. Het past slecht bij grote hoeveelheden historische gegevens, of overal waar kosten per taak oplopen: Zapier rekent per taak af. Kijk op `zapier.com/pricing.md` naar de abonnementen en hoe taken worden afgerekend voordat je deze route kiest; de schatting leg je de ondernemer voor (`use-zapier.md`, "De kosten per taak schatten").
+
+Is er geen koppeling voor deze app of dienst gevonden, ga dan door naar onderdeel 3.
+
+---
+
+## 3. Zoek naar een gedocumenteerde API
+
+De meeste moderne SaaS heeft een API, ook als de prijzenpagina het niet noemt. Dit is achtergrond over wat technisch kan, nooit een route om met de hand tegenaan te bouwen, volgens de eigen regel van de skill.
+
+1. Haal met WebFetch `docs.<leverancier>.com` of `developer.<leverancier>.com` op (of de `.nl`-variant); de meeste leveranciers publiceren API-documentatie op een van die adressen.
+2. Werkt geen van beide, zoek dan in de kennisbank van de leverancier naar "API", en kijk in de accountinstellingen van de ondernemer naar een onderdeel voor API-sleutels. Zo'n onderdeel bewijst dat er een API is, ook als die niet is gedocumenteerd.
+3. Nog steeds niets, kijk dan op het communityforum van de leverancier naar vragen over koppelingen; daar komt het bestaan van een API vaak boven voordat het officieel is gedocumenteerd.
+
+Wat je vaststelt als je iets vindt (aanmelding, gegevensstromen en limieten; sla SDK-documentatie, handleidingen en marketingpagina's over):
+
+| Vraag | Waarom het ertoe doet |
 |---|---|
-| Auth method | OAuth and tokens are fine. Password-only is a problem worth flagging. |
-| Rate limits | Determines whether a daily pull is viable |
-| The specific endpoints needed | Not the whole API, just what Step 1 scoped |
-| Whether the owner's plan includes API access | Frequently gated to higher tiers — check before building |
-| Whether writes are supported | Determines what is possible, and what gates are needed |
-| The changelog | How often the API breaks — context on the tool's overall reliability, even though nothing gets built against it |
+| Manier van aanmelden | OAuth en tokens zijn prima. Alleen een wachtwoord is een probleem om te melden. |
+| Limieten op aanroepen | Bepaalt of een dagelijkse ophaalronde haalbaar is |
+| De specifieke gegevensstromen die nodig zijn | Niet de hele API, alleen wat stap 1 afbakende |
+| Of het abonnement van de ondernemer API-toegang bevat | Zit vaak alleen in duurdere abonnementen; controleer dat voordat je iets bouwt |
+| Of schrijven wordt ondersteund | Bepaalt wat mogelijk is, en welke goedkeuringsmomenten nodig zijn |
+| Het wijzigingslogboek | Hoe vaak de API breekt: achtergrond over hoe betrouwbaar de tool is, ook al wordt er niets tegenaan gebouwd |
 
-**Check the plan tier early.** Building against an API the owner's subscription doesn't include is a wasted afternoon, and it happens often.
+**Controleer het abonnement vroeg.** Bouwen tegen een API die niet in het abonnement van de ondernemer zit, is een verloren middag, en dat gebeurt vaak.
 
-**Documented API or not, this never stops the search — it's context for what you'll say next, never a build path.** Continue to section 4.
-
----
-
-## 4. Check for a scheduled export
-
-Underrated and often the best answer.
-
-Many systems can email a report or drop a CSV on a schedule — daily, weekly, monthly. If the need is "pull work orders each morning," a scheduled export into a watched inbox does it with almost nothing to break, and nothing to connect on Claude's side — the owner configures it in their own settings.
-
-Where to look: reporting settings, scheduled reports, subscriptions, automated delivery.
-
-**This is not a lesser option.** It has no tokens to expire, no rate limits, no vendor API changes, and no per-task bill. For a once-daily need it is often strictly better than a live integration. Its weakness is latency and a quiet failure mode — the setup and the staleness check are in `paths.md`, section 3.
+**Gedocumenteerde API of niet, het zoeken stopt hier nooit: het is achtergrond voor wat je straks zegt, nooit een bouwroute.** Ga door naar onderdeel 4.
 
 ---
 
-## 5. Genuinely nothing
+## 4. Kijk naar een vaste export
 
-Rarer than it looks, but real — some older on-premise and vertical systems have no external surface at all.
+Onderschat, en vaak het beste antwoord.
 
-Say so honestly, and give the options that remain:
+Veel systemen kunnen op vaste momenten een rapport mailen of een CSV klaarzetten: dagelijks, wekelijks, maandelijks. Is de behoefte "elke ochtend de werkbonnen ophalen", dan doet een vaste export naar een inbox die in de gaten wordt gehouden het met bijna niets wat kan stukgaan, en zonder iets te koppelen aan de kant van Claude: de ondernemer stelt het in zijn eigen instellingen in.
 
-```
-Straight answer: JobBoss on-premise has no API and isn't on Zapier. Nothing
-clean here.
+Waar je kijkt: rapportinstellingen, geplande rapporten, abonnementen, automatische verzending, exportfuncties. Bij boekhoudpakketten zijn het vaak exports van openstaande posten, grootboekmutaties, relaties of btw-overzichten.
 
-Two things that would work:
-  - It can export to CSV manually. If you drop that file weekly, everything
-    downstream works from it.
-  - There's a scheduled report feature that emails a PDF. Messier to parse,
-    but automatic.
-
-The CSV is more reliable. Want to try that?
-```
-
-An honest no with a workaround is more useful than a fragile screen-scraping build the owner cannot maintain.
+**Dit is geen mindere optie.** Er zijn geen tokens die verlopen, geen limieten, geen API-wijzigingen bij de leverancier en geen rekening per taak. Voor een dagelijkse behoefte is het vaak gewoon beter dan een live koppeling. De zwakte is vertraging en dat het stil faalt; het inrichten en de controle op verouderde gegevens staan in `paths.md`, onderdeel 3.
 
 ---
 
-## Reporting the finding
+## 5. Echt niets
 
-Before building anything, state what was found and what it means in time:
+Zeldzamer dan het lijkt, maar het komt voor: sommige oudere, lokaal geïnstalleerde en branchespecifieke systemen hebben helemaal geen ingang van buiten.
+
+Zeg het eerlijk, en geef de opties die overblijven:
 
 ```
-ServiceTrade isn't in the Claude connector directory, but it's on Zapier
-with work-order searches that cover what you need.
+Eerlijk antwoord: je lokaal geïnstalleerde pakket heeft geen API en staat niet
+op Zapier. Hier is niets nets mogelijk.
 
-One thing: at your volume this lands on Zapier's paid tier. Worth knowing
-before we build.
+Twee dingen die wel werken:
+  - Je kunt met de hand naar CSV exporteren. Zet je dat bestand elke week
+    klaar, dan werkt alles daarna ermee.
+  - Er is een functie voor geplande rapporten die een pdf mailt. Lastiger in
+    te lezen, maar automatisch.
 
-Setup is about twenty minutes on your side. Want me to walk you through it?
+De CSV is betrouwbaarder. Zullen we dat proberen?
 ```
 
-Remember the rule from the skill: even when the discovery turns up a clean documented API, that is context, not a build path — the build path is Zapier, or a scheduled export when Zapier lacks the tool.
+Een eerlijk nee met een omweg is nuttiger dan een kwetsbare bouw op schermniveau die de ondernemer niet kan onderhouden.
 
-Cost, effort, and blocker in three lines. That is enough for the owner to decide.
+---
+
+## De uitkomst melden
+
+Zeg voordat je iets bouwt wat je vond en wat het in tijd betekent:
+
+```
+Je planningspakket staat niet in de lijst met koppelingen van Claude, maar wel
+op Zapier, met zoekacties voor werkbonnen die dekken wat je nodig hebt.
+
+Eén ding: bij jouw volume kom je bij Zapier op een betaald abonnement uit. Goed
+om te weten voordat we bouwen.
+
+Het inrichten kost jou ongeveer twintig minuten. Zal ik je erdoorheen helpen?
+```
+
+Of, voor een Nederlands boekhoudpakket:
+
+```
+e-Boekhouden heeft geen eigen koppeling in deze plugin. [Wat stap 2 opleverde:
+staat het op Zapier, met welke acties, of niet.] Wat altijd kan: elke maandag
+een export van je openstaande posten in een vaste map. Dan werken
+invoice-chase en cash-flow-snapshot daarmee.
+```
+
+Onthoud de regel van de skill: ook als het zoeken een nette, gedocumenteerde API oplevert, is dat achtergrond, geen bouwroute. De bouwroute is Zapier, of een vaste export als Zapier de tool niet heeft.
+
+Kosten, moeite en blokkade in drie regels. Dat is genoeg voor de ondernemer om te beslissen.

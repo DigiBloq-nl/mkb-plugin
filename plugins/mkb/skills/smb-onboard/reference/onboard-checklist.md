@@ -1,99 +1,103 @@
-# Onboard checklist
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-## The seven interview questions
+# Startchecklist
 
-Ask one at a time. Wait for the full answer before moving on. One follow-up is fine if an answer is vague; do not drill further.
+## De zeven kennismakingsvragen
 
-1. **Industry and business type.** "What kind of business do you run? Give me the one-liner."
-2. **Team size.** "How many people work with you, including yourself?"
-3. **Top three headaches.** "What are your three biggest headaches right now — the things that eat your time or keep you up at night?"
-4. **Tools already in use.** "Which tools do you already use day-to-day? Your bookkeeping software, email, online store or point of sale, a CRM, team chat…" Ask by category, never by product name. The owner names the vendors.
-5. **Preferred cadence.** "How would you like me to check in — daily, weekly, or only when you ask?"
-6. **Website and brand look.** Run the `brand-style` skill's capture-and-preview flow (Steps 2–3 there): a pasted website link auto-pulls logo, colors, and tagline; with no site, a plain-words description ("forest green and cream") is translated to colors. Never hex codes, pickers, or uploads. The welcome page in Step 6 doubles as the live preview.
-7. **Output format.** Run `brand-style` Step 4 — the six-way multiple choice: visual artifacts (default) / Word docs / markdown / Notion pages / Canva Docs / best for the skill. Store the answer verbatim as one of: `visual artifacts`, `docx`, `md`, `notion`, `canva`, `best for skill`.
+Een voor een. Wacht het volledige antwoord af voordat je doorgaat. Eén vervolgvraag mag als een antwoord vaag is; vraag niet verder door.
 
-If the owner is short on time, compress to questions 1, 3, and 4 — those three feed the most downstream skills. Skipped questions keep their defaults (visual pages for output).
+1. **Branche en soort bedrijf.** "Wat voor bedrijf heb je? Zeg het in één zin."
+2. **Omvang van het team.** "Met hoeveel mensen werk je, jezelf meegerekend?"
+3. **De drie grootste ergernissen.** "Wat zijn nu je drie grootste ergernissen: de dingen die je tijd opslokken of waar je van wakker ligt?"
+4. **Tools die je al gebruikt.** "Welke tools gebruik je al dagelijks? Je boekhoudpakket, mail, webwinkel of kassa, een CRM, chat met je team..." Vraag per categorie, nooit naar een productnaam. De ondernemer noemt de pakketten.
+5. **Gewenst ritme.** "Hoe wil je dat ik me meld: dagelijks, wekelijks of alleen als je erom vraagt?"
+6. **Website en huisstijl.** Draai de vastleg- en voorbeeldroute van de skill `brand-style` (stap 2 en 3 daar): een geplakte websitelink haalt logo, kleuren en slogan vanzelf op; zonder site wordt een omschrijving in gewone woorden ("bosgroen en crème") vertaald naar kleuren. Nooit hexcodes, kleurkiezers of uploads. De welkomstpagina in stap 6 is meteen het live voorbeeld.
+7. **Uitvoervorm.** Draai stap 4 van `brand-style`: de meerkeuzevraag uit zes: visuele pagina's (standaard), Word-documenten, markdown, Notion-pagina's, Canva-documenten of wat het beste past per skill. Bewaar het antwoord letterlijk als een van: `visual artifacts`, `docx`, `md`, `notion`, `canva`, `best for skill`.
+
+Heeft de ondernemer weinig tijd, beperk het dan tot vraag 1, 3 en 4: die drie voeden de meeste andere skills. Overgeslagen vragen houden hun standaardwaarde (visuele pagina's voor de uitvoer).
 
 ---
 
-## Connector priority matrix
+## Volgorde van koppelingen
 
-Map the owner's stated headache to the two **categories** of tool to link first. The plugin never recommends a vendor inside a category (`../../../shared/connector-neutrality.md`): it asks what the owner already uses, and connects that.
+Koppel de ergernis die de ondernemer noemt aan de twee **categorieën** tools die hij eerst koppelt. De plugin raadt binnen een categorie nooit een pakket aan (`../../../shared/connector-neutrality.md`): hij vraagt wat de ondernemer al gebruikt en koppelt dat.
 
-| Primary headache | First category | Second category | Prove-value recipe |
+| Grootste ergernis | Eerste categorie | Tweede categorie | Recept om de waarde te laten zien |
 |---|---|---|---|
-| Cash flow / invoicing | Accounting ledger | Payments or point of sale | `cash-flow-snapshot` |
-| Customer follow-up | CRM | Mail | `lead-triage` — the growth quick-win, ranks who to call back first |
-| Hiring / job posts | Mail | Calendar | `job-post-builder` |
-| Staying organized | Desktop (folder setup) | Mail | Desktop folder structure demo |
-| Scheduling overload | Calendar | Mail | `business-pulse` |
-| Selling online / stock | Storefront or point of sale (holds orders and stock) | Accounting ledger | `inventory-planner` |
-| General / unsure | Mail | Accounting ledger | `cash-flow-snapshot` |
+| Geld en facturen | Boekhoudpakket | Betalingen of kassa | `cash-flow-snapshot` |
+| Klanten opvolgen | CRM | Mail | `lead-triage`: de snelle groeiwinst, zet op volgorde wie je eerst terugbelt |
+| Personeel werven, vacatures | Mail | Agenda | `job-post-builder` |
+| Overzicht houden | Bureaublad (mappen inrichten) | Mail | Demonstratie van een mappenstructuur op het bureaublad |
+| Te volle agenda | Agenda | Mail | `business-pulse` |
+| Online verkopen, voorraad | Webwinkel of kassa (met bestellingen en voorraad) | Boekhoudpakket | `inventory-planner` |
+| Algemeen of weet het niet | Mail | Boekhoudpakket | `cash-flow-snapshot` |
 
-One optional third category for the customer follow-up row: **lead data and enrichment**, which fills in company size and industry when the CRM's leads carry no company record. It is metered (credits per row), so it is never the first ask and never named by vendor here — if the owner already has one, connect it after the CRM and `lead-triage` uses it; if not, the recipe runs without it.
+Eén optionele derde categorie bij de rij klanten opvolgen: **leaddata en verrijking**, die bedrijfsgrootte en branche aanvult als de leads in het CRM geen bedrijfsgegevens hebben. Daar betaal je per regel (credits), dus het is nooit de eerste vraag en hier wordt geen pakket genoemd. Heeft de ondernemer er al een, koppel die dan na het CRM en `lead-triage` gebruikt hem; zo niet, dan draait het recept zonder.
 
-**How to fill a category.** Ask what the owner uses for it: *"What do you use for bookkeeping?"* Then one of three, in this order, said once with the trade-off in one line:
+**Hoe je een categorie vult.** Vraag wat de ondernemer ervoor gebruikt: *"Welk boekhoudpakket gebruik je?"* Daarna een van deze drie, in deze volgorde, één keer gezegd met de afweging in één regel:
 
-1. **We have the connector** (see the category table in `../../../shared/connector-neutrality.md`) — guide the connection.
-2. **We do not** — offer `build-connector`, which checks the connector directory and connects through Zapier otherwise. Say what the connection unlocks and what it costs them in setup time.
-3. **They do not want the Zapier connection, or have no tool in that category** — run the recipe's zero-connector path (CSV, pasted text) and move to the next category. Name the category, not a product, when saying what would make it deeper.
+1. **De plugin heeft de koppeling** (zie de tabel met categorieën in `../../../shared/connector-neutrality.md`; voor de boekhouding zijn dat Digibloq, Moneybird, Xero en Zoho Books): begeleid het koppelen.
+2. **De plugin heeft hem niet** (bijvoorbeeld e-Boekhouden, Exact Online, Mollie, Loket of Nmbrs): bied `build-connector` aan, die eerst in de lijst met officiële koppelingen kijkt en anders via Zapier koppelt. Zeg wat de koppeling oplevert en hoeveel inrichttijd het kost.
+3. **De ondernemer wil de Zapier-route niet, of heeft geen tool in die categorie**: draai de route zonder koppeling van het recept (CSV-export, geplakte tekst) en ga naar de volgende categorie. Noem de categorie, niet een product, als je zegt wat het overzicht vollediger zou maken.
 
-Never suggest the owner switch to a tool we support. If they ask "which one should I get?", that is an explicit invitation: describe what each connector in the category unlocks, in the same number of words each, alphabetically, and leave the choice with them.
-
----
-
-## Recipe selection
-
-Run the prove-value recipe immediately after the **first** connector is live — do not wait for the second. If connectors are already active at session start, run the matched recipe for the owner's primary headache before beginning the interview. Keyed by category, whichever connector fills it:
-
-1. Any accounting ledger, or any payments / point-of-sale connector → `cash-flow-snapshot`
-2. Any CRM → `lead-triage` (rank the open leads, recommend today's callbacks — nothing is written back)
-3. Any storefront or point-of-sale connector that holds orders and stock → `inventory-planner` (a payments-only connector with no stock data belongs under rung 1)
-4. Any mail connector → search for unread invoice-related emails, surface top 3
-5. Calendar → `business-pulse`
-6. Desktop only → walk Desktop folder setup, create recommended structure
-
-### Connector-specific setup notes
-
-These are technical steps one connector needs before its recipe can run. They are not preferences.
-
-- **QuickBooks `profile_info_required`:** if QuickBooks returns this status (missing business_name or industry), use the `quickbooks-profile-info-update` tool with the owner's business name from interview question 1 before running `cash-flow-snapshot`. Do not skip the recipe — collect the missing info first.
-- **HubSpot portal readiness:** before running `lead-triage` as the recipe, count contacts with one `search_crm_objects` call (limit 1; read `total`). Zero means the recipe would rank an empty list: say so in one line, offer `manage_onboarding` (action `SET_GOAL`) to start HubSpot's own setup, and run the recipe only once contacts exist — or on a pasted lead list if the owner prefers. `get_user_details` also returns an `onboarded` flag; treat it as a hint about HubSpot's guided setup, not as the test, because a portal with hundreds of contacts can still report `onboarded: false`. This is a technical readiness step for one connector, not a preference.
-
-### Country, currency, and financial year — read from the ledger first, then the storefront
-
-Once the first ledger connector is live, read the organisation record before the recipe runs and fill the three locale fields in the profile without asking: QuickBooks `company_info`; Xero `get_organisation_info` and `get_organisation_financial_year`; MYOB `myob_get_financial_year_dates`; NetSuite `ns_getSubsidiaries` (country and currency; ask for the year end if the connector does not expose it); Zoho Books `get_organization` (`country_code`, `currency_code`, and `fiscal_year_start_month`, a zero-based month index — the year end is the last day of the month before it). Take what the connector exposes.
-
-If no ledger is connected but a storefront or point-of-sale connector is, read its shop record instead — Shopify `get-shop-info` (country and currency); Square the merchant record via `make_api_request` (`country`, `currency`). Neither holds a financial year end, so ask that one field alone during the interview: *"When does your financial year end?"* — do not re-ask country or currency. Storefronts are peers here as everywhere (`../../../shared/connector-neutrality.md`): read whichever is connected.
-
-If neither a ledger nor a storefront is connected, or the record is missing a field, ask one question during the interview: *"Which country is the business in, and what currency do you invoice in?"* Financial year end defaults to the country's common convention only after the owner confirms it. The rule and the field formats are in `../../../shared/currency-and-locale.md`.
+Stel nooit voor dat de ondernemer overstapt op een pakket dat de plugin ondersteunt. Vraagt hij "welke moet ik nemen?", dan is dat een uitdrukkelijke uitnodiging: beschrijf wat elke koppeling in de categorie oplevert, in evenveel woorden per pakket, alfabetisch, en laat de keuze bij hem.
 
 ---
 
-## Owner profile — storage format
+## Keuze van het recept
 
-Write this block to the Cowork session memory directory under the heading `## Business context`. Every other skill reads this section by heading match. Do not rename the heading or change the field names.
+Draai het recept direct nadat de **eerste** koppeling werkt; wacht niet op de tweede. Zijn er bij de start van de sessie al koppelingen actief, draai dan het passende recept voor de grootste ergernis voordat je aan de vragen begint. Per categorie, welke koppeling die ook vult:
+
+1. Elk boekhoudpakket, of elke koppeling voor betalingen of kassa: `cash-flow-snapshot`
+2. Elk CRM: `lead-triage` (zet de open leads op volgorde en raad de terugbelacties van vandaag aan; er wordt niets teruggeschreven)
+3. Elke webwinkel- of kassakoppeling met bestellingen en voorraad: `inventory-planner` (een koppeling die alleen betalingen en geen voorraad heeft, hoort bij stap 1)
+4. Elke mailkoppeling: zoek naar ongelezen mails over facturen en laat de belangrijkste 3 zien
+5. Agenda: `business-pulse`
+6. Alleen het bureaublad: loop de mappenstructuur door en maak de aanbevolen indeling
+
+### Technische stappen per koppeling
+
+Dit zijn technische stappen die één koppeling nodig heeft voordat zijn recept kan draaien. Het zijn geen voorkeuren.
+
+- **HubSpot, is het portaal klaar:** tel voordat je `lead-triage` als recept draait de contacten met één aanroep `search_crm_objects` (limit 1; lees `total`). Nul betekent dat het recept een lege lijst zou rangschikken: zeg dat in één regel, bied `manage_onboarding` aan (action `SET_GOAL`) om de eigen inrichting van HubSpot te starten, en draai het recept pas als er contacten zijn, of op een geplakte leadlijst als de ondernemer dat liever heeft. `get_user_details` geeft ook een vlag `onboarded`; zie die als hint over de begeleide inrichting van HubSpot, niet als de toets, want een portaal met honderden contacten kan nog steeds `onboarded: false` geven. Dit is een technische stap voor één koppeling, geen voorkeur.
+- **Moneybird en Digibloq:** voor deze koppelingen zijn nog geen technische stappen vóór het eerste recept vastgesteld. Werkt de ondernemer met meer dan één administratie, kies dan de administratie volgens `../../../shared/tenant-scope.md` en vraag het als het niet eenduidig is.
+
+### Land, valuta en boekjaar: eerst uit het boekhoudpakket, dan uit de webwinkel
+
+Werkt de eerste boekhoudkoppeling, lees dan de gegevens van de administratie voordat het recept draait en vul de drie velden voor land en valuta in het profiel in zonder het te vragen: Xero `get_organisation_info` en `get_organisation_financial_year`; Zoho Books `get_organization` (`country_code`, `currency_code` en `fiscal_year_start_month`, een maandindex vanaf nul: het boekjaar eindigt op de laatste dag van de maand vóór die index). Voor Digibloq en Moneybird: gebruik wat de toollijst van de gekoppelde server biedt; veldnamen verschillen per pakket (`../../../shared/currency-and-locale.md`). Neem wat de koppeling geeft.
+
+Is er geen boekhoudpakket gekoppeld maar wel een webwinkel, lees dan de winkelgegevens: Shopify `get-shop-info` (land en valuta). Een webwinkel kent geen einde boekjaar, dus vraag alleen dat ene veld tijdens het gesprek: *"Wanneer eindigt je boekjaar?"* Vraag niet opnieuw naar land of valuta. Webwinkels zijn hier gelijkwaardig, net als overal (`../../../shared/connector-neutrality.md`): lees wat gekoppeld is.
+
+Is er geen boekhoudpakket en geen webwinkel gekoppeld, of mist er een veld, stel dan tijdens het gesprek één vraag: *"In welk land zit je bedrijf, en in welke valuta factureer je?"* Het einde van het boekjaar krijgt pas de gangbare waarde van het land (in Nederland meestal 31 december) nadat de ondernemer die bevestigt. De regel en de opmaak van de velden staan in `../../../shared/currency-and-locale.md`.
+
+---
+
+## Profiel van de ondernemer: opmaak om te bewaren
+
+Schrijf dit blok naar de geheugenmap van de Cowork-sessie onder de kop `## Business context`. Elke andere skill zoekt dit onderdeel op de kop. Verander de kop en de veldnamen niet: ze blijven Engels, omdat alle skills en gedeelde bestanden ze zo lezen. De waarden schrijf je in het Nederlands.
 
 ```markdown
 ## Business context
 
-- **Business:** <one-liner — industry, product/service>
-- **Size:** <number of people, including owner>
-- **Top headaches:** <headache 1> · <headache 2> · <headache 3>
-- **Connected tools:** <comma-separated list of active connectors, by product name — "Trello", never a registration name like "small-business:trello">
-- **Country:** <ISO 3166 two-letter code, e.g. GB, AU, NZ, US, CA>
-- **Currency:** <ISO 4217 code the business invoices in, e.g. GBP, AUD, USD>
-- **Financial year end:** <day and month, e.g. 30 June, 31 March, 31 December>
-- **Weekly cadence:** <trigger phrase and day, e.g. "weekly check-in every Monday">
-- **Website:** <URL, if any>
-- **Brand colors:** <primary and secondary colors, from the website or the owner's plain-words description, if any>
-- **Logo:** <logo image URL pulled from the website, if any>
-- **Output preference:** <"visual artifacts" (default), "docx", "md", "notion", "canva", or "best for skill">
-- **Notion destination:** <the parent page or database the owner named for skill output, if the preference is "notion"; asked once, the first time a skill needs it>
-- **Canva brand kit:** <the name and id of the Canva brand kit the owner chose for skill output, or "none", if the preference is "canva"; asked once, by brand-style Step 4 or the first time a skill needs it>
-- **Onboarded:** <YYYY-MM-DD>
+- **Business:** <één zin: branche, product of dienst>
+- **Size:** <aantal mensen, de ondernemer meegerekend>
+- **Top headaches:** <ergernis 1> · <ergernis 2> · <ergernis 3>
+- **Connected tools:** <lijst met actieve koppelingen, gescheiden door komma's, op productnaam: "Trello", nooit een registratienaam als "mkb:trello">
+- **Country:** <ISO 3166 tweeletterige code, bijvoorbeeld NL, BE, DE>
+- **Currency:** <ISO 4217 code waarin het bedrijf factureert, meestal EUR>
+- **Financial year end:** <dag en maand, meestal 31 december>
+- **Weekly cadence:** <startzin en dag, bijvoorbeeld "weekcheck elke maandag">
+- **Website:** <URL, als die er is>
+- **Brand colors:** <hoofd- en tweede kleur, van de website of uit de omschrijving van de ondernemer, als die er is>
+- **Logo:** <URL van het logo, van de website gehaald, als dat er is>
+- **Output preference:** <"visual artifacts" (standaard), "docx", "md", "notion", "canva" of "best for skill">
+- **Notion destination:** <de bovenliggende pagina of database die de ondernemer opgaf voor uitvoer van skills, als de voorkeur "notion" is; één keer gevraagd, de eerste keer dat een skill het nodig heeft>
+- **Canva brand kit:** <naam en id van de Canva brand kit die de ondernemer koos voor uitvoer van skills, of "none", als de voorkeur "canva" is; één keer gevraagd, door stap 4 van brand-style of de eerste keer dat een skill het nodig heeft>
+- **Onboarded:** <JJJJ-MM-DD>
 ```
 
-If a memory file already exists, append or update only the `## Business context` section. Do not touch other content.
+Bestaat er al een geheugenbestand, voeg dan alleen het onderdeel `## Business context` toe of werk het bij. Raak de rest niet aan.
 
-**Return sessions with an older profile.** If the block exists but has no Country, Currency, or Financial year end line (profiles written before these fields existed), read them from the ledger if one is connected, otherwise ask the one locale question, and update only those three fields. Do not re-interview.
+KvK-nummer, btw-identificatienummer en adres horen niet in dit blok tenzij de ondernemer ze zelf geeft; verzin ze nooit (`../../../shared/nl-fiscaal-kader.md`).
+
+**Terugkerende sessies met een ouder profiel.** Staat het blok er maar zonder regel Country, Currency of Financial year end (profielen van voordat deze velden bestonden), lees ze dan uit het boekhoudpakket als dat gekoppeld is, stel anders de ene vraag over land en valuta, en werk alleen die drie velden bij. Geen nieuw kennismakingsgesprek.

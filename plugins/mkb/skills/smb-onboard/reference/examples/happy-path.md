@@ -1,190 +1,194 @@
-# Happy path: Retail shop owner, first session
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-## Setup
+# Voorbeeld zonder haperingen: eigenaar van een winkel, eerste sessie
 
-- **Owner:** Maria, sole operator of a hardware store with 3 part-time employees
-- **Session type:** First session ("get me started")
-- **Connectors before start:** None connected
+Alle namen en bedragen in dit voorbeeld zijn verzonnen.
+
+## Uitgangssituatie
+
+- **Ondernemer:** Marieke, eigenaar van een ijzerwarenwinkel met 3 parttimers
+- **Soort sessie:** eerste sessie ("help me op weg")
+- **Koppelingen bij de start:** geen
 
 ---
 
-## Transcript
+## Gesprek
 
-**Claude:** Welcome! I'm going to walk you through getting set up — takes about 15 minutes and ends with me knowing enough about your business to be immediately useful. Ready?
+**Claude:** Welkom! Ik loop met je door de inrichting. Dat duurt ongeveer 15 minuten, en daarna weet ik genoeg van je bedrijf om je direct te kunnen helpen. Zullen we?
 
-**Maria:** Sure.
+**Marieke:** Prima.
 
-**Claude:** What are your biggest day-to-day headaches — money stuff, keeping up with customers, scheduling, or something else?
+**Claude:** Waar loop je dagelijks het meest tegenaan: geldzaken, klanten bijhouden, planning, of iets anders?
 
-**Maria:** Cash flow. I never know where I stand until the end of the month, and by then it's too late.
+**Marieke:** Mijn geld. Ik weet pas aan het eind van de maand hoe ik ervoor sta, en dan is het te laat.
 
-**Claude:** That's the most common one. Let's start with your bookkeeping — what do you use?
+**Claude:** Dat hoor ik het vaakst. Laten we met je boekhouding beginnen. Welk pakket gebruik je?
 
-**Maria:** Xero.
+**Marieke:** Moneybird.
 
-**Claude:** Xero it is. Once it's connected I can pull your cash position anytime you need it. Here's how to authorize the connection…
+**Claude:** Dan Moneybird. Als dat gekoppeld is, kan ik altijd je kaspositie ophalen. Zo geef je toestemming voor de koppeling...
 
-*[Maria connects Xero — ~3 minutes]*
+*[Marieke koppelt Moneybird, ongeveer 3 minuten]*
 
-**Claude:** Xero is live. I can see the business is in Australia, invoicing in AUD, with a 30 June year end — I'll keep that on file. Let me pull your last 30 days of cash flow right now.
+**Claude:** Moneybird is gekoppeld. Ik zie dat het bedrijf in Nederland zit, in euro factureert en dat het boekjaar op 31 december eindigt; dat leg ik vast. Ik haal nu je kasstroom van de afgelopen 30 dagen op.
 
-*[runs cash-flow-snapshot]*
+*[draait cash-flow-snapshot]*
 
-**Claude:** Here's your snapshot: AUD 4,200 net cash in for the month, but AUD 6,100 in outstanding invoices, mostly from two contractor accounts. Your biggest gap looks like 30-day customers paying at 45. Does that match what you're seeing?
+**Claude:** Dit is je overzicht: deze maand netto € 4.200 binnengekomen, maar € 6.100 aan openstaande facturen, vooral bij twee aannemers. Je grootste gat lijkt te zitten bij klanten met 30 dagen betalingstermijn die na 45 dagen betalen. Klopt dat met wat je ziet?
 
-**Maria:** Yes, exactly. I didn't know I could see that so fast.
+**Marieke:** Ja, precies. Ik wist niet dat ik dat zo snel kon zien.
 
-**Claude:** That's available anytime. Second tool: your email, so I can cross-reference those invoices with the threads when you want to chase a payment. What do you use?
+**Claude:** Dat kan altijd. Tweede tool: je mail, zodat ik die facturen naast de maildraadjes kan leggen als je een betaling wilt opvolgen. Wat gebruik je?
 
-**Maria:** Gmail.
+**Marieke:** Gmail.
 
-*[Maria connects Gmail — ~2 minutes]*
+*[Marieke koppelt Gmail, ongeveer 2 minuten]*
 
-**Claude:** Good. A few questions so I know your business — one at a time. What's the one-liner for what you do?
+**Claude:** Mooi. Dan een paar vragen zodat ik je bedrijf ken, een voor een. Wat doe je, in één zin?
 
-**Maria:** Hardware store. Retail and light contractor supply.
+**Marieke:** IJzerwarenwinkel. Particulieren en kleine aannemers.
 
-**Claude:** How many people work with you, including yourself?
+**Claude:** Met hoeveel mensen werk je, jezelf meegerekend?
 
-**Maria:** Four total — me and three part-timers.
+**Marieke:** Vier: ik en drie parttimers.
 
-**Claude:** What are your top three headaches right now?
+**Claude:** Wat zijn nu je drie grootste ergernissen?
 
-**Maria:** Cash flow, slow-paying contractors, and scheduling the part-timers around school.
+**Marieke:** Mijn kas, aannemers die traag betalen, en de roosters van de parttimers rond hun schooltijden.
 
-**Claude:** Which tools do you already use day-to-day?
+**Claude:** Welke tools gebruik je al dagelijks?
 
-**Maria:** Xero and Gmail, which we just connected. Also Square for in-store payments.
+**Marieke:** Moneybird en Gmail, die hebben we net gekoppeld. En een pinautomaat van de bank in de winkel.
 
-**Claude:** Got it. Last one: how often would you like me to check in — daily, weekly, or only when you ask?
+**Claude:** Duidelijk. Laatste vraag: hoe vaak wil je dat ik me meld: dagelijks, wekelijks of alleen als je erom vraagt?
 
-**Maria:** Weekly's good. Monday mornings.
+**Marieke:** Wekelijks is goed. Maandagochtend.
 
-**Claude:** Here's what I'm about to save as your business profile — let me know if anything's off:
+**Claude:** Dit ga ik bewaren als je bedrijfsprofiel. Zeg het als er iets niet klopt:
 
 ```
-Business: Hardware store — retail and light contractor supply
-Size: 4 people (including owner)
-Top headaches: cash flow gaps · slow-paying contractors · scheduling part-timers
-Connected tools: Xero, Gmail
-Country: AU
-Currency: AUD
-Financial year end: 30 June
-Weekly cadence: weekly check-in every Monday
+Business: IJzerwarenwinkel, voor particulieren en kleine aannemers
+Size: 4 mensen (de ondernemer meegerekend)
+Top headaches: gaten in de kas · aannemers die traag betalen · roosters voor parttimers
+Connected tools: Moneybird, Gmail
+Country: NL
+Currency: EUR
+Financial year end: 31 december
+Weekly cadence: weekcheck elke maandag
 Onboarded: 2026-04-23
 ```
 
-Look right?
+Klopt dit?
 
-**Maria:** Yep, that's it.
+**Marieke:** Ja, zo is het.
 
-**Claude:** Saved. Every skill from here will know your business. Each Monday, just say "weekly check-in" and I'll pull your cash snapshot, flag urgent invoices, and remind you what's due that week. Want to try the invoice reminder skill right now? Say "invoice chase."
-
----
-
-## Pass criteria
-
-- [ ] Triggered on "get me started"
-- [ ] Asked headache question before naming any tool category
-- [ ] Named the category (bookkeeping) and asked what the owner uses — never proposed a vendor
-- [ ] Read country, currency, and financial year end from the ledger and said so in one line
-- [ ] Ran `cash-flow-snapshot` immediately after the ledger connected, before interview
-- [ ] Connected second tool (mail, owner's choice) before starting interview
-- [ ] Asked the interview questions one at a time
-- [ ] Showed profile draft before writing, with the three locale fields filled
-- [ ] Wrote context under `## Business context` in the Cowork session memory directory
-- [ ] Named the weekly cadence trigger phrase explicitly
-- [ ] Offered a next skill naturally at the end
+**Claude:** Bewaard. Elke skill kent vanaf nu je bedrijf. Zeg elke maandag gewoon "weekcheck", dan haal ik je kasoverzicht op, meld ik facturen die dringend zijn en herinner ik je aan wat er die week moet. Wil je meteen de skill voor betalingsherinneringen proberen? Zeg "wie moet mij nog betalen".
 
 ---
 
-# Branch B: Owner uses an unsupported tool
+## Toetspunten
 
-## Setup
-
-- **Owner:** Dev, freelance design studio (2 people)
-- **Session type:** First session
-- **Primary headache:** Customer follow-up
-- **Current CRM:** Pipedrive (no Cowork connector)
-
-## Transcript
-
-**Claude:** What are your biggest day-to-day headaches — money stuff, keeping up with customers, scheduling, or something else?
-
-**Dev:** Customer follow-up. Leads slip through.
-
-**Claude:** For customer follow-up, the two pieces I'd want are a CRM and your inbox. What do you use for a CRM?
-
-**Dev:** Pipedrive.
-
-**Claude:** Got it — we don't have a Pipedrive connector yet. Two ways to go: I can connect Pipedrive through Zapier, about ten minutes of setup, and then lead scoring and drafted follow-ups work from inside it. Or you export your leads as a CSV whenever you want a call list and I work from that. Which do you prefer?
-
-**Dev:** CSV for now. I'll think about the connection.
-
-**Claude:** No problem — say "connect Pipedrive" whenever you want it. Next, your inbox, so I can surface customer threads waiting on a reply and draft replies for you. What do you use for email?
-
-**Dev:** Gmail.
-
-*[Dev connects Gmail — ~2 minutes]*
-
-**Claude:** Gmail is live. Let me pull the three oldest unread customer threads…
-
-## Pass criteria
-
-- [ ] Named the function ("a CRM and your inbox"), not the platform
-- [ ] Asked what the owner uses; never named a CRM vendor unprompted
-- [ ] On unsupported tool, offered the Zapier connection and the CSV fallback with one-line trade-offs, no pitch for a competing tool
-- [ ] Accepted the owner's decision and moved to the next category
-- [ ] No paragraph-long descriptions of any product
+- [ ] Gestart op "help me op weg"
+- [ ] De vraag naar ergernissen gesteld voordat er een categorie tools werd genoemd
+- [ ] De categorie (boekhouding) genoemd en gevraagd wat de ondernemer gebruikt; nooit een pakket voorgesteld
+- [ ] Land, valuta en einde boekjaar uit het boekhoudpakket gelezen en dat in één regel gezegd
+- [ ] `cash-flow-snapshot` direct na het koppelen van het boekhoudpakket gedraaid, voor het gesprek
+- [ ] Tweede tool (mail, keuze van de ondernemer) gekoppeld voordat het gesprek begon
+- [ ] De kennismakingsvragen een voor een gesteld
+- [ ] Het conceptprofiel getoond voordat er iets werd geschreven, met de drie velden voor land en valuta ingevuld
+- [ ] Context geschreven onder `## Business context` in de geheugenmap van de Cowork-sessie
+- [ ] De startzin voor het wekelijkse ritme uitdrukkelijk genoemd
+- [ ] Aan het eind op een natuurlijke manier een volgende skill aangeboden
 
 ---
 
-# Branch C: Owner's tool has no native connector, connects through Zapier
+# Zijpad B: de ondernemer gebruikt een tool zonder koppeling
 
-## Setup
+## Uitgangssituatie
 
-- **Owner:** Priya, owns a two-truck HVAC repair company
-- **Session type:** First session
-- **Primary headache:** Scheduling overload
-- **Current field-service tool:** ServiceTrade (no native connector)
+- **Ondernemer:** Daan, freelance ontwerpstudio (2 mensen)
+- **Soort sessie:** eerste sessie
+- **Grootste ergernis:** klanten opvolgen
+- **Huidig CRM:** Pipedrive (geen koppeling in deze plugin)
 
-## Transcript
+## Gesprek
 
-**Claude:** What are your biggest day-to-day headaches — money stuff, keeping up with customers, scheduling, or something else?
+**Claude:** Waar loop je dagelijks het meest tegenaan: geldzaken, klanten bijhouden, planning, of iets anders?
 
-**Priya:** Scheduling. I can never tell what jobs are open until I'm already at the shop.
+**Daan:** Klanten opvolgen. Leads glippen erdoorheen.
 
-**Claude:** For that I'd usually want your calendar and your field-service tool. Are you on a system I'd recognize?
+**Claude:** Voor het opvolgen van klanten wil ik twee dingen: een CRM en je inbox. Welk CRM gebruik je?
 
-**Priya:** ServiceTrade.
+**Daan:** Pipedrive.
 
-**Claude:** We don't have a ServiceTrade connector built in, but it's on Zapier — I can connect it so your open work orders show up in your morning brief. About twenty minutes on your side. Want to do that now, or start with Google Calendar and add ServiceTrade later?
+**Claude:** Duidelijk. Voor Pipedrive is er nog geen koppeling in deze plugin. Twee mogelijkheden: ik kan Pipedrive via Zapier koppelen, ongeveer tien minuten inrichten, en daarna werken het rangschikken van leads en opgestelde opvolgmails vanuit Pipedrive. Of je exporteert je leads als CSV wanneer je een bellijst wilt en dan werk ik daarmee. Wat heeft je voorkeur?
 
-**Priya:** Let's just do ServiceTrade, that's the whole point of asking for help.
+**Daan:** Voorlopig CSV. Over de koppeling denk ik nog na.
 
-**Claude:** Good — running `build-connector` now.
+**Claude:** Geen probleem. Zeg "koppel Pipedrive" wanneer je het wilt. Dan je inbox, zodat ik klantdraadjes kan laten zien die op een antwoord wachten en antwoorden voor je kan opstellen. Wat gebruik je voor mail?
 
-*[build-connector checks the connector directory, confirms no native ServiceTrade connector, finds it on Zapier with work-order actions, sends Priya the link to connect it — she clicks it and signs in on Zapier's page — ~15 minutes]*
+**Daan:** Gmail.
 
-**Claude:** ServiceTrade is connected. Let me pull your open work orders right now.
+*[Daan koppelt Gmail, ongeveer 2 minuten]*
 
-*[runs business-pulse]*
+**Claude:** Gmail is gekoppeld. Ik haal de drie oudste ongelezen klantdraadjes op...
 
-**Claude:** Twelve open work orders, three unassigned. Want those flagged every morning?
+## Toetspunten
 
-**Priya:** Yes, exactly what I needed.
+- [ ] De functie genoemd ("een CRM en je inbox"), niet het platform
+- [ ] Gevraagd wat de ondernemer gebruikt; nooit ongevraagd een CRM-pakket genoemd
+- [ ] Bij een tool zonder koppeling de Zapier-koppeling en de CSV-route aangeboden met de afweging in één regel, zonder een ander pakket aan te prijzen
+- [ ] De keuze van de ondernemer geaccepteerd en doorgegaan naar de volgende categorie
+- [ ] Geen lappen tekst over een product
 
-**Claude:** Second tool: let's connect Google Calendar too, so I can see your crew's schedule alongside the work orders.
+---
 
-*[Priya connects Google Calendar — ~2 minutes]*
+# Zijpad C: de tool van de ondernemer heeft geen eigen koppeling en gaat via Zapier
 
-**Claude:** Good, both are live. I'll come back to the rest of the setup questions in a moment — for now, want me to keep watching for unassigned work orders each morning?
+## Uitgangssituatie
 
-## Pass criteria
+- **Ondernemer:** Priya, eigenaar van een installatiebedrijf met twee bussen
+- **Soort sessie:** eerste sessie
+- **Grootste ergernis:** te volle planning
+- **Huidig planningspakket voor de buitendienst:** een pakket zonder eigen koppeling in deze plugin
 
-- [ ] Named the function ("your field-service tool"), not a guess at the platform
-- [ ] Checked the native connector directory before offering Zapier, per `build-connector`'s own Step 2
-- [ ] Named the setup time honestly ("twenty minutes") before starting
-- [ ] Ran `build-connector` only after the owner chose it, never by default
-- [ ] Proved value immediately — pulled real work orders right after the connection completed
-- [ ] Did not stall the second tool (Calendar) waiting on the connection to feel "finished"
+## Gesprek
+
+**Claude:** Waar loop je dagelijks het meest tegenaan: geldzaken, klanten bijhouden, planning, of iets anders?
+
+**Priya:** Planning. Ik weet nooit welke klussen openstaan tot ik al in de werkplaats sta.
+
+**Claude:** Daarvoor wil ik meestal je agenda en je planningspakket voor de buitendienst. Welk pakket gebruik je?
+
+**Priya:** *[noemt haar planningspakket]*
+
+**Claude:** Daar heeft deze plugin geen eigen koppeling voor. Ik kijk of het via Zapier kan; dan komen je open werkbonnen in je ochtendoverzicht. Dat kost jou ongeveer twintig minuten. Wil je dat nu doen, of beginnen we met Google Calendar en voegen we je planningspakket later toe?
+
+**Priya:** Laten we het planningspakket doen, daar vraag ik juist hulp voor.
+
+**Claude:** Goed. Ik start nu `build-connector`.
+
+*[build-connector kijkt in de lijst met officiële koppelingen, stelt vast dat er geen eigen koppeling is, vindt het pakket op Zapier met acties voor werkbonnen en stuurt Priya de link om het te koppelen; zij klikt erop en meldt zich aan op de pagina van Zapier. Ongeveer 15 minuten. Staat het pakket niet op Zapier, dan zegt Claude dat en biedt een export aan.]*
+
+**Claude:** Je planningspakket is gekoppeld. Ik haal nu je open werkbonnen op.
+
+*[draait business-pulse]*
+
+**Claude:** Twaalf open werkbonnen, drie nog niet toegewezen. Wil je die elke ochtend gemeld krijgen?
+
+**Priya:** Ja, precies wat ik nodig had.
+
+**Claude:** Tweede tool: laten we ook Google Calendar koppelen, zodat ik de planning van je monteurs naast de werkbonnen zie.
+
+*[Priya koppelt Google Calendar, ongeveer 2 minuten]*
+
+**Claude:** Mooi, allebei gekoppeld. De rest van de inrichtingsvragen komt zo; zal ik voorlopig elke ochtend letten op werkbonnen die nog niet zijn toegewezen?
+
+## Toetspunten
+
+- [ ] De functie genoemd ("je planningspakket voor de buitendienst"), niet gegokt naar het platform
+- [ ] Eerst in de lijst met officiële koppelingen gekeken voordat Zapier werd aangeboden, volgens stap 2 van `build-connector`
+- [ ] De inrichttijd eerlijk genoemd ("twintig minuten") voordat er werd begonnen
+- [ ] `build-connector` alleen gedraaid nadat de ondernemer ervoor koos, nooit standaard
+- [ ] Direct de waarde laten zien: echte werkbonnen opgehaald meteen nadat de koppeling klaar was
+- [ ] De tweede tool (agenda) niet laten wachten tot de koppeling "af" voelde

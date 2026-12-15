@@ -1,173 +1,148 @@
-# Data Sources
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Exact mapping from each pulse section to the MCP tool that produces it. **Dispatch all calls in a single parallel batch** — do not pull serially.
+# Gegevensbronnen
 
-## Cash & Finance (the ledger)
+Welke tool van welke koppeling elk onderdeel van de pols voedt. **Doe alle aanroepen in één parallelle ronde**; haal niet een voor een op.
 
-Whichever ledger is connected feeds this section — MYOB, NetSuite, QuickBooks, Xero, or Zoho Books, as peers (`../../../shared/connector-neutrality.md`). The QuickBooks table is first only because it is the longest; the Xero, NetSuite, MYOB, and Zoho Books tables below map the same metrics. Amounts carry the business's currency code (`../../../shared/currency-and-locale.md`); thresholds are in that currency.
+## Geld en financiën (het boekhoudpakket)
 
-### QuickBooks
+Het boekhoudpakket dat gekoppeld is, voedt dit onderdeel: Digibloq, Moneybird, Xero of Zoho Books, gelijkwaardig (`../../../shared/connector-neutrality.md`). e-Boekhouden en Exact Online doen mee als ze via `build-connector` gekoppeld zijn of als de ondernemer een export aanlevert. De tabellen hieronder geven per pakket dezelfde kerncijfers. Bedragen staan in de valuta van het bedrijf (`../../../shared/currency-and-locale.md`); de grenzen gelden in die valuta.
 
-| Metric | Tool | Notes |
+Voor elk pakket gelden de valkuilen uit `../../../shared/boekhoudpakket-valkuilen.md`: lees kosten, marge en ouderdomsbakken uit de regels, nooit uit een samenvattend totaal.
+
+**Omgaan met de toestand van het pakket**: geeft de aanroep voor het banksaldo een fout, een leeg antwoord of "niet gekoppeld", zet dan het hele onderdeel Geld op "n.v.t.: boekhoudpakket niet beschikbaar" (met de naam van het pakket) en ga door. Niet opnieuw proberen.
+
+### Digibloq
+
+De Digibloq-koppeling is in de eerste versie alleen-lezen: klanten, facturen, openstaande posten, het btw-concept en bankmutaties. Gebruik de tools die de toollijst van de gekoppelde server geeft; de tool- en veldnamen staan hier bewust niet, omdat ze nog niet zijn nagemeten.
+
+| Kerncijfer | Bron | Opmerkingen |
 |---|---|---|
-| Cash / bank balance | `cash_flow_quickbooks_account` | Current balance; show delta vs. prior week if available |
-| MTD revenue | `profit_loss_quickbooks_account` | Current month vs. prior month. Read income and expenses from the report rows or `monthlyBreakdown`; the response's top-level `totalExpenses`, `grossProfit`, and `grossProfitMargin` report 0 / 100% against real rows (a defect in the response shape), so never read them |
-| Outstanding receivables | QuickBooks invoice list | Filter to open/unpaid |
-| AR aging | QuickBooks invoice list | Group by days since due: 0–30, 31–60, 61+ |
-| Overdue invoices | QuickBooks invoice list | Filter to due_date > 30 days past; name customer + amount + days overdue |
+| Banksaldo | bankmutaties | Saldo per vandaag; verschil met vorige week als de mutaties dat toelaten |
+| Omzet deze maand | facturen in de periode | Gefactureerde omzet, tenzij de koppeling een resultatenrekening geeft; zeg welke |
+| Openstaande debiteuren | openstaande posten | Alleen open en onbetaald |
+| Ouderdomsanalyse, te late facturen | openstaande posten | Groepeer zelf op dagen na de vervaldatum: 0-30, 31-60, 61 en meer; noem klant, bedrag en dagen te laat |
 
-**Ledger state handling**: if the ledger's cash read returns an error, empty response, or "not connected" state, mark the entire Cash section as "n/a — ledger unavailable" (naming which) and continue. Do not retry.
+### Moneybird
+
+Gebruik de tools die de Moneybird-koppeling in de toollijst geeft. Voor Moneybird zijn nog geen valkuilen in aanroepvorm vastgesteld (`../../../shared/connector-call-shapes.md`); controleer veldnamen in het eerste antwoord in plaats van ze aan te nemen. Werkt de ondernemer met meer administraties, kies dan de administratie volgens `../../../shared/tenant-scope.md`.
+
+| Kerncijfer | Bron | Opmerkingen |
+|---|---|---|
+| Banksaldo | financiële rekeningen en mutaties | Saldo per vandaag; verschil met vorige week als beschikbaar |
+| Omzet deze maand | verkoopfacturen in de periode, of een rapport als de koppeling dat geeft | Deze maand tegenover vorige maand; zeg welke bron |
+| Openstaande debiteuren | verkoopfacturen met status open of te laat | Openstaand bedrag optellen |
+| Ouderdomsanalyse, te late facturen | verkoopfacturen met vervaldatum in het verleden | Zelf in bakken verdelen; noem klant, bedrag en dagen te laat |
 
 ### Xero
 
-| Metric | Tool | Notes |
+| Kerncijfer | Tool | Opmerkingen |
 |---|---|---|
-| Cash / bank balance | `get_cash_position` | Same role as the QuickBooks cash read |
-| MTD revenue, P&L trend | `get_profit_and_loss` | Current month vs. prior |
-| Receivables, AR aging, overdue | `get_aged_receivables` | Name customer + amount + days overdue. (`get_contacts_and_receivables` is deprecated in the Xero server; do not call it) |
-
-### NetSuite
-
-| Metric | Tool | Notes |
-|---|---|---|
-| Cash, receivables, P&L | `ns_runReport` / `ns_runCustomSuiteQL` | Same metrics, same section |
-
-### MYOB
-
-| Metric | Tool | Notes |
-|---|---|---|
-| MTD revenue, P&L trend | `myob_get_profit_loss` | Resolve the financial year first with `myob_get_financial_year_dates` |
-| Receivables, overdue | `myob_get_outstanding_customer_balances` | No cash balance exists in MYOB; leave the cash line as "not available from MYOB" |
+| Banksaldo | `get_cash_position` | Saldo per vandaag |
+| Omzet deze maand, trend resultatenrekening | `get_profit_and_loss` | Deze maand tegenover vorige |
+| Debiteuren, ouderdomsanalyse, te laat | `get_aged_receivables` | Noem klant, bedrag en dagen te laat. (`get_contacts_and_receivables` is in de Xero-server verouderd; roep die niet aan) |
 
 ### Zoho Books
 
-Every call takes `organization_id` from `list_organizations`.
+Elke aanroep neemt `organization_id` uit `list_organizations`.
 
-| Metric | Tool | Notes |
+| Kerncijfer | Tool | Opmerkingen |
 |---|---|---|
-| Cash / bank balance | `list_bank_accounts` with `filter_by=Status.Active` | Sum `current_balance` across bank and cash accounts (`bcy_balance` is the same figure in base currency). No history endpoint, so the WoW delta needs the prior pulse's stored figure or is omitted |
-| MTD revenue | `list_invoices` with `date_start`/`date_end` for the month and `response_option=3` | Returns the count and the summed `total`; invoiced revenue, not a P&L — say so. Zoho Books exposes no P&L report endpoint |
-| Outstanding receivables | `list_invoices` with `status=unpaid` and `response_option=3` | Summed `balance` |
-| AR aging, overdue invoices | `list_invoices` with `status=overdue`, sorted by `due_date` | Each carries `due_days` ("Overdue by 323 days"), `customer_name`, `balance`, `email`; bucket by due date yourself |
+| Banksaldo | `list_bank_accounts` met `filter_by=Status.Active` | Tel `current_balance` op over bank- en kasrekeningen (`bcy_balance` is hetzelfde getal in de basisvaluta). Er is geen historie, dus het verschil met vorige week komt uit de opgeslagen waarde van de vorige pols of vervalt |
+| Omzet deze maand | `list_invoices` met `date_start`/`date_end` voor de maand en `response_option=3` | Geeft het aantal en het opgetelde `total`; gefactureerde omzet, geen resultatenrekening, en dat zeg je. Zoho Books heeft geen rapport voor winst en verlies in de koppeling |
+| Openstaande debiteuren | `list_invoices` met `status=unpaid` en `response_option=3` | Opgeteld `balance` |
+| Ouderdomsanalyse, te late facturen | `list_invoices` met `status=overdue`, gesorteerd op `due_date` | Elk record heeft `due_days` ("Overdue by 323 days"), `customer_name`, `balance`, `email`; verdeel zelf in bakken op vervaldatum |
 
-Zoho Desk is a separate connector and a separate organisation ID; it feeds the support section below, not this one.
+Zoho Desk is een aparte koppeling met een eigen organisatie-ID; die voedt het onderdeel klantenservice hieronder, niet dit.
 
-## Revenue & Sales (PayPal / Square / Stripe)
+## Omzet en verkoop (PayPal, Stripe)
 
-| Metric | Tool | Notes |
+| Kerncijfer | Tool | Opmerkingen |
 |---|---|---|
-| 7-day settlement total | PayPal transactions | Sum completed settlements in window |
-| Sales trend | PayPal transactions | This 7 days vs. prior 7 days; compute delta |
-| Failed / pending transactions | PayPal transactions | Flag any > 200 (business currency; `thresholds.md`) |
-| Square settlements | Square (if connected) | Same as PayPal — sum + trend |
-| Stripe revenue | Stripe `list_invoices` (if connected) | Paid invoices in window |
-| Stripe failed payments | Stripe API read — charges/payment intents (if connected) | Failed charges in window; flag any > 200 (business currency) |
-| Stripe disputes | Stripe API read — disputes (if connected) | Any dispute opened in window goes to the watch list, named |
+| Ontvangsten afgelopen 7 dagen | PayPal-transacties | Tel afgeronde ontvangsten in de periode op |
+| Verkooptrend | PayPal-transacties | Deze 7 dagen tegenover de 7 dagen daarvoor; bereken het verschil |
+| Mislukte of lopende betalingen | PayPal-transacties | Meld alles boven 200 (valuta van het bedrijf; `thresholds.md`) |
+| Omzet Stripe | Stripe `list_invoices` (als gekoppeld) | Betaalde facturen in de periode |
+| Mislukte betalingen Stripe | Stripe API lezen: charges of payment intents (als gekoppeld) | Mislukte betalingen in de periode; meld alles boven 200 (valuta van het bedrijf) |
+| Geschillen Stripe | Stripe API lezen: disputes (als gekoppeld) | Elk geschil dat in de periode is geopend, gaat met naam naar de aandachtslijst |
 
-Use whichever payment connectors are available. If both PayPal and Square are connected, report combined and per-source.
+Gebruik de betaalkoppelingen die er zijn. Zijn PayPal en Stripe allebei gekoppeld, geef dan het totaal en per bron. Mollie en bankmutaties van de eigen bank komen alleen binnen via `build-connector` of een export.
 
-## Pipeline (HubSpot)
+## Pijplijn (HubSpot)
 
-| Metric | Tool | Notes |
+| Kerncijfer | Tool | Opmerkingen |
 |---|---|---|
-| Pipeline by stage | `search_crm_objects` type=deals (`get_crm_objects` needs explicit IDs; see `../../../shared/connector-call-shapes.md`) | Group by deal stage; sum amount |
-| Deals closed this week | `search_crm_objects` | Filter closedate in window, stage = closed-won |
-| Deals gone cold | `search_crm_objects` | Filter `notes_last_updated` > 7 days ago, open stage. That is HubSpot's "Last Activity Date" on deals — there is no `hs_last_activity_date` or `hs_lastactivitydate` property |
-| New leads this week | `search_crm_objects` | Filter createdate in window |
-| Stalled/slipped deals | `search_crm_objects` | Open deals where closedate < today |
+| Pijplijn per fase | `search_crm_objects` met type=deals (`get_crm_objects` vraagt expliciete ID's; zie `../../../shared/connector-call-shapes.md`) | Groepeer per dealfase; tel het bedrag op |
+| Deals gewonnen deze week | `search_crm_objects` | Filter closedate in de periode, fase = closed-won |
+| Stilgevallen deals | `search_crm_objects` | Filter `notes_last_updated` langer dan 7 dagen geleden, open fase. Dat is in HubSpot de "Last Activity Date" van een deal; een eigenschap `hs_last_activity_date` of `hs_lastactivitydate` bestaat niet |
+| Nieuwe leads deze week | `search_crm_objects` | Filter createdate in de periode |
+| Vastgelopen of verschoven deals | `search_crm_objects` | Open deals met closedate voor vandaag |
 
-## Commitments (Google Calendar)
+## Afspraken (Google Calendar)
 
-| Metric | Tool | Notes |
+| Kerncijfer | Tool | Opmerkingen |
 |---|---|---|
-| This week's key items | `list_events` | Filter to current week; surface meetings with customers, deadlines, important holds |
-| Next 7 days | `list_events` | Forward-looking view; highlight anything with external parties |
+| Belangrijkste punten deze week | `list_events` | Filter op de huidige week (maandag tot en met zondag); toon afspraken met klanten, deadlines, belangrijke blokken |
+| Komende 7 dagen | `list_events` | Vooruitkijkend; licht alles met externe partijen uit |
 
-## Watch List (Gmail or Microsoft 365)
+## Aandachtslijst (Gmail)
 
-| Metric | Tool | Notes |
+| Kerncijfer | Tool | Opmerkingen |
 |---|---|---|
-| Urgent threads | `search_threads` | Query: `is:important OR is:starred` in last 7 days |
-| Customer escalations | `search_threads` | Query: terms like "escalation," "complaint," "cancel," "refund," "urgent" in last 7 days |
-| Time-sensitive requests | `search_threads` | Query: `is:unread` + keywords like "deadline," "ASAP," "today" |
+| Dringende draadjes | `search_threads` | Zoekopdracht: `is:important OR is:starred` in de afgelopen 7 dagen |
+| Escalaties van klanten | `search_threads` | Zoekopdracht: woorden als "klacht", "escalatie", "opzeggen", "terugbetaling", "dringend" (en "complaint", "cancel", "refund", "urgent" als klanten in het Engels mailen) in de afgelopen 7 dagen |
+| Verzoeken met een deadline | `search_threads` | Zoekopdracht: `is:unread` plus woorden als "deadline", "z.s.m.", "vandaag", "ASAP" |
 
-**Gmail fallback**: if the Gmail call errors (auth flaky), skip Watch List silently and add "Gmail unavailable" to the appendix. Do not surface the error in the pulse body.
+Zie ook `../../../shared/gmail-inbox-traps.md`.
 
-## Internal Signals (Slack / Teams)
+**Terugval Gmail**: geeft de Gmail-aanroep een fout (aanmelding hapert), sla de Aandachtslijst dan stil over en zet "Gmail niet beschikbaar" in de bijlage. Toon de fout niet in de pols zelf.
 
-| Metric | Tool | Notes |
+## Interne signalen (Slack)
+
+| Kerncijfer | Tool | Opmerkingen |
 |---|---|---|
-| Urgent threads | Slack search (if connected) | Threads with @mentions or urgency signals in owner-relevant channels |
-| Action items | Slack search | Messages directed at the owner or tagged for follow-up |
+| Dringende draadjes | Slack zoeken (als gekoppeld) | Draadjes met @vermeldingen of tekenen van urgentie in kanalen die voor de ondernemer van belang zijn |
+| Actiepunten | Slack zoeken | Berichten die aan de ondernemer gericht zijn of gemarkeerd zijn om op te volgen |
 
-Every section below this point follows the same rule: include only if the connector is available; omit the section entirely if not.
+Elk onderdeel hieronder volgt dezelfde regel: alleen opnemen als de koppeling beschikbaar is; anders het hele onderdeel weglaten.
 
-## Commerce (Shopify, if connected)
+## Webwinkel (Shopify, als gekoppeld)
 
-| Metric | Tool | Notes |
+| Kerncijfer | Tool | Opmerkingen |
 |---|---|---|
-| Orders, revenue, sales trend | `list-orders`, `run-analytics-query` | This 7 days vs. prior 7 |
-| Fulfillment issues | `list-orders` filtered to unfulfilled past promise | Named orders to the watch list |
+| Bestellingen, omzet, verkooptrend | `list-orders`, `run-analytics-query` | Deze 7 dagen tegenover de 7 daarvoor |
+| Problemen met verzenden | `list-orders` gefilterd op niet verzonden na de beloofde termijn | Bestellingen met naam naar de aandachtslijst |
 
-## Fulfillment (Square, if connected)
+## Handtekeningen (DocuSign, als gekoppeld)
 
-| Metric | Tool | Notes |
+| Kerncijfer | Tool | Opmerkingen |
 |---|---|---|
-| Fulfillment issues | Square orders API via `make_api_request` | Same watch-list treatment as Shopify |
+| Niet ondertekende documenten | `getEnvelopes` gefilterd op status verzonden | Meld alles wat langer dan 3 dagen niet is ondertekend, met naam |
 
-## Payroll (Gusto, if connected)
+## Klantenservice (Zoho Desk, als gekoppeld)
 
-| Metric | Tool | Notes |
+| Kerncijfer | Tool | Opmerkingen |
 |---|---|---|
-| Next payroll run | `list_payrolls` / `list_pay_periods` | Date and expected amount — the week's biggest cash commitment |
+| Open tickets, escalaties | `getTickets` (`status`, `priority`, `sortBy=recentThread`) / `getTicketsMetrics` | Tel de open tickets; meld alles wat langer dan 48 uur niet is opgelost en alles met prioriteit High, met naam. `getTickets` weigert een parameter `include`; vraag extra velden op met `fields` |
 
-## Ads (TikTok Ads, if connected)
+## Zonder eigen koppeling
 
-| Metric | Tool | Notes |
+Salarisadministratie (Loket, Nmbrs of de accountant), Mollie, de eigen bank en Microsoft 365 hebben in deze plugin geen koppeling. Zijn ze via `build-connector` gekoppeld, dan leveren ze hun deel aan het passende onderdeel (de volgende loonrun als grootste uitgave van de week, ontvangsten, mail). Anders laat je ze weg; noem ze niet als ontbrekend.
+
+## Risicoscan
+
+Draai deze naast het ophalen van de kerncijfers; wacht niet tot die klaar zijn.
+
+| Risico | Bron | Wanneer melden |
 |---|---|---|
-| Ad spend, results, cost per result | TikTok reporting (`report_integrated_get`) | Last 7 days vs. prior 7; sits beside the sales trend |
+| Te late debiteuren | Facturen of ouderdomsanalyse uit het boekhoudpakket | Vervaldatum meer dan 30 dagen geleden, onbetaald |
+| Stilgevallen deals | HubSpot | Open deal, 7 dagen of langer geen activiteit |
+| Verschoven deals | HubSpot | Open deal, sluitdatum in het verleden |
+| Dringende maildraadjes | Gmail | `is:important` of woorden die op een escalatie wijzen |
+| Mislukte betalingen | PayPal, Stripe | Mislukt of lopend boven 200 (valuta van het bedrijf) |
+| Nieuw geschil | Stripe, PayPal | Elk geschil dat in de periode is geopend, staat altijd op de aandachtslijst |
+| Document wacht op handtekening | DocuSign | Verzonden document langer dan 3 dagen niet ondertekend |
 
-## Card spend (Ramp / Expensify, if connected)
+## Parallel werken
 
-| Metric | Tool | Notes |
-|---|---|---|
-| Week's card spend | Ramp `ramp_get_transactions` | Sum for window; call out any single transaction > 500 (business currency) |
-| Account balance | Ramp `ramp_get_ramp_business_account_balance` | Read-only |
-| Card spend + missing receipts | Expensify `Search` | Read-only; count expenses without receipts |
-
-## Signatures (DocuSign, if connected)
-
-| Metric | Tool | Notes |
-|---|---|---|
-| Unsigned envelopes | `getEnvelopes` filtered to sent status | Flag any sitting unsigned > 3 days, named |
-
-## Internal signals (RingEx Chat, if connected)
-
-| Metric | Tool | Notes |
-|---|---|---|
-| Urgent team-chat posts | `read_team_chat` | Same role as Slack: escalation keywords, threads needing the owner. Chat only — no call data exists here |
-
-## Customer Support (Zoho Desk, if connected)
-
-| Metric | Tool | Notes |
-|---|---|---|
-| Open tickets, escalations | `getTickets` (`status`, `priority`, `sortBy=recentThread`) / `getTicketsMetrics` | Count open; flag any > 48h unresolved and any priority High, named. `getTickets` rejects an `include` parameter — request extra fields with `fields` |
-
-## Risks scan
-
-Run these alongside the metric pulls — don't wait for metrics to finish first.
-
-| Risk | Source | Trigger condition |
-|---|---|---|
-| Overdue AR | Ledger invoices / aged receivables | due_date > 30 days past, unpaid |
-| Stalled deals | HubSpot | Open deal, no activity 7+ days |
-| Slipped deals | HubSpot | Open deal, closedate in past |
-| Urgent mail threads | Gmail or Microsoft 365 | `is:important` or escalation keywords |
-| Failed payments | PayPal / Square / Stripe | Failed or pending > 200 (business currency) |
-| New dispute | Stripe / PayPal | Any dispute opened in window — always a watch-list item |
-| Stale unsigned envelope | DocuSign | Sent envelope unsigned > 3 days |
-| Missing receipts piling up | Expensify | 5+ expenses without receipts in window |
-
-## Parallelization
-
-All of the above should fire in a single tool-call batch. A complete pulse is typically 8–15 parallel calls. If one errors, the rest proceed normally and the failed source appears in "Sources unavailable" at the bottom of the pulse.
+Alles hierboven gaat in één ronde toolaanroepen. Een volledige pols is meestal 8 tot 15 parallelle aanroepen. Geeft er een een fout, dan gaan de andere gewoon door en staat de mislukte bron onderaan de pols onder "Niet beschikbare bronnen".

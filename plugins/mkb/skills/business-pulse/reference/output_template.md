@@ -1,109 +1,113 @@
-# Output Template
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-This is the exact structure every pulse must follow. Do not reorder sections. Omit a section only if its connector returned no data — never leave an empty header.
+# Uitvoersjabloon
 
-Variables in `{{double braces}}` are placeholders — replace with computed values. Arrow convention: ▲ up, ▼ down, ▬ flat (<1% change). Always show the delta value after the arrow.
+Dit is de vaste opbouw van elke pols. Verander de volgorde van de onderdelen niet. Laat een onderdeel alleen weg als de koppeling ervan geen gegevens gaf; laat nooit een lege kop staan.
 
-`{{CCY}}` is the business's ISO currency code from the `## Business context` block (`../../../shared/currency-and-locale.md`) — `AUD`, `GBP`, `USD`. Never emit a bare `$`.
+Variabelen tussen `{{dubbele accolades}}` zijn plaatshouders; vervang ze door berekende waarden. Pijlen: ▲ omhoog, ▼ omlaag, ▬ gelijk (minder dan 1% verschil). Zet altijd het verschil achter de pijl.
+
+`{{€}}` staat voor de valuta van het bedrijf uit het blok `## Business context` (`../../../shared/currency-and-locale.md`). Bij `EUR` is dat het euroteken met een spatie: `€ 1.234`. Factureert het bedrijf in een andere valuta, gebruik dan de ISO-code (`USD 1.234`, `GBP 1.234`).
 
 ---
 
 ```markdown
-# Business Pulse — {{Day, Month Date, Year}}
+# Bedrijfspols: {{dag dd maand jjjj, bijvoorbeeld maandag 14 december 2026}}
 
-**Overall: {{🟢|🟡|🔴}} {{one-line status, e.g. "Cash healthy, one overdue invoice needs attention."}}}**
+**Totaal: {{🟢|🟡|🔴}} {{statusregel, bijvoorbeeld "Genoeg geld op de bank, één factuur te laat vraagt aandacht."}}**
 
-## TL;DR
+## Samenvatting
 
-- {{Most important number-backed fact, e.g. "Cash balance USD 84k, down USD 6k WoW — two large vendor payments cleared."}}
-- {{Second most important, e.g. "USD 3,400 from Acme Corp is 47 days overdue — no response since Mar 12."}}
-- {{Third, e.g. "Pipeline USD 128k weighted; two deals gone cold this week."}}
-
----
-
-## 💰 Cash & Finance — {{🟢|🟡|🔴}}
-
-- **Cash balance**: {{CCY}} {{BALANCE}} ({{▲|▼|▬}} {{CCY}} {{DELTA}} WoW)
-- **MTD revenue**: {{CCY}} {{MTD}} vs. {{CCY}} {{PRIOR_MTD}} last month ({{▲|▼|▬}} {{PCT}}%)
-- **Outstanding AR**: {{CCY}} {{AR_TOTAL}} across {{N}} open invoices
-
-**AR aging**
-- 0–30 days: {{CCY}} {{AR_0_30}}
-- 31–60 days: {{CCY}} {{AR_31_60}} {{🟡 if nonzero}}
-- 61+ days: {{CCY}} {{AR_61}} {{🔴 if nonzero}}
-
-**Overdue > 30 days**
-- {{customer}} — {{CCY}} {{amount}} ({{days}} days overdue)
-- {{customer}} — {{CCY}} {{amount}} ({{days}} days)
+- {{Belangrijkste feit met een getal, bijvoorbeeld "Banksaldo € 84k, € 6k lager dan vorige week: twee grote leveranciers betaald."}}
+- {{Tweede, bijvoorbeeld "€ 3.400 van Bakkerij De Linde is 47 dagen te laat, geen reactie sinds 12 maart."}}
+- {{Derde, bijvoorbeeld "Pijplijn € 128k gewogen; twee deals zijn deze week stilgevallen."}}
 
 ---
 
-## 📈 Revenue & Sales — {{🟢|🟡|🔴}}
+## 💰 Geld en financiën: {{🟢|🟡|🔴}}
 
-- **7-day settlements**: {{CCY}} {{SETTLEMENTS}} ({{▲|▼|▬}} {{PCT}}% vs. prior 7 days)
-- **PayPal**: {{CCY}} {{PAYPAL_TOTAL}} | **Square**: {{CCY}} {{SQUARE_TOTAL}} {{omit if not connected}}
+- **Banksaldo**: {{€}} {{SALDO}} ({{▲|▼|▬}} {{€}} {{VERSCHIL}} t.o.v. vorige week)
+- **Omzet deze maand**: {{€}} {{MTD}} tegenover {{€}} {{VORIGE_MTD}} vorige maand ({{▲|▼|▬}} {{PCT}}%)
+- **Openstaande debiteuren**: {{€}} {{DEBITEUREN_TOTAAL}} over {{N}} open facturen
 
-**Unusual transactions**
-- {{amount}} — {{counterparty}} — {{status: failed/pending/large}}
-- {{or "No unusual transactions this week."}}
+**Ouderdomsanalyse debiteuren**
+- 0-30 dagen: {{€}} {{DEB_0_30}}
+- 31-60 dagen: {{€}} {{DEB_31_60}} {{🟡 als niet nul}}
+- 61 dagen en meer: {{€}} {{DEB_61}} {{🔴 als niet nul}}
 
----
-
-## 🔮 Pipeline — {{🟢|🟡|🔴}}
-
-- **Weighted pipeline**: {{CCY}} {{WEIGHTED}} ({{▲|▼|▬}} {{CCY}} {{DELTA}} WoW)
-- **Coverage vs. target**: {{RATIO}}x monthly target {{🟢|🟡|🔴}}
-- **Closed-won this week**: {{CCY}} {{CW}} across {{N}} deals
-- **New deals created**: {{N}} ({{CCY}} {{TOTAL}})
-
-**Deals needing attention**
-- {{deal name}} — {{stage}} — {{why: gone cold / slipped / stalled}}
-- {{or "No deals flagged this week."}}
+**Meer dan 30 dagen te laat**
+- {{klant}}: {{€}} {{bedrag}} ({{dagen}} dagen te laat)
+- {{klant}}: {{€}} {{bedrag}} ({{dagen}} dagen)
 
 ---
 
-## 📅 This Week
+## 📈 Omzet en verkoop: {{🟢|🟡|🔴}}
 
-- {{Meeting/deadline — external party, why it matters}}
-- {{Meeting/deadline}}
-- {{Meeting/deadline}}
-{{3–5 items max. Omit internal-only calendar noise.}}
+- **Ontvangsten afgelopen 7 dagen**: {{€}} {{ONTVANGSTEN}} ({{▲|▼|▬}} {{PCT}}% t.o.v. de 7 dagen daarvoor)
+- **PayPal**: {{€}} {{PAYPAL_TOTAAL}} | **Stripe**: {{€}} {{STRIPE_TOTAAL}} {{weglaten wat niet gekoppeld is}}
 
----
-
-## ✉️ Watch List
-
-- {{sender / source}} — {{one-line summary of what needs attention}}
-- {{sender / source}} — {{summary}}
-{{Or: "No urgent threads detected." — include this explicitly so the owner knows the check ran.}}
+**Opvallende betalingen**
+- {{bedrag}}: {{tegenpartij}}: {{status: mislukt, lopend of groot}}
+- {{of "Geen opvallende betalingen deze week."}}
 
 ---
 
-## ⚠️ #1 Priority
+## 🔮 Pijplijn: {{🟢|🟡|🔴}}
 
-{{One specific thing to act on today. Name amounts, people, deadlines.
-Not "review cash flow" — say "The USD 4,200 invoice from Acme Corp is 23 days
-overdue. Call Sarah Chen at 415-555-0192 today."}}
+- **Gewogen pijplijn**: {{€}} {{GEWOGEN}} ({{▲|▼|▬}} {{€}} {{VERSCHIL}} t.o.v. vorige week)
+- **Dekking tegenover doel**: {{RATIO}} keer het maanddoel {{🟢|🟡|🔴}}
+- **Gewonnen deze week**: {{€}} {{GEWONNEN}} over {{N}} deals
+- **Nieuwe deals**: {{N}} ({{€}} {{TOTAAL}})
+
+**Deals die aandacht nodig hebben**
+- {{dealnaam}}: {{fase}}: {{waarom: stilgevallen, verschoven of vastgelopen}}
+- {{of "Deze week geen deals gemeld."}}
 
 ---
 
-## Appendix
+## 📅 Deze week
 
-**Window**: {{date range}}
+- {{Afspraak of deadline: externe partij, waarom het ertoe doet}}
+- {{Afspraak of deadline}}
+- {{Afspraak of deadline}}
+{{Hooguit 3 tot 5 punten. Laat interne agendaruis weg.}}
 
-**Sources pulled**: {{list of connectors that returned data}}
+---
 
-**Sources unavailable**: {{list with reason, e.g. "Gmail — auth error" or "Zoho Desk — not connected"}}
+## ✉️ Aandachtslijst
 
-**Thresholds used**: {{note any TODO thresholds that are still defaults}}
+- {{afzender of bron}}: {{samenvatting in één regel van wat aandacht nodig heeft}}
+- {{afzender of bron}}: {{samenvatting}}
+{{Of: "Geen dringende draadjes gevonden." Zet dat er uitdrukkelijk bij, zodat de ondernemer weet dat de controle is gedaan.}}
+
+---
+
+## ⚠️ Prioriteit 1
+
+{{Eén concreet ding om vandaag te doen. Noem bedragen, mensen en deadlines.
+Niet "kijk naar de kasstroom", maar "De factuur van € 4.200 aan
+Installatiebedrijf Van Dam is 23 dagen te laat. Bel vandaag de contactpersoon
+die in de factuur of het CRM staat." Telefoonnummers en namen komen uit een
+bron; verzin ze nooit.}}
+
+---
+
+## Bijlage
+
+**Periode**: {{datumbereik, dd-mm-jjjj t/m dd-mm-jjjj}}
+
+**Opgehaalde bronnen**: {{lijst met koppelingen die gegevens gaven}}
+
+**Niet beschikbare bronnen**: {{lijst met reden, bijvoorbeeld "Gmail: aanmeldfout" of "Zoho Desk: niet gekoppeld"}}
+
+**Gebruikte grenzen**: {{noem grenzen met een TODO die nog op de startwaarde staan}}
 ```
 
 ---
 
-## Formatting rules
+## Opmaakregels
 
-1. **Amounts**: the business's currency code, then the figure — `AUD 43k` for thousands, `GBP 1.2m` for millions. No unnecessary decimals, never a bare symbol.
-2. **Percentages**: one decimal for trends (e.g. "▲ 8.3%"), integers elsewhere.
-3. **Dates**: human-readable in prose, in the owner's country convention ("14 Apr" for most countries, "Apr 14" for the US — `../../../shared/currency-and-locale.md`); ISO in metadata ("2026-04-14").
-4. **Arrow spacing**: `▲ USD 2k` not `▲USD 2k`.
-5. **Length**: aim for one page. Two pages max. If a section balloons, tighten prose.
+1. **Bedragen**: in de valuta van het bedrijf, Nederlandse notatie: `€ 43k` voor duizenden, `€ 1,2 mln` voor miljoenen, `€ 3.400` voor exacte bedragen. Geen overbodige decimalen; een andere valuta krijgt de ISO-code.
+2. **Percentages**: één decimaal voor trends (bijvoorbeeld "▲ 8,3%"), hele getallen elders.
+3. **Datums**: in lopende tekst leesbaar volgens de Nederlandse gewoonte ("14 apr", "14 april 2026" of `14-04-2026`; `../../../shared/currency-and-locale.md`); ISO in metadata en bestandsnamen ("2026-04-14").
+4. **Spatie na de pijl**: `▲ € 2k`, niet `▲€ 2k`.
+5. **Lengte**: mik op één pagina, hooguit twee. Wordt een onderdeel te lang, schrijf dan strakker.

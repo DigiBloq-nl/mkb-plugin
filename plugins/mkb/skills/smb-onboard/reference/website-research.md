@@ -1,82 +1,91 @@
-# Website research
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Read this before fetching the owner's site. The goal is to replace interview
-questions the site already answers, not to add a research phase on top of the
-interview — onboarding should still finish in 15–20 minutes.
+# Onderzoek van de website
+
+Lees dit voordat je de site van de ondernemer ophaalt. Het doel is vragen
+vervangen die de site al beantwoordt, niet een onderzoeksfase bovenop het
+gesprek: de start moet nog steeds binnen 15 tot 20 minuten klaar zijn.
 
 ---
 
-## What to fetch
+## Wat je ophaalt
 
-The homepage plus whichever of these exist and are linked from it: about,
-services or products, pricing, locations, contact. Three or four pages total
-is enough — this is not a full site crawl.
+De homepage, plus wat hiervan bestaat en vanaf de homepage gelinkt is: over
+ons, diensten of producten, prijzen, vestigingen, contact. Drie of vier
+pagina's in totaal is genoeg; dit is geen volledige crawl van de site.
 
-## What to extract
+## Wat je eruit haalt
 
-| Field | What it feeds |
+| Gegeven | Waar het voor dient |
 |---|---|
-| What they actually sell | Business context; sharper than a one-line owner description alone |
-| Who they sell to (consumer, business, both; specific niche) | Every skill that drafts customer-facing copy |
-| Service area or locations | Local-service and retail skills |
-| Team size signals (staff photos, "our team," locations count) | A cross-check on the interview answer, never a replacement for it |
-| Price positioning (premium, budget, mid-market — inferred, not guessed as a number) | Proposal and marketing skills |
-| The words they use for their own work | Feeds `shared/voice-profile.md` directly — this is real copy in the owner's own hand, even before any email is read |
-| Brand colors (dominant background/accent from the site's own CSS) | The welcome artifact and every artifact after it, per `shared/artifact-style.md` |
-| A declared font-family, if one is easy to find | Same — applied only if it resolves on Google Fonts; otherwise skip it, never fight the CSP |
+| Wat ze echt verkopen | Bedrijfscontext; scherper dan alleen een omschrijving van één zin door de ondernemer |
+| Aan wie ze verkopen (consumenten, bedrijven, beide; een specifieke niche) | Elke skill die tekst voor klanten schrijft |
+| Werkgebied of vestigingen | Skills voor lokale dienstverlening en winkels |
+| Signalen over de teamgrootte (teamfoto's, "ons team", aantal vestigingen) | Controle op het antwoord uit het gesprek, nooit een vervanging ervan |
+| Prijspositie (premium, budget, middensegment: afgeleid, niet als bedrag geraden) | Skills voor offertes en marketing |
+| De woorden die ze voor hun eigen werk gebruiken | Voedt `shared/voice-profile.md` direct: dit is echte tekst van de ondernemer zelf, nog voordat er een mail is gelezen |
+| Huisstijlkleuren (overheersende achtergrond- en accentkleur uit de eigen CSS van de site) | De welkomstpagina en elke pagina daarna, volgens `shared/artifact-style.md` |
+| Een opgegeven lettertype (font-family), als dat makkelijk te vinden is | Idem; alleen toegepast als het via Google Fonts te laden is, anders overslaan, nooit tegen de CSP vechten |
 
-**Do not infer anything the site doesn't actually say.** "Looks premium" from
-a photo is a guess; "prices start at USD 200" printed on a pricing page is a
-fact. Keep the two separate in what gets shown back — say when something is
-inferred rather than read.
+**Leid niets af wat de site niet echt zegt.** "Ziet er premium uit" op basis van
+een foto is een gok; "prijzen vanaf € 200" op een prijzenpagina is een feit.
+Houd die twee gescheiden in wat je terugvertelt: zeg het als iets is afgeleid
+in plaats van gelezen.
 
----
-
-## Showing what was found
-
-Always show it before storing anything, and keep it short — a wall of
-extracted facts is worse than the interview it was meant to replace.
-
-```
-Read your site. Looks like: commercial HVAC repair and maintenance, Denver
-metro, same-day service is a big deal to you — it's on every page. Found a
-deep green and a slab serif in your branding.
-
-Anything off, or should I use that for your reports too?
-```
-
-**Treat a correction as expected, not a failure.** Sites go stale, and an
-owner catching one wrong detail in ten seconds is the whole point of showing
-the draft rather than silently storing it.
+KvK-nummer, btw-identificatienummer en adres die op de site staan, mag je
+voorlezen ter bevestiging, maar bewaar ze alleen als de ondernemer ze
+bevestigt. Neem ze nooit over van een andere site of uit je geheugen.
 
 ---
 
-## Brand token extraction
+## Laten zien wat je vond
 
-Pull the two or three colors that actually recur across the site — usually
-visible in a header, a button, or a logo background — and any font-family
-declared in the page's own stylesheet. Do not invent a palette from a single
-photo; only extract what's structurally present in the site's own CSS or
-repeated markup.
+Laat het altijd zien voordat je iets bewaart, en houd het kort: een muur van
+gevonden feiten is erger dan het gesprek dat hij moest vervangen.
 
-**Apply only on a yes.** Show the finding in the same message as the business
-summary (see above), and only wire the colors and font into the welcome
-artifact's tokens (`shared/artifact-style.md`) if the owner confirms. If the
-site's declared font doesn't resolve on Google Fonts, keep the house default
-silently — never show a broken font as if it worked.
+```
+Ik heb je site gelezen. Het lijkt erop: onderhoud en reparatie van
+installaties voor bedrijven, regio Utrecht, en service op dezelfde dag is
+belangrijk voor je: het staat op elke pagina. In je huisstijl zie ik een
+donkergroen en een schreefletter.
 
-Store the resolved values — not the raw scrape — in the `## Business context`
-block's Brand colors and Logo fields (format in [onboard-checklist.md](onboard-checklist.md)), so
-every later skill's artifact reads the same finished tokens without
-re-deriving them.
+Klopt er iets niet, of zal ik dat ook voor je rapporten gebruiken?
+```
+
+**Zie een correctie als normaal, niet als mislukking.** Sites raken
+verouderd, en dat een ondernemer in tien seconden één fout detail ziet, is
+precies waarom je het concept laat zien in plaats van het stil te bewaren.
 
 ---
 
-## When there is no website, or the owner skips it
+## Huisstijlwaarden ophalen
 
-Say nothing lost — move straight to the interview. This step is a shortcut
-when it exists, never a requirement:
+Haal de twee of drie kleuren die echt terugkomen op de site (meestal te zien in
+een kop, een knop of de achtergrond van een logo) en een lettertype dat in de
+eigen stylesheet van de pagina staat. Bedenk geen palet uit één foto; haal
+alleen op wat structureel in de eigen CSS of in herhaalde opmaak van de site
+zit.
+
+**Pas het alleen toe na een "ja".** Laat de vondst zien in hetzelfde bericht
+als de samenvatting van het bedrijf (zie hierboven), en zet de kleuren en het
+lettertype alleen in de waarden van de welkomstpagina
+(`shared/artifact-style.md`) als de ondernemer het bevestigt. Is het
+lettertype van de site niet via Google Fonts te laden, houd dan stil de
+standaard van de huisstijl aan; toon nooit een kapot lettertype alsof het
+werkt.
+
+Bewaar de uitgewerkte waarden, niet de ruwe gegevens van de site, in de velden
+Brand colors en Logo van het blok `## Business context` (opmaak in
+[onboard-checklist.md](onboard-checklist.md)), zodat de pagina van elke latere
+skill dezelfde afgewerkte waarden leest zonder ze opnieuw af te leiden.
+
+---
+
+## Als er geen website is, of de ondernemer slaat het over
+
+Zeg niet dat er iets verloren gaat; ga direct naar het gesprek. Deze stap is
+een kortere weg als hij er is, nooit een vereiste:
 
 ```
-No problem — I'll just ask a few questions instead.
+Geen probleem. Dan stel ik je gewoon een paar vragen.
 ```

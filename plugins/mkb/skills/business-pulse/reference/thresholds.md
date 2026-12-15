@@ -1,71 +1,73 @@
-# Thresholds
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Red/yellow/green cutoffs for each section of the pulse. These are SMB defaults — edit them to match the owner's actual targets and plan.
+# Grenzen
 
-Any threshold marked `# TODO: confirm with owner` should produce a note at the top of the first pulse output so the owner knows to tune it.
+Grenzen voor rood, geel en groen per onderdeel van de pols. Dit zijn startwaarden voor het mkb; pas ze aan op de echte doelen en plannen van de ondernemer.
 
-Amount thresholds are in the business's own currency (`../../../shared/currency-and-locale.md`): "200" means 200 of whatever the business invoices in. They are attention lines, not legal ones, and do not need converting.
+Elke grens met `# TODO: bevestigen met de ondernemer` levert bovenaan de eerste pols een opmerking op, zodat de ondernemer weet dat hij die kan bijstellen.
 
----
-
-## Cash & Finance
-
-**Cash runway**
-- 🟢 ≥ 6 months  # TODO: confirm with owner
-- 🟡 3–6 months
-- 🔴 < 3 months
-
-**Revenue trend (MoM)**
-- 🟢 ≥ 0% (flat or growing)
-- 🟡 -5% to 0%
-- 🔴 < -5%
-
-**AR aging**
-- 🟢 No invoices past 31 days
-- 🟡 Any invoice 31–60 days past due
-- 🔴 Any invoice 60+ days past due OR total 61+ bucket > 10% of AR
-
-**Overdue threshold**: any single invoice past due > 30 days gets named explicitly in the pulse — not just counted.
+Bedraggrenzen staan in de valuta van het bedrijf (`../../../shared/currency-and-locale.md`): "200" betekent 200 in de valuta waarin het bedrijf factureert, meestal euro. Het zijn grenzen voor oplettendheid, geen wettelijke grenzen, en ze hoeven niet te worden omgerekend.
 
 ---
 
-## Revenue & Sales
+## Geld en financiën
 
-**7-day sales trend (vs. prior 7 days)**
-- 🟢 ≥ 0%
-- 🟡 -10% to 0%
-- 🔴 < -10%
+**Hoe lang het geld nog meegaat**
+- 🟢 6 maanden of meer  # TODO: bevestigen met de ondernemer
+- 🟡 3 tot 6 maanden
+- 🔴 minder dan 3 maanden
 
-**Failed transactions**
-- 🟡 Any failed transaction > 200
-- 🔴 Any failed transaction > 1,000, or 3+ failures in the week
+**Omzettrend (ten opzichte van vorige maand)**
+- 🟢 0% of meer (gelijk of groeiend)
+- 🟡 -5% tot 0%
+- 🔴 minder dan -5%
 
----
+**Ouderdomsanalyse debiteuren**
+- 🟢 Geen facturen meer dan 30 dagen over de vervaldatum
+- 🟡 Een factuur 31 tot 60 dagen over de vervaldatum
+- 🔴 Een factuur 61 dagen of meer over de vervaldatum, OF de bak 61+ is meer dan 10% van het totaal aan debiteuren
 
-## Pipeline
-
-**Pipeline coverage** (weighted pipeline ÷ monthly revenue target)  # TODO: confirm target with owner
-- 🟢 ≥ 2x monthly target
-- 🟡 1–2x
-- 🔴 < 1x
-
-**Stale deal**: no activity in 7+ days → flag  # TODO: owner may prefer 14 days
-**Slipped deal**: open deal with close date in past → always flag
+**Grens voor "te laat"**: elke factuur die meer dan 30 dagen over de vervaldatum is, wordt in de pols met naam genoemd, niet alleen geteld. De betalingstermijn zelf staat in de overeenkomst of de algemene voorwaarden van de ondernemer (`../../../shared/nl-fiscaal-kader.md`); deze 30 dagen is een aandachtsgrens, geen wettelijke termijn.
 
 ---
 
-## Watch List
+## Omzet en verkoop
 
-No numeric thresholds — any escalation or complaint in mail or Slack gets surfaced. Severity is contextual; surface and let the owner decide.
+**Verkooptrend 7 dagen (tegenover de 7 dagen daarvoor)**
+- 🟢 0% of meer
+- 🟡 -10% tot 0%
+- 🔴 minder dan -10%
+
+**Mislukte betalingen**
+- 🟡 Een mislukte betaling boven 200
+- 🔴 Een mislukte betaling boven 1.000, of 3 of meer mislukkingen in de week
 
 ---
 
-## Overall status rollup
+## Pijplijn
 
-The pulse-level overall status is the worst section status. Override: if any individual risk names a specific customer with a dollar amount and a deadline within 7 days, roll up to 🔴 regardless of section colors.
+**Dekking van de pijplijn** (gewogen pijplijn gedeeld door het omzetdoel per maand)  # TODO: doel bevestigen met de ondernemer
+- 🟢 2 keer het maanddoel of meer
+- 🟡 1 tot 2 keer
+- 🔴 minder dan 1 keer
+
+**Stilgevallen deal**: 7 dagen of langer geen activiteit, melden  # TODO: de ondernemer wil misschien 14 dagen
+**Verschoven deal**: open deal met een sluitdatum in het verleden, altijd melden
 
 ---
 
-## When to tune
+## Aandachtslijst
 
-Revisit these after 4 weeks of use. The defaults are conservative starting points — a healthy business will feel like it's always 🟢. Tighten them to reflect where the owner actually wants to act.
+Geen getalsgrenzen: elke escalatie of klacht in mail of Slack komt in beeld. Hoe ernstig het is, hangt van de situatie af; laat het zien en laat de ondernemer beslissen.
+
+---
+
+## Totale status
+
+De totale status van de pols is de slechtste status van de onderdelen. Uitzondering: noemt een risico een concrete klant met een bedrag en een deadline binnen 7 dagen, dan wordt de totale status 🔴, ongeacht de kleuren van de onderdelen.
+
+---
+
+## Wanneer bijstellen
+
+Kijk er na 4 weken gebruik opnieuw naar. De startwaarden zijn voorzichtig: bij een gezond bedrijf voelt het alsof alles altijd 🟢 is. Stel ze scherper zodat ze laten zien waar de ondernemer echt iets wil doen.

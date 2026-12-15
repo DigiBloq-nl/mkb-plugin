@@ -1,98 +1,99 @@
 > Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-# Connector Map
+# Koppelingenkaart
 
-Required and optional connectors per skill, plus each skill's zero-connector fallback. The router uses this to avoid recommending something that will partially fail, and to offer the fallback path instead.
+Vereiste en optionele koppelingen per skill, plus de terugvalroute zonder koppeling van elke skill. De router gebruikt dit om niets aan te raden wat deels zal mislukken, en om in plaats daarvan de terugvalroute aan te bieden.
 
-**The lists below are the tested paths, not a wall.** When the owner wants a skill to use a tool that is not listed for it, route to `build-connector` first — it checks the connector directory, then connects through Zapier. Once the connection exists, the tool joins that skill like any other optional connector, with the same approval gates.
+**Alleen koppelingen uit `.mcp.json`.** Deze kaart noemt als werkende koppeling alleen wat in het manifest van de plugin (`plugins/mkb/.mcp.json`) staat: Apollo, Atlassian, Canva, Clay, Digibloq, DocuSign, Emergent, Gmail, Google Calendar, Google Drive, HubSpot, Monday.com, Moneybird, Notion, PayPal, Shopify, Slack, Stripe, Trello, Wix, Xero, Zapier, Zoho Books, Zoho CRM, Zoho Desk en Zoho Projects. Alles wat er niet in staat (e-Boekhouden, Exact Online, Mollie, Loket, Nmbrs, Microsoft 365, Mailchimp en andere) loopt via `build-connector` of via een export (CSV, Excel, PDF). Beloof nooit een directe koppeling die er niet is.
 
-Every skill works with zero connectors. "Required" below means required for the *connected* path — the fallback column is always available.
+**De lijsten hieronder zijn de geteste routes, geen muur.** Wil de ondernemer dat een skill een tool gebruikt die er niet bij staat, stuur dan eerst door naar `build-connector`: die kijkt in de lijst met officiële koppelingen en koppelt anders via Zapier. Bestaat de koppeling eenmaal, dan doet de tool in die skill mee zoals elke andere optionele koppeling, met dezelfde goedkeuringsmomenten.
 
-**Call shapes.** Parameter shapes that connectors require and tool descriptions do not make obvious are collected in [`../../../shared/connector-call-shapes.md`](../../../shared/connector-call-shapes.md); a skill reads the row for a connector before its first call to it.
+Elke skill werkt zonder koppelingen. "Vereist" hieronder betekent vereist voor de *gekoppelde* route; de kolom met de terugvalroute is altijd beschikbaar.
 
-**One product, possibly two entries.** The owner's own connector and the plugin's manifest registration of it (`small-business:<name>`) count as one; a gate opens if either is authorized (`../../../shared/connector-neutrality.md`, "One connector, two registrations").
+**Aanroepvormen.** Parametervormen die koppelingen vereisen en die de toolbeschrijving niet duidelijk maakt, staan in [`../../../shared/connector-call-shapes.md`](../../../shared/connector-call-shapes.md); een skill leest de regel van een koppeling voor de eerste aanroep.
 
-**Gates are categories, not vendors.** Where a row says "a ledger," any of MYOB, NetSuite, QuickBooks, Xero, or Zoho Books opens the gate; "a payments connector" is any of PayPal, Square, or Stripe; "a CRM" is any of HubSpot, Monday.com, Salesforce, or Zoho CRM (Salesforce is owner-added as a custom connector, not in the manifest); "a storefront" is either of Shopify or Square (the connectors that hold orders and stock); "Mail" is either of Gmail or Microsoft 365; "a file store" is either of Google Drive or Microsoft 365 (Microsoft 365 is one connector covering both of those categories, and is owner-added as a custom connector, not in the manifest); and none ranks above another (`../../../shared/connector-neutrality.md`). Vendor lists are alphabetical. Capability limits that matter to a gate are in the footnotes under each table, stated as what the connector holds, not as a ranking.
+**Eén product, mogelijk twee ingangen.** De eigen koppeling van de ondernemer en de registratie ervan in het manifest van de plugin (`mkb:<naam>`) tellen als één; een voorwaarde is vervuld als een van beide geautoriseerd is (`../../../shared/connector-neutrality.md`, "Eén koppeling, twee registraties").
+
+**Voorwaarden zijn categorieën, geen pakketten.** Waar een regel "een boekhoudpakket" zegt, vervult elk van Digibloq, Moneybird, Xero of Zoho Books de voorwaarde, en ook e-Boekhouden of Exact Online als die via `build-connector` gekoppeld zijn; "een betaalkoppeling" is PayPal of Stripe (Mollie en de eigen bank via `build-connector` of een export van bankmutaties); "een CRM" is HubSpot, Monday.com of Zoho CRM; "een webwinkel" is Shopify (de koppeling met bestellingen en voorraad); "mail" is Gmail (Microsoft 365 via `build-connector`); "een bestandsopslag" is Google Drive (Microsoft 365 via `build-connector`); geen ervan staat boven een ander (`../../../shared/connector-neutrality.md`). Lijsten met pakketten zijn alfabetisch. Beperkingen die voor een voorwaarde tellen, staan in de voetnoten onder elke tabel, geformuleerd als wat de koppeling bevat, niet als rangorde.
 
 ---
 
-## Run the business
+## Het bedrijf draaien
 
-| Skill | Required | Optional | Zero-connector fallback |
+| Skill | Vereist | Optioneel | Terugvalroute zonder koppeling |
 |---|---|---|---|
-| `report-builder` | any one data source | Expensify, HubSpot, MYOB, NetSuite, PayPal, QuickBooks, Ramp, Shopify, Square, Stripe, Xero, Zoho Books | CSV/XLSX upload — fully functional |
-| `business-pulse` | none | Calendar, DocuSign, Expensify, Gmail or M365, Gusto, HubSpot, MYOB, NetSuite, PayPal, QuickBooks, Ramp, RingEx Chat, Shopify, Slack, Stripe, TikTok Ads, Xero, Zoho Books, Zoho Desk | builds from whatever exists, or pasted data |
-| `cash-flow-snapshot` | a ledger (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books) or a payments connector (PayPal, Square, or Stripe) | Gusto, Ramp, Shopify | CSV upload |
-| `month-end-prep` | a ledger (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books) | Expensify, Gusto, PayPal, Ramp, Shopify, Square, Stripe | statement/CSV uploads |
-| `invoice-chase` | a ledger (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books) | Airwallex, Gmail, Microsoft 365, PayPal, Shopify, Square, Stripe | AR CSV in, drafted reminders out |
-| `ap-processor` | a ledger (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books) + Mail (Gmail or M365) | Expensify, Ramp | PDF/photo bill upload, entries exported |
-| `payroll-prep` | Gusto or QuickBooks Payroll | a ledger with a write path, for the journal post | timesheet upload → validated run sheet |
-| `inventory-planner` | Shopify or Square | Calendar, NetSuite, QuickBooks | sales + stock CSV |
-| `inbox-manager` | Gmail or M365 | Slack | pasted/forwarded email text |
-| `hiring-screener` | Mail (Gmail or M365) + Calendar | DocuSign, Drive or M365, Gusto, Trello | resume uploads, drafts for manual send |
-| `job-post-builder` | none | DocuSign, Drive or M365 | fully standalone |
-| `contract-review` | none (file upload) | DocuSign, Drive or M365, Gmail or M365 | file upload is the primary mode |
-| `tax-season-organizer` | a ledger (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books) | Expensify, Gusto, PayPal, Ramp, Square, Stripe | CSV/document upload; the tax math is US-only (`../../../shared/currency-and-locale.md`) |
-| `ticket-deflector` | a payments connector (PayPal, Square, or Stripe), a CRM, or Mail | Atlassian, RingEx Chat, Shopify, Zoho Desk | pasted text |
+| `report-builder` | een willekeurige gegevensbron | Digibloq, HubSpot, Moneybird, PayPal, Shopify, Stripe, Xero, Zoho Books | CSV- of XLSX-upload: volledig bruikbaar |
+| `business-pulse` | geen | Digibloq, DocuSign, Gmail, Google Calendar, HubSpot, Moneybird, PayPal, Shopify, Slack, Stripe, Xero, Zoho Books, Zoho Desk | bouwt op wat er is, of op geplakte gegevens |
+| `cash-flow-snapshot` | een boekhoudpakket (Digibloq, Moneybird, Xero of Zoho Books) of een betaalkoppeling (PayPal of Stripe) | Shopify | CSV-upload |
+| `month-end-prep` | een boekhoudpakket (Digibloq, Moneybird, Xero of Zoho Books) | PayPal, Shopify, Stripe | uploads van afschriften of CSV |
+| `invoice-chase` | een boekhoudpakket (Digibloq, Moneybird, Xero of Zoho Books) | Gmail, PayPal, Shopify, Stripe | CSV met openstaande debiteuren erin, herinneringen als concept eruit |
+| `ap-processor` | een boekhoudpakket (Digibloq, Moneybird, Xero of Zoho Books) + mail (Gmail) | geen | upload van inkoopfacturen als pdf of foto, boekingen als export |
+| `payroll-prep` | geen eigen koppeling: salarispakket (Loket, Nmbrs of een ander) via `build-connector` of een export | een boekhoudpakket met schrijfroute, voor de loonjournaalpost | upload van urenstaten, daarna een gecontroleerd mutatieoverzicht |
+| `inventory-planner` | Shopify | Google Calendar | CSV met verkoop en voorraad |
+| `inbox-manager` | Gmail | Slack | geplakte of doorgestuurde mailtekst |
+| `hiring-screener` | mail (Gmail) + Google Calendar | DocuSign, Google Drive, Trello | upload van cv's, concepten om zelf te versturen |
+| `job-post-builder` | geen | DocuSign, Google Drive | werkt volledig zelfstandig |
+| `contract-review` | geen (upload van bestand) | DocuSign, Gmail, Google Drive | upload van een bestand is de hoofdroute |
+| `tax-season-organizer` | een boekhoudpakket (Digibloq, Moneybird, Xero of Zoho Books) | PayPal, Stripe | upload van CSV of documenten; bereidt voor, berekent geen belasting (`../../../shared/nl-fiscaal-kader.md`) |
+| `ticket-deflector` | een betaalkoppeling (PayPal of Stripe), een CRM of mail | Atlassian, Shopify, Zoho Desk | geplakte tekst |
 
-Ledger capability notes (what each holds, per its own reference files):
-- **MYOB** — P&L, AR and AP balances, sales totals, payment terms. No bank or cash balances, no vendor or payee detail, no customer email addresses. A skill that needs those asks the owner or uses another source, and says so.
-- **Xero** — P&L, bank transactions, bills, invoices, aged receivables, organisation record. Bill and invoice attachments are visible. See `../../month-end-prep/reference/xero-reconcile.md`.
-- **NetSuite** — full ledger via reports and SuiteQL. Common at the larger end of the segment.
-- **QuickBooks** — full ledger, with the report traps in `../../../shared/boekhoudpakket-valkuilen.md`.
-- **Zoho Books** — invoices, estimates, sales orders, expenses, purchase orders, customer payments, bank and cash account balances, contacts with a 1099 flag, organisation record. No bill object, no bank-transaction feed, no journals, no report endpoints (P&L, cash flow, aging). A skill that needs those asks for the export and says so; see `../../month-end-prep/reference/zoho-books-reconcile.md`.
-- Two ledgers connected: read both, one named as the source of record for totals, never summed.
+Wat elk boekhoudpakket bevat (volgens de eigen referentiebestanden):
+- **Digibloq**: in de eerste versie alleen lezen: klanten, facturen, openstaande posten, het btw-concept en bankmutaties. Geen schrijfacties: boekingen, inkoopfacturen en betaalruns worden klaargezet om zelf in te voeren, nooit via de koppeling geboekt (`../../../shared/boekhoudpakket-valkuilen.md`). Tool- en veldnamen staan in de toollijst van de gekoppelde server; ze zijn nog niet nagemeten.
+- **Moneybird**: koppeling met lees- en schrijfrechten (`read_write`). Welke rapporten en schrijfacties er precies zijn, staat in de toollijst van de gekoppelde server; nog niet nagemeten. Bied nooit een schrijfactie aan voordat je hebt gezien dat die tool bestaat, en schrijf alleen na een uitdrukkelijk ja.
+- **Xero**: winst-en-verliesrekening, banktransacties, inkoopfacturen, verkoopfacturen, ouderdomsanalyse debiteuren, gegevens van de organisatie. Bijlagen bij inkoop- en verkoopfacturen zijn zichtbaar. Zie `../../month-end-prep/reference/xero-reconcile.md`.
+- **Zoho Books**: verkoopfacturen, offertes, verkooporders, uitgaven, inkooporders, betalingen van klanten, saldi van bank- en kasrekeningen, contacten, gegevens van de organisatie. Geen object voor inkoopfacturen, geen feed van banktransacties, geen memoriaalboekingen, geen rapporten (winst en verlies, kasstroom, ouderdomsanalyse). Een skill die die nodig heeft, vraagt om de export en zegt dat; zie `../../month-end-prep/reference/zoho-books-reconcile.md`.
+- **e-Boekhouden en Exact Online**: geen eigen koppeling in deze plugin. Via `build-connector` (Zapier, als het pakket daar de nodige acties heeft) of via een export (CSV of Excel) die de ondernemer aanlevert. Wat dan beschikbaar is, hangt van die route af; zeg dat en neem niets aan.
+- Twee boekhoudpakketten gekoppeld: lees beide, wijs er een aan als leidende bron voor totalen, nooit optellen.
 
-Storefront and point-of-sale capability notes (what each holds, per its own reference files; the category is defined in `../../../shared/connector-neutrality.md`):
-- **Shopify** — orders, customers, products with images, stock levels, and ShopifyQL analytics; shop record carries country and currency. No payouts: the connector's scopes exclude Shopify Payments, so settlement timing is asked of the owner, never inferred (`../../cash-flow-snapshot/reference/v2_sources.md`). One `productId` per inventory read (`../../../shared/connector-call-shapes.md`).
-- **Square** — orders with line items, catalog with images, inventory counts, payments, and payouts; merchant record carries country and currency. Payments list one location per call, so skills iterate locations. Payouts can be structurally absent on a production account.
-- A storefront alone satisfies any gate written as "a CRM, a payments connector, or a storefront": order history is who bought what and when.
-- Storefront and payments connectors both connected: an order and its settlement are one sale. Revenue comes from the one the owner names as source of record; the other supplies timing, fees, or stock.
+Wat de webwinkel bevat (volgens de eigen referentiebestanden; de categorie staat in `../../../shared/connector-neutrality.md`):
+- **Shopify**: bestellingen, klanten, producten met afbeeldingen, voorraadniveaus en ShopifyQL-analyses; de winkelgegevens bevatten land en valuta. Geen uitbetalingen: de rechten van de koppeling sluiten Shopify Payments uit, dus de timing van uitbetalingen vraag je aan de ondernemer en leid je nooit af (`../../cash-flow-snapshot/reference/v2_sources.md`). Eén `productId` per voorraadaanroep (`../../../shared/connector-call-shapes.md`).
+- Een webwinkel alleen vervult elke voorwaarde die luidt "een CRM, een betaalkoppeling of een webwinkel": de bestelgeschiedenis laat zien wie wat wanneer kocht.
+- Webwinkel en betaalkoppeling allebei gekoppeld: een bestelling en de uitbetaling ervan zijn één verkoop. De omzet komt uit de bron die de ondernemer als leidend aanwijst; de andere levert timing, kosten of voorraad.
 
-## Grow the business
+## Het bedrijf laten groeien
 
-| Skill | Required | Optional | Zero-connector fallback |
+| Skill | Vereist | Optioneel | Terugvalroute zonder koppeling |
 |---|---|---|---|
-| `lead-finder` | Apollo or Clay | HubSpot | web research + customer CSV |
-| `outreach-composer` | Gmail or M365 | Apollo, Clay, HubSpot, Mailchimp | draft-only, paste anywhere |
-| `speed-to-lead` | HubSpot + Mail (Gmail or M365) | Calendar, RingEx Chat | forwarded/pasted inquiries |
-| `lead-triage` | HubSpot | Apollo, Calendar, Clay, Gmail or M365 | pasted/uploaded lead list |
-| `proposal-builder` | Drive or M365 | Apollo, Atlassian, Canva, DocuSign, Notion, Trello, Zoom; a ledger or a payments connector for pricing history and the deposit invoice | uploads in, DOCX/PDF out |
-| `crm-autopilot` | a CRM (HubSpot, Monday.com, Salesforce, or Zoho CRM) | Calendar, Notion, RingEx Chat, Trello, Zoom | built-in spreadsheet CRM |
-| `growth-pulse` | HubSpot + one revenue source | Mailchimp, PayPal, Shopify, Square, Stripe, TikTok Ads | CSV exports |
-| `content-strategy` | QuickBooks or PayPal | Shopify, Square | sales CSV |
-| `social-content-engine` | Canva | HubSpot, Mailchimp, Notion, Shopify, Trello | calendar + copy + briefs for manual posting |
-| `canva-creator` | Canva, HubSpot | Shopify, Square — product photos and prices read from the store before the owner is asked for them | brief in; calendar, copy, and asset briefs out for manual design and posting |
-| `review-reputation` | a CRM, a payments connector (PayPal, Square, or Stripe), or a storefront (Shopify or Square) | Gmail or M365, Zoho Desk | pasted/exported reviews + web |
-| `ad-manager` | TikTok Ads (native); other ad platforms via a `build-connector` Zapier connection | Canva | CSV performance exports — the common path today |
-| `seo-ai-visibility` | none (web-native) | Shopify, Wix | crawls any public site |
-| `grant-rfp-writer` | Drive or M365 | DocuSign, Calendar, Trello | document upload + web search |
+| `lead-finder` | Apollo of Clay | HubSpot | webonderzoek + CSV met klanten |
+| `outreach-composer` | Gmail | Apollo, Clay, HubSpot | alleen concepten, overal te plakken |
+| `speed-to-lead` | HubSpot + mail (Gmail) | Google Calendar | doorgestuurde of geplakte aanvragen |
+| `lead-triage` | HubSpot | Apollo, Clay, Gmail, Google Calendar | geplakte of geüploade leadlijst |
+| `proposal-builder` | Google Drive | Apollo, Atlassian, Canva, DocuSign, Notion, Trello; een boekhoudpakket of een betaalkoppeling voor prijshistorie en de aanbetalingsfactuur | uploads erin, DOCX of PDF eruit |
+| `crm-autopilot` | een CRM (HubSpot, Monday.com of Zoho CRM) | Google Calendar, Notion, Trello | ingebouwd CRM in een spreadsheet |
+| `growth-pulse` | HubSpot + één omzetbron | PayPal, Shopify, Stripe | CSV-exports |
+| `content-strategy` | een boekhoudpakket (Digibloq, Moneybird, Xero of Zoho Books) of PayPal | Shopify, Stripe | CSV met verkoop |
+| `social-content-engine` | Canva | HubSpot, Notion, Shopify, Trello | kalender, teksten en briefings om zelf te plaatsen |
+| `canva-creator` | Canva, HubSpot | Shopify: productfoto's en prijzen worden uit de winkel gelezen voordat de ondernemer erom wordt gevraagd | briefing erin; kalender, teksten en briefings voor beeld eruit, om zelf te ontwerpen en te plaatsen |
+| `review-reputation` | een CRM, een betaalkoppeling (PayPal of Stripe) of een webwinkel (Shopify) | Gmail, Zoho Desk | geplakte of geëxporteerde reviews (Google, Kiyoh, Trustpilot) + web |
+| `ad-manager` | geen eigen koppeling: advertentieplatforms (Google Ads, Meta, TikTok en andere) via een Zapier-koppeling uit `build-connector` | Canva | CSV-export met resultaten: vandaag de gewone route |
+| `seo-ai-visibility` | geen (werkt op het web) | Shopify, Wix | leest elke openbare site |
+| `grant-rfp-writer` | Google Drive | DocuSign, Google Calendar, Trello | upload van documenten + zoeken op het web (RVO, TenderNed) |
 
-## Build & meta
+## Bouwen en overkoepelend
 
-| Skill | Required | Optional | Fallback |
+| Skill | Vereist | Optioneel | Terugvalroute |
 |---|---|---|---|
-| `build-agent` | none | whatever it builds against | native |
-| `build-connector` | none | Emergent, Zapier | it builds the fallback |
-| `smb-onboard` | none | all | interview-based, recommends what to connect |
-| `brand-style` | none | website via WebFetch | plain-words brand description; house default on skip |
+| `build-agent` | geen | waar hij ook tegenaan bouwt | eigen route |
+| `build-connector` | geen | Emergent, Zapier | hij bouwt de terugvalroute zelf |
+| `smb-onboard` | geen | alle | op basis van het gesprek, raadt aan wat te koppelen |
+| `brand-style` | geen | website via WebFetch | omschrijving van de huisstijl in gewone woorden; standaardstijl bij overslaan |
 
-## Commands (11 folders + 1 in-skill chain)
+## Opdrachten (11 ketens plus 1 keten binnen een skill)
 
-The eleven command folders are listed below. The twelfth flow is the scheduled inquiry chain that lives inside the `speed-to-lead` skill rather than in its own folder, and its gate matches `speed-to-lead` (HubSpot + Gmail).
+De elf opdrachten staan hieronder. De twaalfde stroom is de geplande keten voor aanvragen die binnen de skill `speed-to-lead` zit in plaats van in een eigen map; de voorwaarde is dezelfde als voor `speed-to-lead` (HubSpot + Gmail).
 
-Commands inherit the requirements of the skills they chain. The lead skill's requirement decides whether the command can start; optional legs degrade per skill.
+Opdrachten erven de vereisten van de skills die ze achter elkaar draaien. De vereiste van de eerste skill bepaalt of de opdracht kan starten; optionele stappen worden per skill kleiner als er minder is.
 
-| Command | Gate to start |
+| Opdracht | Voorwaarde om te starten |
 |---|---|
-| `/report-pack` | any one data connector, or CSV |
-| `/pay-the-bills` | a ledger (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books) + Mail (Gmail or M365) |
-| `/restock` | Shopify, Square, or CSV |
-| `/grow-pipeline` | Apollo or Clay, + HubSpot |
-| `/marketing-monday` | any one of PayPal / Shopify / HubSpot; TikTok Ads adds the paid-spend layer |
-| `/reactivate` | a CRM, a payments connector (PayPal, Square, or Stripe), or a storefront (Shopify or Square); a ledger and a support desk add invoice and service history |
-| `/plan-payroll` | a ledger (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books); Gusto or QuickBooks Payroll for the timesheet leg |
-| `/close-month` | a ledger (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books) |
-| `/tax-prep` | a ledger (MYOB, NetSuite, QuickBooks, Xero, or Zoho Books); the tax math runs only for a US business |
-| `/monday-brief` | none — degrades gracefully |
-| `/call-list` | HubSpot; Mail (Gmail or M365) adds email context, Google Calendar adds the blocks, Apollo or Clay adds company fit (metered, asked once) |
+| `/report-pack` | een willekeurige gegevenskoppeling, of CSV |
+| `/pay-the-bills` | een boekhoudpakket (Digibloq, Moneybird, Xero of Zoho Books) + mail (Gmail) |
+| `/restock` | Shopify of CSV |
+| `/grow-pipeline` | Apollo of Clay, + HubSpot |
+| `/marketing-monday` | een van HubSpot, PayPal of Shopify; advertentieresultaten via `build-connector` of CSV voegen de laag met betaalde uitgaven toe |
+| `/reactivate` | een CRM, een betaalkoppeling (PayPal of Stripe) of een webwinkel (Shopify); een boekhoudpakket en een klantenservice voegen factuur- en servicegeschiedenis toe |
+| `/plan-payroll` | een boekhoudpakket (Digibloq, Moneybird, Xero of Zoho Books); de urenstap via een export of een salarispakket dat via `build-connector` is gekoppeld |
+| `/close-month` | een boekhoudpakket (Digibloq, Moneybird, Xero of Zoho Books) |
+| `/tax-prep` | een boekhoudpakket (Digibloq, Moneybird, Xero of Zoho Books); bereidt btw-aangifte en jaarafsluiting voor de accountant voor, berekent geen belasting (`../../../shared/nl-fiscaal-kader.md`) |
+| `/monday-brief` | geen; wordt netjes kleiner als er minder is |
+| `/call-list` | HubSpot; mail (Gmail) voegt context uit mails toe, Google Calendar voegt de agendablokken toe, Apollo of Clay voegt de bedrijfsmatch toe (per regel betaald, één keer gevraagd) |

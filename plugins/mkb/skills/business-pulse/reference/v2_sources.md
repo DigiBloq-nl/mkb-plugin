@@ -1,63 +1,65 @@
-# More sources
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-Two more legs into the same pulse. The pulse still builds from whatever is connected and degrades gracefully.
+# Meer bronnen
+
+Twee extra poten onder dezelfde pols. De pols bouwt nog steeds op wat er gekoppeld is en wordt netjes kleiner als er minder is.
 
 ---
 
 ## Shopify
 
-For a commerce business this is the difference between a pulse that describes their day and one that doesn't.
+Voor een webwinkel is dit het verschil tussen een pols die hun dag beschrijft en een die dat niet doet.
 
-| Pull | Section it feeds |
+| Ophalen | Voedt onderdeel |
 |---|---|
-| Orders and revenue, today and trailing 7 days | Revenue & Sales |
-| Fulfillment status | Watch List — unfulfilled past SLA is the most actionable thing in the pulse |
-| Refunds and returns | Watch List |
-| Low-stock alerts on moving products | Watch List |
+| Bestellingen en omzet, vandaag en de afgelopen 7 dagen | Omzet en verkoop |
+| Verzendstatus | Aandachtslijst: niet verzonden na de beloofde termijn is het meest bruikbare punt in de pols |
+| Terugbetalingen en retouren | Aandachtslijst |
+| Lage voorraad bij producten die lopen | Aandachtslijst |
 
-Unfulfilled orders past their promised window belong near the top. They are time-sensitive, they turn into complaints, and no other section surfaces them.
-
----
-
-## The ledger — MYOB, NetSuite, QuickBooks, Xero, or Zoho Books
-
-Whichever is connected is the system of record for cash, revenue, and AR, and the pulse reports the number the owner's bookkeeper or controller sees. Ledgers are peers (`../../../shared/connector-neutrality.md`): none takes precedence over another. Same metrics, same sections; only the tool names change (`data_sources.md`).
-
-**Two ledgers connected: read both, total from one.** Ask which is the source of record, say which in the Appendix, and take cash, revenue, and AR totals from that one. The other supplies only what it uniquely holds.
+Niet verzonden bestellingen na de beloofde termijn horen bovenaan. Ze zijn tijdgevoelig, ze worden klachten, en geen ander onderdeel laat ze zien.
 
 ---
 
-## The double-count rule
+## Het boekhoudpakket: Digibloq, Moneybird, Xero of Zoho Books
 
-The pulse potentially sees revenue in four places: the ledger, a processor, a storefront, and a POS.
+Welk pakket gekoppeld is, is de leidende bron voor geld, omzet en debiteuren, en de pols geeft het getal dat de ondernemer of zijn boekhouder ook ziet. e-Boekhouden en Exact Online doen op dezelfde manier mee als ze via `build-connector` of een export binnenkomen. Pakketten zijn gelijkwaardig (`../../../shared/connector-neutrality.md`): geen enkel pakket gaat voor. Dezelfde kerncijfers, dezelfde onderdelen; alleen de tools verschillen (`data_sources.md`).
 
-**Pick one revenue source and say which.** Summing them inflates the number, sometimes by more than double, and an owner who spots that stops trusting the whole pulse.
+**Twee pakketten gekoppeld: lees beide, tel uit één.** Vraag welke de leidende bron is, zeg in de bijlage welke, en haal banksaldo, omzet en debiteurentotaal uit die ene. De andere levert alleen wat alleen hij heeft.
 
-Order: the ledger first (whichever is connected; if two, the owner's named source of record), then the processor, then the storefront. Everything below the chosen source supplies detail — channel splits, product splits, settlement timing — not totals.
+---
+
+## De regel tegen dubbeltellen
+
+De pols kan omzet op drie plekken zien: het boekhoudpakket, een betaalprovider en een webwinkel.
+
+**Kies één omzetbron en zeg welke.** Optellen blaast het getal op, soms tot meer dan het dubbele, en een ondernemer die dat ziet, vertrouwt de hele pols niet meer.
+
+Volgorde: eerst het boekhoudpakket (welk ook gekoppeld is; bij twee de bron die de ondernemer als leidend heeft aangewezen), dan de betaalprovider, dan de webwinkel. Alles onder de gekozen bron levert detail (verdeling per kanaal of product, timing van uitbetalingen), geen totalen.
 
 ```
-Revenue — AUD 43,200 MTD (source: Xero; Shopify used for product mix)
+Omzet: € 43.200 deze maand tot nu toe (bron: Moneybird; Shopify gebruikt voor de productmix)
 ```
 
-### One source double-counts too
+### Ook één bron kan dubbel tellen
 
-Picking a single source is not enough. QuickBooks own sales-by-customer summary returns two rows for any customer that has sub-customers or jobs beneath it: a summary row for the parent, and a separate total row carrying the identical figure. The report's built-in top-customer list includes both.
+Eén bron kiezen is niet genoeg. Rapporten met omzet per klant kunnen voor een klant met onderliggende klanten of projecten twee regels geven: een samenvattende regel voor de hoofdklant en een aparte totaalregel met precies hetzelfde bedrag. In de Engelse bron is dit gemeten op een Amerikaans pakket; voor Digibloq, Moneybird, e-Boekhouden en Exact Online is het nog niet nagemeten (`../../../shared/boekhoudpakket-valkuilen.md`).
 
-So a customer appears twice in any ranking built straight off those rows — once under its own name, once as "Total for" that name — and every concentration figure computed from them is overstated.
+Een klant komt dan twee keer voor in elke ranglijst die direct op die regels is gebouwd, een keer onder zijn eigen naam en een keer als "Totaal voor" die naam, en elk concentratiecijfer dat daaruit volgt, is te hoog.
 
-Drop rows whose metadata type marks them as a total before ranking or summing. Keep the parent summary row. This is a guaranteed error on any book that uses jobs or sub-customers, which in the trades is most of them.
+Laat regels die in hun metadata als totaal zijn gemarkeerd weg voordat je rangschikt of optelt. Houd de samenvattende regel van de hoofdklant. Bij elke administratie die met projecten of onderliggende klanten werkt (in de bouw en installatietechniek de meeste) is dit anders een gegarandeerde fout.
 
 ---
 
-## Scheduled presets
+## Vaste momenten
 
-| Preset | When | Shape |
+| Moment | Wanneer | Vorm |
 |---|---|---|
-| Monday | Start of week | Full pulse, forward-looking. What's coming, what needs attention |
-| Friday | End of week | Recap. What moved, what closed, what slipped |
+| Maandag | Begin van de week | Volledige pols, vooruitkijkend. Wat komt eraan, wat vraagt aandacht |
+| Vrijdag | Eind van de week | Terugblik. Wat bewoog, wat is binnen, wat schoof op |
 
-Same skill, different framing.
+Zelfde skill, ander kader.
 
-**The two are genuinely different documents.** Monday should lead with the week's commitments and the single most important thing to act on. Friday should lead with what actually happened against what was expected. A Friday recap that reads like a Monday brief is a Monday brief sent on the wrong day.
+**Het zijn echt twee verschillende documenten.** Maandag begint met de afspraken van de week en het ene belangrijkste ding om aan te pakken. Vrijdag begint met wat er werkelijk gebeurde tegenover wat er verwacht werd. Een vrijdagterugblik die leest als een maandagoverzicht, is een maandagoverzicht op de verkeerde dag.
 
-Offer a cadence once, after a pulse the owner found useful. Don't ask twice.
+Bied een vast ritme één keer aan, na een pols waar de ondernemer iets aan had. Vraag het niet twee keer.

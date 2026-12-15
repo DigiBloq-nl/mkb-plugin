@@ -1,128 +1,132 @@
-# Use Zapier
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-The build path when discovery turned up no native Claude connector. This file covers using the Zapier MCP server itself: authenticating, checking whether an app or action exists, connecting the app's account, enabling exactly the actions the scope named, testing against the owner's actual use case from Step 1 of the skill, and the task bill.
+# Werken met Zapier
 
----
+De bouwroute als het zoeken geen eigen koppeling van Claude opleverde. Dit bestand gaat over het gebruik van de Zapier-MCP-server zelf: aanmelden, nagaan of een app of actie bestaat, het account van de app koppelen, precies de acties aanzetten die de afbakening noemde, testen op het echte gebruik van de ondernemer uit stap 1 van de skill, en de kosten per taak.
 
-## Two modes — say which one, out loud
-
-**On-demand actions (the default).** Zapier's MCP server exposes the tool's actions and Claude calls them only when a skill runs. Nothing is scheduled, nothing polls, no Zap exists in the owner's dashboard, and tasks burn only on actual use. This is what most scopes need — a lead pull when the morning brief runs, a record lookup when the owner asks. Every step below is this mode.
-
-**A Zap (the exception).** A standing automation on Zapier's side that runs without Claude — event fires, Zap acts, around the clock. Build one only when the owner needs something to happen while nobody is talking to Claude. It keeps running and billing on its own, so it gets named in the consent step explicitly, named so it is identifiable in the owner's dashboard six months from now ("Claude: ServiceTrade open work orders," not "Zap 47"), and turned on only after a test run passes.
-
-Owners hear "Zapier" and picture Zaps. If the build is on-demand actions, say so — "no Zaps, nothing runs in the background, Zapier is just the pipe" — or the owner will wonder what invisible machinery got installed.
+Voor Nederlandse pakketten zonder eigen koppeling in de plugin (e-Boekhouden, Exact Online, Mollie, Loket, Nmbrs) is dit de route, als het pakket op Zapier staat met de acties die nodig zijn. Of dat zo is, stel je vast in stap 2 hieronder; neem het nooit aan. Staat het er niet op, dan is een vaste export de route (`paths.md`, onderdeel 3).
 
 ---
 
-## Step 1 — Authenticate to Zapier
+## Twee vormen: zeg hardop welke
 
-Check whether this is already connected before doing anything else: call `ToolSearch` for `discover_zapier_actions`. If it doesn't resolve — only an `authenticate` / `complete_authentication` pair of tools show up — Zapier isn't connected yet.
+**Acties op verzoek (de standaard).** De MCP-server van Zapier biedt de acties van de tool aan en Claude roept ze alleen aan als een skill draait. Er wordt niets ingepland, er wordt niets gepold, er staat geen Zap in het overzicht van de ondernemer, en taken worden alleen verbruikt bij echt gebruik. Dit is wat de meeste afbakeningen nodig hebben: leads ophalen als het ochtendoverzicht draait, een record opzoeken als de ondernemer erom vraagt. Elke stap hieronder gaat over deze vorm.
 
-**If not connected:** call the platform's Zapier authentication tool. It returns an authorization URL — share it with the owner and ask them to complete it in their browser. The rest of the tool set becomes available automatically once they finish. If the redirect page errors out, have the owner retry from the connector's own settings page; never ask them to paste the callback URL or an authorization code into chat — that puts a credential in the transcript, which Step 3 of the skill forbids.
+**Een Zap (de uitzondering).** Een vaste automatisering aan de kant van Zapier die zonder Claude draait: er gebeurt iets, de Zap handelt, dag en nacht. Bouw er alleen een als er iets moet gebeuren terwijl niemand met Claude praat. Hij blijft zelf draaien en kosten maken, dus je noemt hem uitdrukkelijk in de toestemmingsstap, je geeft hem een naam die over zes maanden nog herkenbaar is in het overzicht van de ondernemer ("Claude: open werkbonnen planningspakket", niet "Zap 47"), en je zet hem pas aan als een testrun is geslaagd.
 
-This authenticates the Zapier platform connection only — it is **not** yet the specific app (ServiceTrade, QuickBooks, whatever). That's Step 3, below, and it's a separate step per app.
-
----
-
-## Step 2 — Check whether the app and action exist
-
-Call `discover_zapier_actions` with the exact product name from Step 1 of the skill, and read back the counts: read/write/search action totals and category. If nothing comes back, the app isn't on Zapier — continue with `discovery.md`, section 3. **`selected_api` must come verbatim from this call — never guess or construct it.** Zapier's own example: Gmail is `GoogleMailV2CLIAPI`, not `GmailCLIAPI`.
-
-Then pick the actions from the scope, not from the app page: find the one search or read action, and the fewest write actions, that deliver exactly what Step 1 defined, and ignore everything else the app offers. Check each action's fields before promising anything — if the owner's scope needs a field the action doesn't return, that is a deviation to surface before building, not after. An app that is on Zapier but lacks the specific action the scope needs is not a match; say why, plainly, and continue with `discovery.md`, section 3.
+Ondernemers horen "Zapier" en denken aan Zaps. Gaat het om acties op verzoek, zeg dat dan ("geen Zaps, er draait niets op de achtergrond, Zapier is alleen de leiding"), anders vraagt de ondernemer zich af welke onzichtbare machinerie er is geïnstalleerd.
 
 ---
 
-## Step 3 — Connect the app's own account
+## Stap 1: aanmelden bij Zapier
 
-Call `manage_zapier_connections` with the `selected_api` from Step 2 to check the connection. If none exists yet, it returns an auth URL (Zapier calls it `connectAuthUrl` in its own error text) — share it with the owner and ask them to confirm once they've connected on Zapier's page. The owner signs into their tool on Zapier's page, never in chat; nothing can run until they do, which makes the click the natural consent moment. Then:
+Kijk eerst of dit al gekoppeld is: zoek met `ToolSearch` naar `discover_zapier_actions`. Wordt die niet gevonden en verschijnt alleen een paar tools `authenticate` / `complete_authentication`, dan is Zapier nog niet gekoppeld.
 
-1. Call `list_zapier_connections` to find the new `connection_id`.
-2. Call `manage_zapier_connections` again with that `connection_id` as `default_connection_id`. **An app requires a default connection before any of its actions can run — even with only one connection.** This is by design: Zapier makes the owner choose consciously rather than picking one silently when multiple accounts exist.
-3. **If the owner has multiple accounts for the same app** (two Slack workspaces, a personal and a work Gmail), don't fight over which one is default — pass that connection's specific `connection_id` on each `execute_zapier_read_action` / `execute_zapier_write_action` call instead.
+**Niet gekoppeld:** roep de aanmeldtool voor Zapier van het platform aan. Die geeft een autorisatie-URL terug: deel die met de ondernemer en vraag hem het in zijn browser af te ronden. De rest van de tools wordt vanzelf beschikbaar zodra hij klaar is. Geeft de terugstuurpagina een fout, laat de ondernemer het dan opnieuw proberen vanaf de instellingenpagina van de koppeling; vraag hem nooit de terugstuur-URL of een autorisatiecode in de chat te plakken: dan staat er een inloggegeven in het gesprek, en dat verbiedt stap 3 van de skill.
+
+Dit meldt alleen de koppeling met het Zapier-platform aan; het is **nog niet** de specifieke app (je planningspakket, e-Boekhouden, wat het ook is). Dat is stap 3 hieronder, en het is een aparte stap per app.
 
 ---
 
-## Step 4 — Enable the action, then trim to the scope
+## Stap 2: nagaan of de app en de actie bestaan
 
-Call `enable_zapier_action` with the `selected_api` and the specific action Step 2 chose, plus `app_display_name` so confirmations read as "Gmail," never a raw API ID.
+Roep `discover_zapier_actions` aan met de precieze productnaam uit stap 1 van de skill en lees de aantallen terug: totalen voor lees-, schrijf- en zoekacties, en de categorie. Komt er niets terug, dan staat de app niet op Zapier: ga verder met `discovery.md`, onderdeel 3. **`selected_api` moet letterlijk uit deze aanroep komen; raad of bouw hem nooit zelf.** Het eigen voorbeeld van Zapier: Gmail is `GoogleMailV2CLIAPI`, niet `GmailCLIAPI`.
 
-**Enabling does not behave like a menu.** An enable call with no action named turns on every action the app has — including delete, send-email, and raw API request — and enabling one action can switch on a related bundle (asking for one "find" action may enable four). So, every time: enable, then call `inspect_zapier_actions` to read back what is actually on, then `disable_zapier_action` for everything the scope didn't name. The shipped list matches the approved scope exactly — an owner who approved read-only lead pulls must not end up with a live delete action they never heard about.
+Kies daarna de acties op basis van de afbakening, niet van de app-pagina: zoek de ene zoek- of leesactie, en zo min mogelijk schrijfacties, die precies leveren wat stap 1 bepaalde, en negeer al het andere wat de app biedt. Controleer de velden van elke actie voordat je iets belooft: heeft de afbakening een veld nodig dat de actie niet teruggeeft, dan is dat een afwijking die je meldt voordat je bouwt, niet erna. Een app die op Zapier staat maar de specifieke actie mist die de afbakening nodig heeft, is geen match; zeg gewoon waarom en ga verder met `discovery.md`, onderdeel 3.
 
-If a call still fails with a message like:
+---
+
+## Stap 3: het eigen account van de app koppelen
+
+Roep `manage_zapier_connections` aan met de `selected_api` uit stap 2 om de koppeling na te gaan. Bestaat er nog geen, dan geeft hij een aanmeld-URL terug (Zapier noemt die in zijn eigen foutmelding `connectAuthUrl`): deel die met de ondernemer en vraag hem te bevestigen zodra hij op de pagina van Zapier heeft gekoppeld. De ondernemer meldt zich aan bij zijn tool op de pagina van Zapier, nooit in de chat; er kan niets draaien voordat hij dat doet, en dat maakt die klik het natuurlijke moment van toestemming. Daarna:
+
+1. Roep `list_zapier_connections` aan om de nieuwe `connection_id` te vinden.
+2. Roep `manage_zapier_connections` opnieuw aan met die `connection_id` als `default_connection_id`. **Een app moet een standaardkoppeling hebben voordat een van zijn acties kan draaien, ook als er maar één koppeling is.** Dat is zo bedoeld: Zapier laat de ondernemer bewust kiezen in plaats van stilletjes een account te pakken als er meer zijn.
+3. **Heeft de ondernemer meer accounts voor dezelfde app** (twee Slack-werkruimtes, een privé- en een zakelijk Gmail-account), maak dan geen ruzie over welke de standaard is: geef de specifieke `connection_id` van dat account mee bij elke aanroep van `execute_zapier_read_action` / `execute_zapier_write_action`.
+
+---
+
+## Stap 4: de actie aanzetten, dan terugsnoeien tot de afbakening
+
+Roep `enable_zapier_action` aan met de `selected_api` en de specifieke actie die stap 2 koos, plus `app_display_name`, zodat bevestigingen "Gmail" zeggen en nooit een kale API-ID.
+
+**Aanzetten werkt niet als een menu.** Een aanzetaanroep zonder actienaam zet elke actie van de app aan, ook verwijderen, mail versturen en kale API-verzoeken, en één actie aanzetten kan een hele bundel meenemen (om één zoekactie vragen kan er vier aanzetten). Dus elke keer: aanzetten, dan `inspect_zapier_actions` aanroepen om terug te lezen wat er echt aanstaat, dan `disable_zapier_action` voor alles wat de afbakening niet noemde. De opgeleverde lijst is precies de goedgekeurde afbakening: een ondernemer die toestemming gaf voor alleen leads lezen, mag niet eindigen met een werkende verwijderactie waar hij nooit van heeft gehoord.
+
+Mislukt een aanroep toch met een melding als:
 
 ```
 No default connection is set for Outreach, which is required before running
 its actions.
 ```
 
-Step 3 above wasn't completed — the error message itself names the fix; follow it rather than treating it as a dead end.
+dan is stap 3 hierboven niet afgerond. De melding zegt zelf wat de oplossing is; volg die in plaats van het als doodlopende weg te zien.
 
 ---
 
-## Step 5 — Test against the owner's actual use case
+## Stap 5: testen op het echte gebruik van de ondernemer
 
-1. Call `inspect_zapier_actions` with the `tool_name` for the read action Step 2 chose, to get its exact parameter schema.
-2. **Resolve ambiguous matches carefully.** If the owner gave partial or ambiguous information — a first name, a search term with several close matches — a lookup returning one result is not proof it's the right one. Enumerate the candidates and let the owner pick rather than guessing.
-3. Call `execute_zapier_read_action`, show the real data it pulled, and ask if it's correct. That's the only way to confirm the connection is reading their actual data and nothing quietly wasn't mapped.
+1. Roep `inspect_zapier_actions` aan met de `tool_name` van de leesactie die stap 2 koos, om het precieze parameterschema te krijgen.
+2. **Ga zorgvuldig om met dubbelzinnige treffers.** Gaf de ondernemer onvolledige of dubbelzinnige informatie (een voornaam, een zoekterm met meer bijna-treffers), dan bewijst één resultaat niet dat het de juiste is. Zet de kandidaten op een rij en laat de ondernemer kiezen in plaats van te gokken.
+3. Roep `execute_zapier_read_action` aan, laat de echte gegevens zien die hij ophaalde, en vraag of ze kloppen. Alleen zo stel je vast dat de koppeling zijn echte gegevens leest en dat er niet stilletjes iets niet is meegenomen.
 
-**Write actions get the same scrutiny plus a confirmation gate.** They have real, often irreversible side effects — confirm the target whenever there's any doubt, and every write gets an approval gate regardless of what the owner asked for.
-
----
-
-## Estimating the task bill
-
-Zapier bills per task — roughly, every `execute_zapier_*_action` call that runs. The estimate goes in front of the owner before any build.
-
-1. **Volume:** how many calls per month, from the owner's own numbers in Step 1. 40 work orders a day is about 1,200 a month.
-2. **Tier:** see `zapier.com/pricing.md` for current plans and task allowances. **Never quote pricing from memory** — Zapier changes tiers and allowances regularly.
-3. **Overage:** say what happens past the limit — plans differ on whether calls pause or bill as overage. A paused plan is silent; see "How this breaks."
-
-**If it is a Zap,** the arithmetic changes: every action step that runs on every record that gets through is a task, so count steps per event, and put a Filter by Zapier step immediately after the trigger, before any action that costs a task, on the narrowest condition the scope defines. Filtered-out runs are cheaper than full runs, and most scopes only want a subset (open work orders, not all work orders). That filter is the single biggest lever on the monthly bill.
-
-If the volume makes per-task billing absurd — a nightly pull of two thousand records — stop and say so plainly rather than presenting a bad Zapier bill as the only option. This is still not a reason to hand-build against the app's raw API; a scheduled export (`discovery.md`, section 4) is usually the right answer at that volume.
+**Schrijfacties krijgen dezelfde controle plus een goedkeuringsmoment.** Ze hebben echte, vaak onomkeerbare gevolgen: bevestig het doel bij elke twijfel, en elke schrijfactie krijgt een goedkeuringsmoment, wat de ondernemer ook vroeg. Dat geldt zeker voor alles wat in een boekhoudpakket boekt.
 
 ---
 
-## How this breaks
+## De kosten per taak schatten
 
-- **The owner disconnects the app account inside Zapier**, which breaks every call using that connection at once.
-- **Zapier deprecates a trigger or action version**, usually with notice in their changelog and nowhere the owner looks.
-- **The task limit is reached**, which can block calls silently depending on the owner's plan settings.
+Zapier rekent per taak af: ruwweg elke aanroep `execute_zapier_*_action` die draait. De schatting leg je de ondernemer voor voordat er iets wordt gebouwd.
 
-The failure signature is the same for all three: nothing errors, it just produces nothing. **Empty output from a Zapier action is broken until proven empty** — check `inspect_zapier_actions` (or, for a Zap, its run history) before reporting "no records."
+1. **Volume:** hoeveel aanroepen per maand, uit de eigen getallen van de ondernemer in stap 1. 40 werkbonnen per dag is ongeveer 1.200 per maand.
+2. **Abonnement:** zie `zapier.com/pricing.md` voor de huidige abonnementen en het aantal taken dat erbij hoort. **Noem nooit prijzen uit je geheugen**: Zapier verandert abonnementen en aantallen regelmatig. Prijzen staan daar mogelijk in dollars; zeg dat erbij en reken niet zelf om tenzij de pagina een europrijs geeft.
+3. **Overschrijding:** zeg wat er gebeurt boven de grens: abonnementen verschillen in of aanroepen dan stoppen of als extra worden afgerekend. Een gestopt abonnement is stil; zie "Hoe dit stukgaat".
+
+**Is het een Zap,** dan verandert de rekensom: elke actiestap die draait op elk record dat erdoor komt, is een taak, dus tel de stappen per gebeurtenis, en zet direct na de aanleiding een stap Filter by Zapier, vóór elke actie die een taak kost, op de smalste voorwaarde die de afbakening noemt. Weggefilterde runs zijn goedkoper dan volledige runs, en de meeste afbakeningen willen maar een deel (open werkbonnen, niet alle werkbonnen). Dat filter is de grootste hefboom op de maandrekening.
+
+Maakt het volume afrekenen per taak absurd (elke nacht tweeduizend records ophalen), stop dan en zeg dat gewoon, in plaats van een slechte Zapier-rekening als enige optie te presenteren. Ook dat is geen reden om met de hand tegen de kale API van de app te bouwen; een vaste export (`discovery.md`, onderdeel 4) is bij dat volume meestal het juiste antwoord.
 
 ---
 
-## The tool set
+## Hoe dit stukgaat
 
-| Tool | Does |
+- **De ondernemer ontkoppelt het account van de app in Zapier**, waardoor elke aanroep via die koppeling tegelijk stukgaat.
+- **Zapier stopt met een versie van een aanleiding of actie**, meestal aangekondigd in hun wijzigingslogboek en nergens waar de ondernemer kijkt.
+- **De takengrens is bereikt**, wat afhankelijk van de instellingen van het abonnement aanroepen stil kan blokkeren.
+
+Het patroon is bij alle drie hetzelfde: er komt geen fout, er komt gewoon niets. **Lege uitvoer van een Zapier-actie is kapot tot het tegendeel is bewezen**: controleer `inspect_zapier_actions` (of, bij een Zap, de runhistorie) voordat je "geen records" meldt (`../../../shared/absent-is-not-zero.md`).
+
+---
+
+## De tools
+
+| Tool | Doet |
 |---|---|
-| `discover_zapier_actions` | Searches Zapier's app catalog — `app` is a free-text query |
-| `inspect_zapier_actions` | Inspects currently enabled apps/actions and resolves the exact schema before executing. Call this before every execute call — never guess action names, they aren't intuitive and will fail |
-| `enable_zapier_action` | Enables an action for an app, using the `selected_api` from `discover_zapier_actions` |
-| `disable_zapier_action` | Removes an action — the trim step after every enable |
-| `list_zapier_connections`* | Lists the owner's connected accounts for an app |
-| `manage_zapier_connections`* | Connects a new account and/or sets the app's default connection |
-| `execute_zapier_read_action` | Runs a search/read action |
-| `execute_zapier_write_action` | Runs a write/create action — real, often irreversible side effects |
+| `discover_zapier_actions` | Zoekt in de catalogus met apps van Zapier; `app` is een vrije zoekopdracht |
+| `inspect_zapier_actions` | Bekijkt welke apps en acties aanstaan en haalt het precieze schema op voordat je iets uitvoert. Roep dit aan voor elke uitvoeraanroep; raad nooit actienamen, ze zijn niet voor de hand liggend en mislukken dan |
+| `enable_zapier_action` | Zet een actie voor een app aan, met de `selected_api` uit `discover_zapier_actions` |
+| `disable_zapier_action` | Haalt een actie weg: de snoeistap na elke aanzetaanroep |
+| `list_zapier_connections`* | Geeft de gekoppelde accounts van de ondernemer voor een app |
+| `manage_zapier_connections`* | Koppelt een nieuw account en/of zet de standaardkoppeling van de app |
+| `execute_zapier_read_action` | Draait een zoek- of leesactie |
+| `execute_zapier_write_action` | Draait een schrijf- of aanmaakactie: echte, vaak onomkeerbare gevolgen |
 
-\* Not documented in `docs.zapier.com/mcp/how-tools-work.md` (see References below), and what Step 3 depends on.
+\* Niet beschreven in `docs.zapier.com/mcp/how-tools-work.md` (zie Bronnen hieronder), en stap 3 hangt ervan af.
 
-Zapier's own tool descriptions sometimes reference an old name, `list_enabled_zapier_actions` — that tool no longer exists; use `inspect_zapier_actions` instead.
+De eigen toolbeschrijvingen van Zapier noemen soms een oude naam, `list_enabled_zapier_actions`; die tool bestaat niet meer, gebruik `inspect_zapier_actions`.
 
 ---
 
-## References
+## Bronnen
 
 **Zapier:**
 
-- `zapier.com/apps/<slug>/integrations.md` — per-app triggers and actions
-- `zapier.com/pricing.md` — current plan tiers and task billing
-- `zapier.com/llms.txt` — Zapier's machine-readable documentation index
-- `zapier.com/.well-known/ai-catalog.json` — Zapier's discovery manifest for its MCP server, SDK, and app directory
-- `docs.zapier.com/mcp/how-tools-work.md` — the meta-tools referenced above, markdown mirror
+- `zapier.com/apps/<slug>/integrations.md`: aanleidingen en acties per app
+- `zapier.com/pricing.md`: huidige abonnementen en afrekening per taak
+- `zapier.com/llms.txt`: machineleesbare documentatie-index van Zapier
+- `zapier.com/.well-known/ai-catalog.json`: het overzicht van Zapier voor zijn MCP-server, SDK en lijst met apps
+- `docs.zapier.com/mcp/how-tools-work.md`: de metatools hierboven, markdown-versie
 
 **Claude:**
 
-- `code.claude.com/docs/en/mcp.md` — how Claude Code connects to and manages MCP servers, markdown mirror
-- `support.claude.com/en/articles/13837440-use-plugins-in-claude` — how plugins, including bundled connectors, work in Claude Cowork specifically
+- `code.claude.com/docs/en/mcp.md`: hoe Claude Code met MCP-servers koppelt en ze beheert, markdown-versie
+- `support.claude.com/en/articles/13837440-use-plugins-in-claude`: hoe plugins, inclusief meegeleverde koppelingen, werken in Claude Cowork

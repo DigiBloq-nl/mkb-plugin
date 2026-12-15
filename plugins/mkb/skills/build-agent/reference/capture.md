@@ -1,133 +1,135 @@
-# Capturing the Task
+> Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-The goal is a complete picture without an interrogation. Owners abandon this halfway through if it feels like filling in a form.
+# De taak vastleggen
 
----
-
-## Best case: they just did it
-
-If the task was walked through in this conversation, the transcript is the specification. Do not start over with questions.
-
-Extract:
-
-- **The sequence** — what happened, in order
-- **The sources** — every file, system, or place data came from
-- **The decisions** — every point where a judgment was made
-- **The corrections** — everywhere the owner said "no, actually"
-
-**The corrections are the most valuable part.** They encode rules the owner would never have thought to state, because to them it is obvious. "No, skip anything under USD 50" is a business rule that would not have surfaced in any interview.
-
-Then confirm the shape in one pass rather than many:
-
-```
-Here's what I think this is:
-
-  1. Pull the carrier commission file from the monthly email
-  2. Match each line against what's booked in the CRM
-  3. Flag anything off by more than USD 5
-  4. Draft a chase email per discrepancy, one per carrier
-  5. You review and send
-
-Rules I picked up: skip anything under USD 50. Anything over USD 500 you want to
-look at yourself before it's chased.
-
-Right?
-```
-
-One block, one question.
+Het doel is een compleet beeld zonder verhoor. Ondernemers haken halverwege af als het voelt als een formulier invullen.
 
 ---
 
-## Otherwise: ask about the last time
+## Het beste geval: ze hebben het net gedaan
 
-An abstract description produces an abstract skill. Anchor to a specific instance:
+Is de taak in dit gesprek doorlopen, dan is dat gesprek de specificatie. Begin niet opnieuw met vragen.
+
+Haal eruit:
+
+- **De volgorde**: wat er gebeurde, op volgorde
+- **De bronnen**: elk bestand, systeem of elke plek waar gegevens vandaan kwamen
+- **De beslissingen**: elk punt waar een oordeel werd geveld
+- **De correcties**: overal waar de ondernemer zei "nee, eigenlijk..."
+
+**De correcties zijn het waardevolste deel.** Daarin zitten regels die de ondernemer nooit uit zichzelf had genoemd, omdat ze voor hem vanzelf spreken. "Nee, sla alles onder € 50 over" is een bedrijfsregel die in geen enkel interview boven was gekomen.
+
+Bevestig de vorm daarna in één keer in plaats van in veel stappen:
 
 ```
-Walk me through the last time you did this. What did you open first?
+Zo zie ik het:
+
+  1. Haal het provisiebestand van de verzekeraar uit de maandelijkse mail
+  2. Leg elke regel naast wat in het CRM is geboekt
+  3. Meld alles wat meer dan € 5 afwijkt
+  4. Zet per verschil een mail klaar om het na te vragen, één per verzekeraar
+  5. Jij kijkt ze na en verstuurt ze
+
+Regels die ik oppikte: alles onder € 50 overslaan. Alles boven € 500 wil je
+zelf bekijken voordat het wordt nagevraagd.
+
+Klopt dat?
 ```
 
-Then follow the actual sequence. Ask what happened next, not what usually happens.
-
-The questions that produce the most useful answers:
-
-- What did you open first?
-- Where did that number come from?
-- What would make you stop and think here?
-- What went wrong the last time this went badly?
-- What would you never want this to do on its own?
-
-**The last two matter most.** The failure mode and the hard limit are what turn a fragile automation into one the owner will let run unattended.
+Eén blok, één vraag.
 
 ---
 
-## What to capture, checklist
+## Anders: vraag naar de laatste keer
+
+Een abstracte omschrijving levert een abstracte skill op. Haak aan bij een concreet geval:
 
 ```
-Task:        <what the owner calls it>
-Trigger:     <what makes them do it — a date, an email, a request>
-Frequency:   <weekly, monthly, ad hoc>
-Sources:     <every system, file, or inbox involved>
-Sequence:    <steps, in order>
-Rules:       <thresholds, exclusions, exceptions>
-Judgment:    <where they decide, not the process>
-Output:      <what exists at the end, and who sees it>
-Never:       <what it must not do on its own>
-Time:        <how long it takes by hand — this is the ROI number>
+Loop eens met me door de laatste keer dat je dit deed. Wat opende je eerst?
 ```
 
-The Time line is worth asking for explicitly. "Two hours every Monday" is what the owner will repeat when someone asks whether this was worth it — that number is worth keeping.
+Volg dan de echte volgorde. Vraag wat er daarna gebeurde, niet wat er meestal gebeurt.
+
+De vragen die de bruikbaarste antwoorden opleveren:
+
+- Wat opende je eerst?
+- Waar kwam dat getal vandaan?
+- Waar zou je hier even stoppen om na te denken?
+- Wat ging er mis de laatste keer dat het slecht liep?
+- Wat zou je nooit willen dat dit uit zichzelf doet?
+
+**De laatste twee tellen het zwaarst.** De manier waarop het misgaat en de harde grens maken van een wankele automatisering er een die de ondernemer zonder toezicht laat draaien.
 
 ---
 
-## How much to ask
-
-Three to five questions, maximum, before showing a draft.
-
-An owner who wanted to save two hours a week will not spend forty minutes specifying a skill. Get to a draft fast — a wrong draft is easier to correct than a blank page, and the correction produces better information than the question would have.
+## Wat je vastlegt, checklist
 
 ```
-That's enough to build a first version. Let me draft it and you tell me what's
-wrong — faster than me guessing at more questions.
+Taak:        <hoe de ondernemer het noemt>
+Aanleiding:  <waardoor hij het doet: een datum, een mail, een verzoek>
+Frequentie:  <wekelijks, maandelijks, wanneer nodig>
+Bronnen:     <elk systeem, bestand of elke inbox die meedoet>
+Volgorde:    <stappen, op volgorde>
+Regels:      <grenzen, uitzonderingen>
+Oordeel:     <waar hij beslist, niet het proces>
+Uitvoer:     <wat er aan het eind is, en wie het ziet>
+Nooit:       <wat het niet uit zichzelf mag doen>
+Tijd:        <hoe lang het met de hand duurt: dit is het getal voor wat het oplevert>
+```
+
+De regel Tijd is het waard om uitdrukkelijk naar te vragen. "Elke maandag twee uur" is wat de ondernemer zal herhalen als iemand vraagt of het de moeite waard was; dat getal wil je bewaren.
+
+---
+
+## Hoeveel je vraagt
+
+Drie tot vijf vragen, niet meer, voordat je een concept laat zien.
+
+Een ondernemer die twee uur per week wilde besparen, besteedt geen veertig minuten aan het specificeren van een skill. Kom snel bij een concept: een fout concept is makkelijker te verbeteren dan een lege pagina, en de correctie levert betere informatie op dan de vraag had gedaan.
+
+```
+Dit is genoeg voor een eerste versie. Ik zet hem op papier en jij zegt wat er
+niet klopt; dat gaat sneller dan dat ik nog meer vragen ga raden.
 ```
 
 ---
 
-## When the task is too big
+## Als de taak te groot is
 
-Some described tasks are really four tasks. "Manage my whole month-end" is not one skill.
+Sommige beschreven taken zijn eigenlijk vier taken. "Regel mijn hele maandafsluiting" is niet één skill.
 
-Say so, and propose the split:
+Zeg dat, en stel de opsplitsing voor:
 
 ```
-That's really three things: reconciling the accounts, chasing the gaps, and
-writing the summary. Building it as one skill means it breaks in ways that are
-hard to find.
+Dit zijn eigenlijk drie dingen: de rekeningen aansluiten, de gaten nagaan en
+de samenvatting schrijven. Als ik het als één skill bouw, gaat het mis op
+manieren die lastig te vinden zijn.
 
-Want to start with the reconciliation? It's the part that takes longest, and
-the other two get easier once it exists.
+Zullen we met het aansluiten beginnen? Dat kost het meeste tijd, en de andere
+twee worden makkelijker zodra dat er is.
 ```
 
-Start with the piece that takes the most time by hand. Momentum matters more than completeness here — an owner with one working skill builds three more.
+Begin met het deel dat met de hand de meeste tijd kost. Vaart is hier belangrijker dan volledigheid: een ondernemer met één werkende skill bouwt er nog drie.
 
 ---
 
-## When the task shouldn't be a skill
+## Als de taak geen skill moet worden
 
-Sometimes the honest answer is that a shipped skill already covers it, or that the task varies too much to automate.
+Soms is het eerlijke antwoord dat een meegeleverde skill het al dekt, of dat de taak te veel verschilt om te automatiseren.
 
-Say so plainly:
-
-```
-This is close to what `invoice-chase` already does. Want me to look at whether
-it covers your case before we build something new?
-```
-
-Or:
+Zeg dat gewoon:
 
 ```
-Every one of these seems to go differently. I could build something that
-handles the common shape, but you'd still review each one — which is most of
-the work. Worth it, or would a checklist serve you better?
+Dit lijkt veel op wat `invoice-chase` al doet. Zal ik eerst kijken of die jouw
+geval dekt voordat we iets nieuws bouwen?
 ```
 
-Building an unnecessary skill costs the owner trust when it fails, and it clutters the router for every future request.
+Of:
+
+```
+Elk van deze gaat net anders. Ik kan iets bouwen dat de gewone vorm afhandelt,
+maar je zou elk geval nog steeds nakijken, en dat is het meeste werk. Is het
+dat waard, of heb je meer aan een checklist?
+```
+
+Een overbodige skill kost de ondernemer vertrouwen als hij misgaat, en hij maakt de router rommeliger voor elke toekomstige vraag.

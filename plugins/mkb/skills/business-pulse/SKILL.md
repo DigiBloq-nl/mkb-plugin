@@ -1,183 +1,181 @@
 ---
 name: business-pulse
 description: >
-  Produces a one-page cross-functional business snapshot for SMB owners —
-  cash position (the ledger: MYOB, NetSuite, QuickBooks, Xero, or Zoho Books), sales trend
-  (PayPal/Square/Stripe), pipeline movement (HubSpot), this week's commitments
-  (Calendar), urgent watch-list items (Gmail or M365, Slack), and the single most
-  important thing needing attention today.
-  Proactively tries every available connector and gracefully scopes to
-  whatever is connected — one connector gives a partial pulse; the full stack
-  gives the full picture. Trigger when the user asks how the business is
-  doing, wants a snapshot, a daily brief, a Friday recap, or says anything
-  like "what am I missing" or "catch me up on the business." A start-of-week
-  briefing routes to /monday-brief, which runs this skill as its first link.
+  Maakt voor de mkb-ondernemer een overzicht van één pagina over het hele
+  bedrijf: geld op de bank en openstaande posten (het boekhoudpakket:
+  Digibloq, Moneybird, Xero of Zoho Books), de verkoop (PayPal, Shopify,
+  Stripe), beweging in de pijplijn (HubSpot), afspraken van deze week
+  (agenda), dringende punten (Gmail, Slack) en het ene ding dat vandaag
+  aandacht nodig heeft. Probeert uit zichzelf elke beschikbare koppeling en
+  werkt met wat er gekoppeld is: één koppeling geeft een gedeeltelijk beeld,
+  alles gekoppeld geeft het volledige beeld. Gebruik deze skill als de
+  ondernemer vraagt hoe het met het bedrijf gaat, een momentopname wil, een
+  dagoverzicht of een vrijdagterugblik, of iets zegt als "hoe staan we
+  ervoor", "wat mis ik", "praat me even bij over de zaak" of "geef me een
+  stand van zaken". Een overzicht voor het begin van de week gaat naar
+  /monday-brief, dat deze skill als eerste stap draait.
 allowed-tools: Read, WebFetch
 ---
 
 > Gewijzigd door Pitije (DigiBloq), 2026, op basis van Anthropic small-business v1.35.3 (Apache-2.0).
 
-# Business Pulse
+# Bedrijfspols
 
-One prompt, one page. Pull live data from every connected tool, synthesize it into a single scannable brief, and surface the single most important thing to act on today. Do the work — don't ask the user to help find the data.
+Eén vraag, één pagina. Haal actuele gegevens uit elke gekoppelde tool, vat ze samen in één overzicht dat je in een oogopslag leest, en laat het ene ding zien waar de ondernemer vandaag mee aan de slag moet. Doe het werk zelf; vraag de ondernemer niet om de gegevens te helpen zoeken.
 
-## Step 1 — Pull data in parallel
+## Stap 1: haal de gegevens tegelijk op
 
-**Dispatch all connector calls in a single parallel batch** — see `reference/data_sources.md` for the exact tool-to-metric mapping. Do not pull serially; latency turns a 30-second skill into a painful wait.
+**Doe alle aanroepen naar koppelingen in één parallelle ronde.** Zie `reference/data_sources.md` voor welke tool welk getal levert. Haal niet een voor een op; dan wordt een skill van 30 seconden een pijnlijke wachttijd.
 
-Connectors to attempt simultaneously:
+Koppelingen die je tegelijk probeert:
 
-- **QuickBooks** — cash balance, MTD revenue, outstanding receivables, overdue invoices
-- **Xero** — same ledger read for Xero shops: cash position, receivables, P&L trend
-- **Zoho Books** — same ledger read for Zoho shops: bank balances, invoiced revenue, overdue invoices (no P&L endpoint, so the revenue line is invoiced revenue and says so)
-- **PayPal / Square** — 7-day settlements, sales trend, failed/pending transactions
-- **Stripe** — settlements and sales trend, failed payments, and any new disputes — a fresh dispute goes straight to the watch list (if connected)
-- **Ramp** — company card spend for the week and the account balance, read-only (if connected)
-- **Gusto** — next payroll run date and amount, the week's biggest cash commitment (if connected)
-- **TikTok Ads** — last week's ad spend, results, and cost per result, so paid spend shows up next to the sales it claims to drive (if connected)
-- **Expensify** — last week's card spend and any expenses missing receipts, read-only, so spending surprises surface before the month-end scramble (if connected)
-- **HubSpot** — pipeline by stage, deals moved/closed, deals gone cold, new leads
-- **Google Calendar** — key meetings, deadlines, events this week and next 7 days
-- **Gmail or Microsoft 365** — threads flagged urgent, customer complaints, time-sensitive requests
-- **Slack / Teams** — urgent internal signals, threads needing owner attention
-- **RingEx Chat** — the same internal-signal read for RingEx shops: urgent team-chat posts needing the owner (if connected)
-- **DocuSign** — envelopes sitting unsigned, flagged once they are more than a few days old — money waiting on a signature (if connected)
-- **Zoho Desk** — open tickets, escalations (if connected)
-- **Shopify** — orders, revenue, sales trend, and fulfillment issues, so a commerce business sees its actual day (if connected)
-- **Square** — fulfillment issues (if connected)
+- **Boekhoudpakket** (Digibloq, Moneybird, Xero of Zoho Books, gelijkwaardig): banksaldo, omzet deze maand tot nu toe, openstaande debiteuren, facturen over de vervaldatum. Zoho Books heeft geen winst-en-verliesrapport in de koppeling, dus daar is de omzetregel gefactureerde omzet, en dat staat er dan ook bij.
+- **PayPal**: ontvangsten van de afgelopen 7 dagen, verkooptrend, mislukte of nog lopende betalingen (als gekoppeld).
+- **Stripe**: uitbetalingen en verkooptrend, mislukte betalingen en nieuwe geschillen (disputes). Een vers geschil gaat direct naar de aandachtslijst (als gekoppeld).
+- **HubSpot**: pijplijn per fase, verschoven en gewonnen deals, deals die stil zijn gevallen, nieuwe leads.
+- **Google Calendar**: belangrijke afspraken, deadlines en gebeurtenissen deze week en de komende 7 dagen.
+- **Gmail**: draadjes die als dringend zijn gemarkeerd, klachten van klanten, verzoeken met een deadline.
+- **Slack**: dringende interne signalen, draadjes waar de ondernemer naar moet kijken.
+- **DocuSign**: documenten die al een paar dagen op een handtekening wachten, met naam. Dat is geld dat op een handtekening wacht (als gekoppeld).
+- **Zoho Desk**: open tickets en escalaties (als gekoppeld).
+- **Shopify**: bestellingen, omzet, verkooptrend en problemen met verzenden, zodat een webwinkel zijn echte dag ziet (als gekoppeld).
 
-If a connector errors or returns no data, record it internally and move on. Never block the pulse on a single bad integration.
+Salarisadministratie (Loket, Nmbrs), Mollie, Microsoft 365 en e-Boekhouden of Exact Online hebben in deze plugin geen eigen koppeling. Zijn ze via `build-connector` gekoppeld, dan doen ze mee zoals elke andere optionele koppeling; anders laat je ze weg zonder erover te beginnen.
 
-**QuickBooks fallback**: if QBO returns an unexpected state (account not connected, sync pending, empty response), mark the Cash section "n/a — QuickBooks unavailable" and proceed. Do not retry or ask the user to reconnect.
+Geeft een koppeling een fout of geen gegevens, noteer dat voor jezelf en ga door. Laat de pols nooit vastlopen op één slechte koppeling.
 
-**Gmail fallback**: Gmail auth is intermittently flaky. If the call errors, skip the Watch List section silently and note "Gmail unavailable" in the appendix — do not surface an error mid-pulse.
+**Terugval boekhoudpakket**: geeft het pakket een onverwachte toestand (niet gekoppeld, synchronisatie bezig, leeg antwoord), zet dan in het onderdeel Geld "n.v.t.: boekhoudpakket niet beschikbaar" (met de naam van het pakket) en ga door. Probeer het niet opnieuw en vraag de ondernemer niet om opnieuw te koppelen.
 
-**Nothing connected at all is a supported path, not a failure.** If every connector is unavailable, don't stop and don't tell the owner to go connect things. Ask once, in one short message, for the handful of numbers that carry the pulse:
+**Terugval Gmail**: de aanmelding bij Gmail hapert af en toe. Geeft de aanroep een fout, sla dan het onderdeel Aandachtslijst stil over en zet "Gmail niet beschikbaar" in de bijlage. Laat geen foutmelding midden in de pols zien.
 
-- Cash in the bank right now, and roughly what it was a week ago
-- Anything overdue — invoices owed to them, bills they owe
-- Sales this week versus a normal week, even roughly
-- Anything already worrying them this week
+**Helemaal niets gekoppeld is een gewone route, geen mislukking.** Zijn alle koppelingen onbeschikbaar, stop dan niet en stuur de ondernemer niet weg om eerst dingen te koppelen. Vraag één keer, in één kort bericht, naar de paar getallen die de pols dragen:
 
-Build the same one-page pulse from those answers, label the source line "owner-supplied, not pulled," and skip any section they had no number for. If they'd rather not type numbers, point them at the siblings that run off a file export instead — `cash-flow-snapshot` and `report-builder` both take a CSV — and say plainly that gives a partial picture, not the full one.
+- Hoeveel geld staat er nu op de bank, en ongeveer hoeveel was dat een week geleden
+- Wat staat er open: facturen die klanten nog moeten betalen, rekeningen die jij nog moet betalen
+- De verkoop deze week tegenover een normale week, ook als het een schatting is
+- Waar je je deze week al zorgen over maakt
 
-## Step 2 — Compute metrics
+Bouw uit die antwoorden dezelfde pols van één pagina, zet bij de bron "opgegeven door de ondernemer, niet opgehaald" en laat elk onderdeel weg waar geen getal voor is. Typt de ondernemer liever geen getallen, wijs dan op de skills die met een export werken: `cash-flow-snapshot` en `report-builder` nemen allebei een CSV-bestand. Zeg er eerlijk bij dat dat een gedeeltelijk beeld geeft, niet het hele.
 
-Read `reference/thresholds.md` for red/yellow/green cutoffs. Compute:
+## Stap 2: bereken de kerncijfers
 
-- **AR aging** — open QuickBooks invoices grouped by days since due date (0–30, 31–60, 61+)
-- **Pipeline coverage** — HubSpot weighted pipeline ÷ monthly revenue target
-- **Revenue trend** — this month's QBO revenue vs. prior month (or 7-day PayPal/Square vs. prior 7 days)
+Lees `reference/thresholds.md` voor de grenzen van groen, geel en rood. Bereken:
 
-Assign a 🟢/🟡/🔴 status to each section. If a source returned nothing, mark the metric "n/a" and note it in the appendix.
+- **Ouderdomsanalyse debiteuren**: openstaande facturen uit het boekhoudpakket gegroepeerd naar dagen na de vervaldatum (0-30, 31-60, 61 en meer)
+- **Dekking van de pijplijn**: gewogen pijplijn in HubSpot gedeeld door het omzetdoel per maand
+- **Omzettrend**: omzet deze maand uit het boekhoudpakket tegenover vorige maand (of de afgelopen 7 dagen uit PayPal, Shopify of Stripe tegenover de 7 dagen daarvoor)
 
-## Step 3 — Flag risks proactively
+Geef elk onderdeel een status 🟢/🟡/🔴. Leverde een bron niets op, zet het kerncijfer dan op "n.v.t." en noem het in de bijlage.
 
-Scan for actionable items. Every risk entry must name a specific record and a next step — "some overdue invoices" is useless; "USD 3,400 from Acme Corp, 47 days overdue, no response since Mar 12" is actionable.
+## Stap 3: wijs risico's uit jezelf aan
 
-- Ledger invoices past due > 30 days — name customer, amount, days overdue
-- HubSpot deals with no activity in 7+ days, or close date in past but still open
-- Mail threads marked urgent or containing "escalation," "complaint," "cancel," "refund"
-- Failed or pending PayPal/Square/Stripe transactions above the threshold in `reference/thresholds.md` (200 in the business's currency)
+Zoek naar punten waar iets mee moet. Elk risico noemt een concreet record en een volgende stap. "Een paar facturen te laat" heeft niemand iets aan; "€ 3.400 van Bakkerij De Linde, 47 dagen over de vervaldatum, geen reactie sinds 12 maart" wel.
 
-## Step 4 — Compose the output
+- Facturen in het boekhoudpakket die meer dan 30 dagen over de vervaldatum zijn: noem klant, bedrag en aantal dagen
+- Deals in HubSpot zonder activiteit in 7 dagen of langer, of met een sluitdatum in het verleden die nog openstaan
+- Maildraadjes die als dringend zijn gemarkeerd of woorden bevatten als "escalatie", "klacht", "opzeggen", "terugbetaling" (en hun Engelse tegenhangers als klanten in het Engels mailen)
+- Mislukte of nog lopende betalingen in PayPal of Stripe boven de grens in `reference/thresholds.md` (200 in de valuta van het bedrijf)
 
-Use the exact template in `reference/output_template.md`. Include only sections where real data exists — omit headers for connectors that weren't available. Adapt depth to context: a casual "how are we doing" gets a fuller report; "quick snapshot before a call" gets a tighter one.
+## Stap 4: stel de uitvoer samen
 
-Cross-connector synthesis is where this skill earns its keep. If a Slack message connects to a stalled HubSpot deal, surface that link in the #1 Priority section. Synthesis is what makes the pulse more useful than checking each tool separately.
+Gebruik precies de opzet uit `reference/output_template.md`. Neem alleen onderdelen op waar echte gegevens voor zijn; laat de kop weg van koppelingen die niet beschikbaar waren. Pas de diepgang aan de vraag aan: een losse "hoe gaat het" krijgt een uitgebreider overzicht, "even snel een stand van zaken voor een gesprek" een strakker.
 
-Writing rules:
-- Numbers lead, words follow. Never write "revenue is healthy" — write "USD 43k this month, ▲ 8% MoM" and let the owner judge.
-- Every number carries a delta vs. the prior period where available. Absolute snapshots (cash balance) still show WoW delta.
-- Names and dollars, not adjectives. "USD 4,200 from Acme, 23 days overdue" beats "some concerning receivables."
-- No filler. If a section has nothing worth reporting, write "No material changes" and move on.
+Het verband leggen tussen koppelingen is waar deze skill zijn waarde haalt. Hangt een Slack-bericht samen met een vastgelopen deal in HubSpot, laat dat verband dan zien bij Prioriteit 1. Juist die samenhang maakt de pols nuttiger dan elke tool apart openen.
 
-## Step 5 — Deliver the pulse page
+Schrijfregels:
+- Eerst het getal, dan de woorden. Schrijf nooit "de omzet is gezond", maar "€ 43k deze maand, ▲ 8% ten opzichte van vorige maand" en laat het oordeel aan de ondernemer.
+- Elk getal krijgt waar mogelijk het verschil met de vorige periode. Ook een stand (het banksaldo) krijgt het verschil met vorige week.
+- Namen en bedragen, geen bijvoeglijke naamwoorden. "€ 4.200 van Installatiebedrijf Van Dam, 23 dagen te laat" zegt meer dan "enkele zorgelijke debiteuren".
+- Geen opvulling. Is er in een onderdeel niets te melden, schrijf dan "Geen wezenlijke veranderingen" en ga verder.
 
-Alongside the chat pulse — never instead of it — deliver the full pulse per
-the owner's stored output preference — never default to a markdown file.
-Check the `## Business context` block's `Output preference` (shared style
-guide rule, `../../shared/artifact-style.md`):
+## Stap 5: lever de polspagina op
 
-- **Visual artifact (the default):** render the pulse as an HTML page in the
-  house style. Cash balance, MTD revenue, and weighted pipeline are stat tiles
-  with their deltas as context lines; each section's 🟢/🟡/🔴 becomes a status
-  pill (good, warn, critical); the watch-list risks are a table with
-  tabular-nums amount columns; the #1 Priority gets its own panel at the top;
-  unavailable connectors go in one quiet appendix line.
-- **docx / md / notion / canva preference:** deliver the same content in that
-  form — a DOCX or markdown file, a Notion page created via the connector
-  (named destination, never overwriting), or a Canva Doc created via the Canva
-  connector (a new design each run, named with the date; tables become
-  lists); fall back to the visual artifact if Notion or Canva is not
-  connected — and say that is why.
-- **Best for skill:** use the visual artifact — a pulse is scanned, not filed.
+Naast de pols in de chat, nooit in plaats daarvan, lever je de volledige pols
+op volgens de opgeslagen voorkeur van de ondernemer, nooit standaard als
+markdown-bestand. Kijk in het blok `## Business context` naar `Output
+preference` (gedeelde stijlregel, `../../shared/artifact-style.md`):
 
-## Step 6 — Export and share (once)
+- **Visuele pagina (de standaard):** maak van de pols een HTML-pagina in de
+  huisstijl. Banksaldo, omzet deze maand en gewogen pijplijn worden
+  cijfertegels met het verschil als regel eronder; de 🟢/🟡/🔴 van elk
+  onderdeel wordt een statuslabel (goed, let op, kritiek); de risico's op de
+  aandachtslijst staan in een tabel met bedragkolommen in tabelcijfers
+  (tabular-nums); Prioriteit 1 krijgt een eigen paneel bovenaan; niet
+  beschikbare koppelingen staan in één rustige regel in de bijlage.
+- **Voorkeur docx, md, notion of canva:** lever dezelfde inhoud in die vorm:
+  een DOCX- of markdown-bestand, een Notion-pagina via de koppeling (met
+  opgegeven bestemming, nooit iets overschrijven) of een Canva-document via de
+  Canva-koppeling (elke run een nieuw ontwerp met de datum in de naam; tabellen
+  worden lijsten). Is Notion of Canva niet gekoppeld, val dan terug op de
+  visuele pagina en zeg dat dat de reden is.
+- **Beste vorm per skill:** gebruik de visuele pagina. Een pols lees je even
+  door, die berg je niet op.
 
-After presenting the pulse, offer once:
-- "Want me to save this as a file?" (use Files connector if available — this means a copy in their drive, not a second HTML download beside the artifact)
-- "Should I post this to your Slack?" (only if Slack is connected and the user confirms — Slack write requires explicit approval)
+## Stap 6: bewaren en delen (één keer)
 
-If they say yes, do it. If they say no or don't respond, move on — don't ask again.
+Bied na de pols één keer aan:
+- "Zal ik dit als bestand bewaren?" (gebruik de bestandskoppeling als die er is; dat betekent een kopie in hun drive, niet een tweede HTML-download naast de pagina)
+- "Zal ik dit in je Slack zetten?" (alleen als Slack gekoppeld is en de ondernemer het bevestigt; schrijven in Slack vraagt altijd uitdrukkelijke toestemming)
 
-## After the run
+Zegt de ondernemer ja, doe het dan. Zegt hij nee of reageert hij niet, ga dan verder en vraag het niet nog eens.
 
-Close with one line on what the pulse covered, then the single most relevant
-next step and at most two others nearby:
+## Na de run
 
-- If cash or AR flagged red: "who owes me money" runs `invoice-chase`.
-- If growth questions dominate: "is my marketing working" runs `growth-pulse`.
-- To make this recurring: "Monday brief" runs `/monday-brief` every week.
+Sluit af met één regel over wat de pols heeft bekeken, dan de ene meest
+logische volgende stap en hooguit twee andere die ervoor in de buurt liggen:
 
-Max three offers. Never repeat an offer the owner declined this session.
+- Staat geld of debiteuren op rood: "wie moet mij nog betalen" start `invoice-chase`.
+- Gaan de vragen vooral over groei: "werkt mijn marketing" start `growth-pulse`.
+- Om dit vast te laten terugkomen: "maandagoverzicht" start elke week `/monday-brief`.
 
-## Scope variants
+Hooguit drie aanbiedingen. Herhaal nooit een aanbod dat de ondernemer deze sessie al heeft afgeslagen.
 
-The owner may ask for a narrower cut:
+## Smallere varianten
 
-- **"Just cash" / "financial check"** → only Cash & Finance + AR-related risks
-- **"Pipeline only" / "deals check"** → only Pipeline section + stalled-deal risks
-- **"Watch list" / "anything urgent"** → only Watch List + all risks, no metric sections
-- **"Quick snapshot before a call"** → TL;DR + #1 Priority only, no full sections
+De ondernemer kan om een smallere snede vragen:
 
-## What not to do
+- **"Alleen geld" / "financiële check"**: alleen Geld en financiën plus risico's rond debiteuren
+- **"Alleen de pijplijn" / "hoe staan de deals"**: alleen het onderdeel Pijplijn plus vastgelopen deals
+- **"Aandachtslijst" / "is er iets dringends"**: alleen de Aandachtslijst plus alle risico's, geen kerncijfers
+- **"Even snel voor een gesprek"**: alleen de Samenvatting en Prioriteit 1, geen volledige onderdelen
 
-- **Do not ask permission before pulling data.** If the skill was invoked, run it. Asking "should I check QuickBooks?" defeats the whole point.
-- **Do not invent or estimate numbers.** If a source returned nothing, say "n/a" explicitly. Never fill a gap with guesswork.
-- **Do not skip the delta.** A number without a comparison is a missed insight. If there's no prior-period baseline, say "(no prior baseline)" rather than omitting the field.
-- **Do not surface connector errors mid-pulse.** Log them to the appendix. The pulse leads with what was delivered.
-- **Do not trust a QuickBooks summary object.** Expenses, margin, and AP aging buckets come from the rows or the detail call (`../../shared/boekhoudpakket-valkuilen.md`).
+## Wat je niet doet
 
-## More sources, and scheduled presets
+- **Vraag geen toestemming voordat je gegevens ophaalt.** Is de skill gestart, draai hem dan. "Zal ik in je boekhouding kijken?" maakt het hele nut ongedaan.
+- **Verzin of schat geen getallen.** Leverde een bron niets op, schrijf dan uitdrukkelijk "n.v.t.". Vul een gat nooit met gissingen (`../../shared/absent-is-not-zero.md`).
+- **Laat het verschil niet weg.** Een getal zonder vergelijking is een gemist inzicht. Is er geen vorige periode om mee te vergelijken, schrijf dan "(geen eerdere meting)" in plaats van het veld weg te laten.
+- **Toon geen koppelingsfouten midden in de pols.** Zet ze in de bijlage. De pols begint met wat wel is opgeleverd.
+- **Vertrouw geen samenvattend totaal uit een rapport van het boekhoudpakket.** Kosten, marge en de ouderdomsbakken van crediteuren komen uit de regels of uit de detailaanroep (`../../shared/boekhoudpakket-valkuilen.md`).
 
-Read `reference/v2_sources.md` for the mapping:
+## Meer bronnen, en vaste momenten
 
-- **Shopify** — orders, revenue, and fulfillment status, so a commerce business sees its actual day in the pulse
-- **Any ledger** — MYOB, NetSuite, QuickBooks, Xero, or Zoho Books feed the Cash & Finance section; they are peers (`../../shared/connector-neutrality.md`). With two connected, the owner names one as the source of record for totals
+Lees `reference/v2_sources.md` voor de koppeling:
 
-The pulse still builds from whatever is connected and degrades gracefully — one connector gives a partial pulse, the full stack gives the full picture.
+- **Shopify**: bestellingen, omzet en verzendstatus, zodat een webwinkel zijn echte dag in de pols ziet
+- **Elk boekhoudpakket**: Digibloq, Moneybird, Xero of Zoho Books voeden het onderdeel Geld en financiën; ze zijn gelijkwaardig (`../../shared/connector-neutrality.md`). Zijn er twee gekoppeld, dan wijst de ondernemer er een aan als leidende bron voor de totalen
 
-### Scheduled presets
+De pols bouwt nog steeds op wat er gekoppeld is en wordt netjes kleiner als er minder is: één koppeling geeft een gedeeltelijke pols, alles gekoppeld het volledige beeld.
 
-This skill is schedulable, and the preset decides the shape:
+### Vaste momenten
 
-| Preset | When | Shape |
+Deze skill kan op een vast moment draaien, en dat moment bepaalt de vorm:
+
+| Moment | Wanneer | Vorm |
 |---|---|---|
-| Monday | Start of week | Full pulse, forward-looking. What's coming and what needs attention |
-| Friday | End of week | Recap. What moved, what closed, what slipped |
+| Maandag | Begin van de week | Volledige pols, vooruitkijkend. Wat komt eraan en wat vraagt aandacht |
+| Vrijdag | Eind van de week | Terugblik. Wat bewoog, wat is binnen, wat schoof op |
 
-Scheduling is a property of this skill, not a reason for a separate command.
+Inplannen is een eigenschap van deze skill, geen reden voor een aparte opdracht.
 
-Offer a cadence once, after a pulse the owner found useful. Don't ask twice.
+Bied een vast ritme één keer aan, na een pols waar de ondernemer iets aan had. Vraag het niet twee keer.
 
-## Reference files
+## Referentiebestanden
 
-- `reference/data_sources.md` — exact connector tool → metric mapping with fallbacks
-- `reference/thresholds.md` — 🟢/🟡/🔴 cutoffs, tunable per owner
-- `reference/output_template.md` — exact markdown structure; do not deviate
-- `reference/gotchas.md` — known failure modes (QB states, Gmail auth, Slack write)
+- `reference/data_sources.md`: welke tool van welke koppeling welk kerncijfer levert, met terugvalroutes
+- `reference/thresholds.md`: grenzen voor 🟢/🟡/🔴, per ondernemer aan te passen
+- `reference/output_template.md`: de vaste markdown-opzet; wijk er niet van af
+- `reference/gotchas.md`: bekende valkuilen (toestand van het boekhoudpakket, aanmelding Gmail, schrijven in Slack)
 
-## Using a tool that isn't listed
+## Een tool gebruiken die er niet bij staat
 
-The connectors named in this skill are the tested paths, not a wall. If the owner wants this flow to use a tool that isn't connected or listed, offer `build-connector` — it checks the connector directory first and connects through Zapier otherwise, never hand-building against a raw API. Once the connection exists, the tool joins this skill like any other optional connector, under the same approval gates.
+De koppelingen in deze skill zijn de geteste routes, geen muur. Wil de ondernemer dat deze skill een tool gebruikt die niet gekoppeld is of hier niet staat (bijvoorbeeld e-Boekhouden, Exact Online of Mollie), bied dan `build-connector` aan. Die kijkt eerst in de lijst met officiële koppelingen en koppelt anders via Zapier, nooit met zelfgebouwde code tegen een kale API. Een export (CSV) kan ook. Bestaat de koppeling eenmaal, dan doet de tool in deze skill mee zoals elke andere optionele koppeling, met dezelfde goedkeuringsmomenten.
