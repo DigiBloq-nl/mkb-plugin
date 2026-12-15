@@ -1,0 +1,31 @@
+{
+  "name": "mkb",
+  "displayName": "MKB-assistent",
+  "version": "0.1.0",
+  "description": "Kant-en-klare werkstromen voor het Nederlandse mkb: facturen, inkoop, btw-voorbereiding, debiteuren, offertes, marketing, klantenservice en werving. Werkt met de pakketten die je al gebruikt, zoals Moneybird en Digibloq. Jij keurt elke stap goed die geld of klanten raakt. Installeer en vraag Claude om je op weg te helpen.",
+  "author": {
+    "name": "Pitije / DigiBloq",
+    "url": "https://digibloq.nl"
+  },
+  "homepage": "https://github.com/DigiBloq-nl/mkb-plugin",
+  "repository": "https://github.com/DigiBloq-nl/mkb-plugin",
+  "license": "Apache-2.0",
+  "keywords": [
+    "mkb",
+    "ondernemer",
+    "zzp",
+    "boekhouding",
+    "facturen",
+    "btw",
+    "debiteuren",
+    "crediteuren",
+    "salarisadministratie",
+    "marketing",
+    "verkoop",
+    "klantenservice",
+    "werving",
+    "moneybird",
+    "digibloq"
+  ],
+  "privacyPolicyUrl": "https://digibloq.nl/privacy"
+}

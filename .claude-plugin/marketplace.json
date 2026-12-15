@@ -1,0 +1,19 @@
+{
+  "name": "digibloq",
+  "description": "Nederlandse plugins van Pitije / DigiBloq voor Claude Code en Claude, voor het mkb.",
+  "owner": {
+    "name": "Pitije / DigiBloq",
+    "url": "https://digibloq.nl"
+  },
+  "plugins": [
+    {
+      "name": "mkb",
+      "displayName": "MKB-assistent",
+      "source": "./plugins/mkb",
+      "description": "Kant-en-klare werkstromen voor het Nederlandse mkb: facturen, inkoop, btw-voorbereiding, debiteuren, offertes, marketing, klantenservice en werving. Jij keurt elke stap goed die geld of klanten raakt.",
+      "version": "0.1.0",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/DigiBloq-nl/mkb-plugin"
+    }
+  ]
+}

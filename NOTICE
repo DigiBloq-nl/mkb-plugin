@@ -1,0 +1,19 @@
+MKB-assistent (plugin "mkb")
+Copyright 2026 Pitije (DigiBloq)
+
+Dit product is een afgeleid werk van de plugin "small-business" versie 1.35.3
+uit de repository anthropics/knowledge-work-plugins
+(https://github.com/anthropics/knowledge-work-plugins), uitgegeven door
+Anthropic onder de Apache License, versie 2.0.
+
+Gewijzigd door Pitije (DigiBloq) in 2026: vertaald naar het Nederlands,
+aangepast aan Nederlandse wet- en regelgeving en gebruiken (euro, btw,
+Belastingdienst, KvK, AVG), koppelingen aangepast aan in Nederland gangbare
+pakketten (onder meer Moneybird en Digibloq) en Amerikaanse onderdelen
+verwijderd of vervangen. Elk gewijzigd bestand vermeldt dat bovenaan.
+
+Dit product is niet verbonden aan Anthropic en is niet door Anthropic
+goedgekeurd, gesponsord of ondersteund. "Claude" en "Anthropic" zijn merken
+van Anthropic, PBC.
+
+De volledige licentietekst staat in LICENSE.
